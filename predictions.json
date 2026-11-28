@@ -1,193 +1,56 @@
 {
-  "generated": "2026-11-28T00:58:39.181Z",
-  "forDate": "2026-11-29",
+  "generated": "2026-11-28T23:16:00.676Z",
+  "forDate": "2026-11-30",
   "window": {
-    "from": "2026-11-27T00:58:39.181Z",
-    "to": "2026-11-28T00:58:39.181Z"
+    "from": "2026-11-27T23:16:00.676Z",
+    "to": "2026-11-28T23:16:00.676Z"
   },
   "scanned": {
-    "stories": 814,
-    "outlets": 398,
+    "stories": 698,
+    "outlets": 340,
     "regions": [
-      "Global desks",
-      "Community",
       "North America",
+      "Community",
       "Asia-Pacific",
       "Africa",
-      "Middle East",
+      "Europe",
       "South Asia",
-      "Europe"
+      "Middle East",
+      "Global desks"
     ],
-    "storylines": 576
+    "storylines": 549
   },
   "definition": "Probability that the storyline is among the ten most-covered AI stories on the forecast date.",
   "predictions": [
     {
       "rank": 1,
-      "score": 0.6278,
-      "probability": 0.83,
-      "confidence": "High",
-      "entity": "Anthropic",
-      "theme": "Funding & markets",
-      "headline": "Anthropic Finishes First Full Week Above IPO Price",
-      "outlook": "Market reaction, analyst notes and deal details around Anthropic are the likely next chapter.",
-      "signals": {
-        "outlets": 18,
-        "regions": [
-          "North America"
-        ],
-        "stories": 26,
-        "momentum": 3.92,
-        "recent6h": 16,
-        "authority": 5.6,
-        "hnPoints": 0,
-        "nextStepCues": 0,
-        "arcDays": 3,
-        "calendar": null
-      },
-      "factors": {
-        "reach": 0.86,
-        "breadth": 0.17,
-        "momentum": 0.99,
-        "authority": 1,
-        "community": 0,
-        "nextStep": 0,
-        "arc": 1
-      },
-      "sig": [
-        "anthropic",
-        "stock",
-        "ipo",
-        "price",
-        "share",
-        "jump",
-        "above",
-        "rebound"
-      ],
-      "evidence": [
-        {
-          "title": "Anthropic Finishes First Full Week Above IPO Price",
-          "source": "Bloomberg.com",
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPeVhwM1d4VGtCX3pRUlBUcWljb2JSOENMbHhNcW9WRDFCNnBrd2I5MzdkLVdOSkViVWFXeHNPQ1lwN0Rwd1kwR19XdGs0Ykd2NzBlNUVoaUMyVW5GRHFWYTl5MHlPQ0dibURnUkc5al8xczVnMmluV1ptWUhDVkQtNm9VYl9RWU1VWnVtQll3a0ZMQjFERHQ0T3F4ek80MjE4bWZWcHE0MF9Eb1ZZSzVuZk9EVHNSUQ?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Anthropic Jumps 11% As Tech Stocks Rebound",
-          "source": "Forbes",
-          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNeW4tTWszM09YN2pmTl9ib2RndDFBODJEV0x6d2xOaGZCUW1mc09MR1RjWTZTUHdRNDBPUjJpTGFrQlRiU210bHZMRW9acVBlVnY0Qi1YbmxhMnJqeDlRVEIyNVdoRFppVjhvSXduV1puSjBTa1ZGOVBseVNEY0hQN0tXa181Y2tXV3ExUHNCcGZLdzI2T2owZUx5cTc?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Anthropic Shares Climb 11% to $91.88, Reclaiming $83 IPO Price After Rocky First Week",
-          "source": "BigGo Finance",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFAwRWFqUkE3UG5PV3B6Y0pCUy1SYkFDZUVUUjQ0QmtVMDVpUUY5MVlmSHI1WVpwSEhTd0FiZ3hIXzRYbzNZd25VYW5vanFiZlg2aWk1UFNxaTN3OWs5cS1Xd3Q0ZVdPNjdhR1FQazR0TUZyemxZZ3c?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Anthropic shares close at $91.88, holding above $83 IPO price after a volatile first week",
-          "source": "Crypto Briefing",
-          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE0wUjZQcHZraVJyZTFrMUxDMERPOFZMOWZGUVdONjhBSEx2QzMwZ2d4QnAwYUxocWJFWUIzbW4xTV9nUlJqcjIzQ2RUWERiVEhHLUNmQnBqdGJaY3Z0Wlh2bGExRUhZeGpQZkNQblcwRmtabzVzTm5ibw?oc=5",
-          "region": "North America"
-        }
-      ]
-    },
-    {
-      "rank": 2,
-      "score": 0.5774,
-      "probability": 0.77,
-      "confidence": "High",
-      "entity": "OpenAI",
-      "theme": "Courts & copyright",
-      "headline": "OpenAI countersues Apple for stealing trade secrets",
-      "outlook": "Filings, responses or a ruling involving OpenAI could land and drive fresh coverage.",
-      "signals": {
-        "outlets": 29,
-        "regions": [
-          "North America"
-        ],
-        "stories": 34,
-        "momentum": 13.29,
-        "recent6h": 30,
-        "authority": 11.3,
-        "hnPoints": 4,
-        "nextStepCues": 0,
-        "arcDays": 0,
-        "calendar": null
-      },
-      "factors": {
-        "reach": 0.99,
-        "breadth": 0.17,
-        "momentum": 1,
-        "authority": 1,
-        "community": 0.23,
-        "nextStep": 0,
-        "arc": 0
-      },
-      "sig": [
-        "openai",
-        "apple",
-        "trade",
-        "secret",
-        "countersue",
-        "stealing",
-        "theft",
-        "supplier"
-      ],
-      "evidence": [
-        {
-          "title": "OpenAI countersues Apple for allegedly stealing trade secrets",
-          "source": "The Guardian",
-          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNSXFKVXgwaFUxNkE1Y1VESzlmazB2TXgxNW1KM28yUjJVZDZFamRUMXRCdDJscGtxT2ZPUnVpeTJiV0FRazA2RjdNZnZRLUVnS0wzOG1YSFd4UXdYTklUZjRBZzNYVkN3eGllVDhIVkFyUlJ4WnlLYU4wTXdpT1J3SEYyZkRSNklRTHNHZEVXLXMyaXc?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "OpenAI Countersues Apple In Trade Secrets Battle",
-          "source": "The Information",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOWElkVUZWcHdsdnJUVHBvd0ZzeTNRbGhQeUM5ZnJzbGdQQzVCYTNIcFdMQzZYNTZ5Z2VTUmlqUUtFdjV4a2NBRXNuVVJCV0xCTmwxVU5xejMxZDllaktNSkx4YTNQVE5EQVM3eHMyM3Nnb3Q5NTZmZ0hZTjZlUVE1VDc5aXRBTkFMWE9tazMxaw?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "OpenAI countersues Apple for stealing trade secrets",
-          "source": "CNBC",
-          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOanQycFJEajNxdE50c0xGTkpDeGlsaUFUdDJZaXhWZU1vTEJSRS1Zc1pPZ3RrX19oUFRCMVhPdHkxWF9QYnl3YV9uZExBOExFWXk2SUpzNmFGd01hM3ZMUWNyckhTdzc4d1Rpb2g0NURNZjZMWTAzTlF2QjRCZW1qbzFqbHNnblh6LVFjUjlJdUVVSE5oN3NZcXJmN3FGR0t00gGmAUFVX3lxTE54U0ZaVnhJdGtVLTYwTmxSSzRqY2dRdFRxZE1jc0xYdFVzRWNmMDgxZ2tvSkNzMUI1T2pFaGNEVmxVQXBTTm1YczNKU1hjMG1KTTBmbUM5SjhxMmZ2UVA5SU85NHd6ZGZSQU1Qcl9PelVDNFdNVXVXdlNsdHZkcl9mZkxRVDRIejJlcGtmVENUS2pBVkduZEVHcGJTUkp2M1RKZlJ5R1E?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "OpenAI countersues Apple for stealing trade secrets",
-          "source": "Financial Times",
-          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNaFNnMVlYZkZkOXB1Sk41M093UXdVMnBDZFZQMFFKQXhWeFVYZnlDYjVfNlJ1NFBvYnA4YWp2YjdTeWxEcGlad2RRb3pCd0JLVU5HNVZxRmlYTlVBNXVzSlk5TURYYXpBZERNMmUzTUZLVFF4ZDhyY3E2emE3MWtMZEZIY3A?oc=5",
-          "region": "North America"
-        }
-      ]
-    },
-    {
-      "rank": 3,
-      "score": 0.5667,
-      "probability": 0.76,
+      "score": 0.631,
+      "probability": 0.84,
       "confidence": "High",
       "entity": "Nvidia",
       "theme": "Chips & compute",
-      "headline": "Two Chinese firms linked to Alice Huang installed Nvidia Blackwell chips: Report",
+      "headline": "A New Figure Emerges in the Nvidia Chip-Smuggling Saga",
       "outlook": "Supply, pricing and export angles on Nvidia should keep this in the headlines.",
       "signals": {
-        "outlets": 49,
+        "outlets": 26,
         "regions": [
-          "Global desks",
-          "North America"
+          "North America",
+          "Europe",
+          "Middle East"
         ],
-        "stories": 56,
-        "momentum": 0.67,
-        "recent6h": 10,
-        "authority": 15.2,
+        "stories": 27,
+        "momentum": 1.43,
+        "recent6h": 9,
+        "authority": 7.9,
         "hnPoints": 0,
         "nextStepCues": 0,
         "arcDays": 3,
         "calendar": null
       },
       "factors": {
-        "reach": 1,
-        "breadth": 0.33,
-        "momentum": 0.14,
+        "reach": 0.96,
+        "breadth": 0.5,
+        "momentum": 0.5,
         "authority": 1,
         "community": 0,
         "nextStep": 0,
@@ -195,73 +58,214 @@
       },
       "sig": [
         "nvidia",
+        "huang",
         "chip",
         "china",
-        "shipment",
-        "halt",
-        "server",
-        "huang",
-        "southeast"
+        "data",
+        "alice",
+        "center",
+        "blackwell"
       ],
       "evidence": [
         {
-          "title": "Opinion | Nvidia and Failing U.S. Export Controls",
+          "title": "A New Figure Emerges in the Nvidia Chip-Smuggling Saga",
           "source": "WSJ",
-          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOcXdpX0ZyQWtaQVpUaDUzZ29JRWF6QV9odVlReExLZ1ZjLUw4by1ubnhabmx4c3pOU0J5aC16U3hyRFB4eURpeUgtOVpHWUZZYjNnSjdUcmxVWnlrTWlfaFhoanl2MEUtdUZFdDhpYlBiYkJxTDBGMndxNDdXN2xZWWtmOGthUXhrR20tc0RHZnY3QQ?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQUlhNXzR5WjJQLVh5WHE1dW1mdFE4MmZreUtrNHRhOVh1NEd5d2p5cjNkSlZRYzY0eU9wZUlfNms4NXM2Z1VnUDdUdnZkR20tekRUX1B4Mm01ZEJTVmFyMWdEdnFjVWFiMkFNZm5tTWtPVmJZV3ktMmdjQjdKQWY0blA1V210MGl3Q0ExTnRsZHpiakQyNWEw?oc=5",
           "region": "North America"
         },
         {
-          "title": "Two Chinese firms linked to Alice Huang installed Nvidia Blackwell chips: Report",
-          "source": "CNBC",
-          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOekVEdHo2YjM3d3hkOEpLSWpIT2xTQTZHMVBHcUN0dlBUazhkelhhaW4tUlppT0ZvazlFVXdNWUFTTm5YNzZPZmhacWtfc3hRdUFLb3M3anYyZ0c0Q1BMZ1pWNDIzUnFnenVJZnlCVkJ0Z2FhUWdwZFJSeHN1X0JPOW5FUlg1ZWhyajZJeThCN1NnRWI4VDQ3YUk1b2M2d2dFaEYtaDJHSlotLTkxdFRlM1NyVlZFNm8tT2RRTXR4TQ?oc=5",
+          "title": "Jensen Huang faces Congress after Trump 'made the deal' to restore him. Nvidia gave $25 million to his ballroom",
+          "source": "Fortune",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNTkR1dnRpNGRiclh6WTBwclVsa1BvX1VyTk42UW5odE54dEk3RzVoeDZrT2dRZXBEZUFEOGNrMG9MU2dlRy1TN2lTekdhVTBjT0JKOE1IcWE3OHJQRjlzMUlZNXg1Z2plWHpIUEcxTXVFZmU5WHNsaHFfWjZRbDZXdjJsT2pUUQ?oc=5",
           "region": "North America"
         },
         {
-          "title": "Nvidia's restricted AI servers advertised for $3 million in China amid US curbs on advanced chip exports: Report | Hindustan Times",
-          "source": "Hindustan Times",
-          "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOb09SVHJQOXZTYl81ZGVaemVfaVRwMWphclBVRHlMVUVpQXJpeEE3SzZsZU1Wa1VmVW52MWs2NE1vOHdjcExadzdwZXdQdU90Q1FrOV84Z1pVVThoakdQRVM3MTJFa2IwdGdVeHNkV0xXOGNOMWx5YzY5Y0lsUy1FeHVVLXhlUFFlUlVuT25QRnNfNnY3X2FBWXVyYU5HN1Q2anJITDhpNDBrc1oyanV6VjZka1Y1SndtNDZJeHU3Ql9sT0E0dThCdUlYZkszSmFRcTJhSm5CY0tJUWNuWWtvYk9NS1J6WGhOa3RzVmdDMVRtNnZLTHdCOXJrZ0xkXzdXYjNuajlxZ2g3VG9f0gGSAkFVX3lxTE9oTW1sc1FuZHZYTEtiZHNIUmVfV2JPazRsZGNMa2dIeUpkVUlYUm1nWlNlRmo0RTZwd3NjeTVSejgwWjJUOVVYLWxkZDZ0N1paSHFKcmh2dUgwYzBlbFRGN25UYzNXQ2JKMDJmdnBVblFYMHFHdlpwcHZpVDhndjBKcnVueGxYUnR4cExINmZYOHVSbmtBZlRhMVBHS1FZeXZaeGxPaHZKWDc0TE9BeVc3QkdxQ3dkcm9QdUZTdVFEckRLTllDeElpRWplSzVydTZIT0ZlRTlfTDJfWTNnV3B0S0M3Z2Q0VFBqaHRjTlgzNXFIWG9WRlRNZ0JTM1ZocGEyU21JZ1FsN2NUY2lNRkhJMlE?oc=5",
+          "title": "Nvidia Blackwell tech used at China site tied to Alice Huang",
+          "source": "The Straits Times",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQNEVnV0oxVTRkaWY4TFFRbnFDMHI2VUdiSFRSVWpqV1RsNUtpbWRvbWFRNl9uUkIyUV9mYmg1WWE0U2JDRDFSZnhydlZIbUhJeXI5SUVhWXkyWHFBMFNPdGFkWHJYYW82LVlpZ2VUazd1bXotOUprYnE1dG9KYUdDdXMxVEdsYzRxTGpIUkV3VHpyaWJaZ0NjdDZ1N0Y3WW53anJfYmszaw?oc=5",
           "region": "North America"
         },
         {
-          "title": "Singapore reaches out to local firms amid reports of Nvidia chip shipment halt",
-          "source": "South China Morning Post",
-          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPNWRzUEs1YmhCTTlUUEkwcXpldHFMWWpPdUxrdEtQR0o0OXN4YTBVMmNDamJ3Y1Q2UTZ4Y2owRnowZ042bTg0VEJwY1pna3daLURsMHFOMkNFUHkwX3dGdXFlNTkwVXJPaGJqcl9mSW5sQnFwMzY0a3JXLVlPUnRQMEIwV1RWR1NIVzB0ZWdKY25WNXNLbHhtNHlzM0ZMQXZFM09xbXRBZUdlZ3hRVUY4MnNuRHRGTjBrVGVxejk5WThiV1JBQVN0SjZmUGVKZ03SAc8BQVVfeXFMTUYzNS1Od3V1UkhMQ2MtWjFGbThFXzg4NXBrTjg0NE9lSGVUZTJwMHB2XzNaOVJvRG9maThuWnRpN3ZpUUswSDh4eXp3OU12cTFVaXdJQ3dPOHc0NUFUQlhOQkdHSEswQVlCSmNMSXhCQ2RxWXRXNk5mVFVRTktXVHRLRm5TZnc4eTVuOFFSOWMxTnBLUVMxSkRPYW1xeG11dUhkZ29RbDBKZEFMQ3lkMzZVOFFwcmFyQ3htb3MzWmZDRWE4Zjg3NGVieXM0WXZB?oc=5",
+          "title": "Analysis: What Jensen Huang’s Nvidia Scandal Means for AI and its Governance",
+          "source": "ColombiaOne.com",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE51MXdpSGJsTHdEUDVaSEt3T3dOVjF6NWVkQ0FFNmZ5MU1JR3hUX09kajRtajlzMjJLbFNiXzBtSnlRUXc5V3puQVlsZTZHWVBmZzJZWGEtMDhrWDhWRHJKY3dQQzJwdw?oc=5",
+          "region": "North America"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "score": 0.5877,
+      "probability": 0.79,
+      "confidence": "High",
+      "entity": "OpenAI",
+      "theme": "Courts & copyright",
+      "headline": "OpenAI countersues Apple for allegedly stealing trade secrets",
+      "outlook": "Filings, responses or a ruling involving OpenAI could land and drive fresh coverage.",
+      "signals": {
+        "outlets": 36,
+        "regions": [
+          "Africa",
+          "North America",
+          "South Asia",
+          "Europe"
+        ],
+        "stories": 39,
+        "momentum": 0.79,
+        "recent6h": 8,
+        "authority": 11.9,
+        "hnPoints": 18,
+        "nextStepCues": 0,
+        "arcDays": 1,
+        "calendar": null
+      },
+      "factors": {
+        "reach": 1,
+        "breadth": 0.67,
+        "momentum": 0.22,
+        "authority": 1,
+        "community": 0.43,
+        "nextStep": 0,
+        "arc": 0.33
+      },
+      "sig": [
+        "apple",
+        "openai",
+        "secret",
+        "trade",
+        "countersue",
+        "theft",
+        "stealing",
+        "countersuit"
+      ],
+      "evidence": [
+        {
+          "title": "OpenAI counter-sues Apple over alleged theft of trade secrets",
+          "source": "BBC",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1ZMTRnUnFSMXZRRkxSclFrOHFnU3dtN3JETUpjbnBYNGF1WU1tMDhqdFQzemRIQUxKTmxlZjdkOXpGNHFIV3hmX211M2tpQnY5NXBnUVlxSWxIR0k?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "OpenAI countersues Apple for allegedly stealing trade secrets",
+          "source": "The Guardian",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNSXFKVXgwaFUxNkE1Y1VESzlmazB2TXgxNW1KM28yUjJVZDZFamRUMXRCdDJscGtxT2ZPUnVpeTJiV0FRazA2RjdNZnZRLUVnS0wzOG1YSFd4UXdYTklUZjRBZzNYVkN3eGllVDhIVkFyUlJ4WnlLYU4wTXdpT1J3SEYyZkRSNklRTHNHZEVXLXMyaXc?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "OpenAI files counter-claims against Apple, accuses iPhone maker of stealing its technology, pressuring su",
+          "source": "The Times of India",
+          "url": "https://news.google.com/rss/articles/CBMixAJBVV95cUxPUW02V0wzWTMzQXBORnllVGdMWTZfeU83WFpGLURPNXV0RzBNUGl5a2xBZUpqSzJvanc0TDc0dGRWTlI4cHdodS1JT1lQRi03Y0VJcGN4SHdaSERqQXVfbFJCTW5MRWxTanpNLWJrTi1YMlUwWU9HT1JZZy1TNTRUSHh3aXRjN0lqUFBNTU16aUVxeVpTUGNMNF90ZTJHZXNBaHJaODNWQ1ZNV0xhT00tMmVWcm96dFlub0xUMEt2TUJsOXRKVEZzVUtoZDNwUDE2UHNQNHMyRGJaR0dTMTNJNkM3RXBZZzZqT3NNZnJpaWhFTGhrZGpoTkpJNFFCREdlMTNaMkgtcEZfb2MyLWY0TTZPV0hLdzdTZWs1REVRRGw5UFYtUDBRMTFrZVREXzhxNEpxVHB5Tm04SGFuWk5CVmxUYnTSAcoCQVVfeXFMTkl4YXhsMDNQUGEzYzJVQmJuS2RnNnpYbGNBSWpXeXRpbk1OZmpyb3pQVk9NQVNvelI0bEtxdVpsNDZUUjZ1Um9FVmVwSDRMX1pyZmNkZEZrazZCR2N6Zkh4VDFRR2FZMGhiVVBVY3JPWGRZRHRNb3RoWThSWGFlTWlYbWxoalVmRXRaeFQtWUotaGxtQXlrb2RpczVzZUtCOTZXbDZJZDFLN3gwcFNMZEVKNjgzM1J4WllXNDk2VzU1MFNUR0NRU2xZOF9MLWJURThkdEl3SFZSOG9Ham5jT3UtdXhqRkxFTDhUbWFWMlFMNlctMktfdGFyYmd2c1Y0NnFHMEpEcnBQQUVLemtCbEU3Z09BczFnYlFsWG5JNEprUWZ3YXRrMlBSelpMWV9Xalp0ZXBMU3o1a3ZfS1ZSOW8yS3llS3Y1Qi13?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "OpenAI’s new countersuit accuses Apple of ‘unlawfully pressuring vendors’",
+          "source": "TechCrunch",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPYXlkSGhKOTM2S0Fpam5NTHpISGlrT2RIYmg5OTNkRmRZa3BLd09JLUdobmxmXzdBX1lGM3c5VGlLcUEtYWJnZXZYeWlLSXk1cGRJS2VCMjFoZFg1SmJBWllmZXhiU0h6STJhZ29IX0lZVDFWczhQVXltTHRMdFJJN1Z6ZmgzXzNkVXNKUjl6Sl90Y3oyR1pmemtkMzdBS1YxbDBUTHhQLXk?oc=5",
+          "region": "North America"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "score": 0.5148,
+      "probability": 0.68,
+      "confidence": "High",
+      "entity": "Anthropic",
+      "theme": "General AI",
+      "headline": "Anthropic denies that Claude is ‘trained to sabotage work’",
+      "outlook": "Follow-up coverage of the Anthropic story is likely to continue.",
+      "signals": {
+        "outlets": 8,
+        "regions": [
+          "North America"
+        ],
+        "stories": 8,
+        "momentum": 4.2,
+        "recent6h": 6,
+        "authority": 2.4,
+        "hnPoints": 7,
+        "nextStepCues": 0,
+        "arcDays": 3,
+        "calendar": null
+      },
+      "factors": {
+        "reach": 0.64,
+        "breadth": 0.17,
+        "momentum": 1,
+        "authority": 0.48,
+        "community": 0.3,
+        "nextStep": 0,
+        "arc": 1
+      },
+      "sig": [
+        "work",
+        "anthropic",
+        "claude",
+        "sabotage",
+        "denie",
+        "trained",
+        "training",
+        "user"
+      ],
+      "evidence": [
+        {
+          "title": "Anthropic denies that Claude is ‘trained to sabotage work’",
+          "source": "TechCrunch",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQcV9zcFNSVVJsY0hadEd4cVJnSWljOGgyZHNQNXV0WUZJWmEwUlptRWlrVzBvNVdFVjM4QmRqNURXMU15SF9FNG9sV0ZkWEktQlZJWHBINUZpZkN2Nk9fa3daSG5KTzdodmNrbDd0eXFkTWdSd3NyNEE2QWlXc1JXaEtuNnlURnYtcXdMazhJbU9tOUlmWkE?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Anthropic: Claude has not been trained to sabotage work",
+          "source": "Hacker News",
+          "url": "https://twitter.com/edwinarbus/status/2126507795642187855",
+          "region": "Community"
+        },
+        {
+          "title": "Anthropic perps: How they work and what to know",
+          "source": "Kalshi News",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5wVmFmQ0k4NXIwXy1LSTdUd0dscWFGeS14eVhwSkNDOVFlVHp3a0NhRURHUjZsM3RLT3NScUdPLXE3bmJvWkxjdmlMWUlDSXAwWkl3?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Anthropic denies that Claude is ‘trained to sabotage work’",
+          "source": "Mezha.net",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNazlKem9HVzh4aUFnRGV4MmFVRVZtRTdmd0JacTlmX2xrQi1tb2RNb2JNNmFtOGpsYWxMXzBZVmVEbGxCWkdwYm1YS1N2VnpVMzdMQklEcWdjWXloVktod3ZaZ01uZWxLX25EVmlkZGppZTdsaDVvU3llUmJmbXM4UE1SWDh2ekE?oc=5",
           "region": "North America"
         }
       ]
     }
   ],
   "scorecard": {
-    "date": "2026-11-28",
+    "date": "2026-11-29",
     "calls": [
       {
         "rank": 1,
-        "headline": "Nvidia halts server shipments to four Southeast Asian countries, FT reports",
-        "probability": 0.85,
+        "headline": "Anthropic Finishes First Full Week Above IPO Price",
+        "probability": 0.83,
         "hit": true,
-        "matched": "Two Chinese firms linked to Alice Huang installed Nvidia Blackwell chips: Report"
+        "matched": "Prediction: This Will Be Anthropic Stock's Price in 1 Year"
       },
       {
         "rank": 2,
-        "headline": "US approves SpaceX plan to send a million data satellites to space",
-        "probability": 0.74,
-        "hit": false,
-        "matched": null
+        "headline": "OpenAI countersues Apple for stealing trade secrets",
+        "probability": 0.77,
+        "hit": true,
+        "matched": "OpenAI countersues Apple for allegedly stealing trade secrets"
       },
       {
         "rank": 3,
-        "headline": "Jensen Huang: How the Nvidia scandal exposed the risks of Asia's big AI bet",
-        "probability": 0.66,
+        "headline": "Two Chinese firms linked to Alice Huang installed Nvidia Blackwell chips: Report",
+        "probability": 0.76,
         "hit": true,
-        "matched": "Two Chinese firms linked to Alice Huang installed Nvidia Blackwell chips: Report"
+        "matched": "A New Figure Emerges in the Nvidia Chip-Smuggling Saga"
       }
     ],
-    "hits": 2
+    "hits": 3
   },
   "track": {
-    "days": 28,
-    "calls": 84,
-    "hits": 71,
+    "days": 29,
+    "calls": 87,
+    "hits": 74,
     "log": [
       {
         "date": "2026-11-01",
@@ -401,6 +405,11 @@
       {
         "date": "2026-11-28",
         "hits": 2,
+        "calls": 3
+      },
+      {
+        "date": "2026-11-29",
+        "hits": 3,
         "calls": 3
       }
     ],
