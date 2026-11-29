@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-27T09:04:01.780Z",
+ "updated": "2026-11-29T07:56:45.088Z",
  "checked": "2026-11-14",
  "sources": [
   "Organisers’ own pages",
@@ -8,19 +8,6 @@
   "confs.tech open conference list"
  ],
  "events": [
-  {
-   "title": "Claude 101: A Beginner's Meetup",
-   "type": "Meetup",
-   "start": "2026-11-28",
-   "end": "2026-11-28",
-   "url": "https://globalai.community/e/zyfubbzk",
-   "source": "Global AI Community",
-   "city": "Chennai",
-   "country": "India",
-   "cc": "IN",
-   "lat": 13.08,
-   "lon": 80.27
-  },
   {
    "title": "AI Engineering Summit Sydney",
    "type": "Summit",
