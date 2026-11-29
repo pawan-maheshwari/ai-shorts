@@ -3,6 +3,31 @@
   "note": "Newest strip first is fine but not required. Put images in daily-wire/ and set \"image\" to e.g. \"daily-wire/2026-11-06.png\". Leave \"image\" empty to show the text edition.",
   "strips": [
     {
+      "date": "2026-11-29",
+      "title": "100x Before Breakfast",
+      "headline": "Google halts 'illegal construction' of Belgian AI data centre",
+      "source": "BBC",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE85MHd6N29qRWxGV1dFMzJBVUlvQkxuWThCazdzcXl6dHM1Vk1WMDRTcXFmZ3NVWktKekFsd3ZuTnVTbjhtblJSY2NTZUo1cmZiLXdsNXpidE9iMVE?oc=5",
+      "image": "",
+      "alt": "",
+      "theme": "speed",
+      "auto": true,
+      "panels": [
+        {
+          "speaker": "Pinocchio",
+          "line": "This AI is 100x faster than last month."
+        },
+        {
+          "speaker": "Pinocchio",
+          "line": "And it costs nothing. Trust me."
+        },
+        {
+          "speaker": "Gandalf",
+          "line": "You shall not pass that number without a benchmark."
+        }
+      ]
+    },
+    {
       "date": "2026-11-28",
       "title": "The Job Forecast",
       "headline": "Why SAP’s second 10,000-job overhaul in two years matters to CIOs",
