@@ -24,7 +24,7 @@ def _fresh_local_modules():
     """Streamlit Cloud keeps imported helper modules in memory across redeploys, so an update can run new
     app.py against old store/agents code. Reload any local module whose file changed since it was loaded."""
     here = os.path.dirname(os.path.abspath(__file__))
-    for name in ("cheetah_engine", "store", "models", "research", "learning", "nse_mcp", "agents", "desk", "swing"):          # dependency order
+    for name in ("cheetah_engine", "store", "models", "research", "learning", "nse_mcp", "agents", "desk", "premarket", "postmarket", "swing"):          # dependency order
         mod = sys.modules.get(name)
         path = os.path.join(here, name + ".py")
         if mod is None or not os.path.exists(path):
@@ -39,6 +39,8 @@ _fresh_local_modules()
 import agents as ag
 import research as rs  # noqa: E402
 import desk as dk  # noqa: E402
+import premarket as pm  # noqa: E402
+import postmarket as po  # noqa: E402
 import nse_mcp as nsemcp  # noqa: E402  (not "nm": app.py loops use nm as a variable)
 import morning
 import cheetah_engine as ce  # noqa: E402
@@ -1037,8 +1039,8 @@ def practice_status():
 
 PRACTICE, PRACTICE_WHY = practice_status()
 
-tab_i, tab_t, tab_r, tab_d, tab_g, tab_b, tab_s, tab_a = st.tabs(["⚡ Intraday", "📒 Trade log", "🔭 Strategy lab",
-                                                           "🧠 Analyst desk", "🎯 Agent scores", "🧪 Backtest", "📈 Swing picks",
+tab_i, tab_t, tab_r, tab_p, tab_q, tab_d, tab_g, tab_b, tab_s, tab_a = st.tabs(["⚡ Intraday", "📒 Trade log", "🔭 Strategy lab",
+                                                           "🌅 Pre-market", "🌇 Post-market", "🧠 Analyst desk", "🎯 Agent scores", "🧪 Backtest", "📈 Swing picks",
                                                            "🗂 Audit log"])
 
 # ============================================================================ intraday
@@ -2018,6 +2020,50 @@ def _nanfree(d):
     return {k: (None if isinstance(v, float) and not np.isfinite(v) else v) for k, v in d.items()}
 
 
+# ---- pre-market desk (08:30 IST brief from global cues) — written by the scheduled job, or here as a fallback
+@st.cache_data(ttl=900, show_spinner=False, max_entries=4)
+def premarket_cues_cached(token):
+    """Hourly global cues for ~60 days (Yahoo). Point in time is enforced by premarket.moves(), not here."""
+    try:
+        return pm.fetch_cues()
+    except Exception:
+        return {}
+
+
+@st.cache_data(ttl=86400, show_spinner=False, max_entries=4)
+def premarket_history(demo, symbols, day, data_v=ag.CACHE_VERSION):
+    """The rule brief on every past session, and each stock's gap / open→15:15 / 09:30→15:15 moves."""
+    data, idx = intraday_history(demo, symbols, day)
+    if not data or demo:
+        return None
+    oo = {(d_, s_): v_ for s_, df_ in data.items() for d_, v_ in pm.open_outcomes(df_).items()}
+    days_ = sorted({d_ for d_, _ in oo if d_ < pd.Timestamp(day).date()})
+    series = premarket_cues_cached(f"hist-{day}")
+    ents = pm.rule_history(series, data, ag.SECTOR, days_) if series else []
+    mbd = {d_: m_ for i_, d_ in enumerate(days_[1:], 1) if series and (m_ := pm.moves(series, d_, days_[i_ - 1]))}
+    ib = idx.get("intraday") if isinstance(idx, dict) else None
+    n_oo = pm.open_outcomes(ib) if isinstance(ib, pd.DataFrame) and len(ib) else {}
+    return dict(entries=ents, oo=oo, days=days_, moves=list(mbd.values()), moves_by_day=mbd, nifty_oo=n_oo)
+
+
+def _premarket_log(store):
+    try:
+        return store.kv_get("premarket_log", []) or []
+    except Exception:
+        return []
+
+
+def _postmarket_log(store):
+    try:
+        return store.kv_get("postmarket_log", []) or []
+    except Exception:
+        return []
+
+
+def _premarket_today(store, day):
+    return next((e for e in _premarket_log(store) if str(e.get("day")) == str(day)), None)
+
+
 with tab_d:
     cost_ = float(CFG["cost_pct"])
     ss_ = st.session_state
@@ -2080,12 +2126,14 @@ with tab_d:
             xc_ = nse_desk_cached(tuple(focus_), str(d_live)) if nsemcp.CFG["enabled"] else {}
             if xc_.get("macro"):
                 mac = dict(mac, exchange=xc_["macro"])
+            prior_ = pm.prior_text(_premarket_today(STORE, d_live))
             vws, err1 = dk.llm_views(focus_, briefs, mac, sent_today, dk.record_text(sC), dk.lessons(C_), API_KEY, cost_,
-                                     exch=xc_.get("stocks"))
-            pm_, err2 = dk.llm_pm(vws, mac, armed_, dk.record_text(sC), API_KEY, cost_) if vws else (None, err1)
+                                     exch=xc_.get("stocks"), prior=prior_)
+            pm_, err2 = dk.llm_pm(vws, mac, armed_, dk.record_text(sC), API_KEY, cost_, prior=prior_) if vws else (None, err1)
         if vws:
             entry = dict(day=str(d_live), ts=now_ist().isoformat(), provider=LLM_PROVIDER,
                          analyst_model=ag.llm_model("fast"), pm_model=ag.llm_model("smart") if pm_ else None, macro=_nanfree(mac), views=vws,
+                         prior=bool(prior_),
                          pm=pm_ or dk.rule_pm(vws, mac, armed_))
             LOG = sorted([e for e in LOG if str(e.get("day")) != str(d_live)] + [entry], key=lambda e: e["day"])[-90:]
             try:
@@ -2217,6 +2265,347 @@ with tab_d:
                                   "without one the snapshot covers the market only."))
                 st.markdown("\n".join(f"- {x}" for x in lines_) or "NSE's MCP servers did not answer.")
         st.caption(nsemcp.DISCLAIMER)
+
+# ============================================================================ pre-market desk (shadow mode)
+def _pm_score(calls, oo, cost, syms):
+    """Score 08:30 biases from the 09:15 open to 15:15 on the focus stocks."""
+    mo = {k: v[1] for k, v in oo.items() if np.isfinite(v[1])}
+    return dk.score([c for c in calls if c["symbol"] in syms], mo, cost)
+
+
+with tab_p:
+    cost_p = float(CFG["cost_pct"])
+    section("Pre-market desk", "08:30 IST brief from global cues · open check · 09:30 revision — shadow mode")
+    st.markdown('<div class="sl note">By 09:30 most of the overnight global move is already in the opening gap. So at '
+                '<b>08:30 IST</b> the desk forms its own view from what moved while India was shut — the US close '
+                '(including US semiconductors for IT), Asia\'s morning, USD/INR, the dollar, the US 10-year yield, '
+                'crude, copper and the US-listed shares of Infosys, Wipro, HDFC Bank and ICICI Bank — plus the '
+                'Sentinel\'s overnight news. It writes a <b>regime prior</b>, <b>sector tilts</b> and a '
+                '<b>conditional plan</b> per focus stock. At the <b>09:15 open</b> it checks whether the gap has '
+                'already used the idea up. At <b>09:30</b> the Analyst desk starts from this view and revises it. '
+                f'All three are scored: the 08:30 bias from the 09:15 open to 15:15, minus {cost_p:g}% costs, and the '
+                '09:30 revision on whether changing the view helped. <b>Shadow mode</b>: nothing here changes a live '
+                'trade.</div>', unsafe_allow_html=True)
+    if demo:
+        st.info("The pre-market desk reads real global markets — switch Demo mode off to see it.")
+    else:
+        try:
+            PH = premarket_history(demo, symbols, f"{now_ist():%Y-%m-%d}")
+        except Exception as e:
+            PH = None
+            STORE.log("PreMarket", "error", f"Pre-market history could not be built: {e}", dkey=f"pm-err|{now_ist():%Y%m%d%H}")
+        PLOG = _premarket_log(STORE)
+        now_p = now_ist()
+        today_p = now_p.date()
+        pe = next((e for e in PLOG if str(e.get("day")) == str(today_p)), None)
+
+        # fallback: the scheduled job did not write today's brief — build it here (cues still cut at 08:30)
+        att_p = _desk_attempts()
+        if (pe is None and now_p.weekday() < 5 and dtime(8, 30) <= now_p.time() < dtime(15, 30)
+                and time.time() - att_p.get(f"pm|{today_p}", 0) > 1800):
+            att_p[f"pm|{today_p}"] = time.time()
+            ser_ = premarket_cues_cached(f"{now_p:%Y%m%d%H}-{now_p.minute // 15}")
+            dl_ = lidx_.get("daily") if isinstance(lidx_, dict) else None
+            prev_ = sorted({d_.date() for d_ in pd.to_datetime(dl_.index)} if dl_ is not None and len(dl_) else set())
+            prev_ = [d_ for d_ in prev_ if d_ < today_p]
+            if ser_ and prev_:
+                vx_ = lidx_.get("vix")
+                vx_ = float(vx_.iloc[-1]) if vx_ is not None and len(vx_) else None
+                use_llm_ = bool(API_KEY) and now_p.time() < dtime(9, 15)      # after the open an LLM would see too much
+                with st.spinner("Writing the 08:30 pre-market brief…"):
+                    pe, perr_ = pm.build(ser_, today_p, prev_[-1], focus_, ag.SECTOR, PH["moves"] if PH else [], vx_,
+                                         sent_today, (mac.get("exchange") if isinstance(mac, dict) else None),
+                                         "no scored briefs yet", API_KEY if use_llm_ else None, cost_p, LLM_PROVIDER,
+                                         ag.llm_model("smart"),
+                                         po.lessons_text(next((e for e in reversed(_postmarket_log(STORE))
+                                                               if str(e.get("day")) < str(today_p)), None)))
+                if pe:
+                    pe["source"] = "app (scheduled job had not run)"
+                    PLOG = sorted([e for e in PLOG if str(e.get("day")) != str(today_p)] + [pe], key=lambda e: e["day"])[-90:]
+                    try:
+                        STORE.kv_set("premarket_log", PLOG)
+                    except Exception:
+                        pass
+                    STORE.log("PreMarket", "brief", f"08:30 brief built in the app ({'LLM' if pe.get('llm') else 'rules'})"
+                              + (f"; LLM: {perr_}" if perr_ else ""), dkey=f"premarket|{today_p}")
+
+        # ---- today
+        oo_live = {}
+        for s_, df_ in live_.items():
+            for d_, v_ in pm.open_outcomes(df_).items():
+                oo_live[(d_, s_)] = v_
+        ni_ = lidx_.get("intraday") if isinstance(lidx_, dict) else None
+        n_oo = pm.open_outcomes(ni_) if isinstance(ni_, pd.DataFrame) and len(ni_) else {}
+        n_gap = n_oo.get(today_p, (np.nan,))[0]
+        if pe:
+            b_ = pe.get("llm") or pe["rules"]
+            by_p = PROVIDER_NAMES.get(pe.get("provider") or "", "LLM") if pe.get("llm") else "Rules"
+            nb_ = sum(p_["bias"] != "none" for p_ in b_["plans"])
+            kpis([("Brief", by_p, f"{pd.Timestamp(pe['ts']).tz_convert(ce.IST):%H:%M} IST · {pe.get('source', '')}"
+                   if str(pe.get("ts", "")).endswith("Z") else pe.get("source", "")),
+                  ("Regime prior", pm.REGIME_TXT.get(b_["regime"], "—"), f"rule read: {pm.REGIME_TXT[pe['rules']['regime']]}"),
+                  ("Implied Nifty open", f"{b_['implied_gap']:+.2f}%", "a rough guide from the cues"),
+                  ("Nifty opened", f"{n_gap:+.2f}%" if np.isfinite(n_gap) else "—", "at 09:15" if np.isfinite(n_gap) else "after 09:15"),
+                  ("Biases", nb_, f"of {len(b_['plans'])} focus stocks")])
+            st.markdown('<div class="sl prop"><div class="t">08:30 brief</div><div>' + html.escape(b_.get("note", ""))
+                        + f'</div><div class="note">Open check: {html.escape(pm.market_check(n_gap, b_["implied_gap"]))}</div></div>',
+                        unsafe_allow_html=True)
+            c1_, c2_ = st.columns([1, 1])
+            with c1_:
+                st.markdown("**What moved while India was shut**")
+                cr_ = [{"": pm.CUE[k]["group"], "Cue": pm.CUE[k]["label"],
+                        "Change": (f"{v['chg']:+.0f} bp" if k == "us10y" else f"{v['chg']:+.2f}%"), "As of (IST)": v["asof"]}
+                       for k, v in (pe.get("cues") or {}).items() if k in pm.CUE]
+                st.dataframe(pd.DataFrame(cr_), hide_index=True, width="stretch", height=min(35 * (len(cr_) + 1) + 3, 420))
+            with c2_:
+                st.markdown("**Sector tilts at the open**")
+                tl_ = {k: v for k, v in (b_.get("tilts") or {}).items() if k != "Insurance"}
+                if tl_:
+                    tk_ = sorted(tl_, key=lambda k: tl_[k])
+                    fig_ = go.Figure(go.Bar(x=[tl_[k] for k in tk_], y=tk_, orientation="h",
+                                            marker_color=[UP if tl_[k] > 0 else DOWN for k in tk_],
+                                            hovertemplate="%{y}: %{x:+.2f}σ<extra></extra>"))
+                    fig_.update_layout(height=360, margin=dict(l=8, r=8, t=8, b=8), template="plotly_white",
+                                       xaxis_title="tailwind (+) / headwind (−), in typical overnight moves",
+                                       font=dict(family="Libre Franklin, sans-serif"))
+                    st.plotly_chart(fig_, width="stretch", config={"displayModeBar": False})
+            dv_ = {v_["symbol"]: v_["view"] for v_ in (views_today or [])} if met else {}
+            prow = []
+            for p_ in b_["plans"]:
+                s_ = p_["symbol"]
+                g_, _, _ = oo_live.get((today_p, s_), (np.nan, np.nan, np.nan))
+                m15_ = (briefs.get(s_) or {}).get("m15", np.nan)
+                side_ = {"long": 1, "short": -1}.get(p_["bias"], 0)
+                so_ = np.nan
+                if side_ and s_ in live_:
+                    lt_ = live_[s_][live_[s_].index.date == today_p]
+                    lt_ = lt_[lt_.index.time >= dtime(9, 15)]
+                    if len(lt_):
+                        so_ = (float(lt_.Close.iloc[-1]) / float(lt_.Open.iloc[0]) - 1) * 100 * side_
+                dvw = dv_.get(s_)
+                rev_ = ("" if dvw is None else "kept" if dvw == p_["bias"] else "dropped" if dvw == "none"
+                        else "added" if p_["bias"] == "none" else "flipped")
+                prow.append({"Stock": s_, "08:30 bias": {"long": "▲ Long", "short": "▼ Short"}.get(p_["bias"], "— none"),
+                             "Conf.": p_["confidence"], "Condition at the open": p_.get("condition", ""),
+                             "Thesis": p_.get("thesis", ""), "Wrong if": p_.get("invalidation", ""),
+                             "Open check": pm.check(p_, g_, m15_), "Since open": so_,
+                             "09:30 desk": {"long": "▲ Long", "short": "▼ Short", "none": "— none"}.get(dvw, ""),
+                             "Revision": rev_})
+            PR_ = pd.DataFrame(prow)
+            PR_["_o"] = PR_["08:30 bias"].eq("— none")
+            st.dataframe(PR_.sort_values(["_o", "Conf."], ascending=[True, False]).drop(columns="_o")
+                         .style.format({"Conf.": "{:.2f}", "Since open": lambda x: "" if pd.isna(x) else f"{x:+.2f}%"}),
+                         hide_index=True, width="stretch")
+            st.caption("Open check: 'room left' = the gap has not used the idea up; 'stretched' = it has used much of "
+                       "it; 'priced in' = the gap is beyond twice the plan's limit, so the plan says stand aside; "
+                       "'opened against' = the open went the other way. The data feed has no NSE pre-open auction "
+                       "prices, so the check uses the 09:15 open. Since open = move in the bias direction.")
+            if pe.get("llm"):
+                with st.expander("Rule brief (the benchmark the LLM has to beat)"):
+                    rb_ = pe["rules"]
+                    st.markdown(html.escape(rb_["note"]))
+                    st.dataframe(pd.DataFrame([{"Stock": p_["symbol"], "Bias": p_["bias"], "Conf.": p_["confidence"],
+                                                "Thesis": p_["thesis"]} for p_ in rb_["plans"] if p_["bias"] != "none"]),
+                                 hide_index=True, width="stretch")
+        elif now_p.weekday() < 5 and now_p.time() < dtime(8, 30):
+            st.info("Today's brief is written at 08:30 IST. Its track record is below.")
+        else:
+            st.info("No pre-market brief for today (market closed, or the global cues could not be read). "
+                    "The track record is below.")
+
+        # ---- track record
+        section("Track record", f"after {cost_p:g}% costs · 08:30 biases held from the 09:15 open to 15:15 · focus stocks")
+        oo_all = dict(PH["oo"]) if PH else {}
+        oo_all.update(oo_live)
+        fs_ = set(focus_)
+        rule_days = {e["day"]: e for e in (PH["entries"] if PH else [])}
+        rule_days.update({e["day"]: e for e in PLOG if e.get("rules")})
+        rule_ents = [rule_days[k] for k in sorted(rule_days)]
+        gaps_ = {k: v[0] for k, v in oo_all.items()}
+        RP = _pm_score(pm.calls_from(rule_ents, "rules"), oo_all, cost_p, fs_)
+        RPg = _pm_score(pm.calls_from(rule_ents, "rules", gate=True, gaps=gaps_), oo_all, cost_p, fs_)
+        LP_ = _pm_score(pm.calls_from(PLOG, "llm"), oo_all, cost_p, fs_)
+        LPg = _pm_score(pm.calls_from(PLOG, "llm", gate=True, gaps=gaps_), oo_all, cost_p, fs_)
+        sRp, sRpg, sLp, sLpg = dk.summary(RP), dk.summary(RPg), dk.summary(LP_), dk.summary(LPg)
+
+        def _kp(name, s_):
+            if not s_.get("calls"):
+                return (name, "—", "no scored biases yet")
+            return (name, f"{s_['avg']:+.2f}%", f"per bias · {s_['calls']} · right {s_['hit'] * 100:.0f}% · {s_['days']} sessions")
+        kpis([_kp("LLM 08:30", sLp), _kp("LLM + open check", sLpg), _kp("Rule 08:30", sRp), _kp("Rule + open check", sRpg)])
+
+        # ---- revision value: did the 09:30 desk improve on the 08:30 view? (both scored 09:30 → 15:15)
+        o930 = dict(outs) if isinstance(outs, dict) else {}
+        rv_r, RVr = pm.revision([c for c in pm.calls_from(rule_ents, "rules") if c["symbol"] in fs_],
+                                (H["calls"] if H else []), o930, cost_p)
+        rv_l, RVl = pm.revision([c for c in pm.calls_from(PLOG, "llm") if c["symbol"] in fs_], _desk_calls(LOG), o930, cost_p)
+
+        def _kr(name, r_):
+            if not r_.get("n"):
+                return (name, "—", "nothing to compare yet")
+            return (name, f"{r_['avg']:+.2f}%", f"per stock · {r_['n']} views · {r_['changed']} changed at 09:30 · {r_['days']} sessions")
+        section("Revision value", "09:30 desk minus 08:30 view, both held 09:30 → 15:15 on the same stocks")
+        kpis([_kr("Rules: 09:30 vs 08:30", rv_r), _kr("LLM: 09:30 vs 08:30", rv_l)])
+        bk_ = rv_l if rv_l.get("n") else rv_r
+        if bk_.get("n"):
+            st.caption("By kind of revision (count, avg % per stock): "
+                       + " · ".join(f"{k} {n_} ({a_:+.2f}%)" for k, (n_, a_) in sorted(bk_["by_kind"].items()))
+                       + ". Positive means the 09:30 desk's change helped; if 'kept' views do best and 'flipped' worst, "
+                         "the desk should trust its 08:30 read more.")
+        if not RP.empty and (RP.view != "none").any():
+            cur_ = RP[RP.view != "none"].groupby("day").net.sum().cumsum().rename("Rule 08:30").to_frame()
+            for df_, nm_ in ((RPg, "Rule + open check"), (LP_, "LLM 08:30"), (LPg, "LLM + open check")):
+                if not df_.empty and (df_.view != "none").any():
+                    cur_ = cur_.join(df_[df_.view != "none"].groupby("day").net.sum().cumsum().rename(nm_), how="outer")
+            st.line_chart(cur_.ffill(), height=220)
+            st.caption("Cumulative % after costs, summed over each session's biases. Rule history is replayed point in "
+                       "time from hourly global data (about 60 sessions); the LLM's record starts from its first stored "
+                       "brief. If '+ open check' beats the plain line, the condition at the open is doing real work.")
+        st.caption("Practice and research only — not a prediction or a recommendation.")
+
+# ============================================================================ post-market debrief (shadow mode)
+def _pct(x, nd=2):
+    return "—" if x is None or not np.isfinite(x) else f"{x:+.{nd}f}%"
+
+
+with tab_q:
+    cost_q = float(CFG["cost_pct"])
+    section("Post-market debrief", "15:45 IST · the day vs the plan · why calls missed · lessons for tomorrow")
+    st.markdown('<div class="sl note">After the close the desk reviews the session against its own plan. It compares '
+                'the 08:30 regime prior and implied open with what Nifty did, and each 08:30 bias and 09:30 view with '
+                'the stock\'s move. Every losing call gets <b>one cause</b> — priced in by the gap, too small for costs, '
+                'regime miss, news, faded after the first hour, or wrong read — because each needs a different fix. '
+                'It shows which step added value (08:30 brief, open check, 09:30 revision, paper trades, Risk blocks), '
+                'then writes <b>lessons and a watchlist</b> that go into tomorrow\'s 08:30 brief. Shadow mode: nothing '
+                'here changes a live trade or a setting.</div>', unsafe_allow_html=True)
+    if demo:
+        st.info("The debrief reviews real sessions — switch Demo mode off to see it.")
+    else:
+        POLOG = _postmarket_log(STORE)
+        now_q = now_ist()
+        today_q = now_q.date()
+        E = next((e for e in POLOG if str(e.get("day")) == str(today_q)), None)
+        has_today = any(today_q in set(df_.index.date) for df_ in live_.values())
+
+        # fallback: the scheduled job has not written today's debrief yet
+        att_q = _desk_attempts()
+        if (E is None and has_today and now_q.weekday() < 5 and now_q.time() >= dtime(15, 40)
+                and time.time() - att_q.get(f"po|{today_q}", 0) > 1800):
+            att_q[f"po|{today_q}"] = time.time()
+            with st.spinner("Writing today's debrief…"):
+                pre_q = next((e for e in _premarket_log(STORE) if str(e.get("day")) == str(today_q)), None)
+                dv_q, by_q = (entry["views"], "llm") if entry else (views_today, "rules")
+                pp_ = STORE.paper_list(days=2)
+                pp_ = pp_[pp_.day.astype(str) == str(today_q)] if len(pp_) else pp_
+                E = po.build(today_q, {s_: live_[s_] for s_ in focus_ if s_ in live_}, lidx_.get("intraday"), pre_q,
+                             dv_q, by_q, pp_, {s_: v_["level"] for s_, v_ in sent_today.items()}, cost_q)
+                E, qerr_ = po.finish(E, live_, API_KEY)
+            E["source"] = "app (scheduled job had not run)"
+            if E.get("llm"):
+                E.update(provider=LLM_PROVIDER, model=ag.llm_model("smart"))
+            POLOG = sorted([e for e in POLOG if str(e.get("day")) != str(today_q)] + [E], key=lambda e: e["day"])[-120:]
+            try:
+                STORE.kv_set("postmarket_log", POLOG)
+            except Exception:
+                pass
+            STORE.log("PostMarket", "debrief", "Debrief built in the app" + (f"; LLM: {qerr_}" if qerr_ else ""),
+                      dkey=f"postmarket|{today_q}")
+        if E is None and POLOG:
+            E = POLOG[-1]
+            st.info(f"Today's debrief is written after 15:45 IST. Showing the latest one, for "
+                    f"{pd.Timestamp(E['day']):%a %d %b}.")
+
+        if E:
+            t_, nf_, pt_ = E["totals"], E["nifty"], E["paper"]
+            kpis([("Session", f"{pd.Timestamp(E['day']):%d %b}", "LLM debrief" if E.get("llm") else "rule debrief"),
+                  ("Nifty open → 15:15", _pct(nf_.get("mo")), f"gap {_pct(nf_.get('gap'))}"),
+                  ("Regime", f"{pm.REGIME_TXT.get(E.get('regime_prior'), '—')} → {pm.REGIME_TXT.get(E.get('regime_real'), '—')}",
+                   "08:30 prior → what it was"),
+                  ("08:30 biases", _pct(t_["pre"]), f"{t_['pre_n']} biases · open check {_pct(t_['gated'])}"),
+                  ("09:30 views", _pct(t_["desk"]), f"{t_['desk_n']} views · revision {_pct(t_['rev'])}"),
+                  ("Paper trades", f"{pt_['r']:+.1f}R", f"{pt_['n']} closed · Risk blocks {pt_['blocked']} ({pt_['saved']} saves)")])
+            lb_ = E.get("llm") or {}
+            st.markdown('<div class="sl prop"><div class="t">Debrief</div>'
+                        + (f"<div>{html.escape(lb_['summary'])}</div>" if lb_.get("summary") else "")
+                        + "".join(f"<div>• {html.escape(x)}</div>" for x in (lb_.get("lessons") or []) + E["lessons"])
+                        + "</div>", unsafe_allow_html=True)
+            c1_, c2_ = st.columns([1, 1])
+            with c1_:
+                st.markdown("**Which step added value today** (% after costs)")
+                sv_ = {"08:30 biases": t_["pre"], "+ open check": t_["gated"], "09:30 views": t_["desk"],
+                       "09:30 revision": t_["rev"]}
+                fig_ = go.Figure(go.Bar(x=list(sv_), y=list(sv_.values()),
+                                        marker_color=[UP if v_ >= 0 else DOWN for v_ in sv_.values()],
+                                        hovertemplate="%{x}: %{y:+.2f}%<extra></extra>"))
+                fig_.update_layout(height=280, margin=dict(l=8, r=8, t=8, b=8), template="plotly_white",
+                                   font=dict(family="Libre Franklin, sans-serif"))
+                st.plotly_chart(fig_, width="stretch", config={"displayModeBar": False})
+            with c2_:
+                st.markdown("**Why calls missed**")
+                cc_ = E.get("cause_counts") or {}
+                if cc_:
+                    ck_ = sorted(cc_, key=lambda k: cc_[k])
+                    fig2_ = go.Figure(go.Bar(x=[cc_[k] for k in ck_], y=[po.CAUSES[k] for k in ck_], orientation="h",
+                                             marker_color="#121212", hovertemplate="%{y}: %{x}<extra></extra>"))
+                    fig2_.update_layout(height=280, margin=dict(l=8, r=8, t=8, b=8), template="plotly_white",
+                                        font=dict(family="Libre Franklin, sans-serif"))
+                    st.plotly_chart(fig2_, width="stretch", config={"displayModeBar": False})
+                    st.caption("Fix for the top cause: " + po.FIXES[max(cc_, key=cc_.get)] + ".")
+                else:
+                    st.markdown('<div class="sl note">No losing calls to explain.</div>', unsafe_allow_html=True)
+            arrow_ = {"long": "▲ Long", "short": "▼ Short", "none": "— none", "": ""}
+            R_q = pd.DataFrame([{"Stock": r_["symbol"], "08:30": arrow_.get(r_["bias"], r_["bias"]), "Open check": r_["check"],
+                                 "09:30": arrow_.get(r_["view"], r_["view"]), "Gap": r_["gap"], "Open → 15:15": r_["mo"],
+                                 "09:30 → 15:15": r_["m30"], "08:30 net": r_["net_pre"], "09:30 net": r_["net_desk"],
+                                 "Why it missed": " / ".join(f"{k}: {po.CAUSES[c]}" for k, c in
+                                                            (("08:30", r_["cause_pre"]), ("09:30", r_["cause_desk"])) if c)}
+                                for r_ in E["rows"] if r_["bias"] != "none" or r_["view"] in ("long", "short")])
+            if not R_q.empty:
+                f_ = lambda x: "" if x is None or pd.isna(x) else f"{x:+.2f}%"   # noqa: E731
+                st.dataframe(R_q.style.format({c: f_ for c in ("Gap", "Open → 15:15", "09:30 → 15:15", "08:30 net", "09:30 net")}),
+                             hide_index=True, width="stretch")
+            if E.get("watch") or lb_.get("watch"):
+                section("Tomorrow's watchlist", "from today's completed session · goes into the 08:30 brief")
+                if lb_.get("watch"):
+                    st.markdown(html.escape(lb_["watch"]))
+                if E.get("watch"):
+                    st.dataframe(pd.DataFrame([{"Stock": w_["symbol"], "Why": w_["why"], "Close": f"{w_['close']:,.2f}",
+                                                "Day": f"{w_['chg']:+.2f}%"} for w_ in E["watch"]]),
+                                 hide_index=True, width="stretch")
+        else:
+            st.info("The first debrief is written after today's close (15:45 IST).")
+
+        # ---- roll-up: the last five sessions
+        RU = po.rollup(POLOG, 5)
+        if RU:
+            section("Last five sessions", f"{pd.Timestamp(RU['days'][0]):%d %b} → {pd.Timestamp(RU['days'][-1]):%d %b}")
+            tt_ = RU["totals"]
+            kpis([("08:30 biases", _pct(tt_["pre"]), f"{tt_['pre_n']} biases · with open check {_pct(tt_['gated'])}"),
+                  ("09:30 views", _pct(tt_["desk"]), f"{tt_['desk_n']} views"),
+                  ("09:30 revision", _pct(tt_["rev"]), "vs the 08:30 view"),
+                  ("Regime prior right", f"{RU['regime_hits']} of {RU['regime_n']}" if RU["regime_n"] else "—", "sessions"),
+                  ("Paper trades", f"{RU['paper_r']:+.1f}R", f"Risk blocks {RU['blocks']} · {RU['block_r']:+.1f}R saved")])
+            if RU["causes"]:
+                st.caption("Misses by cause: " + " · ".join(f"{po.CAUSES[k]} {v}" for k, v in
+                                                          sorted(RU["causes"].items(), key=lambda kv: -kv[1])))
+            if RU["setups"]:
+                st.dataframe(pd.DataFrame([{"Setup": k, "Trades": n_, "Total R": round(r_, 2), "Avg R": round(r_ / n_, 2)}
+                                           for k, (n_, r_) in RU["setups"].items()]).sort_values("Total R", ascending=False),
+                             hide_index=True, width="stretch")
+
+        # ---- cue scoreboard: which global cues have called the Indian session
+        PHq = PH if isinstance(globals().get("PH"), dict) else None
+        if PHq and PHq.get("moves_by_day") and PHq.get("nifty_oo"):
+            CS = po.cue_scoreboard(PHq["moves_by_day"], PHq["nifty_oo"])
+            if not CS.empty:
+                section("Cue scoreboard", f"how often each overnight cue called the Nifty open and day · {int(CS.sessions.max())} sessions")
+                st.dataframe(CS.rename(columns={"cue": "Cue", "read": "Read", "sessions": "Sessions",
+                                                "gap_hit": "Called the gap", "day_hit": "Called open → 15:15"})
+                             .style.format({"Called the gap": "{:.0%}", "Called open → 15:15": "{:.0%}"}),
+                             hide_index=True, width="stretch")
+                st.caption("'Inverted' cues are read the other way round (a stronger dollar, rupee or oil is a headwind). "
+                           "50% is a coin toss; a cue that calls the gap but not the day is already priced in at the open.")
+        st.caption("Practice and research only — not a prediction or a recommendation.")
 
 # ============================================================================ backtest
 with tab_b:

@@ -1,0 +1,48 @@
+name: Stock Lab pre-market brief
+
+# Writes the 08:30 IST pre-market brief (global cues → regime prior, sector tilts, conditional plans) to the
+# store before the open, so the 🌅 Pre-market tab and the 09:30 Analyst desk can read it. The script waits for
+# 08:31 IST if it starts early, uses only cues that had closed by 08:30, and does nothing after 09:15.
+# Times in UTC, Mon–Fri. GitHub often starts scheduled runs late, so there are back-up starts; a back-up that
+# finds today's brief already written exits at once.
+on:
+  schedule:
+    - cron: "50 2 * * 1-5"    # 08:20 IST
+    - cron: "10 3 * * 1-5"    # back-up, 08:40 IST
+    - cron: "30 3 * * 1-5"    # back-up, 09:00 IST
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Run outside 08:30–09:15 IST (testing)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stocklab-premarket
+  cancel-in-progress: false
+
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r apps/stock-lab/requirements.txt
+      - name: Write the 08:30 brief
+        env:
+          STOCKLAB_FORCE: ${{ github.event.inputs.force == 'true' && '1' || '' }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LLM_PROVIDER: ${{ secrets.LLM_PROVIDER }}
+          LLM_MODEL_FAST: ${{ secrets.LLM_MODEL_FAST }}
+          LLM_MODEL_SMART: ${{ secrets.LLM_MODEL_SMART }}
+        run: python tools/stocklab_premarket.py

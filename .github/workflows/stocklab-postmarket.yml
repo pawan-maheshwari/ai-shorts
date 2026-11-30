@@ -1,0 +1,47 @@
+name: Stock Lab post-market debrief
+
+# Writes the post-market debrief after the NSE close: the day vs the 08:30 brief and the 09:30 desk, why calls
+# missed, which step added value, lessons and tomorrow's watchlist (read by tomorrow's 08:30 brief).
+# Times in UTC, Mon–Fri. Back-up starts cover late or skipped schedules; a run that finds today's debrief already
+# written exits at once.
+on:
+  schedule:
+    - cron: "15 10 * * 1-5"   # 15:45 IST
+    - cron: "45 10 * * 1-5"   # back-up, 16:15 IST
+    - cron: "40 11 * * 1-5"   # back-up, 17:10 IST
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Run before 15:40 IST (testing)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stocklab-postmarket
+  cancel-in-progress: false
+
+jobs:
+  debrief:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r apps/stock-lab/requirements.txt
+      - name: Write the debrief
+        env:
+          STOCKLAB_FORCE: ${{ github.event.inputs.force == 'true' && '1' || '' }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LLM_PROVIDER: ${{ secrets.LLM_PROVIDER }}
+          LLM_MODEL_FAST: ${{ secrets.LLM_MODEL_FAST }}
+          LLM_MODEL_SMART: ${{ secrets.LLM_MODEL_SMART }}
+        run: python tools/stocklab_postmarket.py

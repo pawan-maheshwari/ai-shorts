@@ -28,6 +28,8 @@ Owner: Pawan Maheshwari (planetAI LLP).
 | `weekly-brief.yml` Sat 06:20 | `tools/weekly-brief.mjs` | `briefs/` |
 | Policy Desk — Claude scheduled task (not Actions), every 2 h | `tools/policy-watch.mjs` (fed raw Digital Policy Alert answers) | `policy-watch.json` (incl. `africa` section via `--africa`; editorial layer hand-edited in `tools/africa-radar-notes.json`), `ops/policy-changelog.json` (internal, noindex) |
 | `stocklab-*.yml` | `tools/stocklab_*.py` | keep-alive / inspection / market-hours watch (09:05–15:35 IST) / study export → `stocklab-study` branch |
+| `stocklab-premarket.yml` 02:50 (08:20 IST, back-ups 08:40/09:00) | `tools/stocklab_premarket.py` | 08:30 IST pre-market brief → Supabase kv `premarket_log` (read by 🌅 Pre-market tab and the 09:30 desk) |
+| `stocklab-postmarket.yml` 10:15 (15:45 IST, back-ups 16:15/17:10) | `tools/stocklab_postmarket.py` | post-market debrief → Supabase kv `postmarket_log` (🌇 Post-market tab; lessons feed the next 08:30 brief) |
 
 - **Bots commit daily → always `git pull --rebase` before pushing**, and never hand-edit
   the files in the "Writes" column (the next run overwrites them).
@@ -36,7 +38,7 @@ Owner: Pawan Maheshwari (planetAI LLP).
   `stock-lab.html` (front for the Streamlit app), `vitalmetrics.html`, `ai-library.html`
   (a diverged copy also lives in AI-University — ask before syncing), `about/contact/privacy/standards`.
 - `apps/stock-lab/` — Streamlit app (`app.py` UI 2.8k lines, `agents.py`, `cheetah_engine.py`,
-  `research.py`, `store.py`, `learning.py`, `morning.py`, `desk.py`, `models.py`).
+  `research.py`, `store.py`, `learning.py`, `morning.py`, `desk.py`, `premarket.py`, `postmarket.py`, `models.py`).
   Theme in `.streamlit/config.toml`. Secrets via `st.secrets`/env (`_secret()` in app.py).
 - Brand: white paper `#ffffff`/`#f7f7f5`, ink `#121212`, serif type. Editorial tone,
   corrections logged in `corrections.json`, standards in `standards.html`.
