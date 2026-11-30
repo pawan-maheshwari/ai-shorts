@@ -10,7 +10,7 @@ Roles (each runs on the configured LLM — Claude, or free Groq / Gemini — wit
     focus trades with size, setup families to favour and avoid.
 
 Point in time: the desk meets at 09:30 IST and only sees data up to then (the first 15 minutes, earlier sessions,
-the Sentinel's pre-open notes). Every view is scored on what the stock did from 09:30 to 15:15, after round-trip
+the Sentinel's pre-open notes, and the 08:30 pre-market brief from premarket.py as a prior to revise). Every view is scored on what the stock did from 09:30 to 15:15, after round-trip
 costs — the same way a desk scores its analysts' calls. A 'no view' costs nothing. The desk runs in shadow mode:
 it never changes a live trade; its record decides whether it ever should.
 """
@@ -180,8 +180,9 @@ def _fmt(x, nd=2, pct=True):
     return "n/a" if x is None or not np.isfinite(x) else f"{x:+.{nd}f}{'%' if pct else ''}"
 
 
-def llm_views(symbols, briefs, m, sentinel, record_txt, lessons, api_key, cost, exch=None):
-    """`exch`: {symbol: text} from nse_mcp.desk_context() — the previous session only, so no look-ahead."""
+def llm_views(symbols, briefs, m, sentinel, record_txt, lessons, api_key, cost, exch=None, prior=None):
+    """`exch`: {symbol: text} from nse_mcp.desk_context() — the previous session only, so no look-ahead.
+    `prior`: the 08:30 pre-market brief as text (premarket.prior_text) — the view the desk revises from."""
     lines = []
     for s in symbols:
         b = briefs.get(s)
@@ -202,6 +203,9 @@ def llm_views(symbols, briefs, m, sentinel, record_txt, lessons, api_key, cost, 
               f"India VIX {vix_txt} ({_fmt(m['vix_chg'], 1)} vs yesterday). "
               f"Rule-based regime read: {REGIME_TXT[m['regime']]}."
               + (f"\nEXCHANGE (NSE, previous session): {m['exchange']}" if m.get("exchange") else "")
+              + (f"\nPRE-MARKET PRIOR (written at 08:30 from global cues; revise it — keep, drop or flip each view on "
+                 f"what the first 15 minutes show, and don't keep a view the gap has already priced in):\n{prior}"
+                 if prior else "")
               + "\n\nSTOCKS:\n" + "\n".join(lines)
               + f"\n\nYOUR RECORD: {record_txt}\nLESSONS FROM YOUR RECENT CALLS:\n{lessons or '- none yet'}\n\n"
               'Return {"views":[{"symbol":"...","view":"long|short|none","confidence":0.5-0.9,'
@@ -229,7 +233,7 @@ def llm_views(symbols, briefs, m, sentinel, record_txt, lessons, api_key, cost, 
     return (out or None), (None if out else "no valid views")
 
 
-def llm_pm(views, m, armed, desk_record_txt, api_key, cost):
+def llm_pm(views, m, armed, desk_record_txt, api_key, cost, prior=None):
     vs = "\n".join(f"- {v['symbol']}: {v['view']} ({v['confidence']:.2f}) — {v['thesis']}" for v in views if v["view"] != "none")
     ar = "\n".join(f"- {a.get('name')}: {a.get('label', '')} (recent record {a.get('trail_exp', float('nan')):+.2f}R over "
                    f"{a.get('trail_n', 0)} trades)" for a in (armed or [])) or "- none armed"
@@ -237,6 +241,7 @@ def llm_pm(views, m, armed, desk_record_txt, api_key, cost):
               f"breadth {m['breadth'] * 100 if np.isfinite(m['breadth']) else float('nan'):.0f}%, VIX change {_fmt(m['vix_chg'], 1)}. "
               f"Rule regime: {m['regime']}."
               + (f"\nEXCHANGE (NSE, previous session): {m['exchange']}" if m.get("exchange") else "")
+              + (f"\nPRE-MARKET PRIOR (08:30):\n{prior}" if prior else "")
               + f"\nANALYST VIEWS:\n{vs or '- all no view'}\nANALYSTS' RECORD: {desk_record_txt}\n"
               f"ARMED STRATEGY SPECIALISTS:\n{ar}\n\n"
               'Return {"regime":"trend_up|trend_down|range|risk_off","stance":"normal|cautious|stand_aside",'
