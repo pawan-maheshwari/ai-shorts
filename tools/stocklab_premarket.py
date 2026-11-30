@@ -109,8 +109,11 @@ def main():
     except Exception:
         pass
 
+    import postmarket as po
+    plog = [e for e in (store.kv_get("postmarket_log", []) or []) if str(e.get("day")) < str(today)]
+    lessons = po.lessons_text(plog[-1]) if plog else None
     entry, err = pm.build(series, today, prev[-1], focus, ag.SECTOR, hist, vix, sent, exch, record, api_key, cost,
-                          prov, ag.llm_model("smart"))
+                          prov, ag.llm_model("smart"), lessons)
     if not entry:
         print(f"No brief: {err}")
         sys.exit(1)

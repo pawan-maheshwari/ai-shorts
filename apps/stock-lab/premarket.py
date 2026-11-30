@@ -236,7 +236,7 @@ def cue_lines(mv):
     return "\n".join(out)
 
 
-def llm_brief(mv, rule, symbols, sector_map, sentinel, exch, record_txt, api_key, cost, vix=None):
+def llm_brief(mv, rule, symbols, sector_map, sentinel, exch, record_txt, api_key, cost, vix=None, lessons=None):
     import agents as ag
     news = "\n".join(f"- {s} ({(sentinel.get(s) or {}).get('level')}): \"{'; '.join((sentinel.get(s) or {}).get('reasons') or [])[:200]}\""
                      for s in symbols if (sentinel.get(s) or {}).get("reasons"))
@@ -248,6 +248,7 @@ def llm_brief(mv, rule, symbols, sector_map, sentinel, exch, record_txt, api_key
               + f"RULE READ: {rule['note']}\nSector tilts (σ): "
               + ", ".join(f"{k} {v:+.1f}" for k, v in rule["tilts"].items()) + "\n"
               + (f"OVERNIGHT NEWS (Sentinel):\n{news}\n" if news else "")
+              + (f"LESSONS FROM YESTERDAY'S POST-MARKET DEBRIEF:\n{lessons}\n" if lessons else "")
               + f"\nSTOCKS:\n{stocks}\n\nYOUR RECORD: {record_txt}\n\n"
               'Return {"regime":"risk_on|mixed|risk_off","implied_gap":<Nifty open, %>,'
               '"tilts":{"<sector>":-2..2},"note":"<=50 words",'
@@ -419,16 +420,18 @@ def prior_text(entry):
 
 
 def build(series, d, prev_d, symbols, sector_map, history=None, vix=None, sentinel=None, exch=None,
-          record_txt="no scored briefs yet", api_key=None, cost=0.1, provider=None, model=None):
+          record_txt="no scored briefs yet", api_key=None, cost=0.1, provider=None, model=None, lessons=None):
     """Today's entry: cues, the rule brief and (with a key) the LLM brief. Returns (entry, error or None)."""
     mv = moves(series, d, prev_d)
     if not mv:
         return None, "no global cues moved since the last NSE close"
     rule = rule_brief(mv, scales(history or []), list(symbols), sector_map, vix)
-    entry = dict(day=str(d), ts=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), cues=mv, rules=rule, llm=None)
+    entry = dict(day=str(d), ts=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), cues=mv, rules=rule, llm=None,
+                 lessons_in=bool(lessons))
     err = None
     if api_key:
-        lb, err = llm_brief(mv, rule, list(symbols), sector_map, sentinel or {}, exch, record_txt, api_key, cost, vix)
+        lb, err = llm_brief(mv, rule, list(symbols), sector_map, sentinel or {}, exch, record_txt, api_key, cost, vix,
+                            lessons)
         if lb:
             entry.update(llm=lb, provider=provider, model=model)
     return entry, err
