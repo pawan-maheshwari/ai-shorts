@@ -74,10 +74,56 @@ const GENERIC = { key: 'generic', title: 'Big Claim Energy',
     ['AI just solved this completely!', 'Experts agree. I am the experts.', 'You shall not pass that claim without a source.'] ] };
 
 /* ---------- helpers ---------- */
-async function get(url) {
-  const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (aishorts-daily-wire)' } });
-  if (!r.ok) throw new Error(`HTTP ${r.status} for ${url}`);
-  return r.text();
+const sleep = ms => new Promise(res => setTimeout(res, ms));
+/* Google News rate-limits shared GitHub runner IPs (HTTP 429). Retry 429/5xx
+   with backoff (honouring Retry-After, capped), then let the caller fall back. */
+async function get(url, tries = 4) {
+  for (let i = 1; ; i++) {
+    let r;
+    try {
+      r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (aishorts-daily-wire)' } });
+    } catch (e) {
+      if (i >= tries) throw e;
+      console.warn(`Fetch failed (${e.message}) — retry ${i}/${tries - 1}`);
+      await sleep(5000 * i);
+      continue;
+    }
+    if (r.ok) return r.text();
+    const retryable = r.status === 429 || r.status >= 500;
+    if (!retryable || i >= tries) throw new Error(`HTTP ${r.status} for ${url}`);
+    const ra = Number(r.headers.get('retry-after'));
+    const wait = Math.min(Number.isFinite(ra) && ra > 0 ? ra * 1000 : 0, 60000) || 10000 * 2 ** (i - 1);
+    console.warn(`HTTP ${r.status} — retry ${i}/${tries - 1} in ${Math.round(wait / 1000)}s`);
+    await sleep(wait);
+  }
+}
+
+/* Fallback: the 02:00 edition bot already fetched today's headlines into the repo. */
+function localItems() {
+  try {
+    const ed = JSON.parse(fs.readFileSync('editions/latest.json', 'utf8'));
+    const items = (ed.items || []).filter(i => i && i.headline)
+      .map(i => ({ headline: String(i.headline).trim(), source: i.source || '', url: /^https?:\/\//.test(i.url || '') ? i.url : '' }));
+    if (items.length) { console.log(`Using ${items.length} headlines from editions/latest.json (${ed.edition}).`); return items; }
+  } catch (e) { console.warn('editions/latest.json unusable:', e.message); }
+  try {
+    const h = JSON.parse(fs.readFileSync('headlines.json', 'utf8'));
+    const items = parseItems((h.headlines || []).map(t => `<item><title>${t}</title></item>`).join(''));
+    if (items.length) { console.log(`Using ${items.length} headlines from headlines.json.`); return items; }
+  } catch (e) { console.warn('headlines.json unusable:', e.message); }
+  return [];
+}
+
+async function loadItems() {
+  if (process.env.FEED_FILE) return parseItems(fs.readFileSync(process.env.FEED_FILE, 'utf8'));
+  try {
+    const items = parseItems(await get(FEED));
+    if (items.length) return items;
+    console.warn('Feed returned no headlines — falling back to the edition.');
+  } catch (e) {
+    console.warn(`Live feed unavailable (${e.message}) — falling back to the edition.`);
+  }
+  return localItems();
 }
 const unesc = s => String(s || '')
   .replace(/<!\[CDATA\[|\]\]>/g, '')
@@ -180,7 +226,7 @@ if (existing && !(FORCE && existing.auto)) {
   process.exit(0);
 }
 
-const items = parseItems(process.env.FEED_FILE ? fs.readFileSync(process.env.FEED_FILE, 'utf8') : await get(FEED));
+const items = await loadItems();
 if (!items.length) { console.log('No headlines in the feed — nothing to do.'); process.exit(0); }
 
 const recent = data.strips.filter(s => s.date !== today).sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 30);
