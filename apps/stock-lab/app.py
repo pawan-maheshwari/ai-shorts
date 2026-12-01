@@ -45,6 +45,7 @@ import nse_mcp as nsemcp  # noqa: E402  (not "nm": app.py loops use nm as a vari
 import morning
 import cheetah_engine as ce  # noqa: E402
 import learning as ln  # noqa: E402
+import loop as lp  # noqa: E402
 import swing as sw  # noqa: E402
 from store import SUPABASE_SQL, MIGRATION_SQL, Store, StoreError, TABLE_ROLE, TRADE_DAYS, MEMORY_DAYS, EVENT_DAYS  # noqa: E402
 
@@ -3198,6 +3199,92 @@ with tab_g:
         _cp = ag.cost_proposal(_hist_rows, CFG_BASE)
         props = [p for p in [x for x in (_pp, _cp, _sp) if x] + ag.proposals(SC, CFG)
                  + ln.reviewer_proposals(PL, CFG, SC, ag.WINDOWS) if not _hidden(p)]
+
+        # ---------------- learning loop: gate → shadow → ready → audit (a human still approves every change)
+        _today = f"{now_ist():%Y-%m-%d}"
+        _done = _today if now_ist().time() >= dtime(15, 30) else str((now_ist() - pd.Timedelta(days=1)).date())
+        try:
+            LOOP = STORE.kv_get("learning_loop", None, strict=True) or lp.empty_state()
+            loop_ok = True
+        except StoreError:
+            LOOP, loop_ok = lp.empty_state(), False
+        if loop_ok and not CFG_STATE.get("offline") and LOOP.get("last_day") != _done:
+            try:
+                with st.spinner("Learning loop: testing proposals on unseen sessions…"):
+                    LOOP, _chg = lp.step(LOOP, props, SC, lambda prm: score_for(ag.merged(prm), demo, ss.get("tok", 0) // 10),
+                                         CFG_STATE, _today, _done)
+                if _chg:
+                    STORE.kv_set("learning_loop", LOOP)
+                    STORE.log("Reviewer", "loop", f"Learning loop pass for {_done}: "
+                              + "; ".join(m["msg"] for m in LOOP["log"] if m["day"] == _today)[:400] or "no change",
+                              dkey=f"loop|{_done}")
+            except Exception as e:           # the loop must never break the page or the headless cycle
+                st.caption(f"Learning loop skipped this pass: {type(e).__name__}: {e}")
+        _M = lp.maturity(LOOP)
+        st.markdown('<div class="sl" style="font-weight:700;margin:4px 0">🔁 Learning loop</div>', unsafe_allow_html=True)
+        st.markdown('<div class="sl note">Each proposal is <b>checked on history</b> (better in both the earlier and '
+                    'the later part), then <b>shadow-traded</b> on new sessions it has never seen, and only then offered '
+                    'for approval. Every settings change is then <b>audited</b> against the version it replaced, with a '
+                    'revert offered if it does worse. Nothing changes without a reviewer.</div>', unsafe_allow_html=True)
+        kpis([("Ideas tested", str(_M["tested"]), f"{_M['passed_gate']} passed the history check"),
+              ("Shadow trading", str(_M["shadow"]), f"needs {lp.SHADOW_MIN_DAYS}+ unseen sessions"),
+              ("Ready for you", str(_M["ready"]), "proven on unseen sessions"),
+              ("Changes confirmed", str(_M["confirmed"]), f"{_M['reverted']} reverted · {_M['watching']} under audit")])
+        for pid_, t_ in [(k, t) for k, t in LOOP.get("trials", {}).items() if t["status"] == "ready"]:
+            s_t = t_.get("stats") or {}
+            st.markdown(f'<div class="sl prop"><div class="t">✅ Proven: {html.escape(t_["title"])}</div>'
+                        f'<div class="w">Shadow-traded on {s_t.get("days", 0)} sessions it had never seen: '
+                        f'{s_t.get("chall", 0):+.3f}R per session vs {s_t.get("champ", 0):+.3f}R for the live settings '
+                        f'(z={s_t.get("z", 0):.1f}). History check: {html.escape(t_["gate"].get("reason", ""))}.</div></div>',
+                        unsafe_allow_html=True)
+            l1, l2 = st.columns(2)
+            if l1.button("✓ Approve", key=f"lpa_{pid_}", disabled=not can_decide, type="primary", width="stretch"):
+                v = save_cfg(STORE, CFG_STATE, ag.merged({**CFG, **t_["change"]}),
+                             f"Learning loop: {t_['title']} (proven over {s_t.get('days', 0)} shadow sessions)",
+                             reviewer, t_["change"])
+                STORE.kv_set("learning_loop", lp.mark(LOOP, pid_, "promoted", _today, v))
+                st.toast(f"Approved — settings v{v} are live and now under audit", icon="✅")
+                st.rerun()
+            if l2.button("✕ Reject", key=f"lpr_{pid_}", disabled=not can_decide, width="stretch"):
+                STORE.kv_set("learning_loop", lp.mark(LOOP, pid_, "rejected", _today))
+                st.rerun()
+        for k_a, a_ in [(k, a) for k, a in LOOP.get("audits", {}).items() if a["status"] == "revert_ready"]:
+            s_a = a_.get("stats") or {}
+            st.markdown(f'<div class="sl prop"><div class="t">↩️ Revert settings v{k_a} → v{a_["prev"]}?</div>'
+                        f'<div class="w">Since “{html.escape(a_.get("note", ""))}”, the live settings made '
+                        f'{s_a.get("chall", 0):+.3f}R per session; v{a_["prev"]} would have made {s_a.get("champ", 0):+.3f}R '
+                        f'on the same {s_a.get("days", 0)} sessions (z={-s_a.get("z", 0):.1f}).</div></div>',
+                        unsafe_allow_html=True)
+            l1, l2 = st.columns(2)
+            if l1.button(f"↩️ Revert to v{a_['prev']}", key=f"lra_{k_a}", disabled=not can_decide, type="primary",
+                         width="stretch"):
+                v = save_cfg(STORE, CFG_STATE, ag.merged(a_["prev_params"]),
+                             f"Learning loop audit: reverted v{k_a} to v{a_['prev']}", reviewer, {"revert_to": a_["prev"]})
+                a_["status"] = "reverted"
+                lp._log(LOOP, _today, f"Reviewer reverted v{k_a} → v{a_['prev']} (now v{v})")
+                STORE.kv_set("learning_loop", LOOP)
+                st.rerun()
+            if l2.button("Keep it", key=f"lrk_{k_a}", disabled=not can_decide, width="stretch"):
+                a_["status"] = "confirmed"
+                lp._log(LOOP, _today, f"Reviewer kept v{k_a} despite the audit")
+                STORE.kv_set("learning_loop", LOOP)
+                st.rerun()
+        _trials = [t for t in LOOP.get("trials", {}).values() if t["status"] in ("waiting", "queued", "shadow", "retired")]
+        with st.expander(f"Loop details · {len(_trials)} trials · journal", expanded=False):
+            if _trials:
+                st.dataframe(pd.DataFrame({
+                    "Idea": [t["title"] for t in _trials],
+                    "Stage": [{"waiting": "Waiting for enough history", "queued": "Waiting for a shadow slot", "shadow": "Shadow trading",
+                               "retired": "Retired"}[t["status"]] for t in _trials],
+                    "History check": [t["gate"].get("reason", "") for t in _trials],
+                    "Unseen sessions": [(t.get("stats") or {}).get("days", 0) for t in _trials],
+                    "R/session · live": [round((t.get("stats") or {}).get("champ", np.nan), 3) for t in _trials],
+                    "R/session · idea": [round((t.get("stats") or {}).get("chall", np.nan), 3) for t in _trials],
+                    "z": [round((t.get("stats") or {}).get("z", np.nan), 1) for t in _trials]}),
+                    hide_index=True, width="stretch")
+            for m_ in reversed((LOOP.get("log") or [])[-15:]):
+                st.caption(f"{m_['day']} · {m_['msg']}")
+        _stage = {t["id"]: t for t in LOOP.get("trials", {}).values()}
         st.markdown(f'<div class="sl" style="font-weight:700;margin:4px 0">Proposals from agents · {len(props)}</div>',
                     unsafe_allow_html=True)
         if not props:
@@ -3210,8 +3297,15 @@ with tab_g:
             else:
                 wi = score_for(cand, demo, ss.get("tok", 0) // 10)
                 wis = wi["system"] if wi else None
+            _t = _stage.get(p["id"]) or {}
+            _lp = {"waiting": "waiting for enough history to test", "queued": "waiting to start shadow trading", "ready": "proven — approve it in the loop above",
+                   "retired": "retired by the loop — " + ((_t.get("gate") or {}).get("reason", "") if not _t.get("start")
+                                                         else "no better on unseen sessions"),
+                   "shadow": f"shadow trading, {(_t.get('stats') or {}).get('days', 0)}/{lp.SHADOW_MIN_DAYS} sessions"
+                   }.get(_t.get("status"))
             st.markdown(f'<div class="sl prop"><div class="t">{AG_ICON.get(p["agent"], "")} {html.escape(p["title"])}</div>'
                         f'<div class="w">{html.escape(p["why"])}</div>'
+                        + (f'<div class="wi">🔁 Learning loop: {html.escape(_lp)}</div>' if _lp else "")
                         + (f'<div class="wi">What-if on the same days — now: {sys_line(s_)}<br>'
                            f'after: {sys_line(wis)}</div>' if wis else "") + '</div>', unsafe_allow_html=True)
             c1, c2, c3 = st.columns([3, 1, 1], vertical_alignment="bottom")
