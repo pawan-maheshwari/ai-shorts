@@ -212,6 +212,17 @@ def swing_cached(symbols, demo, day, capital, risk_pct, cost_pct):
     return sw.run(data, capital=capital, risk_pct=risk_pct, cost_pct=cost_pct) if data else None
 
 
+@st.cache_data(ttl=12 * 3600, show_spinner="Swing agent: replaying 8 settings on the same prices…", max_entries=2)
+def swing_compare_cached(symbols, demo, day, cost_pct):
+    """Every alternative swing setting replayed on the same daily prices (see sw.compare)."""
+    if demo:
+        _, px, _ = ce.demo_swing(panel=False)
+        data = sw.demo_ohlcv(px)
+    else:
+        data = sw.yahoo_ohlcv(list(symbols))
+    return sw.compare(data, cost_pct=cost_pct) if data else None
+
+
 def swing_for(cfg, demo):
     try:
         return swing_cached(tuple(sorted({str(x).strip().upper() for x in cfg["watchlist"] if str(x).strip()})), demo,
@@ -1899,6 +1910,46 @@ with tab_s:
             st.plotly_chart(fig_, width="stretch", config={"displayModeBar": False})
         st.caption("Replay on daily Yahoo prices for your watchlist (edit it in Settings). Positions are not stacked: "
                    "a stock is not re-entered while a replayed trade in it is open. Educational — not investment advice.")
+
+        section("Which settings would have helped?", "same stocks, same prices, one change at a time")
+        st.markdown('<div class="sl note">Each row replays the swing agent with one change. To avoid picking a setting '
+                    'that only looks good because it fitted the past, every row is judged twice: on the <b>earlier '
+                    'two-thirds</b> of the history (where you would have chosen it) and on the <b>last third</b> (a check '
+                    'it never saw). Only <b>Holds up</b> — better than today\'s setting in both periods, profitable in the '
+                    'later one, with z ≥ 1 — is worth switching to.</div>', unsafe_allow_html=True)
+        if st.toggle("Run the comparison (takes ~30 s the first time each day)", key="sw_cmp"):
+            try:
+                CMP = swing_compare_cached(
+                    tuple(sorted({str(x).strip().upper() for x in CFG["watchlist"] if str(x).strip()})), demo,
+                    f"{now_ist():%Y-%m-%d}", float(CFG.get("swing_cost_pct", 0.25)))
+            except Exception as e:
+                CMP = None
+                st.caption(f"Comparison failed: {type(e).__name__}: {e}")
+            if CMP is not None and len(CMP):
+                cut_ = CMP.attrs.get("cut")
+                c_ = pd.DataFrame({"Setting": CMP.name, "Change": CMP.what, "Trades": CMP.n,
+                                   "Win %": (CMP.win * 100).round(0), "R per trade": CMP.exp.round(3),
+                                   "Total R": CMP.total.round(1), "Score": CMP.score,
+                                   "R · earlier ⅔": CMP.exp_early.round(3), "R · last ⅓": CMP.exp_late.round(3),
+                                   "Verdict": CMP.verdict})
+                st.dataframe(c_.style.map(lambda v: (f"color:{UP};font-weight:600" if v == "Holds up" else
+                                                     f"color:{DOWN};font-weight:600" if v in ("Worse", "Only fitted the past")
+                                                     else ""), subset=["Verdict"]),
+                             hide_index=True, width="stretch")
+                good_ = CMP[CMP.verdict == "Holds up"].sort_values("exp_late", ascending=False)
+                if len(good_):
+                    g_ = good_.iloc[0]
+                    st.markdown(f'<div class="sl note"><b>Best tested change: {html.escape(g_["name"])}</b> '
+                                f'({html.escape(g_.what)}) — {g_.exp_early:+.3f}R per trade in the earlier period and '
+                                f'{g_.exp_late:+.3f}R in the last third. Paper-trade it for a few weeks before using real '
+                                'money.</div>', unsafe_allow_html=True)
+                else:
+                    st.markdown('<div class="sl note"><b>No single change holds up.</b> None of these tweaks makes the '
+                                'swing agent reliably profitable on your watchlist — treat its picks as ideas to research, '
+                                'not trades.</div>', unsafe_allow_html=True)
+                st.caption((f"Split date {cut_:%d %b %Y}. " if cut_ is not None else "")
+                           + "Eight settings were tried, so one can look good by chance — that is why the later-period "
+                             "check matters. Past replays do not guarantee future returns. Educational — not investment advice.")
 
     section("📊 Fundamentals screen (CHEETAH)", "weeks to months · needs a fundamentals CSV")
     st.markdown('<div class="sl note">Upload a fundamentals export (e.g. Screener.in) with at least: symbol, pe, roe, '
