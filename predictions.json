@@ -1,130 +1,55 @@
 {
-  "generated": "2026-11-29T23:38:34.145Z",
-  "forDate": "2026-12-01",
+  "generated": "2026-12-01T08:17:09.128Z",
+  "forDate": "2026-12-02",
   "window": {
-    "from": "2026-11-28T23:38:34.145Z",
-    "to": "2026-11-29T23:38:34.145Z"
+    "from": "2026-11-30T08:17:09.128Z",
+    "to": "2026-12-01T08:17:09.128Z"
   },
   "scanned": {
-    "stories": 764,
-    "outlets": 330,
+    "stories": 995,
+    "outlets": 484,
     "regions": [
       "Global desks",
       "Community",
       "North America",
-      "Europe",
       "South Asia",
-      "Asia-Pacific",
+      "Europe",
       "Africa",
+      "Asia-Pacific",
       "Middle East"
     ],
-    "storylines": 556
+    "storylines": 581
   },
   "definition": "Probability that the storyline is among the ten most-covered AI stories on the forecast date.",
   "predictions": [
     {
       "rank": 1,
-      "score": 0.8179,
-      "probability": 0.92,
-      "confidence": "High",
-      "entity": "US Government",
-      "theme": "Regulation & policy",
-      "headline": "Disregarding Trump criticism, Fox host refers to ‘AI’ instead of ‘super intelligence’",
-      "outlook": "Expect reactions from industry, lawmakers and civil society as the US Government policy story moves to its next step.",
-      "signals": {
-        "outlets": 28,
-        "regions": [
-          "South Asia",
-          "Asia-Pacific",
-          "North America",
-          "Africa",
-          "Europe",
-          "Middle East"
-        ],
-        "stories": 34,
-        "momentum": 2.18,
-        "recent6h": 15,
-        "authority": 7.8,
-        "hnPoints": 0,
-        "nextStepCues": 3,
-        "arcDays": 1,
-        "calendar": null
-      },
-      "factors": {
-        "reach": 0.98,
-        "breadth": 1,
-        "momentum": 0.71,
-        "authority": 1,
-        "community": 0,
-        "nextStep": 1,
-        "arc": 0.33
-      },
-      "sig": [
-        "trump",
-        "super",
-        "fox",
-        "host",
-        "sec",
-        "term",
-        "bream",
-        "mandate"
-      ],
-      "evidence": [
-        {
-          "title": "Disregarding Trump criticism, Fox host refers to ‘AI’ instead of ‘super intelligence’",
-          "source": "The Washington Post",
-          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPWUNMVFRUTmRrcm5TMVdneUlGTkRULUZDQUVTdTdqekJlR0xZR0hqWnc5WmFzeXhPQkZ4TE9BQ1dFSFRBUThOTWNDLTJMZVlPcnh1NXp3SXJwSnNrT3BsYUVseWRNZGVFZEc1OFVZMHdqZjFQREtOYlk5ZzZBdkdldWp0OXRfcFF5Sjc0S1RjVDB3Yml3dzNNRWdJOVdLZXg2d21PRXlKVEx6aFdGXzVEMzNYRG9paThVNUMtbENhb1cwbXJzbDRsU0JOdUs?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Trump says SEC to make Super Intelligence term mandatory instead of AI",
-          "source": "Daily Excelsior",
-          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOUjliYlJZdHR5S1h0NF8tTWUxMTdsUS13a0ZwdHlGbU0xNFhGSUljR2p4VFVORUltcjZQY0F2RmhUMlhHN2diOFROZE9lSEpkcjBramt4Z0h4SEZLSUh2S0ZXT3FGNjhVY2p1aTdFR2VJYUhoZm1VcGhQWHBHU0VFSWpxanB4OERmZ2lDelp6RVFYZ0RtcmJwTVBBemRlT01LWEpPeNIBqAFBVV95cUxNWW5xTW5FWVlLSlJraGVZUnJVMUNKSFdoNDFhamlNQXM1Z3kyeTYwUHhPTFFpRlJGRTVtcDgxc0gwbkVEZ2l2SDJfdENUcVNqRWlSMS00UDNJZ2xTWE84SUItWEJWUEFLeExFOE5SVlZfMXk4SHNGUzBpWmVnNlg4NDlBZHcxWndJMThvSERjcjdCRzgwdmpYdG1sN2dkRDg0MkFhYkU4aXc?oc=5",
-          "region": "South Asia"
-        },
-        {
-          "title": "Fox Host Criticized by Trump Sticks to 'AI'",
-          "source": "Newser",
-          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOOU4tQWRRWWozbWVxVFVEX2RUNUNFdEZMbnRQNFdNY0RIeUVsWVAyQ3NycmZHT05oMGszM0I3dC1nUGhyeHZDSGJtZk1VZkJVVE9rRGN2ZDl0ak5XVWo1QnRqMTJ3b0pKcXltMnZLUlBjbnBTRkdWQy1lcS0zb3ktVWVjQTdGei1fcWc?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Trump Says SEC Will Require Companies To Call AI “Super Intelligence”",
-          "source": "The Wealth Advisor",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQQ0VmY2xuZG9VNjNkV2ladWJlREFVTmxaY054bXVFeWthbHl5V0gyQlBBNmxDVUFoS0hWbV9ER3c3bm5IeXRQbGM4RXVMLWFaa0JyajVwbHNZUlptdEJYT2xDN19mUkNBQ1BaYnA1dHB4X1hmdndkTEoxcWI2QVZVSXdkN1RnNThLSDduZDZPaFYyNzN1NS1DRENzVjZ5QWpkOFliVzdHWkI?oc=5",
-          "region": "North America"
-        }
-      ]
-    },
-    {
-      "rank": 2,
-      "score": 0.8133,
+      "score": 0.7729,
       "probability": 0.92,
       "confidence": "High",
       "entity": "Nvidia",
       "theme": "Chips & compute",
-      "headline": "US to Tighten Controls If Chips Reached China, Hassett Says",
+      "headline": "Nvidia strengthens AI chip export controls as Jensen Huang heads to Congress",
       "outlook": "Supply, pricing and export angles on Nvidia should keep this in the headlines.",
       "signals": {
-        "outlets": 51,
+        "outlets": 37,
         "regions": [
           "North America",
-          "South Asia",
           "Global desks"
         ],
-        "stories": 61,
-        "momentum": 2,
-        "recent6h": 25,
-        "authority": 16.4,
+        "stories": 40,
+        "momentum": 1.55,
+        "recent6h": 14,
+        "authority": 12.8,
         "hnPoints": 0,
-        "nextStepCues": 9,
+        "nextStepCues": 12,
         "arcDays": 3,
         "calendar": null
       },
       "factors": {
         "reach": 1,
-        "breadth": 0.5,
-        "momentum": 0.67,
+        "breadth": 0.33,
+        "momentum": 0.54,
         "authority": 1,
         "community": 0,
         "nextStep": 1,
@@ -133,148 +58,219 @@
       "sig": [
         "nvidia",
         "chip",
-        "china",
         "huang",
-        "congress",
-        "face",
         "jensen",
-        "ceo"
+        "control",
+        "export",
+        "face",
+        "congress"
       ],
       "evidence": [
         {
-          "title": "Huang’s Nvidia Comeback Tour Takes Him to a Hostile Congress",
+          "title": "Huang Heads to Congress as Spy Scandal Raises Security Questions",
           "source": "Bloomberg.com",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPZXNBd195bWFZTmEzTDhaN3ZSazVEbVRKNW9UVUVzYVMyUW5zS2xuck10ejZhejlJM3ZJT3V0aF9iN1FLVlMtb0k3MFdsRGJUc0pUblJjUy1vQ1pzaFFsZGR2V2xCSTNEYkUwQjlwS1lmSWlfSzlhcHRPanROWnhUcWJ5anJXWU9HVkIyNWM4RFJyeWZhczJJVVctYnFCcnBCbGlvN0dqckFYbmRDRl9PcA?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQRnlkdWVnRjdpeGx6SnNOUGl6WkJWc2lrNUJfeE1Wc3NYWS00VDV2WnBuX1o3SUlXc1VkM3JlbnJPY2JjdWVLeGNrTHZYOUhIN29CaFhXdV93U1lOc2lUN0RXOWZKakE0U1JPX2s0WnlkV0JjUldIeTFGTFZpSHlpUUwzX1p4R0YxZy1OWmJORVFtZVl1eGRKZFJOSXlxT0wwRVROMFNCN2M4WF9BVERiTkF1c3AwRU50djJV?oc=5",
           "region": "North America"
         },
         {
-          "title": "Unpacking the Mystery of Getting Chip Allocation From Nvidia",
-          "source": "The Information",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOZjZ2M2twbzVkVmtvRUpOUU9TTjNib1ljMnRrMVpaRUpmRURMU0hYRGRIWEkzZE01MG9qd2JfbUpReFlNNXJ1b3IzZkVLRUZleWtfdnlNMmVpV3R3dC1lY2RkOG5IeTNaT0VIMm1LUmtsRllISk0tVURleGNiRmtrUmcybll1VTZCSkU3YUNkcnhOQnFCOHA4amxmVTVfRzhDanF1QzdXV1JtTHl2N0E?oc=5",
+          "title": "Nvidia strengthens AI chip export controls as Jensen Huang heads to Congress",
+          "source": "CNBC",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNQVBSY0E4bzUwc2k5aWZKWXZuSWVPbVBHUmloaURmSEtDUlp2YXNHZmhyeFNWZmxRN2c5cnRwTWY3VGwyN3MwNUhRTnlDa0FERzU3a3dhd0JGMDZDR043WWxhT3p0dE8wZzdIaEx6M1pPSGphZktWSWlJVUx1MDBqVFBKRF9WaGfSAYwBQVVfeXFMT3cxUDJoQ1pQVUJ3di1QME95SEF0dTRBdjVCZDRnb1VFN2laUmI5ZUI1LWtKQXVJZ2NVT2VFV0pkMnFkNHhNMk1WSEtyWWZBNDdQMktralFsb25LOWloRkZVbVpRUlA4RU1SYUdCZEhmMEJmUm9yaU44RW1jUWZoSlNiUDBLUmVoMFRaOUQ?oc=5",
           "region": "North America"
         },
         {
-          "title": "Rep. Khanna vows to press Huang on Nvidia chips in China, and an earthquake rattles Los Angeles: Weekend Rundown",
-          "source": "NBC News",
-          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQQmpIZWNaWW5kV1ljUjlsLWpOT1UzLW8tT2RidUtSMS1ZV2FXb3pweUxtcTFlRWJZemVRLTBUXzkzc2RGTFhYNHkxWDJJaVgzY1NlSlpIWUk1a0x0cnpveFBna05JdHJZVWUtY2lHT1poQ3pHY0dxY0hCM19WT1JkQw?oc=5",
+          "title": "Nvidia's $25 million ballroom gift and chips in China: Jensen Huang faces 2 days of questioning in Congress",
+          "source": "Fortune",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQekIzWXNjbjBKdjF4LXBpei1TVTVodXl4eFpvdHdaOTdCOUZKbFZYT1BDbHhYLUxqQzcxNDZ0MzRSeFdKQTg4N1c5YVJYdmlLeXJFbVpoWjlXZGFHZ0toNUgxUXVlbGViNGQ2MzNJR1A2U0Z6VkdGSmxEUUxnTEthOVpTeFJXSlpOdkE?oc=5",
           "region": "North America"
         },
         {
-          "title": "White House downplays security risk of Nvidia CEO Jensen Huang’s affair",
+          "title": "Nvidia adds AI chip tracking, security chiefs ahead of Jensen Huang’s hearings",
           "source": "South China Morning Post",
-          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNYk5ubEZsV1QxUlRjMEctQWR6Z09ibGRuNmQ1OGx0d09HMEZ0bXB1TVZxR0VibTdRMnFMdjE2YUlLZUpuT042VWVpTEllWjRseG9tM3JkQjM0UzJ5czBiaERTYmhnckRQdFRhSmdrOVJfb2c2MHA4VnA1NTNKbHFRU2hNbWlUMnVIYUhCblBMS05zRVBoWXloMDZMbDZPZGlyYmZFdjlBT2lURl81eTdUYl82MXB1aEg5WTJ6UXh6OHJCemhzSUlLSnY3aFFYOTl6RUHSAdIBQVVfeXFMUFFLTTdfOXVocnhxcThJcHpPTk5oQ3YzVzdxeVlSUk5DT0hjeHNZaU5xMnU5cmk1TnNZSlJocGQzVk5fTnk3WGp3S05ZUXJDWkM2Q2ZZODgyc0VLaXRBUExtbGlPSmlxejk2NDhIMmRjOHhKREEybjJXdlV6NGNhZTdJM1FDZkIwQmYzUlRYY2xZSDN0dTZpSTF2TjJuY3ZCYU5LeHltNkNsVUdHR1R4c0ZaSzBMVTRSeHNva2J5RmNvLUpXWkJHRnFfTmZlbTh5WV93?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQS3RIT0xFOTU2T056b3VoS1dpVEw4M0tqZHhzXzhRNE5FNHVoeHI2Y3pacFJRMDY3U1FEMVdKOGxoZmFLXzU5bjVUc1VsaE0zTTFqb1F3Wjh6clhudGhWNWIxZnRZSG1oM1pHVktTcFpfRnk3bGNmOTNFTzlNRXJ3M1ptUkw5am5hYkRuTjhKejMzWnF5ZVhBTldIVEEzOWpweTk5QXpkTk5UZjNaUm1PTDlhY05nSjZHVklPMXBfMGp2TmgxRDNfSmFBanBRem9ubm1EUEdHM3NXQdIB2gFBVV95cUxQS3RIT0xFOTU2T056b3VoS1dpVEw4M0tqZHhzXzhRNE5FNHVoeHI2Y3pacFJRMDY3U1FEMVdKOGxoZmFLXzU5bjVUc1VsaE0zTTFqb1F3Wjh6clhudGhWNWIxZnRZSG1oM1pHVktTcFpfRnk3bGNmOTNFTzlNRXJ3M1ptUkw5am5hYkRuTjhKejMzWnF5ZVhBTldIVEEzOWpweTk5QXpkTk5UZjNaUm1PTDlhY05nSjZHVklPMXBfMGp2TmgxRDNfSmFBanBRem9ubm1EUEdHM3NXQQ?oc=5",
+          "region": "North America"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "score": 0.6652,
+      "probability": 0.87,
+      "confidence": "High",
+      "entity": "Anthropic",
+      "theme": "Model launch",
+      "headline": "Anthropic says mathematical find raises questions about some forms of post-quantum encryption",
+      "outlook": "Hands-on reviews, benchmark claims and rival responses to Anthropic are likely to lead tomorrow.",
+      "signals": {
+        "outlets": 27,
+        "regions": [
+          "North America",
+          "Global desks",
+          "Europe",
+          "Asia-Pacific",
+          "Africa",
+          "Middle East",
+          "South Asia"
+        ],
+        "stories": 32,
+        "momentum": 0.86,
+        "recent6h": 7,
+        "authority": 12.2,
+        "hnPoints": 93,
+        "nextStepCues": 1,
+        "arcDays": 0,
+        "calendar": null
+      },
+      "factors": {
+        "reach": 0.97,
+        "breadth": 1,
+        "momentum": 0.26,
+        "authority": 1,
+        "community": 0.66,
+        "nextStep": 0.33,
+        "arc": 0
+      },
+      "sig": [
+        "anthropic",
+        "encryption",
+        "crack",
+        "quantum",
+        "found",
+        "theoretical",
+        "internet",
+        "way"
+      ],
+      "evidence": [
+        {
+          "title": "Anthropic’s AI Finds Crack in Quantum-Proof Encryption Standards",
+          "source": "WSJ",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOdW56dV9XN2ZLMTdoMG1oLTdCWm55YzFRWXctUkJaYkZta2hoY0hYbUJacXVUc3B5akw0UTV1M1l2VTZSZ0h6YzNhNU13WHVvTmlsUkJEUFVWckU4TW80dlc4OWpab2M3NHFFVmJlb0dDZmhQZjF6VWhSVnJVMmJsaWhfNFNEQm1Vb244djFFbnJvTzBZTWRJbDRCVDl3cmhqbTMwV2Z1TlQ1Z2ZScmVnWA?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Anthropic says it has cracked form of advanced data protection encryption",
+          "source": "The Guardian",
+          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQZ1I2a3FEWXdoX0NNdFZuMk0xWi1KU0o3QTM4NGJZTGNDZWZfdHpMb2hqZGJpRTZGdmcycHFPakwyTUxzSmxyaEhQQWdiOHllLWN4SEVxQjF5cVhYQTVRWjBwSXpiNjNCSF9YQ3RncjFPQlFOOEtKTk03dWdBU0g5Ul9fLVBJSi0zNjJ1M29BS2VEQnUtYnkwTU83RF9yTGdkY1Z2ZWphNFhnNEpQQzBFRjYyMzJYZG1aVlB0WS1IVmYtZFUtTVhINFpROG4tZ0NPb0l6X0xkRjliaDRw?oc=5",
+          "region": "Europe"
+        },
+        {
+          "title": "Anthropic says mathematical find raises questions about some forms of post-quantum encryption",
+          "source": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOaEhXMEl2bXhsTnFxbTRrQ3JQblZBN0Q2ODI5VDFCa0g5Yll4bzZhNUhUT0VvTmh0ZDJsMUV4RDVmU2pLNlZvdHRWZDJqOVJXNHJnWi1RT1FHRzV5VWx2WS0wTGdkem5sVXp4ZVRlNERaQ0pMM29NZWVWVzJtd0FYel9ydHU2V0FjQ1phbjJJeVczWlU4TnNfSEY4R19TYlRJZklYZEJDeXRkNGJyLVpJUzVFbS1pMENXS1liVVJPM3lGTjM1ZWc?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Anthropic unveils method to theoretically break post-quantum encryption",
+          "source": "Al Jazeera",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNZlhDeEszVHdNWF95Y0RTU0RjRVRCa0FsMXBfcnFuRndRNGU4MEViUWNKQkNGRW9aQU5ZdXUyUVdjNW9tQklaWDIzQU9kYTkxdkRkUW0tdVF1SU5GZ2JIaEZlOFV5b3c4cHFjd21LamtlYUdSX1R3WjhHMnktMVpQckJyS3pMY081VjNoVW5WbFo0c1VZWUdjbkxocUVTeXJyb1ZVbk8yR2liTm1nR0RXNFNSdmNoaUZUaUZZ0gHAAUFVX3lxTE5Dc3dQdVJhZ0xOY09OX1A0eUFWakswTUVqN2xTZE9vMUYzU0JCVUhRTURoaF91VVhQeEIxMXJrelVYZjh1d1NINlBIR0NfREpzUmtMaFVhY1dVZ2ZHRnU2ZWJCeEZEaGJJUXMtLUdXdXNkTEVneXhnLWE0YjRTOGY2WW1CTWZjUmNHdVoyeDZjaTJKZHBnSTJ6dmhhVDJCT3drVDRMS0s3WnQ2TjRIWWN6ZGJLTi1mZnItUFBxZDgxNQ?oc=5",
           "region": "North America"
         }
       ]
     },
     {
       "rank": 3,
-      "score": 0.5512,
-      "probability": 0.74,
+      "score": 0.6312,
+      "probability": 0.84,
       "confidence": "High",
-      "entity": "OpenAI",
-      "theme": "Courts & copyright",
-      "headline": "OpenAI countersues Apple for allegedly stealing trade secrets",
-      "outlook": "Filings, responses or a ruling involving OpenAI could land and drive fresh coverage.",
+      "entity": "Anthropic",
+      "theme": "Funding & markets",
+      "headline": "Anthropic begins trading in the biggest IPO on record despite fears surrounding AI",
+      "outlook": "Market reaction, analyst notes and deal details around Anthropic are the likely next chapter.",
       "signals": {
-        "outlets": 19,
+        "outlets": 37,
         "regions": [
           "North America",
-          "South Asia"
+          "Middle East",
+          "Africa"
         ],
-        "stories": 20,
+        "stories": 37,
         "momentum": 1.24,
-        "recent6h": 6,
-        "authority": 4.8,
-        "hnPoints": 3,
+        "recent6h": 11,
+        "authority": 9.3,
+        "hnPoints": 0,
         "nextStepCues": 0,
-        "arcDays": 2,
+        "arcDays": 3,
         "calendar": null
       },
       "factors": {
-        "reach": 0.87,
-        "breadth": 0.33,
-        "momentum": 0.43,
-        "authority": 0.96,
-        "community": 0.2,
+        "reach": 1,
+        "breadth": 0.5,
+        "momentum": 0.44,
+        "authority": 1,
+        "community": 0,
         "nextStep": 0,
-        "arc": 0.67
+        "arc": 1
       },
       "sig": [
-        "openai",
-        "apple",
-        "secret",
-        "trade",
-        "accuse",
-        "countersue",
-        "hardware",
-        "stealing"
+        "anthropic",
+        "begin",
+        "trading",
+        "biggest",
+        "ipo",
+        "record",
+        "despite",
+        "fear"
       ],
       "evidence": [
         {
-          "title": "OpenAI countersues Apple for allegedly stealing trade secrets",
-          "source": "Hacker News",
-          "url": "https://www.theguardian.com/technology/2026/nov/27/openai-countersues-apple-trade-secrets",
-          "region": "Community"
-        },
-        {
-          "title": "OpenAI Countersuit Accuses Apple of Stealing Trade Secrets",
-          "source": "PYMNTS.com",
-          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPVG5pRHdNMC0yR0UwM0w2OVY4UHFmNFhSOEVkekNvb2lHZkFOaHdzRmFnbXBPMzB3R2ptWHg4NlZKb2ZQU01RalRMSjhmeGJLbEE5QWU1ekZZUl9nTFJRd2xjNnN0dGJublFtV3djOGRBeTUtdjBqVGJsVkFmN3piMFJ5emt2bXZ6WFo1RmZaMkNiUWh3RWRjbFNUaWxVRmVicHFiUXdrdzA3ZEstRTh6S2s3bFI3YVk?oc=5",
+          "title": "Anthropic begins trading in the biggest IPO on record despite fears surrounding AI",
+          "source": "WTVY",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNMkdzZmFKUEJWUGhsRm5PT2xIRW1LSjVaa29UenlINUdibkliaElXNF9LdHQ2dzdQVDQ4eWdrRDRQTFAtVEphbmFMV0w0UXVwN19JeEhKSDd6SU5oNkZQdmRxakZGcGNWU3RXb1pCOHdfb0F5ODV0TENYQ1BBUDF3SFF1VF9DNzQ4LVdtVUR4T1M0THhISDVDcEhaMHdPcTJ6ZnNSZDJsTzdna05lb05iVQ?oc=5",
           "region": "North America"
         },
         {
-          "title": "OpenAI countersues Apple alleging trade secret theft",
-          "source": "Mediaweek",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQZHFHQnlYY2xRUE9PaE1ZcnlMYUJUdURQdFItLXIya2NIQ3FPSjM3Q0lsNmduLTZRbVpXNWpCWi14VmpPSi13Y3FfOGllSVdIUkVvUkJBN2VobXNZSkt2SVVGN0tmMXJNSXpNM0RMbTQteUQwelVFOS04QVB6d0JiNWR0eDRwWFk?oc=5",
+          "title": "Anthropic begins trading in the biggest IPO on record despite fears surrounding AI",
+          "source": "WCJB",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPdTItNzNodG9rbTJoR3FMeGJhTzBsYjZ2S3p5U3E5M3REYmJWWE9JZm5HQVpNM3k0QktJSmlqazduNldzWWxiOU1saWtzOTZkekp6NzE1Vmo4aDVxRjVzWENMbzN1RnI0bS1wNnVEM1BBNFphOTJFN1U1OVdDMmxCdEttc1hURzZvY3Z3djMzdXprNnVtS3JqSXJTMEpIbGlGaThQSk5zWlFaR25hZ09PNA?oc=5",
           "region": "North America"
         },
         {
-          "title": "OpenAI countersues Apple over trade secrets dispute",
-          "source": "Ticker News",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9GX2xZOElxV1I1c2NKS0hQOTBDaTFzTWZkeU5hbTdORlFkUUM2VWxINjF5SmJZb1h1X3J4cUdscDl1dThNTVpuTGcxLUNaVnM2UElTa1VMVFRhNDRpajd4eGQ2R2NCenFmaXBFVjBHSG9fb3lBWUV6cHpKRXhJSUE?oc=5",
+          "title": "Anthropic begins trading in the biggest IPO on record despite fears surrounding AI",
+          "source": "WTVG",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcUNRYkxiaEg3Rkd3dkYyWmZnb2RUajRpVEdMcUowVTAwdjJjMG9nNTZUcTdlTHV0MkVVaV9rRDBoYkEtRFNNU3pjVWtaby15a3piSjFWemxUTE1vWW0wUFV1aW5UQzhKQVhpS1RELWR1LXd3U3hxblRheHZFaHJCQi1ma1R4djdGQzlCdEdFUmc5MkFBaTljX1JSQTdCSWJ5b2tlMVcyanVfRk9lY0c1VkFB?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Anthropic begins trading in the biggest IPO on record despite fears surrounding AI",
+          "source": "14 News",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQUC1IXzQwYjNreXYwZmhUNFR0X2VHbkU2QWJObTFWVGdaUmJ2R2xSMWxaRDFaOVRuX2ZWa3F4Vi1VUXZiMmVsMHhEdjZ5MXNhUFl0WnVwell5R2hsMW05WTMzTFBzMEtfbC1HN2dNdFVVX3lFRTNva2xueVBEbmpoV1N5cno4VlFteEZia2h1RXlaN0Z3dy1iaENPU2NNQVhXZDcxREV6ME1jcmZyaEcyend5VQ?oc=5",
           "region": "North America"
         }
       ]
     }
   ],
   "scorecard": {
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "calls": [
       {
         "rank": 1,
-        "headline": "A New Figure Emerges in the Nvidia Chip-Smuggling Saga",
-        "probability": 0.84,
-        "hit": true,
-        "matched": "US to Tighten Controls If Chips Reached China, Hassett Says"
+        "headline": "Disregarding Trump criticism, Fox host refers to ‘AI’ instead of ‘super intelligence’",
+        "probability": 0.92,
+        "hit": false,
+        "matched": null
       },
       {
         "rank": 2,
-        "headline": "OpenAI countersues Apple for allegedly stealing trade secrets",
-        "probability": 0.79,
+        "headline": "US to Tighten Controls If Chips Reached China, Hassett Says",
+        "probability": 0.92,
         "hit": true,
-        "matched": "OpenAI countersues Apple for allegedly stealing trade secrets"
+        "matched": "Nvidia strengthens AI chip export controls as Jensen Huang heads to Congress"
       },
       {
         "rank": 3,
-        "headline": "Anthropic denies that Claude is ‘trained to sabotage work’",
-        "probability": 0.68,
+        "headline": "OpenAI countersues Apple for allegedly stealing trade secrets",
+        "probability": 0.74,
         "hit": true,
-        "matched": "Anthropic denies that Claude is ‘trained to sabotage work’"
+        "matched": "OpenAI asks Indian court to rule copyright law cannot cover overseas AI training"
       }
     ],
-    "hits": 3
+    "hits": 2
   },
   "track": {
-    "days": 30,
-    "calls": 90,
-    "hits": 77,
+    "days": 31,
+    "calls": 93,
+    "hits": 79,
     "log": [
-      {
-        "date": "2026-11-01",
-        "hits": 3,
-        "calls": 3
-      },
       {
         "date": "2026-11-02",
         "hits": 2,
@@ -419,9 +415,14 @@
         "date": "2026-11-30",
         "hits": 3,
         "calls": 3
+      },
+      {
+        "date": "2026-12-01",
+        "hits": 2,
+        "calls": 3
       }
     ],
-    "hitRate": 0.86
+    "hitRate": 0.85
   },
   "method": "AIShorts Top AI Prediction v1 — storyline clustering + reach, breadth, momentum, authority, community, next-step, arc and calendar signals."
 }
