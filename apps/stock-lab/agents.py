@@ -1283,6 +1283,7 @@ DEFAULT_CONFIG = dict(
     panel_mode="race",      # race = every armed specialist trades the moment it fires; selector = one pick a day
     focus_n=20,             # race mode: trade only the top-N Nifty heavyweights (0 = whole watchlist); phase 1 was 10
     race=None,              # filled each morning from the panel (never saved): the armed specialists
+    swing={},               # swing agent overrides approved from 📈 Swing picks (rr, hold, atr_mult, setups, market_only, since)
     # signal engine and paper account — shared by everyone, so the trade log and the learning use one system
     setup="both", shorts=False, rr=2.0, min_relvol=1.5, cost_pct=0.10,
     capital=200000.0, risk_pct=0.5, leverage=5.0, max_exposure_x=5.0,

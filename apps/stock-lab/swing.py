@@ -21,6 +21,7 @@ Trade plan (identical in the replay and for today's picks)
 
 Educational tool. Not investment advice.
 """
+import json
 import math
 
 import numpy as np
@@ -228,7 +229,7 @@ def verdict(st_row, with_market):
 
 # ----------------------------------------------------------------------------- settings comparison
 VARIANTS = [
-    ("Current", "target 2R · 10 sessions · stop 2 ATR · all setups", {}),
+    ("Current", "your live swing settings", {}),
     ("Trend filter", "only when Nifty is above its 50-day average", dict(market_only=True)),
     ("Closer target", "target 1.5R", dict(rr=1.5)),
     ("Wider target", "target 3R", dict(rr=3.0)),
@@ -244,13 +245,19 @@ def _half(r):
     return (float(r.mean()) if len(r) else np.nan), len(r)
 
 
-def compare(data, cost_pct=0.25, split=2 / 3):
+def compare(data, cost_pct=0.25, split=2 / 3, base=None):
     """Replay every variant on the same prices. To guard against picking a setting that only fitted the past by luck,
     each variant is also judged on two periods: the earlier two-thirds ("chosen on") and the last third ("checked on").
     A change only counts if it beats the current setting in BOTH periods and the later period is profitable."""
-    rows, cut = [], None
+    rows, cut, B = [], None, clean(base)
+    seen = set()
     for name, what, kw in VARIANTS:
-        tr = replay(data, cost_pct, **kw)
+        P = {**B, **kw}
+        key = json.dumps(P, sort_keys=True, default=list)
+        if name != "Current" and key in seen:          # already the live setting — nothing to compare
+            continue
+        seen.add(key)
+        tr = replay(data, cost_pct, **P)
         closed = tr[(~tr.pending) & (~tr.open.fillna(False).astype(bool))] if len(tr) else tr
         if cut is None:
             if not len(closed):
@@ -262,7 +269,8 @@ def compare(data, cost_pct=0.25, split=2 / 3):
         z = _t(r)
         e_early, n_early = _half(closed[closed.day < cut].r if n else [])
         e_late, n_late = _half(closed[closed.day >= cut].r if n else [])
-        rows.append(dict(name=name, what=what, n=n, win=float((r > 0).mean()) if n else np.nan,
+        rows.append(dict(name=name, what=what, params={k: (list(v) if isinstance(v, tuple) else v) for k, v in P.items()},
+                         n=n, win=float((r > 0).mean()) if n else np.nan,
                          exp=float(r.mean()) if n else np.nan, total=float(r.sum()) if n else 0.0, z=z,
                          score=int(round(50 + 50 * math.tanh(z / 2.5))) if n >= 20 else None,
                          exp_early=e_early, n_early=n_early, exp_late=e_late, n_late=n_late))
@@ -292,9 +300,30 @@ def compare(data, cost_pct=0.25, split=2 / 3):
     return df
 
 
-def run(data, capital=200000.0, risk_pct=0.5, cost_pct=0.25, max_pos_frac=0.25):
-    """Everything the Swing tab shows: today's picks, still-open earlier signals, setup record, equity curve."""
-    tr = replay(data, cost_pct)
+PARAM_KEYS = ("rr", "hold", "atr_mult", "setups", "market_only")
+
+
+def clean(params):
+    """Only the keys replay() understands (drops bookkeeping such as 'since'); setups as a tuple."""
+    p = {k: v for k, v in (params or {}).items() if k in PARAM_KEYS and v is not None}
+    if p.get("setups"):
+        p["setups"] = tuple(p["setups"])
+    return p
+
+
+def describe(params=None):
+    p = clean(params)
+    return (f"Long only · entry next open · stop {p.get('atr_mult', ATR_MULT):g} ATR · target {p.get('rr', RR):g}R · "
+            f"{p.get('hold', HOLD)}-session time stop"
+            + (" · only when Nifty is above its 50-day" if p.get("market_only") else "")
+            + (f" · setups: {', '.join(p['setups'])}" if p.get("setups") else ""))
+
+
+def run(data, capital=200000.0, risk_pct=0.5, cost_pct=0.25, max_pos_frac=0.25, params=None):
+    """Everything the Swing tab shows: today's picks, still-open earlier signals, setup record, equity curve.
+    params = approved overrides (see PARAM_KEYS); 'since' marks when they went live, for the forward record."""
+    P = clean(params)
+    tr = replay(data, cost_pct, **P)
     if tr.empty:
         return None
     bench = data.get(BENCH)
@@ -316,7 +345,7 @@ def run(data, capital=200000.0, risk_pct=0.5, cost_pct=0.25, max_pos_frac=0.25):
     if len(picks):
         picks["entry_est"] = picks.close
         picks["stop"] = np.maximum(picks.signal_stop, picks.close * (1 - MAX_STOP))
-        picks["target"] = picks.close + RR * (picks.close - picks.stop)
+        picks["target"] = picks.close + P.get("rr", RR) * (picks.close - picks.stop)
         picks["stop_pct"] = picks.stop / picks.close - 1
         vv = [verdict(by.loc[s] if s in by.index else None, mkt_now) for s in picks.setup]
         picks["verdict"], picks["why"] = [v[0] for v in vv], [v[1] for v in vv]
@@ -331,7 +360,11 @@ def run(data, capital=200000.0, risk_pct=0.5, cost_pct=0.25, max_pos_frac=0.25):
         active["r_now"] = active.r
     eq = closed.sort_values("exit_day")[["exit_day", "r", "setup"]].copy()
     eq["cum"] = eq.r.cumsum()
-    return dict(trades=tr, closed=closed, stats=st_, picks=picks, active=active, equity=eq, market_up=mkt_now,
+    since = (params or {}).get("since")
+    fwd = closed[closed.day >= pd.Timestamp(since)] if since and len(closed) else closed.iloc[0:0]
+    forward = dict(since=since, n=len(fwd), exp=float(fwd.r.mean()) if len(fwd) else np.nan,
+                   win=float((fwd.r > 0).mean()) if len(fwd) else np.nan) if since else None
+    return dict(params=params or {}, forward=forward, trades=tr, closed=closed, stats=st_, picks=picks, active=active, equity=eq, market_up=mkt_now,
                 as_of=last_day, risk_rs=risk_rs, cost_pct=cost_pct,
                 period=(str(closed.day.min().date()) if len(closed) else "", str(last_day.date())))
 
@@ -352,5 +385,4 @@ def agent_card(res):
                 detail=(f"Replayed {n} past swing trades ({res['period'][0]} → {res['period'][1]}): won {a.win * 100:.0f}%, "
                         f"held {a.days:.1f} sessions on average."
                         + (f" Best setup: {best.iloc[0].setup} {best.iloc[0].exp:+.2f}R per trade." if len(best) else "")),
-                setting=f"Long only · entry next open · stop 2 ATR · target {RR:g}R · {HOLD}-session time stop · "
-                        f"costs {res['cost_pct']:g}% round trip", rs_month=np.nan)
+                setting=f"{describe(res.get('params'))} · costs {res['cost_pct']:g}% round trip", rs_month=np.nan)
