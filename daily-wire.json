@@ -3,6 +3,31 @@
   "note": "Newest strip first is fine but not required. Put images in daily-wire/ and set \"image\" to e.g. \"daily-wire/2026-11-06.png\". Leave \"image\" empty to show the text edition.",
   "strips": [
     {
+      "date": "2026-12-02",
+      "title": "The Bug Slayer",
+      "headline": "OpenAI frontier model cracks UK’s most sophisticated cyber-test in five hours",
+      "source": "The Guardian",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNYy1yQXNvcXZ5ZV80Ul9LOFlLempfSVY2TVYtQUM5cWdkWU13WWJwRE5UVVBqb0l4aU1Dck5zSWNpXzkyaEpfbHRTWWhsWFVhQTktOE5Pa1JOYmdHZXVSRjdob2ZPZ0JKU0FqaFFzUFFCam45QTF5RTR6aE81enJUOVZZMVhRR0NTTk5kUmNWU0hJNUtmNUxCRV9seEx4QUZTcUJWMjZmNU9WZW1qZVFhVE5SeEVSdDNvT1oxNG1YV3c?oc=5",
+      "image": "",
+      "alt": "",
+      "theme": "security",
+      "auto": true,
+      "panels": [
+        {
+          "speaker": "Pinocchio",
+          "line": "This AI makes every system unhackable!"
+        },
+        {
+          "speaker": "Pinocchio",
+          "line": "It even changed my password to “password”. Twice."
+        },
+        {
+          "speaker": "Gandalf",
+          "line": "You shall not pass that promise without an audit."
+        }
+      ]
+    },
+    {
       "date": "2026-11-29",
       "title": "100x Before Breakfast",
       "headline": "Google halts 'illegal construction' of Belgian AI data centre",
