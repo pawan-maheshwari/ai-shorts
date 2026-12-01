@@ -1,0 +1,39 @@
+name: Stock Lab health check
+
+# After the close, checks that the whole daily loop ran (pre-market brief, agent cycle, debrief, learning loop).
+# Fails — and GitHub emails the owner — when something is missing. Results also go to Supabase kv 'health_log'.
+# Times in UTC, Mon–Fri; the back-up covers a late or skipped schedule (a re-run just refreshes the day's result).
+on:
+  schedule:
+    - cron: "10 11 * * 1-5"   # 16:40 IST
+    - cron: "20 12 * * 1-5"   # back-up, 17:50 IST
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Check before 15:50 IST (testing)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stocklab-health
+  cancel-in-progress: false
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r apps/stock-lab/requirements.txt
+      - name: Check today's loop
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          STOCKLAB_FORCE: ${{ github.event.inputs.force == 'true' && '1' || '' }}
+        run: python tools/stocklab_health.py

@@ -11,7 +11,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `AI_Odyssey_BookSigning_AnimatedCover.html` | 4.4 MB | 48 | 3 |
 | `ai-odyssey.html` | 4.0 MB | 929 | 7 |
 | `index.html` | 367 KB | 5373 | 1 |
-| `apps/stock-lab/app.py` | 252 KB | 3708 |  |
+| `apps/stock-lab/app.py` | 252 KB | 3723 |  |
 | `vitalmetrics.html` | 190 KB | 3487 |  |
 | `ai-library.html` | 142 KB | 1307 | 2 |
 | `apps/stock-lab/agents.py` | 122 KB | 2126 |  |
@@ -24,8 +24,8 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `festive.js` | 36 KB | 344 |  |
 | `apps/stock-lab/store.py` | 33 KB | 700 |  |
 | `briefs/2026-W48.html` | 26 KB | 217 |  |
+| `tools/build-edition.mjs` | 26 KB | 593 |  |
 | `briefs/2026-W47.html` | 26 KB | 217 |  |
-| `tools/build-edition.mjs` | 25 KB | 572 |  |
 | `briefs/2026-W46.html` | 25 KB | 217 |  |
 | `apps/stock-lab/nse_mcp.py` | 23 KB | 467 |  |
 | `tools/predict.mjs` | 22 KB | 389 |  |
@@ -44,11 +44,11 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `tools/local-desk.mjs` | 10 KB | 201 |  |
 | `apps/stock-lab/models.py` | 7 KB | 163 |  |
 | `privacy.html` | 7 KB | 74 |  |
+| `.github/workflows/daily-news.yaml` | 6 KB | 122 |  |
 | `tools/stocklab_premarket.py` | 5 KB | 138 |  |
 | `tools/claude/codemap.py` | 5 KB | 129 |  |
 | `news-anchor.html` | 5 KB | 97 |  |
 | `tools/stocklab_postmarket.py` | 5 KB | 108 |  |
-| `.github/workflows/daily-news.yaml` | 5 KB | 106 |  |
 | `apps/stock-lab/morning.py` | 4 KB | 88 |  |
 | `news_anchor.html` | 4 KB | 84 |  |
 | `tools/stocklab_watch.py` | 4 KB | 129 |  |
@@ -160,7 +160,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L5339 data `MON`
 - functions (233): get@54, meta@2267, $@2273, esc@2278, safeURL@2283, filtered@2291, fmtDate@2301, buildChips@2312, cardKey@2327, card@2330, render@2371, normImgUrl@2394, matchMeta@2405, fetchStoryImage@2423, hashStr@2460, shade@2465, coverSVG@2474, findPlateByKey@2504, applyCardImage@2511, loadCardImages@2543, updateRail@2560, updateBreaking@2570, goTo@2585, next@2592, syncReading@2617, queueReading@2630, setStatus@2652, normCat@2660, normRegion@2669, fetchT@2679, extractItems@2686, mapItems@2703, callClaude@2714, stripTags@2744, clipWords@2745, normDate@2746, freshOnly@2747, dedupeSummary@2763, guessCat@2781, fetchWorker@2795, lsGet@2812, lsSet@2813, readCache@2814, writeCache@2815, pickImg@2819, mapRSS@2827, parseFeedXML@2844, fetchRSS@2859, fetchHN@2882, fetchEdition@2914, fetchFresh@2930, refresh@2941, initFeed@2968, hitCounter@2981, countVisit@2987, setWireHeight@3004, introSeen@3020, markIntroSeen@3021, svgFor@3026, setText@3037, feature@3038, applyImage@3048, endIntro@3070, keyskip@3071, topNews@3083, summarize@3084, entity@3088, whatHappened@3094, compare@3100, search@3107, route@3115, push@3123, ask@3124, fill@3128, dashFill@3131, topText@3139, stopVoice@3140, openP@3148, closeP@3149, anchorScript@3154, pauseAnchor@3169, $@3199, openM@3200, closeM@3201, upiLink@3213, refreshPay@3219, note@3240, valid@3241, subscribe@3242, ymd@3313, abaHit@3319, abaGet@3320, esc2@3321, renderQuiz@3324, answerQuiz@3351, showQuizStats@3357, renderPoll@3366, votePoll@3386, showPollResults@3399, renderPrevPoll@3413, fmtMarketCap@3431, getTodayStr@3438, fetchMarketCaps@3440, loadPrevMarket@3512, savePrevMarket@3518, renderMarket@3522, initMarket@3598, setMarketOpen@3638, fmtPx@3697, chgOf@3698, itemHTML@3706, copyHTML@3714, render@3717, flash@3719, paint@3726, step@3742, fetchLive@3752, move@3807, open@3835, shut@3843, onKey@3849, clipsRead@3876, clipsWrite@3881, isClipped@3885, findStory@3893, badge@3899, toggleClip@3906, renderClips@3929, syncButtons@3974, shareCutting@4015, layout@4034, wrap@4037, save@4160, applyTheme@4162, applySize@4169, mark@4173, observe@4237, revoke@4291, close@4294, fileOf@4301, canShareFile@4304, links@4309, el@4377, pct@4378, fmtDate@4379, safeUrl@4380, showBand@4382, rotate@4389, card@4397, chip@4408, render@4442, open@4483, remember@4500, hide@4509, introGone@4513, el@4549, lsGet@4550, lsSet@4551, safeUrl@4552, getJSON@4553, pad@4558, todayISO@4559, parts@4562, dayNum@4563, fmtDate@4564, fmtRange@4565, num@4571, T@4575, wind@4576, dist@4577, sky@4580, okLoc@4605, saveLoc@4606, storedLoc@4607, fromIP@4616, geocode@4624, fromTZ@4630, findLoc@4638, placeLine@4643, loadWx@4646, km@4666, upcoming@4672, tiers@4680, whenChip@4691, ics@4700, d@4701, esc@4702, nextStart@4717, offers@4727, ranked@4728, paintBand@4731, setHead@4759, cityBox@4761, pick@4771, search@4772, viewWeather@4803, fact@4823, eventRow@4877, section@4895, viewEvents@4900, courseCard@4937, cell@4949, viewCourses@4968, render@5000, open@5008, fromHash@5028, h@5069, safeUrl@5070, safeImg@5071, fmt@5072, today@5076, load@5078, cast@5099, figFor@5114, render@5120, open@5188, shut@5196, onKey@5204, markSeen@5206, el@5247, mb@5248, fname@5249, count@5250, render@5259, open@5292, fromHash@5307, seen@5337, esc@5338, fd@5340, unseen@5341, paint@5349, load@5358, place@5363
 ### `apps/stock-lab/app.py`
-- functions (72): _fresh_local_modules@23, intraday_args@181, fetch_intraday@190, load_daily@197, swing_cached@206, swing_compare_cached@218, swing_for@228, _secret@238, _make_store@261, _store_schema@274, get_store@281, fetch_index_cached@291, nse_market_cached@296, nse_desk_cached@302, sentinel_batch@308, sentinel_rows@313, _memo@328, scan_jobs@337, ensure_daily_scan@341, narrate_cached@395, intraday_history@401, history_cached@410, train_coach@435, coach_trades@467, study_cached@472, _study_key@489, _study@494, raw_cached@500, panel_cached@507, panel_for@531, scout_cached@538, scout_for@557, model_preds_cached@564, brain_cached@572, scorecard_cached@583, now_ist@596, distill_audit@601, store_memory_stats@614, score_for@618, load_cfg@626, save_cfg@643, cfg_diff@668, inr@676, arrow@680, arrow_txt@690, market_state@698, fmt_interval@708, kpis@714, shadow_view@720, section@750, intraday_chart@754, signal_card@786, agent_strip@846, _warm_days@909, admin_gate@967, practice_status@1013, paper_frame@1604, _hm@1628, desk_history@2054, _desk_attempts@2079, _desk_log@2083, _desk_calls@2090, _nanfree@2102, premarket_cues_cached@2108, premarket_history@2117, _premarket_log@2132, _postmarket_log@2139, _premarket_today@2146, _pm_score@2353, _pct@2550, score_card_html@2777, sys_line@2823
+- functions (73): _fresh_local_modules@23, intraday_args@181, fetch_intraday@190, load_daily@197, swing_cached@206, swing_compare_cached@218, swing_for@228, _secret@238, _make_store@261, _store_schema@274, get_store@281, fetch_index_cached@291, nse_market_cached@296, nse_desk_cached@302, sentinel_batch@308, sentinel_rows@313, _memo@328, scan_jobs@337, ensure_daily_scan@341, narrate_cached@395, intraday_history@401, history_cached@410, train_coach@435, coach_trades@467, study_cached@472, _study_key@489, _study@494, raw_cached@500, panel_cached@507, panel_for@531, scout_cached@538, scout_for@557, model_preds_cached@564, brain_cached@572, scorecard_cached@583, now_ist@596, distill_audit@601, health_last@614, store_memory_stats@624, score_for@628, load_cfg@636, save_cfg@653, cfg_diff@678, inr@686, arrow@690, arrow_txt@700, market_state@708, fmt_interval@718, kpis@724, shadow_view@730, section@760, intraday_chart@764, signal_card@796, agent_strip@856, _warm_days@919, admin_gate@982, practice_status@1028, paper_frame@1619, _hm@1643, desk_history@2069, _desk_attempts@2094, _desk_log@2098, _desk_calls@2105, _nanfree@2117, premarket_cues_cached@2123, premarket_history@2132, _premarket_log@2147, _postmarket_log@2154, _premarket_today@2161, _pm_score@2368, _pct@2565, score_card_html@2792, sys_line@2838
 ### `vitalmetrics.html`
 - L24 style
 - L213 h2 `VitalMetrics`
@@ -294,12 +294,6 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L8 style
 - L167 h2 `Democrats must unite on AI regulation. Here’s our`
 - L205 script
-### `briefs/2026-W47.html`
-- L8 style
-- L139 h2 `California Sues OpenAI Over A.I. Safety Issues`
-- L167 h2 `Introducing Gemini 4 Neon`
-- L181 h2 `The world embraced the AI boom. Now many are having regrets.`
-- L205 script
 ### `tools/build-edition.mjs`
 - L34 data `SITE`
 - L35 data `DOMAIN`
@@ -309,14 +303,20 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L39 data `FRESH_D`
 - L40 data `RSS`
 - L54 data `SECTIONS`
-- L90 data `ENT`
-- L199 data `UA_BOT`
-- L299 data `BRIEF_ENDPOINT`
-- L300 data `BRIEF_MODEL`
-- L301 data `BRIEF_BATCH`
-- L302 data `BRIEF_GAP_MS`
-- L304 data `BRIEF_SYSTEM`
-- functions (30): gnews@44, get@67, decode@91, strip@96, tag@98, dedupeSummary@107, flat@110, guessCat@126, clipWords@137, parseItems@142, iso@163, idFor@164, toEdition@168, sleep@200, fetchText@202, decodeGoogleNews@213, metaTag@244, extractArticle@252, pool@269, gather@278, words@317, numbersIn@318, checkBrief@322, clean@324, writeBriefs@338, reuseBriefs@406, xesc@419, atom@423, main@460, short@483
+- L111 data `ENT`
+- L220 data `UA_BOT`
+- L320 data `BRIEF_ENDPOINT`
+- L321 data `BRIEF_MODEL`
+- L322 data `BRIEF_BATCH`
+- L323 data `BRIEF_GAP_MS`
+- L325 data `BRIEF_SYSTEM`
+- functions (31): gnews@44, get@69, getOnce@88, decode@112, strip@117, tag@119, dedupeSummary@128, flat@131, guessCat@147, clipWords@158, parseItems@163, iso@184, idFor@185, toEdition@189, sleep@221, fetchText@223, decodeGoogleNews@234, metaTag@265, extractArticle@273, pool@290, gather@299, words@338, numbersIn@339, checkBrief@343, clean@345, writeBriefs@359, reuseBriefs@427, xesc@440, atom@444, main@481, short@504
+### `briefs/2026-W47.html`
+- L8 style
+- L139 h2 `California Sues OpenAI Over A.I. Safety Issues`
+- L167 h2 `Introducing Gemini 4 Neon`
+- L181 h2 `The world embraced the AI boom. Now many are having regrets.`
+- L205 script
 ### `briefs/2026-W46.html`
 - L8 style
 - L153 h2 `Introducing Claude Fable 5.2 and Claude Mythos 5.2`

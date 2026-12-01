@@ -31,6 +31,11 @@ Owner: Pawan Maheshwari (planetAI LLP).
 | `stocklab-premarket.yml` 02:50 (08:20 IST, back-ups 08:40/09:00) | `tools/stocklab_premarket.py` | 08:30 IST pre-market brief → Supabase kv `premarket_log` (read by 🌅 Pre-market tab and the 09:30 desk) |
 | `stocklab-postmarket.yml` 10:15 (15:45 IST, back-ups 16:15/17:10) | `tools/stocklab_postmarket.py` | post-market debrief → Supabase kv `postmarket_log` (🌇 Post-market tab; lessons feed the next 08:30 brief) |
 
+| `stocklab-health.yml` (started by a Claude scheduled task ~16:40 IST) | `tools/stocklab_health.py` | checks brief / cycle / debrief / loop ran today → kv `health_log` (🩺 line in the app); fails = email |
+
+- **GitHub schedules in this repo start 7–13 h late.** Time-critical Stock Lab jobs (market hours, pre-market,
+  post-market, health) are started on time by Claude scheduled tasks via `workflow_dispatch`; the crons are back-ups,
+  so every script must exit cleanly when it starts outside its window.
 - **Bots commit daily → always `git pull --rebase` before pushing**, and never hand-edit
   the files in the "Writes" column (the next run overwrites them).
 - `policy-watch.html` = AI Policy Watch (iOS-style, reads `policy-watch.json`; per-section filters remembered in localStorage `aishorts-policy-filters`; Print sheet = this section or all, `@media print`); front-page bell `#pwBell` + `#pwPop` near `</body>` in `index.html`; internal log at `ops/policy-changelog.html`. `africa-radar.html` = sector-lens Africa Radar (reads `policy-watch.json` → `africa`; keep notes reader-neutral, no employer/client references). `policy-guide.html` = public Read Me with role recipes.

@@ -71,19 +71,33 @@ jobs:
             return out;
           }
           (async () => {
-            const xml = await get(FEED);
-            const headlines = parseTitles(xml, 5);
+            let headlines = [], source = 'Google News \u00b7 AI (India)';
+            for(let i = 1; i <= 3 && !headlines.length; i++){
+              try { headlines = parseTitles(await get(FEED), 5); } catch(e) { console.warn('Feed error:', e.message); }
+              if(!headlines.length && i < 3){ console.warn(`No headlines (rate-limited?) \u2014 retry ${i}/2 in ${15*i}s`); await new Promise(r => setTimeout(r, 15000*i)); }
+            }
+            if(!headlines.length){          // fall back to the edition the step above just built
+              try {
+                const ed = JSON.parse(fs.readFileSync('editions/latest.json', 'utf8'));
+                headlines = (ed.items || []).map(x => x && x.headline).filter(Boolean).slice(0, 5);
+                source = 'AIShorts edition';
+                if(headlines.length) console.log('Using', headlines.length, 'headlines from editions/latest.json');
+              } catch(e) { console.warn('editions/latest.json unusable:', e.message); }
+            }
             if(!headlines.length){ console.error('No headlines parsed \u2014 keeping previous files'); process.exit(0); }
             const script = buildScript(headlines);
             const updated = new Date().toISOString();
-            fs.writeFileSync('headlines.json', JSON.stringify({updated, source:'Google News \u00b7 AI (India)', headlines}, null, 2));
+            fs.writeFileSync('headlines.json', JSON.stringify({updated, source, headlines}, null, 2));
             fs.writeFileSync('bulletin.json', JSON.stringify({updated, headlines, script, mp3:'bulletin.mp3'}, null, 2));
             fs.writeFileSync('script.txt', script);
             console.log('Script:', script.split(/\s+/).length, 'words');
           })().catch(e => { console.error(e); process.exit(1); });
           EOF
 
+      # No script (no headlines anywhere) or a TTS hiccup must never block the edition from being committed.
       - name: Generate neural voice MP3 (Piper)
+        if: ${{ hashFiles('script.txt') != '' }}
+        continue-on-error: true
         run: |
           pip install --quiet piper-tts
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
@@ -95,7 +109,9 @@ jobs:
           ls -la bulletin.mp3
 
       - name: Commit if changed
+        if: ${{ !cancelled() }}
         run: |
+          rm -rf bulletin.wav script.txt pvoice
           git config user.name "aishorts-bot"
           git config user.email "actions@github.com"
           git add headlines.json bulletin.json bulletin.mp3

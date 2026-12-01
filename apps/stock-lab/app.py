@@ -610,6 +610,16 @@ def distill_audit(demo, hour):
     return ln.audit_trends(store.memory_list("audit", "all"), today=now_ist().tz_localize(None))
 
 
+@st.cache_data(ttl=1800, show_spinner=False, max_entries=2)
+def health_last(demo):
+    """Latest result of tools/stocklab_health.py (kv 'health_log'), or None."""
+    try:
+        log = get_store(demo).kv_get("health_log", []) or []
+        return log[-1] if log else None
+    except Exception:
+        return None
+
+
 @st.cache_data(ttl=3600, show_spinner=False, max_entries=4)
 def store_memory_stats(demo, token):
     return get_store(demo).memory_stats()
@@ -943,6 +953,11 @@ ENGINE_SETUPS = ([a_["name"] for a_ in CFG["race"]] if CFG.get("race") else
 FOCUS_N = int(CFG.get("focus_n") or 0) if CFG.get("race") else 0
 with eng_slot:
     st.caption("SHARED SETTINGS · v%s" % CFG_STATE["version"])
+    _hl = health_last(demo)
+    if _hl:
+        _bad = [r["check"] for r in _hl.get("rows", []) if r.get("status") == "fail"]
+        st.caption(f"🩺 Health {_hl.get('day', '')}: " + ("all checks passed" if not _bad else
+                   f"{len(_bad)} issue(s) — {', '.join(_bad)}"))
     st.markdown(
         f'<div class="sl" style="font-size:12.5px;line-height:1.6;color:#333">'
         f'Paper capital <b>₹{A.capital:,.0f}</b> · risk <b>{A.risk_pct:g}%</b> per trade<br>'
@@ -3247,7 +3262,7 @@ with tab_g:
                 if _chg:
                     STORE.kv_set("learning_loop", LOOP)
                     STORE.log("Reviewer", "loop", f"Learning loop pass for {_done}: "
-                              + "; ".join(m["msg"] for m in LOOP["log"] if m["day"] == _today)[:400] or "no change",
+                              + ("; ".join(m["msg"] for m in LOOP["log"] if m["day"] == _today)[:400] or "no change"),
                               dkey=f"loop|{_done}")
             except Exception as e:           # the loop must never break the page or the headless cycle
                 st.caption(f"Learning loop skipped this pass: {type(e).__name__}: {e}")
