@@ -203,32 +203,33 @@ def load_daily(symbols, demo):
 
 
 @st.cache_data(ttl=6 * 3600, show_spinner="Swing agent: replaying daily setups…", max_entries=4)
-def swing_cached(symbols, demo, day, capital, risk_pct, cost_pct):
+def swing_cached(symbols, demo, day, capital, risk_pct, cost_pct, params_json="{}"):
     """Swing agent (1–2 week positional trades). `day` keys the cache so it refreshes once a session."""
     if demo:
         _, px, _ = ce.demo_swing(panel=False)
         data = sw.demo_ohlcv(px)
     else:
         data = sw.yahoo_ohlcv(list(symbols))
-    return sw.run(data, capital=capital, risk_pct=risk_pct, cost_pct=cost_pct) if data else None
+    return sw.run(data, capital=capital, risk_pct=risk_pct, cost_pct=cost_pct,
+                  params=json.loads(params_json)) if data else None
 
 
 @st.cache_data(ttl=12 * 3600, show_spinner="Swing agent: replaying 8 settings on the same prices…", max_entries=2)
-def swing_compare_cached(symbols, demo, day, cost_pct):
+def swing_compare_cached(symbols, demo, day, cost_pct, params_json="{}"):
     """Every alternative swing setting replayed on the same daily prices (see sw.compare)."""
     if demo:
         _, px, _ = ce.demo_swing(panel=False)
         data = sw.demo_ohlcv(px)
     else:
         data = sw.yahoo_ohlcv(list(symbols))
-    return sw.compare(data, cost_pct=cost_pct) if data else None
+    return sw.compare(data, cost_pct=cost_pct, base=json.loads(params_json)) if data else None
 
 
 def swing_for(cfg, demo):
     try:
         return swing_cached(tuple(sorted({str(x).strip().upper() for x in cfg["watchlist"] if str(x).strip()})), demo,
                             f"{now_ist():%Y-%m-%d}", float(cfg["capital"]), float(cfg["risk_pct"]),
-                            float(cfg.get("swing_cost_pct", 0.25)))
+                            float(cfg.get("swing_cost_pct", 0.25)), json.dumps(cfg.get("swing") or {}, sort_keys=True))
     except Exception as e:                                   # never let the swing scan break the rest of the app
         st.session_state["swing_err"] = f"{type(e).__name__}: {e}"
         return None
@@ -1913,6 +1914,21 @@ with tab_s:
                    "a stock is not re-entered while a replayed trade in it is open. Educational — not investment advice.")
 
         section("Which settings would have helped?", "same stocks, same prices, one change at a time")
+        _swp = CFG.get("swing") or {}
+        if _swp:
+            _fw = SW.get("forward") or {}
+            st.markdown(f'<div class="sl note"><b>Live swing settings</b> (since {html.escape(str(_swp.get("since", "?")))}): '
+                        f'{html.escape(sw.describe(_swp))}.<br>Since the switch: '
+                        + (f'{_fw["n"]} closed trades, {_fw["exp"]:+.3f}R per trade, won {_fw["win"] * 100:.0f}%.'
+                           if _fw.get("n") else "no trades have closed yet — give it 2–3 weeks.")
+                        + '</div>', unsafe_allow_html=True)
+            if st.button("↩️ Back to the default swing settings", key="sw_reset",
+                         disabled=bool(ADMIN_PIN) and not ss.get("admin_ok", False)):
+                v = save_cfg(STORE, CFG_STATE, ag.merged({**CFG, "swing": {}}), "Swing agent: back to default settings",
+                             ss.get("reviewer", "Reviewer"), {"swing": {}})
+                swing_cached.clear(), swing_compare_cached.clear()
+                st.toast(f"Swing settings back to default (v{v})", icon="↩️")
+                st.rerun()
         st.markdown('<div class="sl note">Each row replays the swing agent with one change. To avoid picking a setting '
                     'that only looks good because it fitted the past, every row is judged twice: on the <b>earlier '
                     'two-thirds</b> of the history (where you would have chosen it) and on the <b>last third</b> (a check '
@@ -1922,7 +1938,8 @@ with tab_s:
             try:
                 CMP = swing_compare_cached(
                     tuple(sorted({str(x).strip().upper() for x in CFG["watchlist"] if str(x).strip()})), demo,
-                    f"{now_ist():%Y-%m-%d}", float(CFG.get("swing_cost_pct", 0.25)))
+                    f"{now_ist():%Y-%m-%d}", float(CFG.get("swing_cost_pct", 0.25)),
+                    json.dumps(CFG.get("swing") or {}, sort_keys=True))
             except Exception as e:
                 CMP = None
                 st.caption(f"Comparison failed: {type(e).__name__}: {e}")
@@ -1938,6 +1955,20 @@ with tab_s:
                                                      else ""), subset=["Verdict"]),
                              hide_index=True, width="stretch")
                 good_ = CMP[CMP.verdict == "Holds up"].sort_values("exp_late", ascending=False)
+                _sw_edit = ((not ADMIN_PIN) or ss.get("admin_ok", False)) and not CFG_STATE.get("offline")
+                for _i, g2_ in good_.iterrows():
+                    if st.button(f"✓ Switch the swing agent to: {g2_['name']} ({g2_.what})", key=f"swa_{_i}",
+                                 disabled=not _sw_edit, type="primary", width="stretch"):
+                        _new = {**g2_.params, "since": f"{now_ist():%Y-%m-%d}"}
+                        v = save_cfg(STORE, CFG_STATE, ag.merged({**CFG, "swing": _new}),
+                                     f"Swing agent: {g2_['name']} — holds up on unseen history "
+                                     f"({g2_.exp_early:+.3f}R earlier, {g2_.exp_late:+.3f}R later)",
+                                     ss.get("reviewer", "Reviewer"), {"swing": _new})
+                        swing_cached.clear(), swing_compare_cached.clear()
+                        st.toast(f"Swing settings v{v} are live — tracked from today", icon="✅")
+                        st.rerun()
+                if not _sw_edit:
+                    st.caption("Switching settings needs the admin PIN (Settings).")
                 if len(good_):
                     g_ = good_.iloc[0]
                     st.markdown(f'<div class="sl note"><b>Best tested change: {html.escape(g_["name"])}</b> '

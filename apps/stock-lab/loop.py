@@ -123,7 +123,7 @@ def step(S, props, champ_sc, score, cfg_state, today, completed):
         S["seen_version"] = ver                      # first run: don't audit the past, start from here
     for v in range(int(S["seen_version"]) + 1, ver + 1):
         h, prev = by_v.get(v), by_v.get(v - 1)
-        if h and prev and h.get("change"):
+        if h and prev and h.get("change") and set(h["change"]) - {"swing"}:   # swing has its own forward record
             S["audits"][str(v)] = dict(version=v, prev=v - 1, prev_params=prev.get("params") or {},
                                        change=h.get("change"), note=h.get("note", ""), start=completed,
                                        status="watching", stats=None)
