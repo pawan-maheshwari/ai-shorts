@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-14T05:31:36.917Z",
+ "updated": "2026-12-01T16:38:17.258Z",
  "figuresChecked": "2026-11-14",
  "method": "Ranked courses publish both a learner rating and a learner count. Score = 70% rating (adjusted for the number of reviews, so a 4.9 from 39,000 reviews outranks a 4.9 from 300) + 30% reach (learner count on a log scale).",
  "courses": [
@@ -262,12 +262,7 @@
    },
    "fee": "£2,300",
    "feeSort": 2900,
-   "discounts": [
-    {
-     "text": "20% off with code CYBERMONTH2026",
-     "until": "2026-11-30"
-    }
-   ],
+   "discounts": [],
    "url": "https://www.sbs.ox.ac.uk/programmes/executive-education/online-programmes/oxford-artificial-intelligence-programme",
    "verified": "2026-11-14"
   },
@@ -291,12 +286,7 @@
    },
    "fee": null,
    "feeSort": null,
-   "discounts": [
-    {
-     "text": "20% off with code CYBERMONTH2026",
-     "until": "2026-11-30"
-    }
-   ],
+   "discounts": [],
    "url": "https://uct-online.getsmarter.com/presentations/info/uct-ai-for-business-from-vision-to-value-online-short-course/",
    "verified": "2026-11-14"
   }
