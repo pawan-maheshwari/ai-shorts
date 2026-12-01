@@ -142,8 +142,10 @@ def simulate(g, i, stop, cost_pct, hold=HOLD, rr=RR):
                 why="time" if done else "open", r=(c[last] - entry) / risk - cost_r, days=last - i, open=not done)
 
 
-def replay(data, cost_pct=0.25):
-    """Every past signal for every stock, simulated. One position per stock at a time (no stacking)."""
+def replay(data, cost_pct=0.25, rr=RR, hold=HOLD, atr_mult=ATR_MULT, setups=None, market_only=False):
+    """Every past signal for every stock, simulated. One position per stock at a time (no stacking).
+    rr / hold / atr_mult / setups / market_only let compare() replay alternative settings on the same prices."""
+    use = [s for s in SETUPS if setups is None or s in setups]
     bench = data.get(BENCH)
     mkt = market_state(bench)
     rows = []
@@ -156,15 +158,17 @@ def replay(data, cost_pct=0.25):
         for i in range(WARMUP, len(g)):
             if i <= busy_until:
                 continue
-            hit = [s for s in SETUPS if sig[s].iat[i]]
+            hit = [s for s in use if sig[s].iat[i]]
             if not hit:
                 continue
             setup = hit[0]                                        # priority: pullback, breakout, rsi2
-            stop = float(g.Close.iat[i] - ATR_MULT * f.atr.iat[i])
-            t = simulate(g, i, stop, cost_pct)
             d = g.index[i]
             mv = mkt.get(d) if mkt is not None else None
             with_mkt = None if mv is None or pd.isna(mv) else bool(mv)
+            if market_only and with_mkt is not True:              # trend filter: only when Nifty is above its 50-day
+                continue
+            stop = float(g.Close.iat[i] - atr_mult * f.atr.iat[i])
+            t = simulate(g, i, stop, cost_pct, hold=hold, rr=rr)
             base = dict(symbol=sym, setup=setup, day=d, close=float(g.Close.iat[i]), atr=float(f.atr.iat[i]),
                         signal_stop=stop, with_market=with_mkt, also=",".join(hit[1:]))
             if t is None:                                         # signal on the last bar → today's pick
@@ -220,6 +224,72 @@ def verdict(st_row, with_market):
     if z <= -1:
         return "Avoid", f"{exp:+.2f}R per trade over {int(st_row['n'])} past trades (z={z:.1f})"
     return "Unproven", f"{exp:+.2f}R per trade, not yet reliable (z={z:.1f})"
+
+
+# ----------------------------------------------------------------------------- settings comparison
+VARIANTS = [
+    ("Current", "target 2R · 10 sessions · stop 2 ATR · all setups", {}),
+    ("Trend filter", "only when Nifty is above its 50-day average", dict(market_only=True)),
+    ("Closer target", "target 1.5R", dict(rr=1.5)),
+    ("Wider target", "target 3R", dict(rr=3.0)),
+    ("Longer hold", "up to 20 sessions", dict(hold=20)),
+    ("Tighter stop", "stop 1.5 ATR", dict(atr_mult=1.5)),
+    ("Breakout only", "drop pullback and RSI-2 dip", dict(setups=("breakout",))),
+    ("Trend filter + 1.5R", "both changes together", dict(market_only=True, rr=1.5)),
+]
+
+
+def _half(r):
+    r = np.asarray(r, float)
+    return (float(r.mean()) if len(r) else np.nan), len(r)
+
+
+def compare(data, cost_pct=0.25, split=2 / 3):
+    """Replay every variant on the same prices. To guard against picking a setting that only fitted the past by luck,
+    each variant is also judged on two periods: the earlier two-thirds ("chosen on") and the last third ("checked on").
+    A change only counts if it beats the current setting in BOTH periods and the later period is profitable."""
+    rows, cut = [], None
+    for name, what, kw in VARIANTS:
+        tr = replay(data, cost_pct, **kw)
+        closed = tr[(~tr.pending) & (~tr.open.fillna(False).astype(bool))] if len(tr) else tr
+        if cut is None:
+            if not len(closed):
+                return pd.DataFrame()
+            d0, d1 = closed.day.min(), closed.day.max()
+            cut = d0 + (d1 - d0) * split
+        r = closed.r.values if len(closed) else np.array([])
+        n = len(r)
+        z = _t(r)
+        e_early, n_early = _half(closed[closed.day < cut].r if n else [])
+        e_late, n_late = _half(closed[closed.day >= cut].r if n else [])
+        rows.append(dict(name=name, what=what, n=n, win=float((r > 0).mean()) if n else np.nan,
+                         exp=float(r.mean()) if n else np.nan, total=float(r.sum()) if n else 0.0, z=z,
+                         score=int(round(50 + 50 * math.tanh(z / 2.5))) if n >= 20 else None,
+                         exp_early=e_early, n_early=n_early, exp_late=e_late, n_late=n_late))
+    df = pd.DataFrame(rows)
+    b = df.iloc[0]
+
+    def judge(x):
+        if x.name == 0:
+            return "Baseline"
+        if x.n < 20 or x.n_late < 10:
+            return "Too few trades"
+        up_early = x.exp_early > b.exp_early + 0.01          # a 0.01R margin, so noise doesn't count as "better"
+        up_late = x.exp_late > b.exp_late + 0.01
+        if up_early and up_late:
+            if x.exp_late > 0 and x.z >= 1:
+                return "Holds up"
+            return "Better, still loses" if x.exp_late <= 0 else "Better, not proven"
+        if up_early:
+            return "Only fitted the past"
+        if up_late:
+            return "Only the recent period"
+        if x.exp_early < b.exp_early - 0.01 or x.exp_late < b.exp_late - 0.01:
+            return "Worse"
+        return "No real difference"
+    df["verdict"] = [judge(x) for _, x in df.iterrows()]
+    df.attrs["cut"] = cut
+    return df
 
 
 def run(data, capital=200000.0, risk_pct=0.5, cost_pct=0.25, max_pos_frac=0.25):

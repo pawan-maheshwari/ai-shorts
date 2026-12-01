@@ -11,7 +11,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `AI_Odyssey_BookSigning_AnimatedCover.html` | 4.4 MB | 48 | 3 |
 | `ai-odyssey.html` | 4.0 MB | 929 | 7 |
 | `index.html` | 367 KB | 5373 | 1 |
-| `apps/stock-lab/app.py` | 238 KB | 3532 |  |
+| `apps/stock-lab/app.py` | 242 KB | 3583 |  |
 | `vitalmetrics.html` | 190 KB | 3487 |  |
 | `ai-library.html` | 142 KB | 1307 | 2 |
 | `apps/stock-lab/agents.py` | 122 KB | 2125 |  |
@@ -33,11 +33,11 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `policy-guide.html` | 19 KB | 198 |  |
 | `apps/stock-lab/desk.py` | 19 KB | 344 |  |
 | `apps/stock-lab/learning.py` | 18 KB | 372 |  |
+| `apps/stock-lab/swing.py` | 17 KB | 356 |  |
 | `apps/stock-lab/postmarket.py` | 16 KB | 299 |  |
 | `africa-radar.html` | 15 KB | 193 |  |
 | `stock-lab.html` | 14 KB | 264 |  |
-| `apps/stock-lab/swing.py` | 14 KB | 286 |  |
-| `tools/daily-wire.mjs` | 12 KB | 214 |  |
+| `tools/daily-wire.mjs` | 14 KB | 260 |  |
 | `tools/policy-watch.mjs` | 11 KB | 230 |  |
 | `standards.html` | 11 KB | 222 |  |
 | `tools/local-desk.mjs` | 10 KB | 201 |  |
@@ -159,7 +159,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L5339 data `MON`
 - functions (233): get@54, meta@2267, $@2273, esc@2278, safeURL@2283, filtered@2291, fmtDate@2301, buildChips@2312, cardKey@2327, card@2330, render@2371, normImgUrl@2394, matchMeta@2405, fetchStoryImage@2423, hashStr@2460, shade@2465, coverSVG@2474, findPlateByKey@2504, applyCardImage@2511, loadCardImages@2543, updateRail@2560, updateBreaking@2570, goTo@2585, next@2592, syncReading@2617, queueReading@2630, setStatus@2652, normCat@2660, normRegion@2669, fetchT@2679, extractItems@2686, mapItems@2703, callClaude@2714, stripTags@2744, clipWords@2745, normDate@2746, freshOnly@2747, dedupeSummary@2763, guessCat@2781, fetchWorker@2795, lsGet@2812, lsSet@2813, readCache@2814, writeCache@2815, pickImg@2819, mapRSS@2827, parseFeedXML@2844, fetchRSS@2859, fetchHN@2882, fetchEdition@2914, fetchFresh@2930, refresh@2941, initFeed@2968, hitCounter@2981, countVisit@2987, setWireHeight@3004, introSeen@3020, markIntroSeen@3021, svgFor@3026, setText@3037, feature@3038, applyImage@3048, endIntro@3070, keyskip@3071, topNews@3083, summarize@3084, entity@3088, whatHappened@3094, compare@3100, search@3107, route@3115, push@3123, ask@3124, fill@3128, dashFill@3131, topText@3139, stopVoice@3140, openP@3148, closeP@3149, anchorScript@3154, pauseAnchor@3169, $@3199, openM@3200, closeM@3201, upiLink@3213, refreshPay@3219, note@3240, valid@3241, subscribe@3242, ymd@3313, abaHit@3319, abaGet@3320, esc2@3321, renderQuiz@3324, answerQuiz@3351, showQuizStats@3357, renderPoll@3366, votePoll@3386, showPollResults@3399, renderPrevPoll@3413, fmtMarketCap@3431, getTodayStr@3438, fetchMarketCaps@3440, loadPrevMarket@3512, savePrevMarket@3518, renderMarket@3522, initMarket@3598, setMarketOpen@3638, fmtPx@3697, chgOf@3698, itemHTML@3706, copyHTML@3714, render@3717, flash@3719, paint@3726, step@3742, fetchLive@3752, move@3807, open@3835, shut@3843, onKey@3849, clipsRead@3876, clipsWrite@3881, isClipped@3885, findStory@3893, badge@3899, toggleClip@3906, renderClips@3929, syncButtons@3974, shareCutting@4015, layout@4034, wrap@4037, save@4160, applyTheme@4162, applySize@4169, mark@4173, observe@4237, revoke@4291, close@4294, fileOf@4301, canShareFile@4304, links@4309, el@4377, pct@4378, fmtDate@4379, safeUrl@4380, showBand@4382, rotate@4389, card@4397, chip@4408, render@4442, open@4483, remember@4500, hide@4509, introGone@4513, el@4549, lsGet@4550, lsSet@4551, safeUrl@4552, getJSON@4553, pad@4558, todayISO@4559, parts@4562, dayNum@4563, fmtDate@4564, fmtRange@4565, num@4571, T@4575, wind@4576, dist@4577, sky@4580, okLoc@4605, saveLoc@4606, storedLoc@4607, fromIP@4616, geocode@4624, fromTZ@4630, findLoc@4638, placeLine@4643, loadWx@4646, km@4666, upcoming@4672, tiers@4680, whenChip@4691, ics@4700, d@4701, esc@4702, nextStart@4717, offers@4727, ranked@4728, paintBand@4731, setHead@4759, cityBox@4761, pick@4771, search@4772, viewWeather@4803, fact@4823, eventRow@4877, section@4895, viewEvents@4900, courseCard@4937, cell@4949, viewCourses@4968, render@5000, open@5008, fromHash@5028, h@5069, safeUrl@5070, safeImg@5071, fmt@5072, today@5076, load@5078, cast@5099, figFor@5114, render@5120, open@5188, shut@5196, onKey@5204, markSeen@5206, el@5247, mb@5248, fname@5249, count@5250, render@5259, open@5292, fromHash@5307, seen@5337, esc@5338, fd@5340, unseen@5341, paint@5349, load@5358, place@5363
 ### `apps/stock-lab/app.py`
-- functions (71): _fresh_local_modules@23, intraday_args@180, fetch_intraday@189, load_daily@196, swing_cached@205, swing_for@215, _secret@225, _make_store@248, _store_schema@261, get_store@268, fetch_index_cached@278, nse_market_cached@283, nse_desk_cached@289, sentinel_batch@295, sentinel_rows@300, _memo@315, scan_jobs@324, ensure_daily_scan@328, narrate_cached@382, intraday_history@388, history_cached@397, train_coach@422, coach_trades@454, study_cached@459, _study_key@476, _study@481, raw_cached@487, panel_cached@494, panel_for@518, scout_cached@525, scout_for@544, model_preds_cached@551, brain_cached@559, scorecard_cached@570, now_ist@583, distill_audit@588, store_memory_stats@601, score_for@605, load_cfg@613, save_cfg@630, cfg_diff@655, inr@663, arrow@667, arrow_txt@677, market_state@685, fmt_interval@695, kpis@701, shadow_view@707, section@737, intraday_chart@741, signal_card@773, agent_strip@833, _warm_days@896, admin_gate@954, practice_status@1000, paper_frame@1591, _hm@1615, desk_history@1971, _desk_attempts@1996, _desk_log@2000, _desk_calls@2007, _nanfree@2019, premarket_cues_cached@2025, premarket_history@2034, _premarket_log@2049, _postmarket_log@2056, _premarket_today@2063, _pm_score@2270, _pct@2467, score_card_html@2694, sys_line@2740
+- functions (72): _fresh_local_modules@23, intraday_args@180, fetch_intraday@189, load_daily@196, swing_cached@205, swing_compare_cached@216, swing_for@226, _secret@236, _make_store@259, _store_schema@272, get_store@279, fetch_index_cached@289, nse_market_cached@294, nse_desk_cached@300, sentinel_batch@306, sentinel_rows@311, _memo@326, scan_jobs@335, ensure_daily_scan@339, narrate_cached@393, intraday_history@399, history_cached@408, train_coach@433, coach_trades@465, study_cached@470, _study_key@487, _study@492, raw_cached@498, panel_cached@505, panel_for@529, scout_cached@536, scout_for@555, model_preds_cached@562, brain_cached@570, scorecard_cached@581, now_ist@594, distill_audit@599, store_memory_stats@612, score_for@616, load_cfg@624, save_cfg@641, cfg_diff@666, inr@674, arrow@678, arrow_txt@688, market_state@696, fmt_interval@706, kpis@712, shadow_view@718, section@748, intraday_chart@752, signal_card@784, agent_strip@844, _warm_days@907, admin_gate@965, practice_status@1011, paper_frame@1602, _hm@1626, desk_history@2022, _desk_attempts@2047, _desk_log@2051, _desk_calls@2058, _nanfree@2070, premarket_cues_cached@2076, premarket_history@2085, _premarket_log@2100, _postmarket_log@2107, _premarket_today@2114, _pm_score@2321, _pct@2518, score_card_html@2745, sys_line@2791
 ### `vitalmetrics.html`
 - L24 style
 - L213 h2 `VitalMetrics`
@@ -361,6 +361,8 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - functions (16): prep@36, brief@56, macro@78, rule_view@104, rule_pm@130, _call@164, _json@169, _fmt@179, llm_views@183, llm_pm@236, score@272, summary@285, record_text@295, lessons@302, as_filter@311, rule_history@329
 ### `apps/stock-lab/learning.py`
 - functions (20): eng_id@28, _feats@32, _as_date@36, archive_rows@43, restore_rows@50, merge_history@65, remember_replay@78, remember_corr@93, remember_day_stats@103, tag_engine@124, backfill_news@131, distill_events@163, audit_trends@190, reviewed@228, hitl_scores@235, tag_table@264, reviewer_notes@279, reviewer_proposals@291, rejection_window_days@364, record_rejection@369
+### `apps/stock-lab/swing.py`
+- functions (15): yahoo_ohlcv@43, demo_ohlcv@62, _rsi@80, features@87, _setup_cols@106, market_state@110, simulate@118, replay@145, _t@186, stats@193, verdict@213, _half@242, compare@247, run@295, agent_card@339
 ### `apps/stock-lab/postmarket.py`
 - functions (11): day_moves@41, realised_regime@56, cause@67, build@87, rule_lessons@162, llm_debrief@194, watchlist@223, lessons_text@234, finish@243, rollup@255, cue_scoreboard@276
 ### `africa-radar.html`
@@ -378,8 +380,6 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L178 script
 - L242 data `KEY`
 - functions (6): pace@190, paintSize@199, appUrl@210, load@213, saved@243, choose@247
-### `apps/stock-lab/swing.py`
-- functions (13): yahoo_ohlcv@43, demo_ohlcv@62, _rsi@80, features@87, _setup_cols@106, market_state@110, simulate@118, replay@145, _t@182, stats@189, verdict@209, run@225, agent_card@269
 ### `tools/daily-wire.mjs`
 - L21 data `FILE`
 - L22 data `FEED`
@@ -389,7 +389,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L26 data `MODEL`
 - L33 data `THEMES`
 - L71 data `GENERIC`
-- functions (10): get@77, unesc@82, parseItems@87, norm@104, dayNum@105, themeOf@107, pick@111, fromTemplate@122, fromClaude@129, words@160
+- functions (13): sleep@77, get@80, localItems@102, loadItems@117, unesc@128, parseItems@133, norm@150, dayNum@151, themeOf@153, pick@157, fromTemplate@168, fromClaude@175, words@206
 ### `tools/policy-watch.mjs`
 - L42 data `ROOT`
 - L43 data `OUT`
