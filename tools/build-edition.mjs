@@ -64,7 +64,28 @@ const SECTIONS = {
 };
 
 /* ------------------------------------------------------------- fetching */
-function get(url, {hops = 0, method = "GET", timeout = 12000} = {}){
+/* Google News rate-limits shared GitHub runner IPs (HTTP 429): retry 429/5xx/network errors with backoff,
+   honouring Retry-After (capped), then hand the last answer back so callers fall back as before. */
+async function get(url, opts = {}){
+  let last;
+  for(let i = 1; i <= 4; i++){
+    try{
+      last = await getOnce(url, opts);
+      if(last.status !== 429 && last.status < 500) return last;
+    }catch(e){
+      if(i === 4) throw e;
+    }
+    if(i < 4){
+      const ra = Number(last && last.headers && last.headers["retry-after"]);
+      const wait = Math.min(Number.isFinite(ra) && ra > 0 ? ra * 1000 : 0, 60000) || 8000 * 2 ** (i - 1);
+      console.warn(`get ${new URL(url).host}: ${last ? "HTTP " + last.status : "network error"} — retry ${i}/3 in ${Math.round(wait / 1000)}s`);
+      await new Promise(r => setTimeout(r, wait));
+    }
+  }
+  return last;
+}
+
+function getOnce(url, {hops = 0, method = "GET", timeout = 12000} = {}){
   return new Promise((resolve, reject) => {
     const req = https.request(url, {
       method,
@@ -73,12 +94,12 @@ function get(url, {hops = 0, method = "GET", timeout = 12000} = {}){
       const loc = r.headers.location;
       if([301,302,303,307,308].includes(r.statusCode) && loc && hops < 5){
         r.resume();
-        return resolve(get(new URL(loc, url).href, {hops: hops + 1, method, timeout}));
+        return resolve(getOnce(new URL(loc, url).href, {hops: hops + 1, method, timeout}));
       }
       let d = "";
       r.setEncoding("utf8");
       r.on("data", c => d += c);
-      r.on("end", () => resolve({status: r.statusCode, body: d, url}));
+      r.on("end", () => resolve({status: r.statusCode, body: d, url, headers: r.headers}));
     });
     req.setTimeout(timeout, () => { req.destroy(new Error("timeout")); });
     req.on("error", reject);
