@@ -39,6 +39,8 @@ Owner: Pawan Maheshwari (planetAI LLP).
   (a diverged copy also lives in AI-University — ask before syncing), `about/contact/privacy/standards`.
 - `apps/stock-lab/` — Streamlit app (`app.py` UI 2.8k lines, `agents.py`, `cheetah_engine.py`,
   `research.py`, `store.py`, `learning.py`, `morning.py`, `desk.py`, `premarket.py`, `postmarket.py`, `models.py`).
+  `loop.py` = learning loop (proposal → history gate → shadow trading on unseen sessions → human approval →
+  audit/revert offer), state in Supabase kv `learning_loop`, run once a day from the 🎯 Agent scores page.
   Theme in `.streamlit/config.toml`. Secrets via `st.secrets`/env (`_secret()` in app.py).
 - Brand: white paper `#ffffff`/`#f7f7f5`, ink `#121212`, serif type. Editorial tone,
   corrections logged in `corrections.json`, standards in `standards.html`.
