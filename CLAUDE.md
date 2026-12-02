@@ -55,7 +55,9 @@ Owner: Pawan Maheshwari (planetAI LLP).
   the shape of `local-desk.yml`, and a render block in `index.html` that
   `fetch('x.json?v='+…)` like the existing ones (grep `fetch('events.json`).
 - **Stock Lab feature** → locate with `peek.sh apps/stock-lab/app.py -f NAME`; verify with
-  `python3 -m py_compile apps/stock-lab/*.py`.
+  `python3 -m py_compile apps/stock-lab/*.py` and `python3 apps/stock-lab/tests/test_regressions.py`.
+- **Stock Lab bug** → add a failing test to `apps/stock-lab/tests/test_regressions.py` first, then fix;
+  `stocklab-ci.yml` runs it plus a demo cycle on every push touching Stock Lab.
 - **Verify pages** → `python3 tools/claude/check_html.py index.html`; JS tools →
   `node --check tools/x.mjs`.
 - After structural changes → `python3 tools/claude/codemap.py`.

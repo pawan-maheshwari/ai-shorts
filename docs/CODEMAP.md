@@ -14,7 +14,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `apps/stock-lab/app.py` | 252 KB | 3723 |  |
 | `vitalmetrics.html` | 190 KB | 3487 |  |
 | `ai-library.html` | 142 KB | 1307 | 2 |
-| `apps/stock-lab/agents.py` | 122 KB | 2126 |  |
+| `apps/stock-lab/agents.py` | 123 KB | 2132 |  |
 | `tarot/index.html` | 53 KB | 589 |  |
 | `apps/stock-lab/research.py` | 49 KB | 956 |  |
 | `policy-watch.html` | 46 KB | 507 |  |
@@ -49,11 +49,12 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `tools/claude/codemap.py` | 5 KB | 129 |  |
 | `news-anchor.html` | 5 KB | 97 |  |
 | `tools/stocklab_postmarket.py` | 5 KB | 108 |  |
+| `tools/stocklab_health.py` | 5 KB | 116 |  |
 | `apps/stock-lab/morning.py` | 4 KB | 88 |  |
 | `news_anchor.html` | 4 KB | 84 |  |
 | `tools/stocklab_watch.py` | 4 KB | 129 |  |
+| `tools/stocklab_cycle.py` | 4 KB | 100 |  |
 | `ops/policy-changelog.html` | 4 KB | 69 |  |
-| `tools/stocklab_cycle.py` | 4 KB | 98 |  |
 | `about.html` | 4 KB | 54 |  |
 | `.github/workflows/stocklab-market-hours.yml` | 3 KB | 84 |  |
 | `contact.html` | 3 KB | 54 |  |
@@ -67,6 +68,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `.github/workflows/stocklab-keepalive.yml` | 1 KB | 51 |  |
 | `.github/workflows/daily-wire.yml` | 1 KB | 52 |  |
 | `.github/workflows/local-desk.yml` | 1 KB | 48 |  |
+| `.github/workflows/stocklab-health.yml` | 1 KB | 39 |  |
 | `.github/workflows/ai-prediction.yml` | 1 KB | 39 |  |
 | `.github/workflows/stocklab-study.yml` | 985 B | 26 |  |
 | `.github/workflows/stocklab-inspect.yml` | 855 B | 22 |  |
@@ -190,9 +192,9 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L1193 data `QUICKS`
 - functions (18): $@888, shade@891, openBook@1017, renderCover@1028, buildTOC@1071, renderChapter@1082, loadVoices@1118, fill@1126, speakParagraph@1145, stopTTS@1176, resetChat@1194, addMsg@1202, offlineAnswer@1208, summary@1210, askClaude@1226, sendChat@1249, scrollY@1281, updateToTop@1284
 ### `apps/stock-lab/agents.py`
-- L273 class `NSE`
-- L1157 class `Coach`
-- functions (67): configure_llm@61, llm_name@66, llm_model@70, llm_call@74, ask_claude@107, fetch_index@113, index_day@144, pulse@156, pulse_exchange@215, company_name@257, aliases@261, fo_ban_list@360, google_news@371, yahoo_news@402, event_type@459, read_filing@493, read_item@523, read_with_claude@548, gather@577, assess@606, _demo_sentinel@700, sentinel@716, sentinel_many@723, day_stats@736, sentinel_evidence@758, signal_features@801, _slope@829, model_features@839, trade_key@884, simulate_exit@901, exit_status@950, corr_pairs@957, risk_check@995, desk_today@1054, arbiter@1062, arbiter_plan@1088, replay@1107, _feats@1153, engine_args@1297, engine_key@1314, learning_key@1320, plan_key@1334, merged@1340, _welch@1351, _paired@1359, _ret_dd@1366, _risk_z@1376, evidence@1395, _metrics@1406, _prep@1422, study_args@1443, _xyr@1457, model_predictions@1461, fit_brain@1490, score_signal@1504, model_lab@1524, walk_forward@1569, _apply@1583, scorecard@1613, proposals@1824, paper_trade@1913, review_factors@1953, driver_table@2006, analyst_summary@2023, narrate@2059, cost_burden@2091, cost_proposal@2108
+- L279 class `NSE`
+- L1163 class `Coach`
+- functions (67): configure_llm@61, llm_name@66, llm_model@70, llm_call@74, ask_claude@107, fetch_index@113, index_day@144, pulse@156, pulse_exchange@221, company_name@263, aliases@267, fo_ban_list@366, google_news@377, yahoo_news@408, event_type@465, read_filing@499, read_item@529, read_with_claude@554, gather@583, assess@612, _demo_sentinel@706, sentinel@722, sentinel_many@729, day_stats@742, sentinel_evidence@764, signal_features@807, _slope@835, model_features@845, trade_key@890, simulate_exit@907, exit_status@956, corr_pairs@963, risk_check@1001, desk_today@1060, arbiter@1068, arbiter_plan@1094, replay@1113, _feats@1159, engine_args@1303, engine_key@1320, learning_key@1326, plan_key@1340, merged@1346, _welch@1357, _paired@1365, _ret_dd@1372, _risk_z@1382, evidence@1401, _metrics@1412, _prep@1428, study_args@1449, _xyr@1463, model_predictions@1467, fit_brain@1496, score_signal@1510, model_lab@1530, walk_forward@1575, _apply@1589, scorecard@1619, proposals@1830, paper_trade@1919, review_factors@1959, driver_table@2012, analyst_summary@2029, narrate@2065, cost_burden@2097, cost_proposal@2114
 ### `tarot/index.html`
 - L9 style
 - L150 h2 `Arcana Parlour`
@@ -450,6 +452,8 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - functions (5): esc@44, setTicker@52, stopScript@66, lineMs@67, playScript@68
 ### `tools/stocklab_postmarket.py`
 - functions (2): env@33, main@38
+### `tools/stocklab_health.py`
+- functions (4): env@22, market_open_today@27, check@37, main@77
 ### `apps/stock-lab/morning.py`
 - functions (2): table@14, render@63
 ### `news_anchor.html`
@@ -458,12 +462,12 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - functions (2): esc@44, setTicker@52
 ### `tools/stocklab_watch.py`
 - functions (7): now_ist@30, deadline@34, app_frame@39, wake_if_asleep@49, open_app@63, status@74, main@94
+### `tools/stocklab_cycle.py`
+- functions (4): now_ist@33, deadline@37, status@42, main@58
 ### `ops/policy-changelog.html`
 - L8 style
 - L34 h2 `Policy Desk changelog`
 - L43 script
-### `tools/stocklab_cycle.py`
-- functions (4): now_ist@33, deadline@37, status@42, main@56
 ### `about.html`
 - L9 style
 - L28 h2 `About AIShorts`

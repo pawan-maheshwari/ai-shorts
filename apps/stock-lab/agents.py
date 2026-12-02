@@ -180,8 +180,14 @@ def pulse(idx, day=None, asof=None, mults=None):
             score += 1; reasons.append(f"Nifty up {nifty_chg:.2f}% and above its intraday average")
         elif nifty_chg < -0.25 and not above:
             score -= 1; reasons.append(f"Nifty down {abs(nifty_chg):.2f}% and below its intraday average")
+        elif nifty_chg < -0.25:     # down on the day but back above its intraday average: a bounce, not flat
+            reasons.append(f"Nifty down {abs(nifty_chg):.2f}% but back above its intraday average — mixed, "
+                           "no clear intraday direction")
+        elif nifty_chg > 0.25:      # up on the day but below its intraday average: fading, not flat
+            reasons.append(f"Nifty up {nifty_chg:.2f}% but below its intraday average — mixed, "
+                           "no clear intraday direction")
         else:
-            reasons.append(f"Nifty flat-ish ({nifty_chg:+.2f}%) — no clear intraday direction")
+            reasons.append(f"Nifty flat ({nifty_chg:+.2f}%) — no clear intraday direction")
     trend = "unknown"
     if len(daily_h) >= 50:
         s20, s50, last = daily_h.rolling(20).mean().iloc[-1], daily_h.rolling(50).mean().iloc[-1], daily_h.iloc[-1]
