@@ -1,0 +1,439 @@
+Stock LabBeta · Under trials
+CHEETAH ENGINE · NSE · AISHORTS
+Rule-based setups with entry, stop and target. Educational tool — not investment advice. Prices can lag a few minutes; confirm on your broker's chart. Settings: tap › top-left.
+
+⚡ Intraday
+
+📒 Trade log
+
+🔭 Strategy lab
+
+🌅 Pre-market
+
+🌇 Post-market
+
+🧠 Analyst desk
+
+🎯 Agent scores
+
+🧪 Backtest
+
+📈 Swing picks
+
+🗂 Audit log
+
+Storage: Supabase (persistent) — the log, trade journal, settings, Sentinel archive and the agents' learning memory survive restarts.
+
+keyboard_arrow_down
+
+📡 NSE data check (MCP: NSE Bhavcopy + NSE Live)
+
+Check NSE's MCP servers
+
+Used by Sentinel (quote, volume, 52-week range, ex-dates), Pulse (NSE breadth, India VIX, live Nifty), the Analyst desk (previous-session context) and the NSE research agent. Exchange data via NSE's MCP servers — for information and education only, not investment advice.
+
+keyboard_arrow_down
+
+🔌 Storage check
+
+Key: secret key (sb_secret_…) · URL: https://cfesklvtzwcmknjrmdzl.supabase.co
+
+Writes this session: memory 173,357, trades 9,440, events 781, sentinel 383, kv 14, paper 345 · audit events waiting to be written: 0
+
+Re-check storage
+
+EVENTS · 7 DAYS
+554
+15 agents active
+ALERTS
+421
+raised in 7 days
+LIVE SIGNALS
+39
+journaled
+POST-MORTEMS
+1
+losses diagnosed
+COACH STUDIED
+984
+trades · 52% win rate
+AGENT ACTIVITY
+last 7 days · newest first
+
+Agents
+
+Alerts
+Analyst
+Arbiter
+Coach
+Desk
+Narrator
+PostMarket
+PreMarket
+Pulse
+Reviewer
+Risk
+Scout
+Selector
+Sentinel
+Trader
+
+Day
+
+Search
+
+Show
+
+50
+
+25
+
+500
+
+02 Dec 18:10
+•
+PostMarket debrief
+Debrief (LLM): 08:30 +0.00% over 0, 09:30 +1.28% over 7, revision +1.28%; 2 misses
+02 Dec 15:34
+🔔
+Alerts alert · HDFCBANK
+Shadow · HDFCBANK 1ST-CANDLE SHORT: STOP (-1.30R, practice)
+02 Dec 15:34
+🔔
+Alerts alert · HDFCBANK
+Shadow · HDFCBANK VWAP SHORT: TIME (-0.49R, practice)
+02 Dec 15:30
+👤
+Reviewer loop
+Learning loop pass for 2026-12-02: no change
+02 Dec 15:28
+🔔
+Alerts alert · SBIN
+Shadow · SBIN HOUR-BRK SHORT: TIME (-0.89R, practice)
+02 Dec 15:28
+🔔
+Alerts alert · SBIN
+Shadow · SBIN ORB SHORT: TIME (-0.86R, practice)
+02 Dec 15:28
+🔔
+Alerts alert · M&M
+Shadow · M&M REL-STR LONG: TIME (+1.10R, practice)
+02 Dec 15:28
+🔔
+Alerts alert · M&M
+Shadow · M&M 1ST-CANDLE LONG: TIME (+1.14R, practice)
+02 Dec 15:28
+🔔
+Alerts alert · M&M
+Shadow · M&M HOUR-BRK LONG: TIME (+0.49R, practice)
+02 Dec 15:28
+🔔
+Alerts alert · M&M
+Shadow · M&M TREND LONG: TIME (+1.20R, practice)
+02 Dec 15:28
+🔔
+Alerts alert · M&M
+Shadow · M&M ORB LONG: TIME (+0.49R, practice)
+02 Dec 15:28
+🔔
+Alerts alert · INFY
+Shadow · INFY HOUR-BRK SHORT: TIME (-0.21R, practice)
+02 Dec 15:28
+🔔
+Alerts alert · INFY
+Shadow · INFY ORB SHORT: TIME (+0.12R, practice)
+02 Dec 15:28
+🔔
+Alerts alert · RELIANCE
+Shadow · RELIANCE REL-STR SHORT: TIME (-0.33R, practice)
+02 Dec 15:28
+🔔
+Alerts alert · RELIANCE
+Shadow · RELIANCE 1ST-CANDLE SHORT: TIME (-0.29R, practice)
+02 Dec 15:28
+🔔
+Alerts alert · RELIANCE
+Shadow · RELIANCE HOUR-BRK SHORT: TIME (-0.36R, practice)
+02 Dec 15:28
+🔔
+Alerts alert · RELIANCE
+Shadow · RELIANCE ORB SHORT: TIME (-0.25R, practice)
+02 Dec 15:16
+🔔
+Alerts alert · LT
+Shadow · LT 1ST-CANDLE SHORT: TIME (+0.10R, practice)
+02 Dec 15:16
+🔔
+Alerts alert · LT
+Shadow · LT HOUR-BRK SHORT: TIME (+0.01R, practice)
+02 Dec 15:16
+🔔
+Alerts alert · LT
+Shadow · LT ORB SHORT: TIME (+0.01R, practice)
+02 Dec 15:16
+🔔
+Alerts alert · KOTAKBANK
+Shadow · KOTAKBANK HOUR-BRK SHORT: TIME (-0.70R, practice)
+02 Dec 15:16
+🔔
+Alerts alert · KOTAKBANK
+Shadow · KOTAKBANK GAP-GO SHORT: TIME (-0.51R, practice)
+02 Dec 15:16
+🔔
+Alerts alert · KOTAKBANK
+Shadow · KOTAKBANK ORB SHORT: TIME (-0.67R, practice)
+02 Dec 15:16
+🔔
+Alerts alert · ICICIBANK
+Shadow · ICICIBANK 1ST-CANDLE LONG: TIME (-0.51R, practice)
+02 Dec 15:16
+🔔
+Alerts alert · ICICIBANK
+Shadow · ICICIBANK HOUR-BRK LONG: TIME (-0.41R, practice)
+02 Dec 15:16
+🔔
+Alerts alert · ICICIBANK
+Shadow · ICICIBANK ORB LONG: TIME (-0.41R, practice)
+02 Dec 15:16
+🔔
+Alerts alert · HDFCBANK
+Shadow · HDFCBANK GAP-GO SHORT: TIME (+0.20R, practice)
+02 Dec 15:16
+🔔
+Alerts alert · HDFCBANK
+Shadow · HDFCBANK ORB SHORT: TIME (-0.17R, practice)
+02 Dec 15:16
+🔔
+Alerts alert · BHARTIARTL
+Shadow · BHARTIARTL HOUR-BRK SHORT: TIME (+0.48R, practice)
+02 Dec 15:16
+🔔
+Alerts alert · BHARTIARTL
+Shadow · BHARTIARTL ORB SHORT: TIME (+0.82R, practice)
+02 Dec 15:10
+🔔
+Alerts alert · BHARTIARTL
+Shadow · BHARTIARTL 1ST-CANDLE SHORT: TARGET (+1.34R, practice)
+02 Dec 14:38
+🔔
+Alerts alert · HDFCBANK
+Shadow · HDFCBANK TREND SHORT: STOP (-1.22R, practice)
+02 Dec 14:38
+🔔
+Alerts alert · AXISBANK
+Shadow · AXISBANK HOUR-BRK SHORT: STOP (-1.10R, practice)
+02 Dec 14:38
+🔔
+Alerts alert · AXISBANK
+Shadow · AXISBANK ORB SHORT: STOP (-1.12R, practice)
+02 Dec 14:33
+🔔
+Alerts alert · AXISBANK
+Shadow · AXISBANK 1ST-CANDLE SHORT: STOP (-1.20R, practice)
+02 Dec 14:26
+🔔
+Alerts alert · RELIANCE
+Shadow · HOUR-BRK SHORT RELIANCE at 14:25 — entry ₹1,340.40, stop ₹1,368.00, target ₹1,299.00 (practice, not a recommendation)
+02 Dec 13:46
+🔔
+Alerts alert · AXISBANK
+Shadow · 1ST-CANDLE SHORT AXISBANK at 13:45 — entry ₹1,396.00, stop ₹1,403.15, target ₹1,385.27 (practice, not a recommendation)
+02 Dec 13:40
+🔔
+Alerts alert · AXISBANK
+Shadow · HOUR-BRK SHORT AXISBANK at 13:40 — entry ₹1,395.30, stop ₹1,410.20, target ₹1,372.95 (practice, not a recommendation)
+02 Dec 13:40
+🔔
+Alerts alert · AXISBANK
+Shadow · ORB SHORT AXISBANK at 13:40 — entry ₹1,395.30, stop ₹1,407.40, target ₹1,377.15 (practice, not a recommendation)
+02 Dec 13:24
+🔔
+Alerts alert · SBIN
+Shadow · SBIN 1ST-CANDLE SHORT: STOP (-1.31R, practice)
+02 Dec 12:50
+🔔
+Alerts alert · ICICIBANK
+Shadow · 1ST-CANDLE LONG ICICIBANK at 12:50 — entry ₹1,647.70, stop ₹1,639.32, target ₹1,660.27 (practice, not a recommendation)
+02 Dec 12:46
+🔔
+Alerts alert · ICICIBANK
+Shadow · HOUR-BRK LONG ICICIBANK at 12:45 — entry ₹1,648.00, stop ₹1,636.00, target ₹1,666.00 (practice, not a recommendation)
+02 Dec 12:46
+🔔
+Alerts alert · ICICIBANK
+Shadow · ORB LONG ICICIBANK at 12:45 — entry ₹1,648.00, stop ₹1,636.00, target ₹1,666.00 (practice, not a recommendation)
+02 Dec 12:41
+🔔
+Alerts alert
+Market mood: Mildly positive — position size ×1
+02 Dec 12:41
+🧭
+Pulse regime
+Mildly positive — position size ×1. Nifty flat-ish (-1.10%) — no clear intraday direction; Daily trend up (above 20 and 50-day averages); India VIX 16.2 (+3.0% vs previous day); NSE breadth 2026-12-01: 1824 stocks up, 1126 down (broad advance); 26% of indices rose (broad decline); India VIX closed 15.77 (-2.4% on the day, falling over a week, higher than 68% of the past year); Nifty 50 live 25,613.75 (-1.08%) · NSE 02-Dec-2026 12:39:34; Breadth -71% (watchlist stocks above their open minus below)
+02 Dec 12:41
+•
+Arbiter plan
+Pulse (Mildly positive) and the desk (trend down) disagree — no extra cut; Risk caps apply.
+02 Dec 12:40
+🔔
+Alerts alert · ICICIBANK
+Shadow · ICICIBANK HOUR-BRK SHORT: STOP (-1.14R, practice)
+02 Dec 12:40
+🔔
+Alerts alert · ICICIBANK
+Shadow · ICICIBANK ORB SHORT: STOP (-1.14R, practice)
+02 Dec 12:00
+🔔
+Alerts alert · KOTAKBANK
+Shadow · HOUR-BRK SHORT KOTAKBANK at 12:00 — entry ₹514.45, stop ₹519.65, target ₹506.65 (practice, not a recommendation)
+02 Dec 11:56
+🔔
+Alerts alert · AXISBANK
+Shadow · AXISBANK REL-STR LONG: STOP (-1.15R, practice)
+
+Showing 50 of 554 events.
+
+Download log (CSV)
+
+🧠 LEARNING MEMORY
+what the database feeds back into training · kept 180 days
+SESSIONS IN HISTORY
+61
+37 beyond Yahoo's ~60
+SIGNALS STUDIED
+295
+since 2026-08-24
+NEWS FILLED IN
+48
+history rows tagged from the Sentinel archive
+AUDIT DAYS DIGESTED
+22
+19 losses diagnosed
+YOUR REVIEWS
+0
+scoring agents in 🎯 Agent scores
+How the stored logs train the agents: (1) every finished session's signals are archived per signal engine, so the 🎓 Coach, the model lab and the agent scores keep learning from sessions Yahoo no longer serves; (2) the 🛡️ Sentinel's pre-open archive fills in the news condition on those signals — only where it was recorded before the signal fired; (3) the audit log is digested daily so recurring loss causes outlive its 7-day window; (4) your reviews in the 📒 Trade log score each agent and can become proposals. Nothing changes the live settings without a reviewer's approval.
+keyboard_arrow_down
+
+What is stored · 48,925 rows
+
+Signals from older engine settings are kept but not mixed into training — they come back into use if those settings are restored.
+
+Recurring loss causes · last 30 days vs the 30 before
+COACH · WHAT IT HAS LEARNED
+from 984 trades (recent history + live signals)
+▼ Avoid: VWAP pullback — won 34% of 177 trades, avg -0.46R (all signals: +0.06R, 52% won)
+▼ Avoid: Against the market direction — won 36% of 89 trades, avg -0.31R (all signals: +0.06R, 52% won)
+▼ Avoid: Market had no clear direction — won 39% of 201 trades, avg -0.26R (all signals: +0.06R, 52% won)
+▼ Avoid: Tight opening range (stop inside normal noise) — won 36% of 28 trades, avg -0.22R (all signals: +0.06R, 52% won)
+▼ Avoid: Volatile market mood — won 35% of 89 trades, avg -0.19R (all signals: +0.06R, 52% won)
+▼ Avoid: Mildly negative market mood — won 42% of 224 trades, avg -0.16R (all signals: +0.06R, 52% won)
+▼ Avoid: Risk-off market mood — won 48% of 89 trades, avg -0.14R (all signals: +0.06R, 52% won)
+▼ Avoid: Normal volume (1.5–2.5×) — won 45% of 377 trades, avg -0.11R (all signals: +0.06R, 52% won)
+▼ Avoid: Close to VWAP at entry — won 46% of 329 trades, avg -0.10R (all signals: +0.06R, 52% won)
+▼ Avoid: Late-day signal (after 12:30) — won 47% of 119 trades, avg -0.04R (all signals: +0.06R, 52% won)
+▲ Favour: 1ST-CANDLE — won 56% of 193 trades, avg +0.16R (all signals: +0.06R, 52% won)
+▲ Favour: Against the opening gap — won 58% of 347 trades, avg +0.16R (all signals: +0.06R, 52% won)
+▲ Favour: Moderately away from VWAP at entry — won 56% of 475 trades, avg +0.17R (all signals: +0.06R, 52% won)
+▲ Favour: Short trades — won 64% of 143 trades, avg +0.20R (all signals: +0.06R, 52% won)
+▲ Favour: With the market direction — won 57% of 694 trades, avg +0.20R (all signals: +0.06R, 52% won)
+▲ Favour: GAP-GO — won 56% of 43 trades, avg +0.23R (all signals: +0.06R, 52% won)
+▲ Favour: Weak volume (under 1.5× normal) — won 61% of 363 trades, avg +0.23R (all signals: +0.06R, 52% won)
+▲ Favour: News or corporate-event day — won 64% of 107 trades, avg +0.27R (all signals: +0.06R, 52% won)
+▲ Favour: No news flags — won 57% of 72 trades, avg +0.29R (all signals: +0.06R, 52% won)
+▲ Favour: HOUR-BRK — won 58% of 84 trades, avg +0.29R (all signals: +0.06R, 52% won)
+▲ Favour: Mildly positive market mood — won 62% of 289 trades, avg +0.33R (all signals: +0.06R, 52% won)
+▲ Favour: TREND — won 62% of 26 trades, avg +0.57R (all signals: +0.06R, 52% won)
+
+How it uses this: each new signal gets a win-odds score from these patterns (shown on the card), so conditions that keep failing lower the score of future signals.
+
+keyboard_arrow_down
+
+Win rate by condition
+
+34% · n=177
+35% · n=89
+36% · n=28
+36% · n=89
+39% · n=201
+42% · n=224
+45% · n=377
+46% · n=329
+46% · n=50
+46% · n=412
+47% · n=119
+48% · n=462
+48% · n=89
+48% · n=244
+50% · n=314
+50% · n=841
+52% · n=225
+52% · n=180
+52% · n=220
+54% · n=551
+56% · n=43
+56% · n=193
+56% · n=475
+56% · n=494
+57% · n=72
+57% · n=241
+57% · n=694
+58% · n=243
+58% · n=347
+58% · n=84
+61% · n=363
+62% · n=26
+62% · n=289
+64% · n=107
+64% · n=143
+0
+20
+40
+60
+80
+100
+VWAP pullback
+Volatile market mood
+Tight opening range (stop inside normal noise)
+Against the market direction
+Market had no clear direction
+Mildly negative market mood
+Normal volume (1.5–2.5×)
+Close to VWAP at entry
+Risk-on market mood
+With the opening gap
+Late-day signal (after 12:30)
+Normal opening-range width
+Risk-off market mood
+Strong volume (over 2.5×)
+Midday signal (10:30–12:30)
+Long trades
+No meaningful opening gap
+Far from VWAP at entry (extended move)
+Opening range breakout
+Early signal (before 10:30)
+GAP-GO
+1ST-CANDLE
+Moderately away from VWAP at entry
+Wide opening range (stop far away)
+No news flags
+REL-STR
+With the market direction
+Choppy market mood
+Against the opening gap
+HOUR-BRK
+Weak volume (under 1.5× normal)
+TREND
+Mildly positive market mood
+News or corporate-event day
+Short trades
+Win rate %
+all signals 52%
+WHY TRADES WENT WRONG
+losing trades in the last 7 days, diagnosed by the Coach
+Market had no clear direction 3
+With the opening gap 1
+
+Re-train Coach now
+
+Agents: 🧭 Pulse market mood · 🛡️ Sentinel news & events · 🗣️ Narrator explanations · 🎓 Coach learning & post-mortems · 🚪 Exit · ⚖️ Risk · 🔔 Alerts · 👤 Reviewer decisions. Events are kept 7 days (digested into learning memory for 180); the trade journal 90 days.

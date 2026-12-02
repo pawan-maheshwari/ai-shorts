@@ -1,0 +1,96 @@
+Stock LabBeta · Under trials
+CHEETAH ENGINE · NSE · AISHORTS
+Rule-based setups with entry, stop and target. Educational tool — not investment advice. Prices can lag a few minutes; confirm on your broker's chart. Settings: tap › top-left.
+
+⚡ Intraday
+
+📒 Trade log
+
+🔭 Strategy lab
+
+🌅 Pre-market
+
+🌇 Post-market
+
+🧠 Analyst desk
+
+🎯 Agent scores
+
+🧪 Backtest
+
+📈 Swing picks
+
+🗂 Audit log
+
+Auto-refresh
+
+↻ Refresh now
+
+Market closed
+Last refreshed 18:19:22 IST · 02 Dec
+Latest bar 15:25
+Next 18:21:22 (every 2 min)
+🧭 PULSE · MILDLY POSITIVE
+New signals sized ×1
+Nifty ▼ 0.86%
+Nifty flat-ish (-0.86%) — no clear intraday direction · Daily trend up (above 20 and 50-day averages) · India VIX 16.1 (+2.1% vs previous day) · NSE breadth 2026-12-02: 996 stocks up, 1953 down (broad decline); 5% of indices rose (broad decline)
+⚖️ 09:30 arbiter · Pulse (Mildly positive) and the desk (trend down) disagree — no extra cut; Risk caps apply.
+keyboard_arrow_down
+
+🔔 Alerts · 1 · 1 new
+
+18:19
+🧭
+Market mood: Mildly positive — position size ×1
+
+Alerts show while this page is open. Everything is also kept in the Audit log tab for 7 days.
+
+keyboard_arrow_down
+
+🧪 Shadow book · 41 today · 399 closed, -0.01R avg
+
+Practice only — not recommendations. Each family's plain signal (both sides, no market or volume filter, stop ≥ 0.3%, target 1.5R, after costs) on the scanned stocks, kept apart from the live book and the agents' records.
+
+Record by family (closed shadow trades, last 60 days)
+
+SESSION
+02 Dec 2026
+10 stocks scanned
+BREADTH
+▲2 ▼8
+up vs down on the day
+IN PLAY
+0
+rel. vol ≥ 1.5×
+SIGNALS
+0
+triggered today
+OPEN
+0
+exit by 15:15
+SIGNALS
+Risk agent: max 3 trades, 3 open, stop at −2R a day
+🏛️ First to fire: REL-STR, 1ST-CANDLE are armed on the top 10 Nifty stocks. The first armed strategy to trigger on a stock is traded at once; the Risk agent still applies its caps. Details in 🔭 Strategy lab.
+Practice only — not trade recommendations. These signals are shown for paper trading because first-to-fire has 18 capped trades on days it was not tuned on (+0.20R each) — it needs 20 and a positive average before its signals count as recommendations. They switch back to normal recommendations once what is live has a positive record on sessions it was not tuned on.
+No setups have triggered yet. Watch the trigger levels below — a 5-minute close beyond the opening range with rising volume starts a breakout.
+WATCHLIST
+sorted by in play, then relative volume
+
+Chart a stock
+
+10:00Dec 2, 2026
+11:00
+12:00
+13:00
+14:00
+15:00
+1340
+1345
+1350
+1355
+1360
+1365
+Price
+VWAP
+OR high 1,368.00
+OR low 1,347.40

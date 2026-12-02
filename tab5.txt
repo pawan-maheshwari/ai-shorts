@@ -1,0 +1,150 @@
+Stock LabBeta · Under trials
+CHEETAH ENGINE · NSE · AISHORTS
+Rule-based setups with entry, stop and target. Educational tool — not investment advice. Prices can lag a few minutes; confirm on your broker's chart. Settings: tap › top-left.
+
+⚡ Intraday
+
+📒 Trade log
+
+🔭 Strategy lab
+
+🌅 Pre-market
+
+🌇 Post-market
+
+🧠 Analyst desk
+
+🎯 Agent scores
+
+🧪 Backtest
+
+📈 Swing picks
+
+🗂 Audit log
+
+ANALYST DESK
+research analysts · macro strategist · portfolio manager — shadow mode
+At 09:30 IST the desk meets with only what is known by then — the first 15 minutes, earlier sessions and the Sentinel's pre-open notes. Each research analyst gives a view on one stock for the rest of the day (long, short or no view) with a thesis and what would prove it wrong; the portfolio manager turns the views, the market regime and the armed strategy specialists into a plan. Every view is scored like a real desk scores its analysts: the stock's move from 09:30 to 15:15 in the called direction, minus 0.1% costs. An LLM (Groq) writes the views when its API key is set; a rule-based analyst runs alongside as the benchmark it has to beat. Shadow mode: the desk never changes a live trade — its record decides whether it should.
+DESK
+Groq
+writes today's views
+REGIME
+Trend down
+rule read: Trend down
+NIFTY FIRST 15 MIN
+-0.56%
+gap -0.36%
+BREADTH
+30%
+focus stocks up
+STANCE
+Cautious
+session 02 Dec
+Portfolio manager — today's plan
+Market opening down, macro supports short bias. Use REL-STR and GAP‑FADE logic; keep sizes modest to manage 0.1% round‑trip cost.
+• M&M ▼ short · size 1.00× · Large gap -1.35% likely to fade; short bias, downtrend regime
+• HDFCBANK ▼ short · size 1.00× · Gap -0.81% with low volume, consistent downtrend bias
+• RELIANCE ▼ short · size 0.80× · Gap -0.40% and 15‑min down -0.81%; aligns with market downtrend
+Favour: GAP-FADE, TREND, REL-STR, 1ST-CANDLE · Avoid: GAP-GO
+TRACK RECORD
+after 0.1% costs · views held 09:30 → 15:15 · 'no view' scores zero
+LLM ANALYSTS
++0.10%
+per call · 70 calls · right 56% · 12 sessions
+LLM PM FOCUS
++0.28%
+per call · 31 calls · right 61% · 11 sessions
+RULE ANALYSTS
+-0.06%
+per call · 844 calls · right 47% · 53 sessions
+RULE PM FOCUS
+-0.18%
+per call · 126 calls · right 39% · 42 sessions
+
+LLM desk notes written by: Groq · openai/gpt-oss-120b. Compare records only across enough sessions.
+
+Fri 11
+Sep 13
+Tue 15
+Thu 17
+Sat 19
+Mon 21
+Wed 23
+Fri 25
+Sep 27
+Tue 29
+October
+Sat 03
+Mon 05
+Wed 07
+Fri 09
+Oct 11
+Tue 13
+Thu 15
+Sat 17
+Mon 19
+Wed 21
+Fri 23
+Oct 25
+Tue 27
+Thu 29
+Sat 31
+November
+Tue 03
+Thu 05
+Sat 07
+Mon 09
+Wed 11
+Fri 13
+Nov 15
+Tue 17
+Thu 19
+Sat 21
+Mon 23
+Wed 25
+Fri 27
+Nov 29
+December
+0
+−50
+LLM analysts
+Rule analysts
+
+Cumulative % after costs, summed over each session's calls. Every point is a view written before the outcome — a desk earns its place only if this keeps rising.
+
+DESK AS A FILTER
+the live engine's own signals after 09:30, grouped by the desk's view
+AGREES
++0.16R
+152 signals · won 59%
+OPPOSES
+-0.20R
+22 signals · won 36%
+NO VIEW
++0.39R
+64 signals · won 53%
+
+If signals the desk agrees with clearly beat those it opposes, over enough signals, the desk is adding judgement the rules lack and can be promoted from shadow mode to a filter.
+
+keyboard_arrow_down
+
+Lessons the desk keeps (costliest recent calls)
+
+- 2026-12-02: called SHORT M&M (0.67) — "Large gap -1.35%; 15‑min up only +0.36% on 0.7× volume; expect gap‑fade down." — it moved +0.86%, net -0.96%
+- 2026-12-02: called SHORT SBIN (0.64) — "Gap -0.12% and 15‑min down -0.45% at 0.2× volume; aligns with market downtrend." — it moved +0.08%, net -0.18%
+- 2026-12-01: called SHORT KOTAKBANK (0.65) — "Gap +0.58% eroded to -0.38% in 15 min, low volume, suggests gap‑fade weakness." — it moved +1.54%, net -1.64%
+- 2026-11-30: called SHORT INFY (0.68) — "Gap +0.75% to +0.92% on low volume, watch downgrade, 20‑day trend down 2.5%." — it moved +1.62%, net -1.72%
+- 2026-11-30: called SHORT BHARTIARTL (0.65) — "Gap +0.78% turned -0.25% on low volume, 21% of 20‑day range, weak momentum." — it moved +0.53%, net -0.63%
+- 2026-11-30: called LONG AXISBANK (0.72) — "Gap +0.82% and +0.82% early on 0.9× volume, 58% of range, bullish month performance." — it moved -0.32%, net -0.42%
+- 2026-11-27: called LONG SBIN (0.65) — "Gap -0.32% but strong +0.57% early on thin volume; 77% of 20‑day range, bullish rebound." — it moved -1.22%, net -1.32%
+- 2026-11-27: called LONG M&M (0.65) — "Gap -0.36% with -0.17% early on 1.7× volume; 86% of 20‑day range, high volatility suggests" — it moved -0.78%, net -0.88%
+NSE RESEARCH AGENT
+ask about any NSE stock or index — answered from NSE's own MCP data
+
+Question
+
+Stock symbol (optional — used for the snapshot when no LLM key is set)
+
+Ask the NSE agent
+
+Exchange data via NSE's MCP servers — for information and education only, not investment advice.
