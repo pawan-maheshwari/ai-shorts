@@ -45,11 +45,13 @@ def status(at):
         return "EXCEPTION: " + " | ".join(str(e.message)[:200] for e in at.exception)
     txt = "\n".join(str(getattr(m, "value", "") or "") for m in list(at.markdown) + list(at.info) + list(at.warning))
     bits = []
-    for pat in (r"🧭 Pulse · ([^<]+)<", r"09:30 arbiter</b> · ([^<]+)<", r"SIGNALS\s*\n\s*(\d+)", r"Session of [^.]+\.",
+    for pat in (r"🧭 Pulse · ([^<]+)<", r"09:30 arbiter</b> · ([^<]+)<", r"<label>Signals</label><b>(\d+)</b>", r"Session of [^.]+\.",
                 r"Market closed[^.<]*"):
         m = re.search(pat, txt)
         if m:
             bits.append(m.group(1) if m.groups() else m.group(0))
+            if "Signals" in pat:
+                bits[-1] = f"{bits[-1]} signals"
     return " · ".join(b.strip() for b in bits) or "ran (no status line)"
 
 
