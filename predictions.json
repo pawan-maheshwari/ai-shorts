@@ -1,281 +1,271 @@
 {
-  "generated": "2026-12-01T08:17:09.128Z",
-  "forDate": "2026-12-02",
+  "generated": "2026-12-02T14:49:11.067Z",
+  "forDate": "2026-12-03",
   "window": {
-    "from": "2026-11-30T08:17:09.128Z",
-    "to": "2026-12-01T08:17:09.128Z"
+    "from": "2026-12-01T14:49:11.067Z",
+    "to": "2026-12-02T14:49:11.067Z"
   },
   "scanned": {
-    "stories": 995,
-    "outlets": 484,
+    "stories": 1009,
+    "outlets": 465,
     "regions": [
       "Global desks",
       "Community",
       "North America",
-      "South Asia",
+      "Asia-Pacific",
       "Europe",
       "Africa",
-      "Asia-Pacific",
-      "Middle East"
+      "Middle East",
+      "South Asia"
     ],
-    "storylines": 581
+    "storylines": 665
   },
   "definition": "Probability that the storyline is among the ten most-covered AI stories on the forecast date.",
   "predictions": [
     {
       "rank": 1,
-      "score": 0.7729,
+      "score": 0.7367,
       "probability": 0.92,
       "confidence": "High",
       "entity": "Nvidia",
       "theme": "Chips & compute",
-      "headline": "Nvidia strengthens AI chip export controls as Jensen Huang heads to Congress",
+      "headline": "Jensen Huang admitted Nvidia AI chips were diverted to China: Lawmakers",
       "outlook": "Supply, pricing and export angles on Nvidia should keep this in the headlines.",
       "signals": {
-        "outlets": 37,
+        "outlets": 53,
         "regions": [
           "North America",
-          "Global desks"
+          "Asia-Pacific"
         ],
-        "stories": 40,
-        "momentum": 1.55,
-        "recent6h": 14,
-        "authority": 12.8,
+        "stories": 68,
+        "momentum": 4.71,
+        "recent6h": 43,
+        "authority": 18.8,
         "hnPoints": 0,
-        "nextStepCues": 12,
+        "nextStepCues": 1,
         "arcDays": 3,
         "calendar": null
       },
       "factors": {
         "reach": 1,
         "breadth": 0.33,
-        "momentum": 0.54,
+        "momentum": 1,
         "authority": 1,
         "community": 0,
-        "nextStep": 1,
+        "nextStep": 0.33,
         "arc": 1
       },
       "sig": [
         "nvidia",
         "chip",
+        "china",
         "huang",
         "jensen",
-        "control",
-        "export",
-        "face",
-        "congress"
+        "diverted",
+        "lawmaker",
+        "admit"
       ],
       "evidence": [
         {
-          "title": "Huang Heads to Congress as Spy Scandal Raises Security Questions",
-          "source": "Bloomberg.com",
-          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQRnlkdWVnRjdpeGx6SnNOUGl6WkJWc2lrNUJfeE1Wc3NYWS00VDV2WnBuX1o3SUlXc1VkM3JlbnJPY2JjdWVLeGNrTHZYOUhIN29CaFhXdV93U1lOc2lUN0RXOWZKakE0U1JPX2s0WnlkV0JjUldIeTFGTFZpSHlpUUwzX1p4R0YxZy1OWmJORVFtZVl1eGRKZFJOSXlxT0wwRVROMFNCN2M4WF9BVERiTkF1c3AwRU50djJV?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Nvidia strengthens AI chip export controls as Jensen Huang heads to Congress",
+          "title": "Jensen Huang admitted Nvidia AI chips were diverted to China: Lawmakers",
           "source": "CNBC",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNQVBSY0E4bzUwc2k5aWZKWXZuSWVPbVBHUmloaURmSEtDUlp2YXNHZmhyeFNWZmxRN2c5cnRwTWY3VGwyN3MwNUhRTnlDa0FERzU3a3dhd0JGMDZDR043WWxhT3p0dE8wZzdIaEx6M1pPSGphZktWSWlJVUx1MDBqVFBKRF9WaGfSAYwBQVVfeXFMT3cxUDJoQ1pQVUJ3di1QME95SEF0dTRBdjVCZDRnb1VFN2laUmI5ZUI1LWtKQXVJZ2NVT2VFV0pkMnFkNHhNMk1WSEtyWWZBNDdQMktralFsb25LOWloRkZVbVpRUlA4RU1SYUdCZEhmMEJmUm9yaU44RW1jUWZoSlNiUDBLUmVoMFRaOUQ?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxObTJLLWE2VXkxcklWbGlCY0RMc0VEMm9BNUFUNE1XbzNPOFpMMm5uZWktYm5aXzFtaFBlY1JaMEtVWWpabzJMOGR3dzZiTnZ6U1RsWHVad2FHR1MyNGl5Y29BODRyVnhjRlp6NURJNjNhMWVSMWEzYy1XanlLU09sa2Z5OU9Eb0tvLW1qMzFqZWlqMm1sOUlRRUY0QUNnMkdpS0xCc0dZcC1fd1ZpMXRqTHVSeWc?oc=5",
           "region": "North America"
         },
         {
-          "title": "Nvidia's $25 million ballroom gift and chips in China: Jensen Huang faces 2 days of questioning in Congress",
-          "source": "Fortune",
-          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQekIzWXNjbjBKdjF4LXBpei1TVTVodXl4eFpvdHdaOTdCOUZKbFZYT1BDbHhYLUxqQzcxNDZ0MzRSeFdKQTg4N1c5YVJYdmlLeXJFbVpoWjlXZGFHZ0toNUgxUXVlbGViNGQ2MzNJR1A2U0Z6VkdGSmxEUUxnTEthOVpTeFJXSlpOdkE?oc=5",
+          "title": "Republicans say Nvidia's Huang had 'wilful blindness' in China spy scandal",
+          "source": "BBC",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFA3cU5KdUV6TTFQcmo4N3RjZGZmZGZOTFNJQVdpZXV6M1JxYS0tM0wxeVBKcFlOWkVFZjVhM3FVclFhVUVPQlo3dVpqTXZ0N3I2bmFiOXJMVExxVWM?oc=5",
           "region": "North America"
         },
         {
-          "title": "Nvidia adds AI chip tracking, security chiefs ahead of Jensen Huang’s hearings",
-          "source": "South China Morning Post",
-          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQS3RIT0xFOTU2T056b3VoS1dpVEw4M0tqZHhzXzhRNE5FNHVoeHI2Y3pacFJRMDY3U1FEMVdKOGxoZmFLXzU5bjVUc1VsaE0zTTFqb1F3Wjh6clhudGhWNWIxZnRZSG1oM1pHVktTcFpfRnk3bGNmOTNFTzlNRXJ3M1ptUkw5am5hYkRuTjhKejMzWnF5ZVhBTldIVEEzOWpweTk5QXpkTk5UZjNaUm1PTDlhY05nSjZHVklPMXBfMGp2TmgxRDNfSmFBanBRem9ubm1EUEdHM3NXQdIB2gFBVV95cUxQS3RIT0xFOTU2T056b3VoS1dpVEw4M0tqZHhzXzhRNE5FNHVoeHI2Y3pacFJRMDY3U1FEMVdKOGxoZmFLXzU5bjVUc1VsaE0zTTFqb1F3Wjh6clhudGhWNWIxZnRZSG1oM1pHVktTcFpfRnk3bGNmOTNFTzlNRXJ3M1ptUkw5am5hYkRuTjhKejMzWnF5ZVhBTldIVEEzOWpweTk5QXpkTk5UZjNaUm1PTDlhY05nSjZHVklPMXBfMGp2TmgxRDNfSmFBanBRem9ubm1EUEdHM3NXQQ?oc=5",
+          "title": "Huang Says Nvidia Chips Were Diverted to China, Reversing Denials",
+          "source": "Bloomberg.com",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQVkg2bjZIWnRBRHhBR2dUWVNjUkY3a1BrWDN1WUx0V2pGUmhULWQyZUYxcjgzRVctR0lwN29Nc2NxX0xRcHllTlFXZjFIcjBqU3pxbHQ3SFRBZHA1TnVfWHdRNVVQbG5uNmo2MVJhVmZaZ1VTU3pndXJVLUgzV1Z6N3Jfb25aQzVIR2RRMXlObWRBWURPY3VRSjRGVlh5UFUtbERWeHBXUGVybzlBc2c?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "EXCLUSIVE: Tencent, Alibaba, and ByteDance shift Nvidia budgets to domestic chips after US curbs, sources say",
+          "source": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOeG10Z2lrM0hYR25tU2dLMW1FaEhxSHljR2llellXMDJYc25MTDRLVWhSMmttdERqX3hHTlFGaTZ2VXA1b0Q5Z2FkSFVDTnVvSlp4VlZ2Vnc5dFFza1dSb1hZYzZFWjJsUUtPZFVvU3ZUQ1d3anh4RDhLMFl1akVZOHVpZ1ZMLVdsdzhvakxPeHdEZjNVSzNaWWpkel8wQ0lHTFc1NV9uRVlibUg1RVhoZnZ5SEFuRHJnUmtyaHc5N0EwSWVlWlU4TFdla3NZTHotOFNB?oc=5",
           "region": "North America"
         }
       ]
     },
     {
       "rank": 2,
-      "score": 0.6652,
-      "probability": 0.87,
+      "score": 0.6576,
+      "probability": 0.86,
       "confidence": "High",
-      "entity": "Anthropic",
-      "theme": "Model launch",
-      "headline": "Anthropic says mathematical find raises questions about some forms of post-quantum encryption",
-      "outlook": "Hands-on reviews, benchmark claims and rival responses to Anthropic are likely to lead tomorrow.",
+      "entity": "Nvidia",
+      "theme": "Regulation & policy",
+      "headline": "If Jensen Huang Is Right, His Customers Are Wasting Their Money",
+      "outlook": "Expect reactions from industry, lawmakers and civil society as the Nvidia policy story moves to its next step.",
       "signals": {
-        "outlets": 27,
+        "outlets": 9,
         "regions": [
-          "North America",
           "Global desks",
-          "Europe",
-          "Asia-Pacific",
-          "Africa",
-          "Middle East",
-          "South Asia"
+          "North America",
+          "Asia-Pacific"
         ],
-        "stories": 32,
-        "momentum": 0.86,
-        "recent6h": 7,
-        "authority": 12.2,
-        "hnPoints": 93,
-        "nextStepCues": 1,
-        "arcDays": 0,
+        "stories": 12,
+        "momentum": 1.8,
+        "recent6h": 5,
+        "authority": 4.5,
+        "hnPoints": 21,
+        "nextStepCues": 2,
+        "arcDays": 2,
         "calendar": null
       },
       "factors": {
-        "reach": 0.97,
-        "breadth": 1,
-        "momentum": 0.26,
-        "authority": 1,
-        "community": 0.66,
-        "nextStep": 0.33,
-        "arc": 0
+        "reach": 0.67,
+        "breadth": 0.5,
+        "momentum": 0.62,
+        "authority": 0.89,
+        "community": 0.45,
+        "nextStep": 0.67,
+        "arc": 0.67
       },
       "sig": [
-        "anthropic",
-        "encryption",
-        "crack",
-        "quantum",
-        "found",
-        "theoretical",
-        "internet",
-        "way"
+        "jensen",
+        "huang",
+        "nvidia",
+        "opening",
+        "congress",
+        "ceo",
+        "read",
+        "statement"
       ],
       "evidence": [
         {
-          "title": "Anthropic’s AI Finds Crack in Quantum-Proof Encryption Standards",
-          "source": "WSJ",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOdW56dV9XN2ZLMTdoMG1oLTdCWm55YzFRWXctUkJaYkZta2hoY0hYbUJacXVUc3B5akw0UTV1M1l2VTZSZ0h6YzNhNU13WHVvTmlsUkJEUFVWckU4TW80dlc4OWpab2M3NHFFVmJlb0dDZmhQZjF6VWhSVnJVMmJsaWhfNFNEQm1Vb244djFFbnJvTzBZTWRJbDRCVDl3cmhqbTMwV2Z1TlQ1Z2ZScmVnWA?oc=5",
+          "title": "If Jensen Huang Is Right, His Customers Are Wasting Their Money",
+          "source": "Bloomberg.com",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOdWlVc1JrRU8yQUY3NmFHNl9sRTVPcE9ST2RVOGdiVEpsc2JSY1pzUGRwUDZGaWpOM1lweW8yQ1NuSU4wNnF3UWFhdjNRZWlDNnpnRWVsQVB3M1BHTTZEaElfSlRwTjgwbjZheUVBTzI2MG1sWXFvV0V5VVRZY3Y0N1VuY0FaVTRtOTh1Wlg0dlBXeXp0ZmlaLVF5a3RISDROSlMxUVhrUG5iN1JwRTA0?oc=5",
           "region": "North America"
         },
         {
-          "title": "Anthropic says it has cracked form of advanced data protection encryption",
-          "source": "The Guardian",
-          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQZ1I2a3FEWXdoX0NNdFZuMk0xWi1KU0o3QTM4NGJZTGNDZWZfdHpMb2hqZGJpRTZGdmcycHFPakwyTUxzSmxyaEhQQWdiOHllLWN4SEVxQjF5cVhYQTVRWjBwSXpiNjNCSF9YQ3RncjFPQlFOOEtKTk03dWdBU0g5Ul9fLVBJSi0zNjJ1M29BS2VEQnUtYnkwTU83RF9yTGdkY1Z2ZWphNFhnNEpQQzBFRjYyMzJYZG1aVlB0WS1IVmYtZFUtTVhINFpROG4tZ0NPb0l6X0xkRjliaDRw?oc=5",
-          "region": "Europe"
+          "title": "Will Congress hunt Jensen Huang for sport?",
+          "source": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1048495/jensen-huang-donald-trump-ai-politics",
+          "region": "Global desks"
         },
         {
-          "title": "Anthropic says mathematical find raises questions about some forms of post-quantum encryption",
-          "source": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOaEhXMEl2bXhsTnFxbTRrQ3JQblZBN0Q2ODI5VDFCa0g5Yll4bzZhNUhUT0VvTmh0ZDJsMUV4RDVmU2pLNlZvdHRWZDJqOVJXNHJnWi1RT1FHRzV5VWx2WS0wTGdkem5sVXp4ZVRlNERaQ0pMM29NZWVWVzJtd0FYel9ydHU2V0FjQ1phbjJJeVczWlU4TnNfSEY4R19TYlRJZklYZEJDeXRkNGJyLVpJUzVFbS1pMENXS1liVVJPM3lGTjM1ZWc?oc=5",
+          "title": "Nvidia CEO Jensen Huang gives unconvincing testimony to Congress behind closed doors",
+          "source": "Le Monde.fr",
+          "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOTkoxRWt0cGVBU2dSMEppbUdrNFp3a25sa0szajZYVDZSdExJZDE1cFhybjhKTmJDQWxXZEM3NUFzR1YzeTFGd1pJNy1Rc25EWnIyYnJrcTBWampkUG1mQTlpSWZEcmZoMGtiX21PaTVKOVhQbVJRdGNrcVJMLWFYT0VteGR6dzNaVjZYMGtyanh5T0dBaW5haGJVVmVWVkdXczV2YTJaRmhGTk9HR1l1VGJWeTBTUGFQaDlicTNyMGx4Ty00YnB3Z0MxLVUxR1o3WlVPN2UyR0cteUprVWdiM2lUVVk0d1RZakxlajRfQQ?oc=5",
           "region": "North America"
         },
         {
-          "title": "Anthropic unveils method to theoretically break post-quantum encryption",
-          "source": "Al Jazeera",
-          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNZlhDeEszVHdNWF95Y0RTU0RjRVRCa0FsMXBfcnFuRndRNGU4MEViUWNKQkNGRW9aQU5ZdXUyUVdjNW9tQklaWDIzQU9kYTkxdkRkUW0tdVF1SU5GZ2JIaEZlOFV5b3c4cHFjd21LamtlYUdSX1R3WjhHMnktMVpQckJyS3pMY081VjNoVW5WbFo0c1VZWUdjbkxocUVTeXJyb1ZVbk8yR2liTm1nR0RXNFNSdmNoaUZUaUZZ0gHAAUFVX3lxTE5Dc3dQdVJhZ0xOY09OX1A0eUFWakswTUVqN2xTZE9vMUYzU0JCVUhRTURoaF91VVhQeEIxMXJrelVYZjh1d1NINlBIR0NfREpzUmtMaFVhY1dVZ2ZHRnU2ZWJCeEZEaGJJUXMtLUdXdXNkTEVneXhnLWE0YjRTOGY2WW1CTWZjUmNHdVoyeDZjaTJKZHBnSTJ6dmhhVDJCT3drVDRMS0s3WnQ2TjRIWWN6ZGJLTi1mZnItUFBxZDgxNQ?oc=5",
-          "region": "North America"
+          "title": "Nvidia’s Jensen Huang wraps up 12-hour hearing, warns chip curbs help Huawei",
+          "source": "South China Morning Post",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNd2RFenNzSHNMYW5JdUNWV3otTTFOWHRzNmdZbUJvU0FLOE5meEo2c2NxenF1YzczVDA2cGNJUWRkMVBoRFJlelBIMzNJOUJ5WFVkQmFoZUhQRXRJcG11ZmpaOS1oMlIxSmlXX2Zua2JlQ1Fxa3hmSC1qMWhIeTZKVmR2RnpwXzB1d0JtVmJEcVYxQUZ5d2JvOGxhWWRjRU1NWlJuT2lKOGk3ZGZMeU9qME9QTFBSc0h3dUlWcWE0UFBra1Z3VkVv0gHHAUFVX3lxTE9NOFhldGI5UzVrQmp3N2tSRFZ3dHJ5cmFxaXFKcTRBWEg2alJTWjVJWWNsUzRvUlNIT0VheHJ0bmVSMElDU0lMQlJobnYwVlZXUUc4NVRmU2I2bWptRFBPRmw3a2ZlYVJYelZDOF81OTFVQjlsUzFpZWJ0VEN6cDBUaHhLeUxuM1pCR1pUd2NUczFabjBpcjJZSzY0dFpCeWJWR1NLTzlFWVhZZ3UtQWtXUHNGZDNoY0MtbVZrS1RZa1c1YmM4em8?oc=5",
+          "region": "Asia-Pacific"
         }
       ]
     },
     {
       "rank": 3,
-      "score": 0.6312,
-      "probability": 0.84,
+      "score": 0.6462,
+      "probability": 0.85,
       "confidence": "High",
-      "entity": "Anthropic",
-      "theme": "Funding & markets",
-      "headline": "Anthropic begins trading in the biggest IPO on record despite fears surrounding AI",
-      "outlook": "Market reaction, analyst notes and deal details around Anthropic are the likely next chapter.",
+      "entity": "Amazon",
+      "theme": "Model launch",
+      "headline": "Amazon unveils new open weight AI model 'Ergo'",
+      "outlook": "Hands-on reviews, benchmark claims and rival responses to Amazon are likely to lead tomorrow.",
       "signals": {
-        "outlets": 37,
+        "outlets": 65,
         "regions": [
           "North America",
-          "Middle East",
-          "Africa"
+          "Global desks"
         ],
-        "stories": 37,
-        "momentum": 1.24,
-        "recent6h": 11,
-        "authority": 9.3,
-        "hnPoints": 0,
-        "nextStepCues": 0,
-        "arcDays": 3,
+        "stories": 70,
+        "momentum": 0.76,
+        "recent6h": 14,
+        "authority": 20.3,
+        "hnPoints": 7,
+        "nextStepCues": 7,
+        "arcDays": 0,
         "calendar": null
       },
       "factors": {
         "reach": 1,
-        "breadth": 0.5,
-        "momentum": 0.44,
+        "breadth": 0.33,
+        "momentum": 0.2,
         "authority": 1,
-        "community": 0,
-        "nextStep": 0,
-        "arc": 1
+        "community": 0.3,
+        "nextStep": 1,
+        "arc": 0
       },
       "sig": [
-        "anthropic",
-        "begin",
-        "trading",
-        "biggest",
-        "ipo",
-        "record",
-        "despite",
-        "fear"
+        "model",
+        "amazon",
+        "open",
+        "ergo",
+        "unveil",
+        "weight",
+        "chip",
+        "aws"
       ],
       "evidence": [
         {
-          "title": "Anthropic begins trading in the biggest IPO on record despite fears surrounding AI",
-          "source": "WTVY",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNMkdzZmFKUEJWUGhsRm5PT2xIRW1LSjVaa29UenlINUdibkliaElXNF9LdHQ2dzdQVDQ4eWdrRDRQTFAtVEphbmFMV0w0UXVwN19JeEhKSDd6SU5oNkZQdmRxakZGcGNWU3RXb1pCOHdfb0F5ODV0TENYQ1BBUDF3SFF1VF9DNzQ4LVdtVUR4T1M0THhISDVDcEhaMHdPcTJ6ZnNSZDJsTzdna05lb05iVQ?oc=5",
+          "title": "Amazon Embraces Open Model Boom",
+          "source": "WSJ",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE54NWVfOTFNaWtZRlViMW9NemRYZUpCMUVQTEVTV2JqMHhmcW51MTNDSzd4RFBMd29GYUNSNkhCRDhuVkFUSDZmNzdyWnViOGotRmlLbk5ETWtBSFRCZzZmMGFET0Jzb1VDUVB4b1F0WC1rNkN4LVF5dlAzc3Q?oc=5",
           "region": "North America"
         },
         {
-          "title": "Anthropic begins trading in the biggest IPO on record despite fears surrounding AI",
-          "source": "WCJB",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPdTItNzNodG9rbTJoR3FMeGJhTzBsYjZ2S3p5U3E5M3REYmJWWE9JZm5HQVpNM3k0QktJSmlqazduNldzWWxiOU1saWtzOTZkekp6NzE1Vmo4aDVxRjVzWENMbzN1RnI0bS1wNnVEM1BBNFphOTJFN1U1OVdDMmxCdEttc1hURzZvY3Z3djMzdXprNnVtS3JqSXJTMEpIbGlGaThQSk5zWlFaR25hZ09PNA?oc=5",
+          "title": "Amazon unveils new open-weight AI model, faster chip at annual conference",
+          "source": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQSTA1VDkyWkIyNExZTjVoaGNHVWhuT2EzMUFfdU1ybHFiU19tNEltR1p4MG45RW5oU1VoSFlaSDFOTzZhVE5xTXEtbE0tek9QSFFuUlF0XzN4N1FIV2VSZEstUVJUa2RFN201aE1hT0RZa0FBN1lJRHlJNFZfaDBaVEIxSXFuOWE1cGtESTVvdlByWjVYMnFUX09ITWpDSTBIcXBLZmdjTlE5NlA0aDRidXNxTS03blhTajYtUkpDNm5HWWtUNHdMUjB3?oc=5",
           "region": "North America"
         },
         {
-          "title": "Anthropic begins trading in the biggest IPO on record despite fears surrounding AI",
-          "source": "WTVG",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcUNRYkxiaEg3Rkd3dkYyWmZnb2RUajRpVEdMcUowVTAwdjJjMG9nNTZUcTdlTHV0MkVVaV9rRDBoYkEtRFNNU3pjVWtaby15a3piSjFWemxUTE1vWW0wUFV1aW5UQzhKQVhpS1RELWR1LXd3U3hxblRheHZFaHJCQi1ma1R4djdGQzlCdEdFUmc5MkFBaTljX1JSQTdCSWJ5b2tlMVcyanVfRk9lY0c1VkFB?oc=5",
+          "title": "Amazon unveils new open weight AI model 'Ergo'",
+          "source": "CNBC",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPWHp1Mmx4R2pqR1AzdXptS1l5dVZVNzRTVlVha1JJT1YtWFZMZ0x1dHlGaDNvM1RWMmM4WENlTFVPVm9UWmNQb3NoT3pvTkp4WmdHMmIwd01jUUhVaEpxN0h0UWx5RmppbThFam5GVGxENHo1YWdXRHdVM2ViWjJzQzlWbEZsUEdQTjdLMkVYQVI?oc=5",
           "region": "North America"
         },
         {
-          "title": "Anthropic begins trading in the biggest IPO on record despite fears surrounding AI",
-          "source": "14 News",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQUC1IXzQwYjNreXYwZmhUNFR0X2VHbkU2QWJObTFWVGdaUmJ2R2xSMWxaRDFaOVRuX2ZWa3F4Vi1VUXZiMmVsMHhEdjZ5MXNhUFl0WnVwell5R2hsMW05WTMzTFBzMEtfbC1HN2dNdFVVX3lFRTNva2xueVBEbmpoV1N5cno4VlFteEZia2h1RXlaN0Z3dy1iaENPU2NNQVhXZDcxREV6ME1jcmZyaEcyend5VQ?oc=5",
+          "title": "Amazon launches Ergo, an AI model claimed to best OpenAI and Anthropic: Know all about it",
+          "source": "The Economic Times",
+          "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOOFFkaldMQWM1QTM3djBKdDR5VGxvYzA0QkE2MjVDNFgtbERYaGgyb09SUFpNbEg0dFUyWXQyS3h1dURyZ0ZGRGlFRlozcnRPS016SHc5NUxibWlCTFRxWktGUzQydXdhUzM3S0YzOTJOU2RiTlpzX0NibjBmMW5FQ3F0VkpmU0I3MTdkSC1OdnpqbVIwazRNT19uR1lBT2lKeWE4TFg1QVpnWU1nQ0YzcDBmT0t0aTlVMlJZMHZBNW9xMFZadHFWS3BGS2M2Y0ZVQjhKMnB1YUE2TGVMdWFzVDFMdGxYLUNPSy1XWm91bnZiNks1VWNLUGM3eVVQR1XSAYQCQVVfeXFMUE0yQU42Wl9XX3RrLTZ6MlpZS1U5bkk2cDgwa1I5UVZLM29JVkNjckpuLTIyejBxN2ZoV1ZWcWJ0cW0tUFpIZG5mZnZDNGlITVpVem02aDExVmtsTFpzbEg2QkVOY3FRM1R0b0V4UGcwSU9sY3JCMGhkSVE2OW9Cb3p0Z0pVMnhWRjMzd3VsRzR3Qjd5YXVTeWNTenkxZHp5WjdKN1R0OS04Rm4wdFdERHZDWDhOc0ZIY0d5N1J0ZWNVNGVBWUVQckloMzg3c0FKOVVXZXhOdWlRYXYxRVRFbDlnUjlXT3Z0NEMzc2RucVp4UVRzYmpsSm1mYWRpRTBkTGhtNTI?oc=5",
           "region": "North America"
         }
       ]
     }
   ],
   "scorecard": {
-    "date": "2026-12-01",
+    "date": "2026-12-02",
     "calls": [
       {
         "rank": 1,
-        "headline": "Disregarding Trump criticism, Fox host refers to ‘AI’ instead of ‘super intelligence’",
+        "headline": "Nvidia strengthens AI chip export controls as Jensen Huang heads to Congress",
         "probability": 0.92,
+        "hit": true,
+        "matched": "Jensen Huang admitted Nvidia AI chips were diverted to China: Lawmakers"
+      },
+      {
+        "rank": 2,
+        "headline": "Anthropic says mathematical find raises questions about some forms of post-quantum encryption",
+        "probability": 0.87,
         "hit": false,
         "matched": null
       },
       {
-        "rank": 2,
-        "headline": "US to Tighten Controls If Chips Reached China, Hassett Says",
-        "probability": 0.92,
-        "hit": true,
-        "matched": "Nvidia strengthens AI chip export controls as Jensen Huang heads to Congress"
-      },
-      {
         "rank": 3,
-        "headline": "OpenAI countersues Apple for allegedly stealing trade secrets",
-        "probability": 0.74,
+        "headline": "Anthropic begins trading in the biggest IPO on record despite fears surrounding AI",
+        "probability": 0.84,
         "hit": true,
-        "matched": "OpenAI asks Indian court to rule copyright law cannot cover overseas AI training"
+        "matched": "Anthropic Research Suggests Quantum-Proof Encryption Standards Are Less Robust Than Hoped"
       }
     ],
     "hits": 2
   },
   "track": {
-    "days": 31,
-    "calls": 93,
-    "hits": 79,
+    "days": 32,
+    "calls": 96,
+    "hits": 81,
     "log": [
-      {
-        "date": "2026-11-02",
-        "hits": 2,
-        "calls": 3
-      },
       {
         "date": "2026-11-03",
         "hits": 3,
@@ -420,9 +410,14 @@
         "date": "2026-12-01",
         "hits": 2,
         "calls": 3
+      },
+      {
+        "date": "2026-12-02",
+        "hits": 2,
+        "calls": 3
       }
     ],
-    "hitRate": 0.85
+    "hitRate": 0.84
   },
   "method": "AIShorts Top AI Prediction v1 — storyline clustering + reach, breadth, momentum, authority, community, next-step, arc and calendar signals."
 }
