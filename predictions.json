@@ -1,234 +1,233 @@
 {
-  "generated": "2026-12-02T14:49:11.067Z",
-  "forDate": "2026-12-03",
+  "generated": "2026-12-03T19:15:29.781Z",
+  "forDate": "2026-12-05",
   "window": {
-    "from": "2026-12-01T14:49:11.067Z",
-    "to": "2026-12-02T14:49:11.067Z"
+    "from": "2026-12-02T19:15:29.781Z",
+    "to": "2026-12-03T19:15:29.781Z"
   },
   "scanned": {
-    "stories": 1009,
-    "outlets": 465,
+    "stories": 997,
+    "outlets": 492,
     "regions": [
       "Global desks",
       "Community",
       "North America",
-      "Asia-Pacific",
       "Europe",
-      "Africa",
-      "Middle East",
-      "South Asia"
+      "Asia-Pacific",
+      "South Asia",
+      "Africa"
     ],
-    "storylines": 665
+    "storylines": 691
   },
   "definition": "Probability that the storyline is among the ten most-covered AI stories on the forecast date.",
   "predictions": [
     {
       "rank": 1,
-      "score": 0.7367,
+      "score": 0.9108,
       "probability": 0.92,
       "confidence": "High",
       "entity": "Nvidia",
       "theme": "Chips & compute",
-      "headline": "Jensen Huang admitted Nvidia AI chips were diverted to China: Lawmakers",
+      "headline": "Jensen Huang concedes that Nvidia chips have been smuggled as part of complicated supply chain",
       "outlook": "Supply, pricing and export angles on Nvidia should keep this in the headlines.",
       "signals": {
-        "outlets": 53,
+        "outlets": 68,
         "regions": [
+          "Global desks",
           "North America",
-          "Asia-Pacific"
+          "Asia-Pacific",
+          "Africa"
         ],
-        "stories": 68,
-        "momentum": 4.71,
-        "recent6h": 43,
-        "authority": 18.8,
-        "hnPoints": 0,
-        "nextStepCues": 1,
+        "stories": 91,
+        "momentum": 7.96,
+        "recent6h": 68,
+        "authority": 23.3,
+        "hnPoints": 14,
+        "nextStepCues": 14,
         "arcDays": 3,
         "calendar": null
       },
       "factors": {
         "reach": 1,
-        "breadth": 0.33,
+        "breadth": 0.67,
         "momentum": 1,
         "authority": 1,
-        "community": 0,
-        "nextStep": 0.33,
+        "community": 0.39,
+        "nextStep": 1,
         "arc": 1
       },
       "sig": [
         "nvidia",
         "chip",
-        "china",
         "huang",
         "jensen",
-        "diverted",
-        "lawmaker",
-        "admit"
+        "china",
+        "ceo",
+        "smuggled",
+        "senate"
       ],
       "evidence": [
         {
-          "title": "Jensen Huang admitted Nvidia AI chips were diverted to China: Lawmakers",
-          "source": "CNBC",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxObTJLLWE2VXkxcklWbGlCY0RMc0VEMm9BNUFUNE1XbzNPOFpMMm5uZWktYm5aXzFtaFBlY1JaMEtVWWpabzJMOGR3dzZiTnZ6U1RsWHVad2FHR1MyNGl5Y29BODRyVnhjRlp6NURJNjNhMWVSMWEzYy1XanlLU09sa2Z5OU9Eb0tvLW1qMzFqZWlqMm1sOUlRRUY0QUNnMkdpS0xCc0dZcC1fd1ZpMXRqTHVSeWc?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Republicans say Nvidia's Huang had 'wilful blindness' in China spy scandal",
-          "source": "BBC",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFA3cU5KdUV6TTFQcmo4N3RjZGZmZGZOTFNJQVdpZXV6M1JxYS0tM0wxeVBKcFlOWkVFZjVhM3FVclFhVUVPQlo3dVpqTXZ0N3I2bmFiOXJMVExxVWM?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Huang Says Nvidia Chips Were Diverted to China, Reversing Denials",
-          "source": "Bloomberg.com",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQVkg2bjZIWnRBRHhBR2dUWVNjUkY3a1BrWDN1WUx0V2pGUmhULWQyZUYxcjgzRVctR0lwN29Nc2NxX0xRcHllTlFXZjFIcjBqU3pxbHQ3SFRBZHA1TnVfWHdRNVVQbG5uNmo2MVJhVmZaZ1VTU3pndXJVLUgzV1Z6N3Jfb25aQzVIR2RRMXlObWRBWURPY3VRSjRGVlh5UFUtbERWeHBXUGVybzlBc2c?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "EXCLUSIVE: Tencent, Alibaba, and ByteDance shift Nvidia budgets to domestic chips after US curbs, sources say",
+          "title": "US senators grill Nvidia CEO over affair with alleged Chinese spy, national security risks",
           "source": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOeG10Z2lrM0hYR25tU2dLMW1FaEhxSHljR2llellXMDJYc25MTDRLVWhSMmttdERqX3hHTlFGaTZ2VXA1b0Q5Z2FkSFVDTnVvSlp4VlZ2Vnc5dFFza1dSb1hZYzZFWjJsUUtPZFVvU3ZUQ1d3anh4RDhLMFl1akVZOHVpZ1ZMLVdsdzhvakxPeHdEZjNVSzNaWWpkel8wQ0lHTFc1NV9uRVlibUg1RVhoZnZ5SEFuRHJnUmtyaHc5N0EwSWVlWlU4TFdla3NZTHotOFNB?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNemt6ZDhvUldremRUUEd2bXp5NTFGRkhvdW42Wk5BeExLV2N2bjktVUxtY0IwbTVQN3JmcFI5QWh4V3d3bHI2Z1hDSGZBOU5oaFV3djNxV2ZIdmt0ZVlFSG1kWFc1RldqaWExUHlOOGVsWmtqWkJoR3JvU3E3MVpMMEFqMUMwZktEbFNNZFF3MWRmT21kR0RkNFZ4RjBvUEVqUlRHMEhqUG10TjRSemNfcHZxOUxhWkQwNVJLY3VB?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Analysis | Early takeaways from Jensen Huang’s public testimony to Congress",
+          "source": "The Washington Post",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOb1pVSGYxc0hDSi1PWnc5bUZtYWtKM0RQUDJmMGN6Q2UxWnVlQ2llZTdULU5XYzVtbEtPejlJMTJHbG55dlAxdUQ2OFdmbEJWckFQN2JVbTk0Sm9yRG5wakZwd0pzckw4anN3VWpjNEQycWkzUXpOczJBeFpacXVUcDlpcklJR1dSdWJSYmYzTzdpOFBjY2xkbjNZX3hVTndrM016V3gtSC1kVkFVZVBWUGd3?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Jensen Huang addresses CNBC report on Nvidia chips used to train Chinese satellite's AI",
+          "source": "CNBC",
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxONEJfLW1HYWlTTUtuOTlua1FCbHRrcVBad2thWXJSTDZpbVpBWmZqUFE4X0YxRkRDc0hvZjlIbE9laUMxTGpsMnYtRncxRS1Jdmx0OWNFcEFWai1yTjc2U0ZQZkFOaUtXNnhEMzhETUxDVjFyZUEzOVZlekdzeTlZdHdBOEgyal9rVDFReXMwZG44WlFFYmlrcWVPVXN4a1dwb2VZUlV0elRrYXlBdFQzU1JpX2RoZGFBOUN3SHEzRy1yb05Xakk0Yw?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Jensen Huang concedes that Nvidia chips have been smuggled as part of complicated supply chain",
+          "source": "BNN Bloomberg",
+          "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPMl80UHd3UDVlNUhTNHNGWXdFSkdkMVVnQURpdHViOFdoYVFuTXphb25vSnpQZGRyMW52dllvcWt2c0Iycm53U3pNUEJPRkpYeWlfQnhoRHE3a1NpSzdER0FaWF9OUU1STllwRmVvR09SUkxldUhYWnRqLUN4NVNYR1FIdV9XUHB2c2M1R0I3eEVNNHlMcEo0eE9LaVZBV1JPZWpaZHpwVzAwakNtY1F1eldvZzJJZV9fdjRZMkZvLUxWU0VIeklhSmhvOHR2dC1nQXdzbmQ3VVVhV0NUMVpTd21XbURKbVlhNXd1dg?oc=5",
           "region": "North America"
         }
       ]
     },
     {
       "rank": 2,
-      "score": 0.6576,
-      "probability": 0.86,
+      "score": 0.5949,
+      "probability": 0.8,
       "confidence": "High",
-      "entity": "Nvidia",
-      "theme": "Regulation & policy",
-      "headline": "If Jensen Huang Is Right, His Customers Are Wasting Their Money",
-      "outlook": "Expect reactions from industry, lawmakers and civil society as the Nvidia policy story moves to its next step.",
+      "entity": "Anthropic",
+      "theme": "Model launch",
+      "headline": "Anthropic to launch applied frontier AI lab in India in early 2027",
+      "outlook": "Hands-on reviews, benchmark claims and rival responses to Anthropic are likely to lead tomorrow.",
       "signals": {
-        "outlets": 9,
+        "outlets": 6,
         "regions": [
-          "Global desks",
-          "North America",
-          "Asia-Pacific"
+          "South Asia",
+          "North America"
         ],
-        "stories": 12,
-        "momentum": 1.8,
+        "stories": 7,
+        "momentum": 3.6,
         "recent6h": 5,
-        "authority": 4.5,
-        "hnPoints": 21,
-        "nextStepCues": 2,
-        "arcDays": 2,
+        "authority": 3,
+        "hnPoints": 0,
+        "nextStepCues": 4,
+        "arcDays": 1,
         "calendar": null
       },
       "factors": {
-        "reach": 0.67,
-        "breadth": 0.5,
-        "momentum": 0.62,
-        "authority": 0.89,
-        "community": 0.45,
-        "nextStep": 0.67,
-        "arc": 0.67
+        "reach": 0.57,
+        "breadth": 0.33,
+        "momentum": 0.95,
+        "authority": 0.6,
+        "community": 0,
+        "nextStep": 1,
+        "arc": 0.33
       },
       "sig": [
-        "jensen",
-        "huang",
-        "nvidia",
-        "opening",
-        "congress",
-        "ceo",
-        "read",
-        "statement"
+        "anthropic",
+        "lab",
+        "india",
+        "frontier",
+        "applied",
+        "launch",
+        "development",
+        "open"
       ],
       "evidence": [
         {
-          "title": "If Jensen Huang Is Right, His Customers Are Wasting Their Money",
-          "source": "Bloomberg.com",
-          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOdWlVc1JrRU8yQUY3NmFHNl9sRTVPcE9ST2RVOGdiVEpsc2JSY1pzUGRwUDZGaWpOM1lweW8yQ1NuSU4wNnF3UWFhdjNRZWlDNnpnRWVsQVB3M1BHTTZEaElfSlRwTjgwbjZheUVBTzI2MG1sWXFvV0V5VVRZY3Y0N1VuY0FaVTRtOTh1Wlg0dlBXeXp0ZmlaLVF5a3RISDROSlMxUVhrUG5iN1JwRTA0?oc=5",
+          "title": "Anthropic to launch applied frontier AI lab in India in early 2027",
+          "source": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPYWxyOTRWcnk4Z0RJTHZpUW42Njc0S3owRDBXaXFhSTI5Z0tSQlBfdXBhRDlZN25iSVE0ZVI4OXNaM041N2FWOXBJaWltRmdWa3QxRllxTkVBeER0TmJTc0NXSWZtX3k4RVM5cGlHMVg1aVRvU2FFb2wyNThNVHpfWU40NllSRWh5T1JLaFdOUXpnZ01ZdW1naFZESXJqbDByeW9YQVNna2c?oc=5",
           "region": "North America"
         },
         {
-          "title": "Will Congress hunt Jensen Huang for sport?",
-          "source": "The Verge",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1048495/jensen-huang-donald-trump-ai-politics",
-          "region": "Global desks"
-        },
-        {
-          "title": "Nvidia CEO Jensen Huang gives unconvincing testimony to Congress behind closed doors",
-          "source": "Le Monde.fr",
-          "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOTkoxRWt0cGVBU2dSMEppbUdrNFp3a25sa0szajZYVDZSdExJZDE1cFhybjhKTmJDQWxXZEM3NUFzR1YzeTFGd1pJNy1Rc25EWnIyYnJrcTBWampkUG1mQTlpSWZEcmZoMGtiX21PaTVKOVhQbVJRdGNrcVJMLWFYT0VteGR6dzNaVjZYMGtyanh5T0dBaW5haGJVVmVWVkdXczV2YTJaRmhGTk9HR1l1VGJWeTBTUGFQaDlicTNyMGx4Ty00YnB3Z0MxLVUxR1o3WlVPN2UyR0cteUprVWdiM2lUVVk0d1RZakxlajRfQQ?oc=5",
+          "title": "Anthropic to Open AI Lab in India to Work With Government",
+          "source": "Bloomberg",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPZnVrdS00N1FmQU9zUGtJaFkxMjkyVTJQM2tmRFVCaU4xTFd4N3BTZ2ZkWU12OEloUzRYbEdURVRTempBZ1hNdXdCUXBqYU12MWY2ME1jRHlka2dkb1VHUmdpRDF1R2hCMjlwNFFXYjQtSkh5eDJlTmdZZFRMeTNjcmp5c2h5UjRWOG9jdnkxcHF2elFZV29id3RkOHJUeFE5TUdicVMyemZGdXM5?oc=5",
           "region": "North America"
         },
         {
-          "title": "Nvidia’s Jensen Huang wraps up 12-hour hearing, warns chip curbs help Huawei",
-          "source": "South China Morning Post",
-          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNd2RFenNzSHNMYW5JdUNWV3otTTFOWHRzNmdZbUJvU0FLOE5meEo2c2NxenF1YzczVDA2cGNJUWRkMVBoRFJlelBIMzNJOUJ5WFVkQmFoZUhQRXRJcG11ZmpaOS1oMlIxSmlXX2Zua2JlQ1Fxa3hmSC1qMWhIeTZKVmR2RnpwXzB1d0JtVmJEcVYxQUZ5d2JvOGxhWWRjRU1NWlJuT2lKOGk3ZGZMeU9qME9QTFBSc0h3dUlWcWE0UFBra1Z3VkVv0gHHAUFVX3lxTE9NOFhldGI5UzVrQmp3N2tSRFZ3dHJ5cmFxaXFKcTRBWEg2alJTWjVJWWNsUzRvUlNIT0VheHJ0bmVSMElDU0lMQlJobnYwVlZXUUc4NVRmU2I2bWptRFBPRmw3a2ZlYVJYelZDOF81OTFVQjlsUzFpZWJ0VEN6cDBUaHhLeUxuM1pCR1pUd2NUczFabjBpcjJZSzY0dFpCeWJWR1NLTzlFWVhZZ3UtQWtXUHNGZDNoY0MtbVZrS1RZa1c1YmM4em8?oc=5",
-          "region": "Asia-Pacific"
+          "title": "Anthropic to launch frontier AI lab in India to support development goals",
+          "source": "Business Standard",
+          "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQYU1YX2l2QlFKMm1PM0RvNVR1ZzdIZFZhaFpfaEpZZkJBX0FteVJXVUx4TG5zMk9qQjhrRmZLWmxiQmJrZnNlbWNqekhiWnBHVi1CQXZSaTNVN1BocmhBWUE1TFA5bldCbWtZU3dNVXBmRXFQOFplT0tnTktfcHptR2ZqVHV0dmg2c2U0UE1wOURRbV9rN19oMEd2QXdLREpobW5VT3J6NVRfUWYwYnNBT0FfUThJTE9DbXZ2U2JZSUtJYnVncXgzYVprR0VhMUNYb3FwYVZzTVdIVXZwaDdjYkt30gHnAUFVX3lxTFAwS2pPbzBRTlZYaWlfNklGb3JfeVAzR3ZLdEFwVzVZaEtuZnNZTEJOM2lZVFdocWhtYnhpdkpFYjVnM2tmMVlMOE5LQm54bFpfdElMLWZ3WkVfR053R3o3dVlmV1JGRUNfUVhSOGVwVE5XY0VHSFBlY1NVZ1JPVndFNlp0VTRmTUM2aFl3MWgxZE02bTRxbTFRb0xMdTRndmlLSktneUc4MXBGWWlDMWZETEVtdHhYSjNXTHY5dlBFQnFGajJCMnRKU3ZqQmh4UXZRc2ZYem55Q21yaVhZNUFmZ213cTFpRQ?oc=5",
+          "region": "South Asia"
+        },
+        {
+          "title": "Anthropic plots frontier AI lab in India",
+          "source": "Mobile World Live",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQajRaa08yczNQNVJKVkxxR05VWXBrdG02RURZY2tCQzhkVkt6Y2VXOW1XcWdHcjBFTm1FTG5fbFpjTFJNZHZ4YS1JbDI4OFN6TGkxd2xlTGZxMTY5aFlwVGtVRlhESHRPVFhPODE3WnpGNlAyUE5IM3paczZOR1hkcWNtN2FtM3hqNlE?oc=5",
+          "region": "North America"
         }
       ]
     },
     {
       "rank": 3,
-      "score": 0.6462,
-      "probability": 0.85,
+      "score": 0.5886,
+      "probability": 0.79,
       "confidence": "High",
-      "entity": "Amazon",
-      "theme": "Model launch",
-      "headline": "Amazon unveils new open weight AI model 'Ergo'",
-      "outlook": "Hands-on reviews, benchmark claims and rival responses to Amazon are likely to lead tomorrow.",
+      "entity": "Anthropic",
+      "theme": "Funding & markets",
+      "headline": "Anthropic hits record high as post-IPO slump fades",
+      "outlook": "Market reaction, analyst notes and deal details around Anthropic are the likely next chapter.",
       "signals": {
-        "outlets": 65,
+        "outlets": 14,
         "regions": [
-          "North America",
-          "Global desks"
+          "North America"
         ],
-        "stories": 70,
-        "momentum": 0.76,
-        "recent6h": 14,
-        "authority": 20.3,
-        "hnPoints": 7,
-        "nextStepCues": 7,
-        "arcDays": 0,
+        "stories": 22,
+        "momentum": 10,
+        "recent6h": 19,
+        "authority": 4.3,
+        "hnPoints": 0,
+        "nextStepCues": 0,
+        "arcDays": 3,
         "calendar": null
       },
       "factors": {
-        "reach": 1,
-        "breadth": 0.33,
-        "momentum": 0.2,
-        "authority": 1,
-        "community": 0.3,
-        "nextStep": 1,
-        "arc": 0
+        "reach": 0.79,
+        "breadth": 0.17,
+        "momentum": 1,
+        "authority": 0.85,
+        "community": 0,
+        "nextStep": 0,
+        "arc": 1
       },
       "sig": [
-        "model",
-        "amazon",
-        "open",
-        "ergo",
-        "unveil",
-        "weight",
-        "chip",
-        "aws"
+        "anthropic",
+        "stock",
+        "high",
+        "post",
+        "ipo",
+        "record",
+        "hits",
+        "all"
       ],
       "evidence": [
         {
-          "title": "Amazon Embraces Open Model Boom",
-          "source": "WSJ",
-          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE54NWVfOTFNaWtZRlViMW9NemRYZUpCMUVQTEVTV2JqMHhmcW51MTNDSzd4RFBMd29GYUNSNkhCRDhuVkFUSDZmNzdyWnViOGotRmlLbk5ETWtBSFRCZzZmMGFET0Jzb1VDUVB4b1F0WC1rNkN4LVF5dlAzc3Q?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Amazon unveils new open-weight AI model, faster chip at annual conference",
+          "title": "Anthropic hits record high as post-IPO slump fades",
           "source": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQSTA1VDkyWkIyNExZTjVoaGNHVWhuT2EzMUFfdU1ybHFiU19tNEltR1p4MG45RW5oU1VoSFlaSDFOTzZhVE5xTXEtbE0tek9QSFFuUlF0XzN4N1FIV2VSZEstUVJUa2RFN201aE1hT0RZa0FBN1lJRHlJNFZfaDBaVEIxSXFuOWE1cGtESTVvdlByWjVYMnFUX09ITWpDSTBIcXBLZmdjTlE5NlA0aDRidXNxTS03blhTajYtUkpDNm5HWWtUNHdMUjB3?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNZ3BKSjRrQXVkWDNYd3N5YmRCVUYzOURTX3lob0V1TmxZY0NzZ3llV1lSNHhFbmF4eEpCakVoQklhZk9jUFN0a2gzMnlzUG1kTk1FOC01QThweXdYQ1M0aExsbUplNk5xbUR0MjlHRmp2WHdfZnd4cnprMHFYUGpBR3NiS3hUVnlXeVRQVTdFSVpKV0c0aGo1VVl3?oc=5",
           "region": "North America"
         },
         {
-          "title": "Amazon unveils new open weight AI model 'Ergo'",
-          "source": "CNBC",
-          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPWHp1Mmx4R2pqR1AzdXptS1l5dVZVNzRTVlVha1JJT1YtWFZMZ0x1dHlGaDNvM1RWMmM4WENlTFVPVm9UWmNQb3NoT3pvTkp4WmdHMmIwd01jUUhVaEpxN0h0UWx5RmppbThFam5GVGxENHo1YWdXRHdVM2ViWjJzQzlWbEZsUEdQTjdLMkVYQVI?oc=5",
+          "title": "Anthropic stock surges over $500 billion to a record high, and its average investor is finally profitable",
+          "source": "Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNQmdqeFRlZ0NGZnE5ZHhUQTdpbm9xbTdMakt3SmlTdER3Z3dQeDhmREVnNF9ZazctZ3FOdjcwZURhRkZ1aGNKWG0zWFlQUnRsZU1TNzhjTEtvS2FqNHMtU0N0c0hobHRRaEZpeF81NW15UGQ4ZWRLTGJRTl9KbUFrZkM5LWMtSFFaQ3h4bm10cnBrc2VXZzBycG1FbllmMFZkd21KYy1ybkFkZ3lzcmFvcFFROVhGT1Y0M21JWXBTZ1lYTGoxWHJmN21ZQ2hhekpUSEVUekZVLWRaSEQzRkZrYVJtZjl4Zk93bE5yZHp3bXlGZw?oc=5",
           "region": "North America"
         },
         {
-          "title": "Amazon launches Ergo, an AI model claimed to best OpenAI and Anthropic: Know all about it",
-          "source": "The Economic Times",
-          "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOOFFkaldMQWM1QTM3djBKdDR5VGxvYzA0QkE2MjVDNFgtbERYaGgyb09SUFpNbEg0dFUyWXQyS3h1dURyZ0ZGRGlFRlozcnRPS016SHc5NUxibWlCTFRxWktGUzQydXdhUzM3S0YzOTJOU2RiTlpzX0NibjBmMW5FQ3F0VkpmU0I3MTdkSC1OdnpqbVIwazRNT19uR1lBT2lKeWE4TFg1QVpnWU1nQ0YzcDBmT0t0aTlVMlJZMHZBNW9xMFZadHFWS3BGS2M2Y0ZVQjhKMnB1YUE2TGVMdWFzVDFMdGxYLUNPSy1XWm91bnZiNks1VWNLUGM3eVVQR1XSAYQCQVVfeXFMUE0yQU42Wl9XX3RrLTZ6MlpZS1U5bkk2cDgwa1I5UVZLM29JVkNjckpuLTIyejBxN2ZoV1ZWcWJ0cW0tUFpIZG5mZnZDNGlITVpVem02aDExVmtsTFpzbEg2QkVOY3FRM1R0b0V4UGcwSU9sY3JCMGhkSVE2OW9Cb3p0Z0pVMnhWRjMzd3VsRzR3Qjd5YXVTeWNTenkxZHp5WjdKN1R0OS04Rm4wdFdERHZDWDhOc0ZIY0d5N1J0ZWNVNGVBWUVQckloMzg3c0FKOVVXZXhOdWlRYXYxRVRFbDlnUjlXT3Z0NEMzc2RucVp4UVRzYmpsSm1mYWRpRTBkTGhtNTI?oc=5",
+          "title": "Anthropic Shares Surge 10% to New Post-IPO High as Nasdaq-100 Inclusion Nears",
+          "source": "BigGo Finance",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5BYWcyVUVvbG1SN0twSlg0aHA4amVoYW5PZkwzUUpxRVZTMDNHeXZ0QVNfM05jSFRyV28wY0tYaUNzVUJCYjgxTWNvWWdhVFNEOUZhSDRmT2lyUGJ6X3ZaaEk0a1J6M1RYdkdWaHlKS1huOVBlMkE?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Prediction: Anthropic Stock Will Be Worth This Much by Year-End 2027",
+          "source": "The Globe and Mail",
+          "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPNjBhV28wbUl5SDRxbW1MR0ppaHhRcHZlbHJOaE83N0xxT09FM29rQmg1UzRTU0pndDMwUTNvYUdRZFhlWk0yUElOTWtZMG16RW54aW1JU0F6UlJUa0ltZnh3TGF3ekMzbVVmYjdVTFRYZ21yaTFHMEJWc29GUDMwbVJ3SzBSMkcwMUpfLTF4NDB6OURnOHlFSUh4NzEycjNkWUs1NWZQWWVQVHlrOTV6ekxTRkNpSGVJMkxOaF9kdDExblM0RnRPcUZKUFdOdFZfT21kd2NIeGZ3aDdzQkU0YUlFdmF3Vk44X1E?oc=5",
           "region": "North America"
         }
       ]
