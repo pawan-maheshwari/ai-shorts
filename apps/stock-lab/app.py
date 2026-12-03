@@ -504,11 +504,14 @@ def raw_cached(demo, symbols, day, cost_pct, data_v=ag.CACHE_VERSION):
 
 
 @st.cache_data(ttl=86400, show_spinner=False, max_entries=4)
-def panel_cached(demo, symbols, day, cost_pct, focus_n=None, cap=None, data_v=ag.CACHE_VERSION):
+def panel_cached(demo, symbols, day, cost_pct, focus_n=None, cap=None, fams=(), sides=(), data_v=ag.CACHE_VERSION):
     """Recommendation panel: the specialist sub-agents nominate, the Selector picks one (or none) for today.
     Also scores the first-to-fire mode (top-N Nifty stocks, earliest signal per stock, daily cap)."""
     raw = raw_cached(demo, symbols, day, cost_pct)
-    res = rs.panel(raw, today=day, focus_n=focus_n, cap=cap) if raw is not None else None
+    res = (rs.panel(raw, today=day, focus_n=focus_n, cap=cap, fams=list(fams) or None, sides=list(sides) or None)
+           if raw is not None else None)
+    if fams or sides:              # a learning-loop trial's panel: scored, never logged as today's decision
+        return res
     if res and res.get("armed") is not None:
         rc, am = res["race"], res["armed"]
         get_store(demo).log("Selector", "armed" if am else "none-armed",
@@ -516,7 +519,7 @@ def panel_cached(demo, symbols, day, cost_pct, focus_n=None, cap=None, data_v=ag
                              if am else "First-to-fire: no specialist has a positive record after the haircut — none armed")
                             + (f". Capped walk-forward on {len(res['focus'] or [])} focus stocks: {rc['n']} trades, "
                                f"{rc['exp']:+.2f}R per trade over {rc['days']} sessions." if rc["n"] else "."),
-                            detail=dict(armed=[a["label"] for a in am], race=rc), dkey=f"race|{day}|{cost_pct}|{focus_n}|{cap}")
+                            detail=dict(armed=[a["label"] for a in am], race={k: v for k, v in rc.items() if k != "daily"}), dkey=f"race|{day}|{cost_pct}|{focus_n}|{cap}")
     if res:
         r, p_ = res["record"], res["pick"]
         get_store(demo).log("Selector", "pick" if p_ else "stand-aside",
@@ -531,7 +534,21 @@ def panel_cached(demo, symbols, day, cost_pct, focus_n=None, cap=None, data_v=ag
 def panel_for(cfg, demo):
     sy = tuple(sorted({str(x).strip().upper() for x in cfg["watchlist"] if str(x).strip()}))
     cap = int(cfg["max_trades"]) if cfg.get("risk_enabled", True) else None
-    return panel_cached(demo, sy, f"{now_ist():%Y-%m-%d}", float(cfg["cost_pct"]), int(cfg.get("focus_n") or 0), cap)
+    return panel_cached(demo, sy, f"{now_ist():%Y-%m-%d}", float(cfg["cost_pct"]), int(cfg.get("focus_n") or 0), cap,
+                        tuple(cfg.get("panel_fams") or ()), tuple(cfg.get("panel_sides") or ()))
+
+
+def with_panel(cfg, demo):
+    """Settings as they trade today: the saved settings plus what the panel arms (race) or picks (selector)
+    for them. The learning loop scores trials through this too — race is never saved, so scoring the saved
+    settings alone ran a race-mode trial on the classic engine."""
+    c = ag.merged(cfg)
+    if not c.get("panel"):
+        return c
+    try:
+        return ag.merged({**c, **rs.live_overlay(c, panel_for(c, demo))})
+    except Exception:
+        return c
 
 
 @st.cache_data(ttl=86400, show_spinner=False, max_entries=6)
@@ -933,13 +950,10 @@ try:
 except Exception as e:                  # the panel must never take the app down
     STORE.log("Selector", "error", f"Panel could not run: {e}", dkey=f"panel-err|{now_ist():%Y%m%d%H}")
 RACE = bool(CFG_BASE.get("panel") and CFG_BASE.get("panel_mode", "race") == "race")
-if RACE and PANEL and PANEL.get("armed"):
-    # first-to-fire: every armed specialist watches the focus stocks; the earliest signal on a stock is traded
-    CFG = ag.merged({**CFG_BASE, "strategy": None,
-                     "race": [dict(spec=a_["spec"], label=a_["label"], name=a_["name"], lcb=round(a_["lcb"], 4))
-                              for a_ in PANEL["armed"]]})
-elif CFG_BASE.get("panel") and not RACE and PANEL and PANEL["pick"]:
-    CFG = ag.merged({**CFG_BASE, "strategy": PANEL["pick"]["spec"]})   # today's pick drives the engine (not saved)
+if CFG_BASE.get("panel") and PANEL:
+    # first-to-fire: every armed specialist watches the focus stocks; the earliest signal on a stock is traded.
+    # Selector: today's pick drives the engine. Neither is saved (see rs.live_overlay).
+    CFG = ag.merged({**CFG_BASE, **rs.live_overlay(CFG_BASE, PANEL)})
 # The signal engine, paper account and watchlist are shared settings (versioned, reviewer-approved), so the
 # trade log, the Coach's training and every visitor's screen describe the same system.
 A = ag.engine_args(CFG)
@@ -2264,6 +2278,16 @@ with tab_d:
         st.info("The desk meets at 09:30 IST, once the first 15 minutes are in. Its track record is below.")
     else:
         fc = pm_today.get("focus") or []
+        # the plan only counts as recommendations once the desk that wrote it has a proven record
+        DESK_OK, DESK_WHY = dk.trusted(CP_ if entry else RP_)
+        verdict_, why_ = dk.day_verdict(pm_today, DESK_OK, DESK_WHY)
+        if verdict_ == "skip":
+            st.markdown('<div class="sl warnbox"><b>No-trade day.</b> ' + html.escape(why_.capitalize())
+                        + ' — nothing here is worth real money today.</div>', unsafe_allow_html=True)
+        elif verdict_ == "practice":
+            st.markdown('<div class="sl warnbox"><b>Practice only — not trade recommendations.</b> These calls are '
+                        f'for paper trading because {html.escape(why_)}. They count as recommendations once the record '
+                        'is long enough and still positive after costs.</div>', unsafe_allow_html=True)
         st.markdown('<div class="sl prop"><div class="t">Portfolio manager — today\'s plan</div><div>'
                     + html.escape(pm_today.get("note", "")) + "</div>"
                     + ("".join(f'<div>• <b>{html.escape(f_["symbol"])}</b> {"▲ long" if f_["side"] == "long" else "▼ short"} · '
@@ -2531,6 +2555,10 @@ with tab_p:
                 return (name, "—", "no scored biases yet")
             return (name, f"{s_['avg']:+.2f}%", f"per bias · {s_['calls']} · right {s_['hit'] * 100:.0f}% · {s_['days']} sessions")
         kpis([_kp("LLM 08:30", sLp), _kp("LLM + open check", sLpg), _kp("Rule 08:30", sRp), _kp("Rule + open check", sRpg)])
+        _pok, _pwhy = dk.trusted(LPg if not LPg.empty else RPg)
+        if not _pok:
+            st.markdown('<div class="sl warnbox"><b>Practice only — the 08:30 biases are not trade recommendations.</b> '
+                        f'For the 08:30 brief: {html.escape(_pwhy)}.</div>', unsafe_allow_html=True)
 
         # ---- revision value: did the 09:30 desk improve on the 08:30 view? (both scored 09:30 → 15:15)
         o930 = dict(outs) if isinstance(outs, dict) else {}
@@ -3051,6 +3079,17 @@ with tab_g:
               ("Drawdown", f'{b_["maxdd"]:+.1f} → {s_["maxdd"]:+.1f}R', "worst peak-to-trough"),
               ("Profit / month", f'{"₹" if per_day(s_) >= 0 else "−₹"}{abs(per_day(s_)) * 21 * RISK_RS:,.0f}',
                f'vs ₹{per_day(b_) * 21 * RISK_RS:,.0f} baseline · ₹{RISK_RS:,.0f} risk/trade')])
+        try:
+            _swr = swing_for(CFG, demo)
+            if _swr:
+                _sa = _swr["stats"].set_index("setup").loc["All setups"]
+                _vs = sw.vs_intraday(s_, SC["days"], dict(exp=float(_sa.exp), n=int(_sa.n),
+                                     sessions=len(pd.bdate_range(*_swr["period"])) if all(_swr["period"]) else 0))
+                if _vs:
+                    st.markdown(f'<div class="sl note"><b>Intraday vs swing.</b> {html.escape(_vs["text"])}</div>',
+                                unsafe_allow_html=True)
+        except Exception:
+            pass
         cv = SC["curves"]
         fig = go.Figure()
         for c_, colr in [("Baseline (no agents)", "#9a9a94"), ("With agents (active config)", "#121212")]:
@@ -3243,7 +3282,11 @@ with tab_g:
         _pp = rs.panel_proposal(PANEL, CFG_BASE)
         _hist_rows = history_cached(demo, symbols, f"{now_ist():%Y-%m-%d}", ARGS_KEY, A)[0]
         _cp = ag.cost_proposal(_hist_rows, CFG_BASE)
-        props = [p for p in [x for x in (_pp, _cp, _sp) if x] + ag.proposals(SC, CFG)
+        try:
+            _vp = rs.variant_proposals(None, PANEL, CFG_BASE, runner=lambda ch: panel_for({**CFG_BASE, **ch}, demo))
+        except Exception:
+            _vp = []
+        props = [p for p in [x for x in (_pp, _cp, _sp) if x] + _vp + ag.proposals(SC, CFG)
                  + ln.reviewer_proposals(PL, CFG, SC, ag.WINDOWS) if not _hidden(p)]
 
         # ---------------- learning loop: gate → shadow → ready → audit (a human still approves every change)
@@ -3257,7 +3300,7 @@ with tab_g:
         if loop_ok and not CFG_STATE.get("offline") and LOOP.get("last_day") != _done:
             try:
                 with st.spinner("Learning loop: testing proposals on unseen sessions…"):
-                    LOOP, _chg = lp.step(LOOP, props, SC, lambda prm: score_for(ag.merged(prm), demo, ss.get("tok", 0) // 10),
+                    LOOP, _chg = lp.step(LOOP, props, SC, lambda prm: score_for(with_panel(prm, demo), demo, ss.get("tok", 0) // 10),
                                          CFG_STATE, _today, _done)
                 if _chg:
                     STORE.kv_set("learning_loop", LOOP)

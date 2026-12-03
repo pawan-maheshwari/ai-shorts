@@ -25,10 +25,13 @@ import requests
 CUT = dtime(9, 30)          # the desk meets at 09:30 with the first 15 minutes in hand
 EXIT = dtime(15, 15)        # views are scored to 15:15
 FAMILIES = ["ORB", "VWAP", "GAP-GO", "GAP-FADE", "TREND", "HOUR-BRK", "REVERT", "1ST-CANDLE", "REL-STR"]
-REGIME_FAMS = {"trend_up": (["ORB", "TREND", "GAP-GO", "1ST-CANDLE", "REL-STR"], ["GAP-FADE", "REVERT"]),
-               "trend_down": (["ORB", "TREND", "GAP-GO", "1ST-CANDLE", "REL-STR"], ["GAP-FADE", "REVERT"]),
-               "range": (["VWAP", "REVERT", "GAP-FADE"], ["TREND", "HOUR-BRK"]),
-               "risk_off": ([], ["GAP-GO", "HOUR-BRK", "ORB"])}
+# Never favoured: VWAP pullback and Stretch reversal stop out within ≈ 0.2%, so 0.1% costs take ≈ 0.47R a trade
+# (study, 19 Nov 2026); the recommendation panel never arms them either (research.PANEL_EXCLUDE).
+EXCLUDED = {"VWAP", "REVERT"}
+REGIME_FAMS = {"trend_up": (["ORB", "TREND", "GAP-GO", "1ST-CANDLE", "REL-STR"], ["GAP-FADE", "VWAP", "REVERT"]),
+               "trend_down": (["ORB", "TREND", "GAP-GO", "1ST-CANDLE", "REL-STR"], ["GAP-FADE", "VWAP", "REVERT"]),
+               "range": (["GAP-FADE"], ["TREND", "HOUR-BRK", "VWAP", "REVERT"]),
+               "risk_off": ([], ["GAP-GO", "HOUR-BRK", "ORB", "VWAP", "REVERT"])}
 REGIME_TXT = {"trend_up": "Trend up", "trend_down": "Trend down", "range": "Range-bound", "risk_off": "Risk-off"}
 
 
@@ -264,8 +267,9 @@ def llm_pm(views, m, armed, desk_record_txt, api_key, cost, prior=None):
                 sz = 1.0
             focus.append(dict(symbol=s, side=sd, size=round(sz, 2), why=str(f.get("why", ""))[:160]))
     fam = lambda xs: [x for x in (xs or []) if x in FAMILIES]           # noqa: E731
-    return dict(regime=reg, stance=stance, focus=focus if stance != "stand_aside" else [], favour=fam(js.get("favour")),
-                avoid=fam(js.get("avoid")), note=str(js.get("note", ""))[:400], by="llm"), None
+    return dict(regime=reg, stance=stance, focus=focus if stance != "stand_aside" else [],
+                favour=[x for x in fam(js.get("favour")) if x not in EXCLUDED],
+                avoid=sorted(set(fam(js.get("avoid"))) | EXCLUDED, key=FAMILIES.index), note=str(js.get("note", ""))[:400], by="llm"), None
 
 
 # ============================================================================ scoring
@@ -297,6 +301,42 @@ def record_text(s):
         return "no scored calls yet"
     return (f"{s['calls']} scored calls over {s['days']} sessions, right {s['hit'] * 100:.0f}% of the time, "
             f"{s['avg']:+.2f}% per call after costs (total {s['total']:+.1f}%)")
+
+
+TRUST_MIN_CALLS = 40      # calls before a desk's record can count (31 calls over 11 sessions was too thin: 02 Dec)
+TRUST_MIN_DAYS = 15       # sessions those calls must span, so one good week cannot carry it
+TRUST_Z = 1.0             # the average after costs must stay positive after a 1-standard-error haircut
+
+
+def trusted(df, min_calls=TRUST_MIN_CALLS, min_days=TRUST_MIN_DAYS, z=TRUST_Z):
+    """(ok, reason): may a desk's calls be shown as recommendations? Same idea as the engine's practice-only rule:
+    only a record that is long enough and still positive after a confidence haircut counts."""
+    if df is None or df.empty or "view" not in df:
+        return False, "the desk has no scored calls yet"
+    t = df[df.view != "none"]
+    n, days = len(t), int(t.day.nunique()) if len(t) else 0
+    if n < min_calls or days < min_days:
+        return False, (f"the desk has {n} scored calls over {days} sessions — it needs {min_calls} calls over "
+                       f"{min_days} sessions before its calls count as recommendations")
+    m = float(t.net.mean())
+    se = float(t.net.std(ddof=1) / np.sqrt(n)) if n > 1 else np.inf
+    if m - z * se <= 0:
+        return False, (f"the desk's record is {'negative' if m <= 0 else 'not clearly positive'} after costs "
+                       f"({n} calls, {m:+.2f}% per call, ±{se:.2f}%)")
+    return True, f"{n} calls over {days} sessions, {m:+.2f}% per call after costs (±{se:.2f}%)"
+
+
+def day_verdict(pm, desk_ok, desk_why=""):
+    """('trade' | 'practice' | 'skip', reason) for the day's plan. A day with nothing worth trading is called a skip
+    day outright, so it is never read as a list of trades to take."""
+    pm = pm or {}
+    if pm.get("stance") == "stand_aside":
+        return "skip", "the portfolio manager is standing aside today"
+    if not pm.get("focus"):
+        return "skip", "no focus trade cleared the desk today"
+    if not desk_ok:
+        return "practice", desk_why or "the desk's record is not proven yet"
+    return "trade", ""
 
 
 def lessons(df, k=6):

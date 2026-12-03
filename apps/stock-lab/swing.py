@@ -386,3 +386,22 @@ def agent_card(res):
                         f"held {a.days:.1f} sessions on average."
                         + (f" Best setup: {best.iloc[0].setup} {best.iloc[0].exp:+.2f}R per trade." if len(best) else "")),
                 setting=f"{describe(res.get('params'))} · costs {res['cost_pct']:g}% round trip", rs_month=np.nan)
+
+
+def vs_intraday(intra, intra_days, sw_rec):
+    """Which book earns more at the same ₹ risk per trade: the live intraday system or the swing agent?
+    intra: the scorecard's system metrics (exp, trades, total in R) over `intra_days` sessions;
+    sw_rec: dict(exp, n, sessions) for the replayed swing trades. R per month = R per session × 21."""
+    if (not sw_rec or not intra or not intra.get("trades") or not intra_days or not sw_rec.get("n")
+            or not sw_rec.get("sessions")):
+        return None
+    i_m = float(intra["total"]) / float(intra_days) * 21
+    s_m = float(sw_rec["exp"]) * float(sw_rec["n"]) / max(float(sw_rec.get("sessions") or 0), 1.0) * 21
+    i_ok, s_ok = intra["exp"] > 0, sw_rec["exp"] > 0
+    better = ("neither" if not (i_ok or s_ok) else "intraday" if (i_ok and (not s_ok or i_m >= s_m)) else "swing")
+    text = (f"Intraday {intra['exp']:+.2f}R per trade ({intra['trades']} trades, {i_m:+.1f}R a month) vs swing "
+            f"{sw_rec['exp']:+.2f}R per trade ({sw_rec['n']} trades, {s_m:+.1f}R a month), after costs, at the same risk "
+            "per trade. " + {"intraday": "Intraday is the better book — swing stays in shadow.",
+                             "swing": "Swing earns more — worth reviewing in 📈 Swing picks.",
+                             "neither": "Neither book is profitable after costs — trade neither with real money."}[better])
+    return dict(better=better, intra_month=i_m, swing_month=s_m, text=text)

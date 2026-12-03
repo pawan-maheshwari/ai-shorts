@@ -1287,6 +1287,8 @@ DEFAULT_CONFIG = dict(
     min_stop_pct=0.0,       # skip signals whose stop is closer than this (% of price) — costs dominate tight stops
     panel=False,            # True = the recommendation panel picks the strategy each day (overrides `strategy`)
     panel_mode="race",      # race = every armed specialist trades the moment it fires; selector = one pick a day
+    panel_fams=[],          # learning-loop trial: only these specialist families may be armed (empty = all eligible)
+    panel_sides=[],         # learning-loop trial: only these trade directions, e.g. ["short"] (empty = long, short, both)
     focus_n=20,             # race mode: trade only the top-N Nifty heavyweights (0 = whole watchlist); phase 1 was 10
     race=None,              # filled each morning from the panel (never saved): the armed specialists
     swing={},               # swing agent overrides approved from 📈 Swing picks (rr, hold, atr_mult, setups, market_only, since)
@@ -1314,7 +1316,7 @@ def engine_args(cfg):
 
 
 DATA_VERSION = "vol915"   # bump when the signal data changes meaning (Nov 2026: opening volume measured from 09:20)
-CACHE_VERSION = DATA_VERSION + "|mkt1"   # daily research caches (raw signals, panel, Scout); mkt1 = market filters
+CACHE_VERSION = DATA_VERSION + "|mkt1|nx1"   # daily research caches (raw signals, panel, Scout); mkt1 = market filters; nx1 = panel never arms VWAP / REVERT
 
 
 def engine_key(cfg):

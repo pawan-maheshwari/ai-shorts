@@ -677,6 +677,10 @@ def study_spec(spec):
 # picks one specialist — or stands aside. The whole procedure only ever looks at days before the one it acts on,
 # so its record is out-of-sample end to end (both the specialists' tuning and the Selector's choice).
 PANEL_MINSTOP = 0.8      # stops at least 0.8% away: round-trip costs stay ≈ 0.12R instead of 0.3R+
+# Families the panel never arms (they stay in the shadow book, so their record keeps building). VWAP pullback and
+# Stretch reversal stop out within ≈ 0.2% (median, study 19 Nov 2026), so 0.1% costs take ≈ 0.47R a trade:
+# −0.42R and −0.61R per trade net over 1,800 / 870 first signals, and the ≥ 0.8% stop rule leaves too few to tune on.
+PANEL_EXCLUDE = ("vwap", "revert")
 SPEC_WIN = 15            # sessions a specialist looks back over to tune itself
 CHIEF_WIN = 20           # sessions of specialist track record the Selector compares
 MIN_N_SPEC = 8           # trades a variant needs in the window to be eligible
@@ -715,9 +719,12 @@ def _lcb(n, s, q, z=Z_LCB):
 
 
 def panel(raw, today=None, minstop=PANEL_MINSTOP, has_idx=None, focus_n=None, cap=None, spec_win=None,
-          chief_win=None, z_spec=None, z_sel=None, long_min=None, min_n_chief=None):
+          chief_win=None, z_spec=None, z_sel=None, long_min=None, min_n_chief=None, fams=None, sides=None,
+          exclude=PANEL_EXCLUDE):
     """Run the panel over every session. Returns today's decision, each specialist's state and the walk-forward
-    record of the panel vs the classic engine, or None if there are too few sessions."""
+    record of the panel vs the classic engine, or None if there are too few sessions.
+    fams / sides narrow which specialists and which trade directions may be armed (learning-loop trials);
+    `exclude` lists families that are never armed."""
     if raw is None or raw.empty:
         return None
     SPEC_WIN_ = int(spec_win or SPEC_WIN)
@@ -748,14 +755,17 @@ def panel(raw, today=None, minstop=PANEL_MINSTOP, has_idx=None, focus_n=None, ca
         return np.concatenate([np.zeros(a.shape[:-1] + (1,)), np.cumsum(a, axis=-1)], axis=-1)
 
     specs = {}
+    sides_ = [x for x in SIDES if not sides or x in sides]
     for fam, sub in raw.groupby("fam", sort=False):
+        if fam in (exclude or ()) or (fams and fam not in fams):
+            continue
         cand, cvi, N, S, Q, W = [], [], [], [], [], []
         for vi, s2 in sub.groupby("vi"):
             prm = FAMILIES[fam][2][vi]
             side, rv, nw, sp = s2.side.values, np.nan_to_num(s2.relvol.values, nan=0), s2.nwith.values, s2.stop_pct.values
             ns_ = s2.nstrong.values if "nstrong" in s2 else np.full(len(s2), None)
             nb_ = s2.nbroad.values if "nbroad" in s2 else np.full(len(s2), None)
-            for sd, nf, rl in product(SIDES, NIFTY if has_idx else ["any"], RELVOL):
+            for sd, nf, rl in product(sides_, NIFTY if has_idx else ["any"], RELVOL):
                 m = sp >= minstop
                 if sd != "both":
                     m &= side == (1 if sd == "long" else -1)
@@ -923,6 +933,7 @@ def panel(raw, today=None, minstop=PANEL_MINSTOP, has_idx=None, focus_n=None, ca
         r0 = spec_tab.iloc[0]
         pick = dict(fam=r0.fam, name=r0["name"], spec=r0.spec, label=r0.label, lcb=r0.trail_lcb, trail_exp=r0.trail_exp,
                     trail_n=int(r0.trail_n), rules=describe(r0.spec))
+    race["daily"] = [float(x) for x in np.diff(np.concatenate([[0.0], race_cum]))] if len(race_cum) else []
     return dict(pick=pick, specialists=spec_tab, record=record, base=base, curve=curve, sessions=D,
                 today=str(today), minstop=minstop, n_candidates=int(sum(len(v["cand"]) for v in specs.values())),
                 armed=armed, race=race, sel_capped=sel_cap, focus=sorted(fset) if fset else None, cap=cap,
@@ -938,6 +949,71 @@ def race_trusted(res, min_trades=20):
 def panel_trusted(res, min_trades=20):
     """The panel's picks are only treated as real recommendations when its own walk-forward record is positive."""
     return bool(res and res["pick"] and res["record"]["n"] >= min_trades and res["record"]["exp"] > 0)
+
+
+def live_overlay(cfg, res):
+    """What the panel adds to the saved settings for a session: the armed specialists (race mode) or the Selector's
+    pick. The app applies it to today's settings, and the learning loop applies it to every trial — race and pick
+    are never saved, so without it a race-mode trial was scored on the classic engine."""
+    if not cfg.get("panel") or not res:
+        return {}
+    if cfg.get("panel_mode", "race") == "race":
+        if not res.get("armed"):
+            return {}
+        return {"strategy": None, "race": [dict(spec=a["spec"], label=a["label"], name=a["name"], lcb=round(a["lcb"], 4))
+                                           for a in res["armed"]]}
+    return {"strategy": res["pick"]["spec"]} if res.get("pick") else {}
+
+
+VARIANT_MIN_TRADES = 20
+VARIANT_MARGIN = 0.02      # R per session a variant must add in each half of the test days
+
+
+def variant_better(live_daily, var_daily, margin=VARIANT_MARGIN):
+    """A panel variant counts as better only if it beats the live panel by `margin` R per session in BOTH halves of
+    the walk-forward test days (same rule as the learning loop's history gate)."""
+    a, b = np.asarray(live_daily, float), np.asarray(var_daily, float)
+    n = min(len(a), len(b))
+    if n < 6:
+        return False
+    a, b = a[-n:], b[-n:]
+    h = n // 2
+    return bool((b[:h] - a[:h]).mean() >= margin and (b[h:] - a[h:]).mean() >= margin)
+
+
+VARIANTS = [   # (id, change, panel kwargs, title, reason)
+    ("Panel:fams:rs", {"panel_fams": ["rs"]}, dict(fams=["rs"]), "Arm only the relative-strength specialist",
+     "Relative strength was the only family close to break-even after costs across 34,583 study signals "
+     "(19 Nov 2026), with the short side the strongest."),
+    ("Panel:sides:short", {"panel_sides": ["short"]}, dict(sides=["short"]), "Let the specialists trade the short side only",
+     "Short signals beat long ones in every family before costs on the 19 Nov study (+0.09R vs −0.02R per trade)."),
+]
+
+
+def variant_proposals(raw, live, cfg, today=None, focus_n=None, cap=None, runner=None):
+    """Learning-loop trials for narrower panels (REL-STR only, shorts only). A trial is proposed only when the
+    variant's own capped walk-forward record (days it was never tuned on) is positive over enough trades and beats
+    the live panel in both halves of those days. Nothing changes until a human approves it in the loop.
+    runner(change) -> panel result lets the app reuse its cached panels; by default the panel is run here."""
+    if not live or not cfg.get("panel") or (runner is None and (raw is None or raw.empty)):
+        return []
+    lr = live.get("race") or {}
+    out = []
+    for pid, change, kw, title, reason in VARIANTS:
+        if all(cfg.get(k) == v for k, v in change.items()):
+            continue
+        res = runner(change) if runner else panel(raw, today=today, focus_n=focus_n, cap=cap, **kw)
+        vr = (res or {}).get("race") or {}
+        if not vr.get("n") or vr["n"] < VARIANT_MIN_TRADES or not (vr["exp"] > 0):
+            continue
+        if not variant_better(lr.get("daily") or [0.0] * len(vr.get("daily") or []), vr.get("daily") or []):
+            continue
+        why = (f"{reason} Run walk-forward over {vr['days']} sessions it never tuned on, capped like the live book: "
+               f"{vr['n']} trades, won {vr['win'] * 100:.0f}%, {vr['exp']:+.2f}R per trade ({vr['total']:+.1f}R) vs "
+               f"{lr.get('exp', float('nan')):+.2f}R per trade ({lr.get('total', 0):+.1f}R) for the live panel — better in "
+               "both halves of those days. The learning loop shadow-trades it on new sessions before it can be approved.")
+        out.append(dict(id=pid, agent="Selector", title=title, why=why, change=dict(change), whatif=False))
+    return out
 
 
 def panel_proposal(res, cfg):
