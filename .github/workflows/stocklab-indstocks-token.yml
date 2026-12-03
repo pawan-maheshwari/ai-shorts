@@ -1,0 +1,27 @@
+name: Stock Lab INDstocks token
+# INDstocks access tokens expire at 07:00 IST daily. A Claude scheduled task starts this just after 07:00 IST
+# (GitHub schedules in this repo run hours late); the cron is a back-up.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "40 1 * * 1-5"     # 07:10 IST
+permissions:
+  contents: read
+concurrency: {group: indstocks-token, cancel-in-progress: false}
+jobs:
+  token:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: apps/stock-lab/requirements.txt}
+      - run: pip install -r apps/stock-lab/requirements.txt
+      - run: python tools/stocklab_indstocks_token.py
+        env:
+          INDSTOCKS_CLIENT_ID: ${{ secrets.INDSTOCKS_CLIENT_ID }}
+          INDSTOCKS_MPIN: ${{ secrets.INDSTOCKS_MPIN }}
+          INDSTOCKS_TOTP_SECRET: ${{ secrets.INDSTOCKS_TOTP_SECRET }}
+          INDSTOCKS_TOKEN: ${{ secrets.INDSTOCKS_TOKEN }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}

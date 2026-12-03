@@ -214,6 +214,59 @@ def test_swing_vs_intraday_comparison():
     assert sw.vs_intraday(dict(exp=0.2, trades=10, total=2.0), 50, dict(exp=0.1, n=50, sessions=0)) is None
 
 
+
+# ------------------------------------------------------------------ 04 Dec 2026: INDstocks data source
+def test_indstocks_totp_rfc6238():
+    import indstocks as ind
+    seed = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ"            # RFC 6238 SHA-1 test key "12345678901234567890"
+    assert ind.totp(seed, t=59, digits=8) == "94287082"
+    assert ind.totp(seed, t=1111111109, digits=8) == "07081804"
+    assert ind.totp(seed, t=59) == "287082"
+
+
+def test_indstocks_token_expiry_and_source():
+    import base64, json
+    import indstocks as ind
+    from datetime import datetime, timezone
+
+    def tok(exp):
+        b = lambda d: base64.urlsafe_b64encode(json.dumps(d).encode()).decode().rstrip("=")  # noqa: E731
+        return f"{b({'alg': 'HS512'})}.{b({'exp': exp, 'iss': 'indmoney'})}.sig"
+    now = datetime(2026, 12, 4, 0, 0, tzinfo=timezone.utc)
+    live, dead = tok(int(now.timestamp()) + 3600), tok(int(now.timestamp()) - 60)
+    assert ind.token_valid(live, now) and not ind.token_valid(dead, now) and not ind.token_valid("junk", now)
+
+    class KV:
+        def __init__(self, v): self.v = v
+        def kv_get(self, k, d=None): return self.v if k == ind.KV_KEY else d
+    far = tok(4102444800)                                # year 2100
+    assert ind.token_from(KV({"token": far}), {}) == far
+    assert ind.token_from(KV({"token": tok(1000000000)}), {}) is None      # 2001
+    assert ind.token_from(None, {"INDSTOCKS_TOKEN": far}) == far
+
+
+def test_indstocks_candles_on_ist_index():
+    import indstocks as ind
+    # 09:15 IST on 03 Dec 2026 = 03:45 UTC; ts as true epoch seconds
+    t0 = int(pd.Timestamp("2026-12-03 03:45", tz="UTC").timestamp())
+    c = [dict(ts=t0 + 300 * k, o=100 + k, h=101 + k, l=99 + k, c=100.5 + k, v=1000) for k in range(75)]
+    df = ind.candles_frame(c)
+    assert str(df.index[0]) == "2026-12-03 09:15:00" and len(df) == 75 and df.index.tz is None
+    # the same bars if the API sends IST wall-clock seconds instead
+    t1 = int(pd.Timestamp("2026-12-03 09:15").timestamp() + 0)   # naive → treated as UTC by pandas
+    df2 = ind.candles_frame([dict(x, ts=t1 + 300 * k) for k, x in enumerate(c)])
+    assert str(df2.index[0]) == "2026-12-03 09:15:00"
+    assert list(df.columns) == ["Open", "High", "Low", "Close", "Volume"]
+
+
+def test_indstocks_nse_codes_prefer_eq():
+    import indstocks as ind
+    csv = ("EXCH,SEGMENT,SECURITY_ID,TRADING_SYMBOL,SERIES\n"
+           "NSE,E,9999,RELIANCE,BE\nNSE,E,2885,RELIANCE,EQ\nBSE,E,500325,RELIANCE,A\nNSE,E,1333,HDFCBANK,EQ\n")
+    codes = ind.nse_codes(ind.parse_instruments(csv.encode()), ["RELIANCE", "HDFCBANK", "NOPE"])
+    assert codes == {"RELIANCE": "NSE_2885", "HDFCBANK": "NSE_1333"}, codes
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):

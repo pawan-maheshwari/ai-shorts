@@ -24,7 +24,7 @@ def _fresh_local_modules():
     """Streamlit Cloud keeps imported helper modules in memory across redeploys, so an update can run new
     app.py against old store/agents code. Reload any local module whose file changed since it was loaded."""
     here = os.path.dirname(os.path.abspath(__file__))
-    for name in ("cheetah_engine", "store", "models", "research", "learning", "nse_mcp", "agents", "desk", "premarket", "postmarket", "swing"):          # dependency order
+    for name in ("cheetah_engine", "store", "models", "research", "learning", "nse_mcp", "agents", "desk", "premarket", "postmarket", "swing", "indstocks"):          # dependency order
         mod = sys.modules.get(name)
         path = os.path.join(here, name + ".py")
         if mod is None or not os.path.exists(path):
@@ -47,6 +47,7 @@ import cheetah_engine as ce  # noqa: E402
 import learning as ln  # noqa: E402
 import loop as lp  # noqa: E402
 import swing as sw  # noqa: E402
+import indstocks as ind  # noqa: E402
 from store import SUPABASE_SQL, MIGRATION_SQL, Store, StoreError, TABLE_ROLE, TRADE_DAYS, MEMORY_DAYS, EVENT_DAYS  # noqa: E402
 
 st.set_page_config(page_title="AIShorts Stock Lab (Beta)", page_icon="📈", layout="wide",
@@ -186,10 +187,49 @@ def intraday_args(**kw):
     return argparse.Namespace(**base)
 
 
+def ind_token():
+    """Today's INDstocks token (Secrets INDSTOCKS_TOKEN, else the one the 07:10 job stored), or None → Yahoo.
+    INDSTOCKS = "off" in Secrets switches the source off."""
+    if str(_secret("INDSTOCKS") or "").strip().lower() == "off":
+        return None
+    try:
+        return ind.token_from(get_store(False), {"INDSTOCKS_TOKEN": _secret("INDSTOCKS_TOKEN")})
+    except Exception:
+        return None
+
+
+@st.cache_data(ttl=86400, show_spinner=False, max_entries=4)
+def ind_instruments(day):
+    return ind.Client(ind_token()).instruments("equity")
+
+
+@st.cache_data(ttl=86400, show_spinner="Loading earlier sessions from INDstocks…", max_entries=6)
+def ind_past(symbols, days, day):
+    """Earlier sessions (up to today's 00:00 IST) — fetched once a day; only today's bars are re-read on refresh."""
+    end = pd.Timestamp(day).tz_localize(ce.IST).to_pydatetime()
+    return ind.intraday(ind_token(), list(symbols), days=days, instr=ind_instruments(day), end=end)
+
+
 @st.cache_data(ttl=3600, show_spinner=False, max_entries=12)
 def fetch_intraday(symbols, demo, days, token):
-    """token changes whenever a refresh is due, so a new token = a fresh download."""
-    data = ce.demo_intraday(days=max(days, 15)) if demo else ce.yahoo_intraday(list(symbols), days)
+    """token changes whenever a refresh is due, so a new token = a fresh download.
+    Source: INDstocks when a valid token is available (real-time, true 09:15 volume), else Yahoo; any symbol
+    INDstocks misses is filled from Yahoo."""
+    if demo:
+        return ce.demo_intraday(days=max(days, 15)), pd.Timestamp.now(tz=ce.IST)
+    data = {}
+    if ind_token():
+        try:
+            day = f"{now_ist():%Y-%m-%d}"
+            data = ind.merge(ind_past(tuple(symbols), min(days, 59), day),
+                             ind.intraday(ind_token(), list(symbols), days=1, instr=ind_instruments(day)))
+        except Exception as e:
+            data = {}
+            get_store(False).log("Data", "error", f"INDstocks bars failed, using Yahoo: {str(e)[:160]}",
+                                 dkey=f"ind-err|{now_ist():%Y%m%d%H}")
+    missing = [s_ for s_ in symbols if s_ not in data]
+    if missing:
+        data.update(ce.yahoo_intraday(missing, days))
     return data, pd.Timestamp.now(tz=ce.IST)
 
 
