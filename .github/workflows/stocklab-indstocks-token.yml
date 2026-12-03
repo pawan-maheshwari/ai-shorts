@@ -3,6 +3,9 @@ name: Stock Lab INDstocks token
 # (GitHub schedules in this repo run hours late); the cron is a back-up.
 on:
   workflow_dispatch:
+  push:
+    branches: [stocklab-indstocks]     # temporary: first live check before merge
+    paths: [".github/workflows/stocklab-indstocks-token.yml"]
   schedule:
     - cron: "40 1 * * 1-5"     # 07:10 IST
 permissions:
