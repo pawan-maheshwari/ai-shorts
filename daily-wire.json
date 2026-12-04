@@ -3,6 +3,31 @@
   "note": "Newest strip first is fine but not required. Put images in daily-wire/ and set \"image\" to e.g. \"daily-wire/2026-11-06.png\". Leave \"image\" empty to show the text edition.",
   "strips": [
     {
+      "date": "2026-12-04",
+      "title": "The Launch to End All Launches",
+      "headline": "Artificial intelligence and the future of public opinion research",
+      "source": "Nature",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1ZQ1phckluV04zTmtTV2NXQThGQXcxanp1RkxWMVlEWG03SFJlbUZNSkc1eWVQMTM3RGxjUG1ZVzl5LUtpUTRvNFZjbVpLM2Z3Rm9NTVFHeG1WSEU2UEJN?oc=5",
+      "image": "",
+      "alt": "",
+      "theme": "launch",
+      "auto": true,
+      "panels": [
+        {
+          "speaker": "Pinocchio",
+          "line": "Every app now has AI inside!"
+        },
+        {
+          "speaker": "Pinocchio",
+          "line": "Even my toaster. It writes poems about bread."
+        },
+        {
+          "speaker": "Gandalf",
+          "line": "You shall not pass that feature without a use case."
+        }
+      ]
+    },
+    {
       "date": "2026-12-03",
       "title": "100x Before Breakfast",
       "headline": "Introducing Amazon Ergo: A fast, cost-effective open-weights model",
