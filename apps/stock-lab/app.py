@@ -544,11 +544,13 @@ def raw_cached(demo, symbols, day, cost_pct, data_v=ag.CACHE_VERSION):
 
 
 @st.cache_data(ttl=86400, show_spinner=False, max_entries=4)
-def panel_cached(demo, symbols, day, cost_pct, focus_n=None, cap=None, fams=(), sides=(), data_v=ag.CACHE_VERSION):
+def panel_cached(demo, symbols, day, cost_pct, focus_n=None, cap=None, fams=(), sides=(), arm_z=None,
+                 data_v=ag.CACHE_VERSION):
     """Recommendation panel: the specialist sub-agents nominate, the Selector picks one (or none) for today.
     Also scores the first-to-fire mode (top-N Nifty stocks, earliest signal per stock, daily cap)."""
     raw = raw_cached(demo, symbols, day, cost_pct)
-    res = (rs.panel(raw, today=day, focus_n=focus_n, cap=cap, fams=list(fams) or None, sides=list(sides) or None)
+    res = (rs.panel(raw, today=day, focus_n=focus_n, cap=cap, fams=list(fams) or None, sides=list(sides) or None,
+                    arm_z=arm_z)
            if raw is not None else None)
     if fams or sides:              # a learning-loop trial's panel: scored, never logged as today's decision
         return res
@@ -575,7 +577,8 @@ def panel_for(cfg, demo):
     sy = tuple(sorted({str(x).strip().upper() for x in cfg["watchlist"] if str(x).strip()}))
     cap = int(cfg["max_trades"]) if cfg.get("risk_enabled", True) else None
     return panel_cached(demo, sy, f"{now_ist():%Y-%m-%d}", float(cfg["cost_pct"]), int(cfg.get("focus_n") or 0), cap,
-                        tuple(cfg.get("panel_fams") or ()), tuple(cfg.get("panel_sides") or ()))
+                        tuple(cfg.get("panel_fams") or ()), tuple(cfg.get("panel_sides") or ()),
+                        float(ag.merged(cfg).get("arm_z", 0.0)))
 
 
 def with_panel(cfg, demo):
@@ -3529,10 +3532,21 @@ with tab_g:
                                     format_func={"race": "First to fire — every armed specialist trades as it triggers",
                                                  "selector": "Selector — one specialist a day"}.get)
                 f_fn = e10.slider("First to fire: top Nifty stocks (0 = whole watchlist)", 0, 20, int(CFG.get("focus_n", 20)))
+                e11, e12 = st.columns(2)
+                _az = {0.0: "Positive average after costs", 0.5: "Average − ½ standard error > 0",
+                       1.0: "Strict — average − 1 standard error > 0"}
+                _az_now = min(_az, key=lambda z: abs(z - float(CFG.get("arm_z", 0.0))))
+                f_az = e11.selectbox("First to fire: arming bar", list(_az), list(_az).index(_az_now), format_func=_az.get,
+                                     help="How good a specialist's recent unseen-day record must be before it may trade. "
+                                          "Looser = more strategies armed, more trades, more of them marginal.")
+                _fam_opts = [f for f in rs.FAMILIES if f not in rs.PANEL_EXCLUDE]
+                f_pf = e12.multiselect("Specialists allowed to arm (empty = all)", _fam_opts,
+                                       [f for f in (CFG.get("panel_fams") or []) if f in _fam_opts],
+                                       format_func=lambda f: rs.FAMILIES[f][0])
                 f_wl = st.text_area("Watchlist (NSE symbols, comma-separated)", ", ".join(CFG["watchlist"]), height=110)
                 sim = st.form_submit_button("Simulate on recent sessions")
             if sim:
-                ss.tune_cand = ag.merged(dict(CFG, min_stop_pct=f_ms, panel=f_pn, panel_mode=f_pm, focus_n=f_fn, coach_filter=f_cf, coach_threshold=f_th, half_life=f_hl, coach_model=f_cm,
+                ss.tune_cand = ag.merged(dict(CFG, min_stop_pct=f_ms, panel=f_pn, panel_mode=f_pm, focus_n=f_fn, arm_z=f_az, panel_fams=f_pf, coach_filter=f_cf, coach_threshold=f_th, half_life=f_hl, coach_model=f_cm,
                                               coach_min_win=f_mw / 100, pulse_sizing=f_ps,
                                               mults=f_m, exit_policy=f_ex, risk_enabled=f_re, daily_loss_R=f_dl,
                                               max_trades=f_mt, max_open=f_mo, corr_limit=f_cl, max_per_sector=f_sec, paused_setups=f_ps2,

@@ -720,11 +720,14 @@ def _lcb(n, s, q, z=Z_LCB):
 
 def panel(raw, today=None, minstop=PANEL_MINSTOP, has_idx=None, focus_n=None, cap=None, spec_win=None,
           chief_win=None, z_spec=None, z_sel=None, long_min=None, min_n_chief=None, fams=None, sides=None,
-          exclude=PANEL_EXCLUDE):
+          exclude=PANEL_EXCLUDE, arm_z=None):
     """Run the panel over every session. Returns today's decision, each specialist's state and the walk-forward
     record of the panel vs the classic engine, or None if there are too few sessions.
     fams / sides narrow which specialists and which trade directions may be armed (learning-loop trials);
-    `exclude` lists families that are never armed."""
+    `exclude` lists families that are never armed.
+    arm_z is the haircut for arming in first-to-fire mode (None = Z_SEL, the Selector's own bar): a specialist is
+    armed when mean − arm_z × standard error of its recent unseen-day R is above 0. 0 = a positive average after
+    costs is enough. The recent-trades and long-run-record guards apply either way."""
     if raw is None or raw.empty:
         return None
     SPEC_WIN_ = int(spec_win or SPEC_WIN)
@@ -813,6 +816,8 @@ def panel(raw, today=None, minstop=PANEL_MINSTOP, has_idx=None, focus_n=None, ca
     trail = np.full((F, D + 1), -np.inf)
     zs_ = Z_SEL if z_sel is None else z_sel
     ZS = z_select(F) if zs_ == "auto" else float(zs_)
+    ZA = ZS if arm_z is None else float(arm_z)
+    trail_arm = np.full((F, D + 1), -np.inf)
     for d in range(start, D + 1):
         a = max(SPEC_WIN_, d - CHIEF_WIN_)
         n, s_, q = cn[:, d] - cn[:, a], cs[:, d] - cs[:, a], cq[:, d] - cq[:, a]
@@ -823,6 +828,7 @@ def panel(raw, today=None, minstop=PANEL_MINSTOP, has_idx=None, focus_n=None, ca
             ok &= (ln_ >= LONG_MIN_) & (ls_ > 0)
         sc = np.where(ok, _lcb(n, s_, q, ZS), -np.inf)
         trail[:, d] = sc
+        trail_arm[:, d] = np.where(ok, _lcb(n, s_, q, ZA), -np.inf)
         k = int(np.argmax(sc))
         if np.isfinite(sc[k]) and sc[k] > 0:
             choice[d] = k
@@ -890,7 +896,7 @@ def panel(raw, today=None, minstop=PANEL_MINSTOP, has_idx=None, focus_n=None, ca
         if fset is not None:
             m &= np.isin(sym_a[ix], list(fset))
         ix = ix[m]
-        return [(sym_a[j], int(i_a[j]), float(trail[f, d]), float(raw[f"r{c['rr']:g}"].values[j]), fams[f]) for j in ix]
+        return [(sym_a[j], int(i_a[j]), float(trail_arm[f, d]), float(raw[f"r{c['rr']:g}"].values[j]), fams[f]) for j in ix]
 
     def executed(armed_by_day):
         n_, s_, w_, daily_r, used = [], [], [], [], {}
@@ -915,18 +921,18 @@ def panel(raw, today=None, minstop=PANEL_MINSTOP, has_idx=None, focus_n=None, ca
         return out, np.cumsum(daily_r) if daily_r else np.array([])
 
     def armed_at(d):
-        return [f for f in range(F) if pick_ix[f, d] >= 0 and np.isfinite(trail[f, d]) and trail[f, d] > 0]
+        return [f for f in range(F) if pick_ix[f, d] >= 0 and np.isfinite(trail_arm[f, d]) and trail_arm[f, d] > 0]
     race, race_cum = executed(armed_at)
     sel_cap, sel_cum = executed(lambda d: [choice[d]] if choice[d] >= 0 else [])
     if len(curve):
         curve["First to fire"] = race_cum
         curve["Selector (capped)"] = sel_cum
     armed = []
-    for f in sorted(armed_at(D), key=lambda f: -trail[f, D]):
+    for f in sorted(armed_at(D), key=lambda f: -trail_arm[f, D]):
         c = specs[fams[f]]["cand"][pick_ix[f, D]]
         a = max(SPEC_WIN_, D - CHIEF_WIN_)
         tn, ts_ = cn[f, D] - cn[f, a], cs[f, D] - cs[f, a]
-        armed.append(dict(fam=fams[f], name=FAMILIES[fams[f]][0], spec=c, label=label(c), lcb=float(trail[f, D]),
+        armed.append(dict(fam=fams[f], name=FAMILIES[fams[f]][0], spec=c, label=label(c), lcb=float(trail_arm[f, D]),
                           trail_exp=float(ts_ / tn) if tn else np.nan, trail_n=int(tn)))
     pick = None
     if choice[D] >= 0:
@@ -938,7 +944,7 @@ def panel(raw, today=None, minstop=PANEL_MINSTOP, has_idx=None, focus_n=None, ca
                 today=str(today), minstop=minstop, n_candidates=int(sum(len(v["cand"]) for v in specs.values())),
                 armed=armed, race=race, sel_capped=sel_cap, focus=sorted(fset) if fset else None, cap=cap,
                 settings=dict(spec_win=SPEC_WIN_, chief_win=CHIEF_WIN_, z_spec=Z_SPEC_, z_sel=round(ZS, 2),
-                              long_min=LONG_MIN_, min_n_chief=MIN_N_CHIEF_))
+                              long_min=LONG_MIN_, min_n_chief=MIN_N_CHIEF_, arm_z=round(ZA, 2)))
 
 
 def race_trusted(res, min_trades=20):

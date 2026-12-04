@@ -1289,6 +1289,8 @@ DEFAULT_CONFIG = dict(
     panel_mode="race",      # race = every armed specialist trades the moment it fires; selector = one pick a day
     panel_fams=[],          # learning-loop trial: only these specialist families may be armed (empty = all eligible)
     panel_sides=[],         # learning-loop trial: only these trade directions, e.g. ["short"] (empty = long, short, both)
+    arm_z=0.0,              # race mode arming bar: mean − arm_z × SE of recent unseen-day R must be > 0. 1.0 = strict
+                            # (was fixed until 4 Dec 2026; often armed only REL-STR → idle days); 0 = positive average
     focus_n=20,             # race mode: trade only the top-N Nifty heavyweights (0 = whole watchlist); phase 1 was 10
     race=None,              # filled each morning from the panel (never saved): the armed specialists
     swing={},               # swing agent overrides approved from 📈 Swing picks (rr, hold, atr_mult, setups, market_only, since)

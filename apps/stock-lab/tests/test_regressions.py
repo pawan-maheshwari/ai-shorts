@@ -127,6 +127,23 @@ def test_panel_family_and_side_filters():
     assert shorts["armed"] and all(a["spec"]["side"] == "short" for a in shorts["armed"])
 
 
+def test_arming_bar_is_a_setting():
+    # 4 Dec 2026: first-to-fire armed only REL-STR for days (one check a day on 20 stocks) → no signals at all.
+    # A specialist with a positive but thin record (ORB here, +0.1R) misses the strict 1-SE bar; arm_z=0 arms it.
+    import research as rs
+    raw = _raw({"rs": 0.4, "orb": 0.1}, days=45, syms=("HDFCBANK",))
+    strict = rs.panel(raw, focus_n=10, cap=3, arm_z=1.0)
+    loose = rs.panel(raw, focus_n=10, cap=3, arm_z=0.0)
+    assert {a["fam"] for a in strict["armed"]} == {"rs"}, strict["armed"]
+    assert {a["fam"] for a in loose["armed"]} == {"rs", "orb"}, loose["armed"]
+    assert rs.panel(raw, focus_n=10, cap=3)["settings"]["arm_z"] == 1.0          # default = the Selector's bar
+    assert ag.merged({})["arm_z"] == 0.0 and ag.merged({"arm_z": 1.0})["arm_z"] == 1.0
+    assert ag.engine_key({}) == ag.engine_key({"arm_z": 1.0})          # not an engine key: history keeps its id
+    # a family missing from the raw table, or a negative one, is never armed however loose the bar
+    neg = rs.panel(_raw({"rs": 0.4, "orb": -0.2}, days=45, syms=("HDFCBANK",)), focus_n=10, cap=3, arm_z=0.0)
+    assert {a["fam"] for a in neg["armed"]} == {"rs"}
+
+
 def test_variant_must_beat_live_in_both_halves():
     import research as rs
     live = np.array([0.1] * 20)
