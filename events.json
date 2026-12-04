@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T07:56:45.088Z",
+ "updated": "2026-12-04T01:28:20.573Z",
  "checked": "2026-11-14",
  "sources": [
   "Organisers’ own pages",
@@ -8,54 +8,6 @@
   "confs.tech open conference list"
  ],
  "events": [
-  {
-   "title": "AI Engineering Summit Sydney",
-   "type": "Summit",
-   "start": "2026-12-02",
-   "end": "2026-12-02",
-   "url": "https://www.testingmind.com/event/aiengineeringsummit-Sydney/",
-   "source": "Global AI Community",
-   "city": "Sydney",
-   "country": "Australia",
-   "cc": "AU",
-   "lat": -33.87,
-   "lon": 151.21
-  },
-  {
-   "title": "AI Engineering Summit Singapore",
-   "type": "Summit",
-   "start": "2026-12-03",
-   "end": "2026-12-03",
-   "url": "https://www.testingmind.com/event/aiengineeringsummit-Singapore/",
-   "source": "Global AI Community",
-   "city": "Singapore",
-   "country": "Singapore",
-   "cc": "SG",
-   "lat": 1.35,
-   "lon": 103.82
-  },
-  {
-   "title": "AIM GCC CXO Exchange (Pune)",
-   "type": "Executive roundtable",
-   "start": "2026-12-03",
-   "end": "2026-12-03",
-   "url": "https://aim.media/discover-events/aim-gcc-cxo-exchange-pune",
-   "source": "AIM Media House",
-   "city": "Pune",
-   "country": "India",
-   "cc": "IN",
-   "lat": 18.52,
-   "lon": 73.86
-  },
-  {
-   "title": "From Microsoft Ignite to Impact: Frontier Recap 2026",
-   "type": "Online session",
-   "start": "2026-12-03",
-   "end": "2026-12-03",
-   "url": "https://globalai.community/e/67143pcl",
-   "source": "Global AI Community",
-   "online": true
-  },
   {
    "title": "AIM & IBM CXO Discussion 2026",
    "type": "Executive roundtable",
