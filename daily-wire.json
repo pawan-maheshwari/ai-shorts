@@ -3,6 +3,31 @@
   "note": "Newest strip first is fine but not required. Put images in daily-wire/ and set \"image\" to e.g. \"daily-wire/2026-11-06.png\". Leave \"image\" empty to show the text edition.",
   "strips": [
     {
+      "date": "2026-12-05",
+      "title": "The Trillion-Dollar Tuesday",
+      "headline": "Keep AI under human control or risk extinction, Anthropic investor warns",
+      "source": "BBC",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBqVmxRbUxBWVBWRFRDbnNIV3hlSUNVOXpIVDAwcFdEVkg5aUZUbWlhSzE0OVpTc0ZzRjl5ZkZEX1lTaUVuOWROWkFqTjVDMTM5RkRHbHo4cHlvZWs?oc=5",
+      "image": "",
+      "alt": "",
+      "theme": "valuation",
+      "auto": true,
+      "panels": [
+        {
+          "speaker": "Pinocchio",
+          "line": "This AI company is worth a trillion dollars!"
+        },
+        {
+          "speaker": "Pinocchio",
+          "line": "And I invented their product last Tuesday."
+        },
+        {
+          "speaker": "Gandalf",
+          "line": "You shall not pass that valuation without revenue."
+        }
+      ]
+    },
+    {
       "date": "2026-12-04",
       "title": "The Launch to End All Launches",
       "headline": "Artificial intelligence and the future of public opinion research",
