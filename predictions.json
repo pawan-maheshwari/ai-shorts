@@ -1,276 +1,272 @@
 {
-  "generated": "2026-12-05T00:33:20.070Z",
-  "forDate": "2026-12-06",
+  "generated": "2026-12-05T23:45:18.255Z",
+  "forDate": "2026-12-07",
   "window": {
-    "from": "2026-12-04T00:33:20.070Z",
-    "to": "2026-12-05T00:33:20.070Z"
+    "from": "2026-12-04T23:45:18.255Z",
+    "to": "2026-12-05T23:45:18.255Z"
   },
   "scanned": {
-    "stories": 995,
-    "outlets": 482,
+    "stories": 885,
+    "outlets": 415,
     "regions": [
       "Global desks",
       "Community",
       "North America",
       "Asia-Pacific",
+      "South Asia",
       "Africa",
       "Europe",
-      "South Asia"
+      "Middle East"
     ],
-    "storylines": 686
+    "storylines": 583
   },
   "definition": "Probability that the storyline is among the ten most-covered AI stories on the forecast date.",
   "predictions": [
     {
       "rank": 1,
-      "score": 0.8571,
-      "probability": 0.92,
+      "score": 0.7192,
+      "probability": 0.91,
       "confidence": "High",
       "entity": "Nvidia",
       "theme": "Chips & compute",
-      "headline": "Nvidia's Huang says chips were smuggled to China in Senate committee grilling",
+      "headline": "Nvidia Flags Taiwan Chip Shipments in US Compliance Review",
       "outlook": "Supply, pricing and export angles on Nvidia should keep this in the headlines.",
       "signals": {
-        "outlets": 43,
+        "outlets": 16,
         "regions": [
-          "Global desks",
-          "North America",
-          "Europe"
+          "North America"
         ],
-        "stories": 51,
-        "momentum": 3.11,
-        "recent6h": 27,
-        "authority": 17,
-        "hnPoints": 3,
-        "nextStepCues": 12,
+        "stories": 18,
+        "momentum": 2.08,
+        "recent6h": 8,
+        "authority": 4.8,
+        "hnPoints": 0,
+        "nextStepCues": 3,
         "arcDays": 3,
         "calendar": null
       },
       "factors": {
-        "reach": 1,
-        "breadth": 0.5,
-        "momentum": 0.88,
-        "authority": 1,
-        "community": 0.2,
+        "reach": 0.83,
+        "breadth": 0.17,
+        "momentum": 0.68,
+        "authority": 0.95,
+        "community": 0,
         "nextStep": 1,
         "arc": 1
       },
       "sig": [
         "nvidia",
-        "huang",
-        "jensen",
         "chip",
         "china",
-        "ceo",
-        "hearing",
-        "senate"
+        "lutnick",
+        "amd",
+        "leading",
+        "here",
+        "invest"
       ],
       "evidence": [
         {
-          "title": "Nvidia’s Huang Asserted Lack of Knowledge About Megaspeed, Chips",
+          "title": "Nvidia Flags Taiwan Chip Shipments in US Compliance Review",
           "source": "Bloomberg.com",
-          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPM0taN0NMOGhLZ0QwRDhQUW9iX3BXVnd1bDE1MU9BcDFDWDhGQVFmUmpsMmxJTFpnMU9VSlRCTE1DTjBqWkI5ZXNtYTlCQnVQcWpIRWlQVUxleXB3Q3VPVmpvOUJQX01EWTBYZUVmMXJDblpUQzg2eU0tMk5taE1SWE9hNXBHRTc2aVR2QnBSYTZ2SDUwXzFyemhXRmVnall1YzZQZ19ZV0JqanREWEVVeFNTbXpDQjA1YzA2eWJuMGpzbnc1TndBUG1lQmRxbnNLeHBJ?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOc2NBR0M3REUzeGxSSXRCZnpZSzZaS2xOejdud1pveTVKT3JISTFKdFBJWmp5b0hTemNBbHdCSmFyVjlDZmpFNGk3OUlJWEF4dndhQ3JjMzdvMFNUZnNFd0NYZHlJYXdGRlVLdC0zZ1c0M1RqQ0ZNcGRiNmVUcjVrNHJWV3k2a211TGJLcUo3T0dtdXlVTU9ueFkzQzJrQ004eVJQNUNEcDliU2hfb1E?oc=5",
           "region": "North America"
         },
         {
-          "title": "Trump defends Jensen Huang day after Nvidia CEO's grilling in Congress",
-          "source": "BBC",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9LZm1tS3kxeVZfdDdHWlJRWXVNNC05aW1oQWRHcXpIR2pDTWpDYU1IOGhOR0tXMXpkdkNkSldhZXUxTkVXVUdxaDAySzU1N0R5cE94S2JzQnVDX1U?oc=5",
+          "title": "AMD and Nvidia Are 2 of the Leading AI Chip Companies. Here’s the One I’d Invest in Today",
+          "source": "The Globe and Mail",
+          "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQVlpuRVQzdWdKX1dvUU9SM3BUTmUtWVZJcnZUTzhEdm5LWHRkOWV2Z1V0TDVuS1JqaVk5M196eUVVMk1ZbnBYX0pTTHZiaWJxTWo1ODBXZnhuVk52QUhTWUthUW1aV2tKSzNZS2NjSjhoTDBDWWhadDJ6ZUVVLUZ1RHZHbEE0emt0QU5fYndZT05samswVFViblI1TFVjRVdVSnZ4WGpROXJjSlpQR3dHRkdfdGtBb2dvQWFVVDN5R1NYMXhhUkNYRXdadURoMUU4dUR0czJqM05pV2dRZXdwTl9iS2lhcHl2YzMwQ3Q5U2F0djZKWUd2Yg?oc=5",
           "region": "North America"
         },
         {
-          "title": "Pressure mounts on Lutnick ahead of US hearing on Nvidia, China chips",
-          "source": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNZE92NkhuNmtEY0Ryc0Rjd1lXbmhvTlpGRXRfdmEyWXhPaGVJcWJZUUZtY3JKTTNmcG9jbzNfSG5VcWQ4eXlNR2FwelJjLVR1OVI4SzRhMjZYWHVGTk9MOHdCOFdDY2Z2WXloeUc0YUhWdmNlbVRLam1hSnlldVZ1QmNtSTNpaTl5YkdVSks5S0pBS2UzVHJUTlR2clZlaGVrWklWVFpjc050UWVleGljNXZ3?oc=5",
+          "title": "AMD and Nvidia Are 2 of the Leading AI Chip Companies. Here’s the One I’d Invest in Today",
+          "source": "Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNeFVWZGl3OXZtZnc3UGM2c0FwbHFLRWRCWEhVeHhoOEZTNkEzSjd0aFhhT3VuaGhCX0ZXTlZDbTFxTmg4cEJwd29fMlhfZHR2a2FYREs4Mi0wZVJ1TnQteFNJMjZ1OEJ0aTh0T05uME5ETWZQRWlKN0dTR2ZWcVM0TkZESV9RTWFva2xJUmJMQjg?oc=5",
           "region": "North America"
         },
         {
-          "title": "Video: The Key Moment of Jensen Huang’s Hearing",
-          "source": "The New York Times",
-          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOVmYxeV9OT2NldDBfdGI4bGJpUll6dWx1TGFUUDVGb0x0UVJGblV5V1B5ZDQ0aW4wQ3pfQk5ySnFGLXZ6OHJhc04zcUgxUlVHd2NiU2JHYi1qQzdHLVl2S3VrVk5fUW1PSDZlQWR4UWRCTWFDTXBGVHdpOUxwQjhtWW5BWTEzdG9jRDFSOHBlN3FWZDQ5WmRsQTJFQ0lkODdkNkxKRQ?oc=5",
+          "title": "AMD and Nvidia Are 2 of the Leading AI Chip Companies. Here’s the One I’d Invest in Today",
+          "source": "Nasdaq",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPc0RCMjdqX015R2NmVHdBcFNBaVBpOW9LZGVEaGI3WDVhTS1EV2tTU0ZfaHpIYWI3WkhzeUozX01DUEZMb2NLbjRGdVBaanN4amQzRTBoV0VPbjRTeVFQZjM5M043Sy1fTXViUHBRMWhTZVJYMi1JMFlWT2xKM1BaMTRmRkJxMEtvNGd4Y1dqaDRNNThidmZYMmIyOEFUaUpjVDBDMEVrYw?oc=5",
           "region": "North America"
         }
       ]
     },
     {
       "rank": 2,
-      "score": 0.7156,
-      "probability": 0.91,
+      "score": 0.7011,
+      "probability": 0.9,
       "confidence": "High",
       "entity": "OpenAI",
-      "theme": "Funding & markets",
-      "headline": "Fears over OpenAI missing revenue targets prompt tech sell-off",
-      "outlook": "Market reaction, analyst notes and deal details around OpenAI are the likely next chapter.",
+      "theme": "Safety & risk",
+      "headline": "AI models from Anthropic and OpenAI found weaknesses in some of the ways data is protected online",
+      "outlook": "Expect follow-ups and expert commentary on the OpenAI safety question.",
       "signals": {
-        "outlets": 16,
+        "outlets": 69,
         "regions": [
-          "Asia-Pacific",
           "North America",
-          "South Asia"
+          "Asia-Pacific",
+          "South Asia",
+          "Africa",
+          "Middle East"
         ],
-        "stories": 20,
-        "momentum": 3.55,
-        "recent6h": 12,
-        "authority": 7,
-        "hnPoints": 243,
+        "stories": 76,
+        "momentum": 31.29,
+        "recent6h": 72,
+        "authority": 23.5,
+        "hnPoints": 2,
         "nextStepCues": 0,
-        "arcDays": 3,
+        "arcDays": 1,
         "calendar": null
       },
       "factors": {
-        "reach": 0.83,
-        "breadth": 0.5,
-        "momentum": 0.94,
+        "reach": 1,
+        "breadth": 0.83,
+        "momentum": 1,
         "authority": 1,
-        "community": 0.8,
+        "community": 0.16,
         "nextStep": 0,
-        "arc": 1
+        "arc": 0.33
       },
       "sig": [
+        "anthropic",
         "openai",
-        "revenue",
-        "stock",
-        "fear",
-        "target",
-        "nasdaq",
-        "sell",
-        "off"
+        "weaknesse",
+        "found",
+        "model",
+        "some",
+        "ways",
+        "data"
       ],
       "evidence": [
         {
-          "title": "U.S. Stocks Slide as OpenAI Revenue, Nvidia Controversy Weigh",
+          "title": "AI models from Anthropic and OpenAI found weaknesses in some of the ways data is protected online",
+          "source": "AP News",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxObXd2QTdqblIzMTJUckZGY3V4YnY1UnFMUXBUWHJWbTZpcGR4dGhseG43SEVFRXhyVkxKSG5TS1pWeVdSX3RDc2JYNTRGS1d4WXRLS1dfWl9fbzRUbElUWmdSb0JxZGUwZHBhejdyNU1oeHlRSTlWLUlZUUliWVIzeVJ1ZlMtVE9pcUlHeDQ2OVF5LTFicHR6YkVMdS01bVExVVBJOEIxVWRTeTJKcGd1NVJVT3RUNDA1aDczRjhoZ1o?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "AI models from Anthropic and OpenAI found weaknesses in some of the ways data is protected online",
+          "source": "BNN Bloomberg",
+          "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNaFdEaTRhNWNRWThmX0llS3NlYjBpdXVsN1hZVVo0OGtBZ2Z1NjY4RnRnRVk5b1haTUh5WEVpWjBrcC1KUHlGVGVrNW9jSzR3V19uOEhxT3o3U3prenpteDJsQ1ptYlNCalMxLWxXb1gyTWoySjlOTFd5eFp0bmROaUNyLS1BM0lMVmQ0RmF4VmhQQk9jTmtVMGdUeFVMNDhBVEFoSUpfWHRqQjB0ZzBJX2FONU5wemU4SzBGaDJVTTJGbnkxdDJqVldDemp1NFNNbVZJTEc3em9IM2VmUXVsM2ZjOVVNRjM1SGtEX2F3?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Anthropic and OpenAI Tighten Access to Research After Encryption Threat",
           "source": "WSJ",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPTlRXZmJaeUVwWXZycGktVGQ4OWMtaTlUTVFINkJ5ZWliUjhrV1lsREFPOVpOWnM2TDJGdW8za1JSZGVrNmdidWxndEt2VVE1enpHTExpVEhMYkJYMDRhRVdaMTRPNzJkYjNiUmFkWWw2QS1rTXItMV9qMjVLZXh0ajllTGVSQl95Y2RnY3lqWXRjQXhTb3ZQMFpTWG1zSlRLNlZMQW13?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOMzF1OVRsZG9WV1ZZdkpJWVdyWkJ6UUtCeTRLZHdBR0ZtUnJLaTJvUE9XZURLdmxPTkxZcnBJeHNCeUZ5WTdEby1NV0FDT2cyR0NKbTl4RnVFSmpQenJEaElXVE5wVC1MYWp0UjNuQTNJNWQzNHhGSUh3OUVoR2xXcHdrZm9VOFJtbU1zaUIzd1JOZmdTY0R6ZEJvNE5jSTRIVEZqcElkbkFubVZzU1lHUA?oc=5",
           "region": "North America"
         },
         {
-          "title": "AI stocks slide on OpenAI growth jitters. Plus, the latest on Salesforce",
-          "source": "CNBC",
-          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOSGh4ZUc3V25vS0lWYlBFcjRncHRIemZHR0x5WjE1eWdzdGRiVUNWTDdKYWs0SHdJbC1BV2tQMXBlZkl5NnVRNTdxNENfVFRlUE84N2RyVDVsbjlHTE9OOV9QcE1GNUhnVUx4RkpuS2dUWWtPQ2dhcFREblQ4LXdkclFoWmsyZl94SkdqcWtDRG9iRmtZOTJvWlN4ckpPTG9vbVo0aGl4YTl2eGZhTFdFVl9VUHVpRS1XMWliSllhMA?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "OpenAI Revenue Slowdown Report Fuels Global AI Selloff",
-          "source": "Bloomberg.com",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQMUxwTFc1UjdOb1B1VUM2c2lpT3BRSjFhRHo0RDNyLVFhbml1bnMwc01oNTVQdUhSeGNqUWlXbFdGbnJEZWtrMWNwak02ZUVybUY2UDJqN3Bya2dGN0NETE5mOXc4Rzc4MWIxaVliSzViWHVCQnZ2UmN6eEN2OUFzNUdsbWRwNEw1b1p5SWFyNDd1V3FfS0ZXLWRrZVkzZnZ6VXd5VFVCZDJnWlF4?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Fears over OpenAI missing revenue targets prompt tech sell-off",
-          "source": "The Guardian",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPQWtwQnVkMDYwdFo5a3VPN3ZkR25rMUxyMTFYOUR5Vk9IMVNwaUF0RGlnWHc2MEgyc2VpVnlpUTJFaWxCeldSVFFid3pxbzZFamJ2TnIzbFBhVW8wVVNQdjN0X0FUTXNNd3FLVTFuZ1pzZUx5QVdodHlhNlRObkVPekl5MldyY2VkeTJOUzlPX0VEb2RkdHVscElrSQ?oc=5",
+          "title": "OpenAI and Anthropic say their discovery prompted US encryption warning",
+          "source": "BBC",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBuSGVaOVdMQ1JabnRLU2xWUmNUWnprb0ZXV1E5XzBsSjktTHgxZ0MxRjhFZEpPUTl3QklUS25rNXhFMXF1MjZLNldUMTF0cXpzRGtKMjNRTlhWVlE?oc=5",
           "region": "North America"
         }
       ]
     },
     {
       "rank": 3,
-      "score": 0.5835,
-      "probability": 0.78,
+      "score": 0.6296,
+      "probability": 0.84,
       "confidence": "High",
-      "entity": "OpenAI",
-      "theme": "Courts & copyright",
-      "headline": "Anthropic, OpenAI Face Formal EU Probes Over AI Agent Escapes",
-      "outlook": "Filings, responses or a ruling involving OpenAI could land and drive fresh coverage.",
+      "entity": "Anthropic",
+      "theme": "Regulation & policy",
+      "headline": "Anthropic, OpenAI Issue Rare Joint Statement on Cryptography",
+      "outlook": "Expect reactions from industry, lawmakers and civil society as the Anthropic policy story moves to its next step.",
       "signals": {
-        "outlets": 12,
+        "outlets": 18,
         "regions": [
           "North America",
           "Europe"
         ],
-        "stories": 15,
-        "momentum": 4.12,
-        "recent6h": 10,
-        "authority": 3.8,
-        "hnPoints": 17,
-        "nextStepCues": 0,
-        "arcDays": 2,
+        "stories": 19,
+        "momentum": 1.31,
+        "recent6h": 6,
+        "authority": 6.4,
+        "hnPoints": 891,
+        "nextStepCues": 1,
+        "arcDays": 1,
         "calendar": null
       },
       "factors": {
-        "reach": 0.75,
+        "reach": 0.86,
         "breadth": 0.33,
-        "momentum": 1,
-        "authority": 0.76,
-        "community": 0.42,
-        "nextStep": 0,
-        "arc": 0.67
+        "momentum": 0.46,
+        "authority": 1,
+        "community": 0.98,
+        "nextStep": 0.33,
+        "arc": 0.33
       },
       "sig": [
-        "openai",
         "anthropic",
-        "vulnerable",
-        "hacker",
-        "probe",
-        "formal",
-        "model",
-        "state"
+        "openai",
+        "joint",
+        "statement",
+        "cryptography",
+        "advance",
+        "recent",
+        "safety"
       ],
       "evidence": [
         {
-          "title": "Anthropic, OpenAI Face Formal EU Probes Over AI Agent Escapes",
-          "source": "Bloomberg.com",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOQjdhblhqd3RBRHpSTTBlNGlCcW9XSnFSSVdQeFVta2p1MXRhdTZqQ0hybWtKN3JFT1F0eXNuNFp3c3ZWNmNLTjNyUWNTLXJuUVpWQTZmYnJIN0hiZllKVUxjaDZ0QUtEOV9wM1NxWFUzQkZWSk1PaXVaLXRHb05sZVFuNUY2R213bjdGaExnaUxic2JnTFhVaFE2LWNuZDZmVVl2aXd0dS1FSDM2Z0VjeQ?oc=5",
+          "title": "Anthropic, OpenAI Issue Rare Joint Statement on Cryptography",
+          "source": "The Information",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPM3NEcWJOTzlvem9NTmJ6b0Fmc2lCREFlcGV1VThGaGVlUzJKQVItemZBWkVQVVhpOVFQQTZHX3JSLWlEemdMOW9sdTRqaFV3dzU4UzBrRHU1R2VyY283TE1qMHdCa0lZclRFbHhiLTRvSDVzODgtQ2F3Y1lQNW5aall0U3dXOVI2NVp3U2w1Y0Fkd0psNXVzWDU0aHE2UQ?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Anthropic and OpenAI say they are speeding up implementation of AI safeguards",
+          "source": "The Guardian",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNRy0zcXBybEZORUE3UFFxVEtYOEhtM0JnYk5PWmE1RFdLQ2d2aC1HOFBIaWd3LVhVMEEyOGEtenM2YVZyVlVzYTdrZnczRjFFbzRfYkhjN09mM01NRU9ObEpqcm5hSEFKVGM0QTJSRFRHdDJlQUhWUUxsVWdSbHl4UGRmQTVBbnVyVVhUeGZuNA?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Anthropic and OpenAI 'aggressively' changing their systems to cope with AI advances",
+          "source": "Sky News",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNUlBTWmxkMy1rZURHc0gybk1uSl9DR0VzRHFDNERuaE1Wd29xN1ZBVm9SRG1VdHZvY3N3NnhCLWhCb205aUhkTlJrcTdkYVRYR1NxMnhFQVJ0WUxyQmY5ajRCVl9KTlVGUjRYNnVteThnUmJZaFh1WmhOc1N3eFBvU2paZFBxX3o1cUxpN0ljWWJRLUpXaU8wbHZ5NkdrUldnY1Fkbnh6bVNRdGV4cmJWRHVJbUFfRW8?oc=5",
           "region": "Europe"
         },
         {
-          "title": "Anthropic and OpenAI systems vulnerable to Chinese state hackers",
+          "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
           "source": "Hacker News",
-          "url": "https://www.ft.com/content/a44619d4-8c3f-4443-8c36-592be4814df3",
+          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
           "region": "Community"
-        },
-        {
-          "title": "Anthropic and OpenAI’s AI models are highly vulnerable to Chinese hackers: report",
-          "source": "New York Post",
-          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcGZyVW5Uanc4bXBBLVJBalJHZWZTSmkzV0pCLXNSN2dWWE9MeE1iMFR3RzZLdmUxa3Q2RHBhYjl6a0x1NzBvSDBIQmx5Q3FPR0NKcW5FZUtyS0ZMZ2NiU2l3bFV5a1c1MUFpQWhFUVBWNVY0cUdvajJkRTZ2TE40MVRIMUV5VUdXYTJrZHdYczRLLWlIdlpMTU9xMVRaNHZjNnNyMFdJYzBGNjY5LUg0YjVnYmZQN2VGREtR?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Daily Digest: S.F. AI startup Baseten raises $3 billion, Anthropic, OpenAI face EU probes",
-          "source": "The Business Journals",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNXzRXSEZPdVNCQ3pSZFZlQ1ZFRy15Znh0eEg2ZWllLUU4Um5CRFJhY2k4OF9tR3FwcGszUVBWclU1NmJmdWhPellrUDU1OVdmZl9SMnU1NzB6OUZoaWlVLTFERDBrZXNrWWVDTkMyd2RBaWVyUHhvZjFJZE5fV1FwNjhOdWNqUFpOTGQwX1VDVURMMzVfX2RDRGFwUzZNTGtQb3ktZVN0SVZZS0hx?oc=5",
-          "region": "North America"
         }
       ]
     }
   ],
   "scorecard": {
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "calls": [
       {
         "rank": 1,
-        "headline": "Jensen Huang concedes that Nvidia chips have been smuggled as part of complicated supply chain",
+        "headline": "Nvidia's Huang says chips were smuggled to China in Senate committee grilling",
         "probability": 0.92,
         "hit": true,
-        "matched": "Nvidia's Huang says chips were smuggled to China in Senate committee grilling"
+        "matched": "Nvidia’s Huang Asserted Lack of Knowledge About Megaspeed, Chips"
       },
       {
         "rank": 2,
-        "headline": "Anthropic to launch applied frontier AI lab in India in early 2027",
-        "probability": 0.8,
+        "headline": "Fears over OpenAI missing revenue targets prompt tech sell-off",
+        "probability": 0.91,
         "hit": false,
         "matched": null
       },
       {
         "rank": 3,
-        "headline": "Anthropic hits record high as post-IPO slump fades",
-        "probability": 0.79,
-        "hit": false,
-        "matched": null
+        "headline": "Anthropic, OpenAI Face Formal EU Probes Over AI Agent Escapes",
+        "probability": 0.78,
+        "hit": true,
+        "matched": "AI models from Anthropic and OpenAI found weaknesses in some of the ways data is protected online"
       }
     ],
-    "hits": 1
+    "hits": 2
   },
   "track": {
-    "days": 33,
-    "calls": 99,
-    "hits": 82,
+    "days": 34,
+    "calls": 102,
+    "hits": 84,
     "log": [
-      {
-        "date": "2026-11-04",
-        "hits": 2,
-        "calls": 3
-      },
       {
         "date": "2026-11-05",
         "hits": 2,
@@ -415,9 +411,14 @@
         "date": "2026-12-05",
         "hits": 1,
         "calls": 3
+      },
+      {
+        "date": "2026-12-06",
+        "hits": 2,
+        "calls": 3
       }
     ],
-    "hitRate": 0.83
+    "hitRate": 0.82
   },
   "method": "AIShorts Top AI Prediction v1 — storyline clustering + reach, breadth, momentum, authority, community, next-step, arc and calendar signals."
 }
