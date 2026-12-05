@@ -1,6 +1,57 @@
 {
- "updated": "2026-11-28T15:38:05.939Z",
+ "updated": "2026-12-05T15:43:33.283Z",
  "issues": [
+  {
+   "week": "2026-W49",
+   "number": 49,
+   "title": "AI Briefs — Week 49, 30 November – 4 December 2026",
+   "range": "30 November – 4 December 2026",
+   "start": "2026-11-30",
+   "end": "2026-12-04",
+   "pages": 6,
+   "bytes": 341635,
+   "pdf": "briefs/2026-W49.pdf",
+   "html": "briefs/2026-W49.html",
+   "cover": "briefs/2026-W49.png",
+   "mirror": "https://cfesklvtzwcmknjrmdzl.supabase.co/storage/v1/object/public/weekly-briefs/2026-W49.pdf",
+   "stories": [
+    {
+     "day": "Monday",
+     "date": "2026-11-30",
+     "category": "Models",
+     "headline": "Anthropic is pausing the release of advanced AI models to improve safety",
+     "source": "CNN"
+    },
+    {
+     "day": "Tuesday",
+     "date": "2026-12-01",
+     "category": "Policy",
+     "headline": "Watch Facebook Co-Founder Says ‘Not an Option’ to Skip AI Regulation",
+     "source": "Bloomberg"
+    },
+    {
+     "day": "Wednesday",
+     "date": "2026-12-02",
+     "category": "Models",
+     "headline": "Introducing Gemini 4 Live and Gemini 4 Live Translate",
+     "source": "blog.google"
+    },
+    {
+     "day": "Thursday",
+     "date": "2026-12-03",
+     "category": "Robotics",
+     "headline": "China seeks to regulate relationships between humans and robots",
+     "source": "BBC"
+    },
+    {
+     "day": "Friday",
+     "date": "2026-12-04",
+     "category": "Business",
+     "headline": "Exclusive | OpenAI Trails Internal Targets in Year-End Push to Increase Revenue",
+     "source": "WSJ"
+    }
+   ]
+  },
   {
    "week": "2026-W48",
    "number": 48,

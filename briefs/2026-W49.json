@@ -1,0 +1,292 @@
+{
+ "week": "2026-W49",
+ "number": 49,
+ "year": 2026,
+ "title": "AI Briefs — Week 49, 30 November – 4 December 2026",
+ "range": "30 November – 4 December 2026",
+ "start": "2026-11-30",
+ "end": "2026-12-04",
+ "generated": "2026-12-05T15:43:33.283Z",
+ "pages": 6,
+ "stories": [
+  {
+   "dayName": "Monday",
+   "date": "2026-11-30",
+   "dateLabel": "30 November 2026",
+   "moved": false,
+   "category": "Models",
+   "headline": "Anthropic is pausing the release of advanced AI models to improve safety",
+   "summary": "Anthropic has paused the general release of new advanced artificial intelligence models to ensure safety and security measures keep up with the pace of development, CEO Dario Amodei wrote in an essay published Monday.",
+   "why": "",
+   "watch": "",
+   "briefBy": "publisher",
+   "source": "CNN",
+   "url": "https://www.cnn.com/2026/11/30/tech/anthropic-pause-ai-models-safety-concerns",
+   "stats": {
+    "count": 88,
+    "sources": 76,
+    "week": true,
+    "cats": [
+     [
+      "Business",
+      27
+     ],
+     [
+      "Policy",
+      12
+     ],
+     [
+      "Infrastructure",
+      12
+     ],
+     [
+      "Research",
+      11
+     ]
+    ]
+   },
+   "also": []
+  },
+  {
+   "dayName": "Tuesday",
+   "date": "2026-12-01",
+   "dateLabel": "1 December 2026",
+   "moved": false,
+   "category": "Policy",
+   "headline": "Watch Facebook Co-Founder Says ‘Not an Option’ to Skip AI Regulation",
+   "summary": "",
+   "why": "",
+   "watch": "",
+   "briefBy": "publisher",
+   "source": "Bloomberg",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOQV9rQ1F5RHN5WGZNMjBPWEFXNFdCVXd6aEVkUThfSWtPYWJ5R2kza1IwZFJueUJHMnl4YjBqb0dISnNnYTJVVjRUNzBBdmZIdFdJYlJfOHdYbFN6UTVHYWN4anlnNWMtNGx4dWg2NlNBVkpXc0ViUVFoTXZULTk0Rm54Y0F2RjB0NkRtYTBJOTNFcjNnTS1CczE2dmswY0hNR3FPN0hvWEd5WXJO?oc=5",
+   "stats": {
+    "count": 23,
+    "sources": 21,
+    "cats": [
+     [
+      "Business",
+      6
+     ],
+     [
+      "Research",
+      3
+     ],
+     [
+      "Policy",
+      3
+     ],
+     [
+      "Safety",
+      3
+     ]
+    ]
+   },
+   "also": [
+    {
+     "headline": "Artificial Intelligence Toy Study Bill Awaits Senate Floor",
+     "source": "Legis1",
+     "url": "https://legis1.com/news/ai-toy-safety-artificial-intelligence-study-bill"
+    },
+    {
+     "headline": "China Curbs Some Humanoid Robot Exports Over Security Concerns",
+     "source": "Bloomberg",
+     "url": "https://www.bloomberg.com/news/articles/2026-11-30/china-curbs-some-humanoid-robot-exports-over-security-concerns"
+    },
+    {
+     "headline": "Anthropic delays AI model release to focus on safer technology",
+     "source": "Al Jazeera",
+     "url": "https://www.aljazeera.com/economy/2026/11/30/anthropic-delays-ai-model-release-to-focus-on-safer-technology"
+    },
+    {
+     "headline": "Why SpaceX Wants To Put AI Data Centers In Space",
+     "source": "Forbes",
+     "url": "https://www.forbes.com/sites/timbajarin/2026/12/01/why-ais-next-data-center-may-be-in-orbit-after-fccs-spacex-ruling/"
+    }
+   ]
+  },
+  {
+   "dayName": "Wednesday",
+   "date": "2026-12-02",
+   "dateLabel": "2 December 2026",
+   "moved": false,
+   "category": "Models",
+   "headline": "Introducing Gemini 4 Live and Gemini 4 Live Translate",
+   "summary": "Gemini 4 Live and Gemini 4 Live Translate bring faster audio and live translation, 2,000+ voices, proactive video, and intelligent eyewear.",
+   "why": "",
+   "watch": "",
+   "briefBy": "publisher",
+   "source": "blog.google",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+   "stats": {
+    "count": 25,
+    "sources": 25,
+    "cats": [
+     [
+      "Business",
+      9
+     ],
+     [
+      "Research",
+      3
+     ],
+     [
+      "Policy",
+      3
+     ],
+     [
+      "Safety",
+      3
+     ]
+    ]
+   },
+   "also": [
+    {
+     "headline": "Vistra, Diamondback form JV to build $2.3 billion Texas power project for AI data center",
+     "source": "Reuters",
+     "url": "https://www.reuters.com/legal/litigation/vistra-diamondback-form-jv-build-23-billion-texas-power-project-ai-data-center-2026-12-02/"
+    },
+    {
+     "headline": "AI Act ban on nudification apps starts applying",
+     "source": "European Commission",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNQVMtSzNWVWVrUGxPdUFaQU9SN3RuWEhNenRBMXFjMUhPT0lvUVYtbkVQVEpHbkJlTHdBMGlldlhjME1wODhhVFRwLUVaejM4RkFHOUlKYUpSckVFWWtSYmNsRzJLWUpzakk4QTZ1aDJZTFppa0psY2Y3blhtcUF1N1hsQ0o2TlJaOVZuY3VHc1M0TjR3dEhjMmc4bXQyd3pYZ1p0WEpOX3lGd1E?oc=5"
+    },
+    {
+     "headline": "Xpeng unveiled a humanoid robot and plans to mass-produce and sell it in 2027",
+     "source": "Quartz",
+     "url": "https://qz.com/xpeng-iron-humanoid-robot-mass-production-sales-120226"
+    },
+    {
+     "headline": "Dyna Robotics, the startup behind Din Tai Fung's napkin-folding robots, eyes $3 billion valuation",
+     "source": "Business Insider",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOYnRUZjVOVXd6WUx0cTdzTmhPM18tU3FrV1NmampPemFnRE00X1NTVkpjeEJhdTMwdkZTMDVibWVfSy12RkR5VzExemczcGpaQk9FSkdMRWpzSXdHT3lYT3c4MmlpNUtwaGkzZ1ZCVkF6cFVLZTJwQTlON2NGTnk1ckZWc2FHWC1EUkN2cm9Ydw?oc=5"
+    }
+   ]
+  },
+  {
+   "dayName": "Thursday",
+   "date": "2026-12-03",
+   "dateLabel": "3 December 2026",
+   "moved": false,
+   "category": "Robotics",
+   "headline": "China seeks to regulate relationships between humans and robots",
+   "summary": "The proposed rules aim to stop people falling in love with robots and curb \"excessive emotional companionship\".",
+   "why": "",
+   "watch": "",
+   "briefBy": "publisher",
+   "source": "BBC",
+   "url": "https://www.bbc.com/news/articles/ckpdwyxg0nn7o",
+   "stats": {
+    "count": 21,
+    "sources": 20,
+    "cats": [
+     [
+      "Business",
+      6
+     ],
+     [
+      "Infrastructure",
+      3
+     ],
+     [
+      "Safety",
+      3
+     ],
+     [
+      "Policy",
+      3
+     ]
+    ]
+   },
+   "also": [
+    {
+     "headline": "Agility’s Digit Humanoid Robot Joins US Air Force To Inspect Aircraft",
+     "source": "Forbes",
+     "url": "https://www.forbes.com/sites/johnkoetsier/2026/12/03/agilitys-digit-humanoid-robot-joins-the-air-force-to-inspect-aircraft/"
+    },
+    {
+     "headline": "Exclusive | A Wave-Powered Data Center Will Soon Be Bobbing Around in the Pacific Ocean",
+     "source": "WSJ",
+     "url": "https://www.wsj.com/tech/ai/a-wave-powered-data-center-will-soon-be-bobbing-around-in-the-pacific-ocean-38a9c62d"
+    },
+    {
+     "headline": "AI Safety in Legal Workflows",
+     "source": "Bloomberg Law",
+     "url": "https://pro.bloomberglaw.com/insights/legal-solutions/ai-safety-in-legal-workflows/"
+    },
+    {
+     "headline": "Mistral Targets Automotive Sector With New AI Crash-Prediction Model",
+     "source": "WSJ",
+     "url": "https://www.wsj.com/tech/ai/mistral-targets-automotive-sector-with-new-ai-crash-prediction-model-aebf3d84"
+    }
+   ]
+  },
+  {
+   "dayName": "Friday",
+   "date": "2026-12-04",
+   "dateLabel": "4 December 2026",
+   "moved": false,
+   "category": "Business",
+   "headline": "Exclusive | OpenAI Trails Internal Targets in Year-End Push to Increase Revenue",
+   "summary": "",
+   "why": "",
+   "watch": "",
+   "briefBy": "publisher",
+   "source": "WSJ",
+   "url": "https://www.wsj.com/tech/ai/anthropic-ipo-openai-funding-a98add56",
+   "stats": {
+    "count": 18,
+    "sources": 18,
+    "cats": [
+     [
+      "Business",
+      6
+     ],
+     [
+      "Research",
+      3
+     ],
+     [
+      "Policy",
+      3
+     ],
+     [
+      "Infrastructure",
+      3
+     ]
+    ]
+   },
+   "also": [
+    {
+     "headline": "US states fight for AI safety as Trump’s government refuses: ‘When things go wrong, it’s already too late’",
+     "source": "The Guardian",
+     "url": "https://www.theguardian.com/us-news/2026/dec/04/ai-safety-state-regulation-trump-hacks-scams-legislation"
+    },
+    {
+     "headline": "US$89,000 humanoid AI robot hits the streets of New York",
+     "source": "CNA",
+     "url": "https://www.channelnewsasia.com/world/humanoid-ai-robot-new-york-6603986"
+    },
+    {
+     "headline": "The Darker Side of Artificial Intelligence | The Investors Edge",
+     "source": "Business Journal Daily",
+     "url": "https://businessjournaldaily.com/the-darker-side-of-artificial-intelligence-the-investors-edge/"
+    },
+    {
+     "headline": "China-linked hackers likely breached several US agencies using artificial intelligence tool: Report",
+     "source": "Anadolu Ajansı",
+     "url": "https://www.aa.com.tr/en/asia-pacific/china-linked-hackers-likely-breached-several-us-agencies-using-artificial-intelligence-tool-report/4148524"
+    }
+   ]
+  }
+ ],
+ "method": "One lead per weekday, chosen from the AIShorts daily editions by publisher standing, the kind of event and how prominently the story ran. Each story links to the publisher's own report.",
+ "bytes": 341635,
+ "pdf": "briefs/2026-W49.pdf",
+ "html": "briefs/2026-W49.html",
+ "cover": "briefs/2026-W49.png",
+ "mirror": {
+  "pdf": "https://cfesklvtzwcmknjrmdzl.supabase.co/storage/v1/object/public/weekly-briefs/2026-W49.pdf",
+  "cover": "https://cfesklvtzwcmknjrmdzl.supabase.co/storage/v1/object/public/weekly-briefs/2026-W49.png"
+ }
+}
