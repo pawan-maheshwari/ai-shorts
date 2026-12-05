@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T01:28:20.573Z",
+ "updated": "2026-12-05T08:25:51.395Z",
  "checked": "2026-11-14",
  "sources": [
   "Organisers’ own pages",
@@ -8,19 +8,6 @@
   "confs.tech open conference list"
  ],
  "events": [
-  {
-   "title": "AIM & IBM CXO Discussion 2026",
-   "type": "Executive roundtable",
-   "start": "2026-12-04",
-   "end": "2026-12-04",
-   "url": "https://aim.media/discover-events/aim-cxo-unplugged-chennai-2026",
-   "source": "AIM Media House",
-   "city": "Chennai",
-   "country": "India",
-   "cc": "IN",
-   "lat": 13.08,
-   "lon": 80.27
-  },
   {
    "title": "NeurIPS 2026 (main conference)",
    "type": "Research conference",
