@@ -3,6 +3,31 @@
   "note": "Newest strip first is fine but not required. Put images in daily-wire/ and set \"image\" to e.g. \"daily-wire/2026-11-06.png\". Leave \"image\" empty to show the text edition.",
   "strips": [
     {
+      "date": "2026-12-06",
+      "title": "Never Wrong (Mostly)",
+      "headline": "UK spy chief warns of AI-amplified Russian misinformation threat in 2027",
+      "source": "Business Standard",
+      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQTmtmV3p3c1M4S2NHRzA0NDVTdXVqczV3bDU0bFZqRnNFX2lXd0piVlg3MklwNEwxMUpreEhGT2NibEJYbnJqcVZmcWtNWFlQTFRHSGZPc1ZTajl6alZxTWd4bV9BaGM4d3Z2VGxZRDZRd21MenYxN2VzdUVaRnNlczk5R3g3eEhEZXRSMmhnRDVJZzJVWHN6ZHcxTjd1dDhaVExranRLSDVpZUFKQkg1VTgzVVc1QVo1NExrdUd3Wmx0aWF4Tm9QNE5XWWdmSmFRQTU00gHYAUFVX3lxTE5Qdm82dk1lQ2xuQWFYcWRRU3VuUHNRZERpYWtKeWtHT0V5VlYydkVTQlZibTVBMXFtY281aUZvaHpxdnVkNkd3Tnp1aUhoRGJSUW1UYXFSVUlzSmhzcTA0UGt4ZnFld01NdWNjOTFMclhfVlkzVWVBRldHNk5sdWFCay04TDFSNmNjbldwaDZjMGE2M05qNXJIc3dLOTdfalBjdXhqbXdLZzZoY01wQjBiQ1htdmhUeXdGRVFNcWRRNFltOTJJdGstLVBFNGM0ZzQwcEc0SVR5MA?oc=5",
+      "image": "",
+      "alt": "",
+      "theme": "accuracy",
+      "auto": true,
+      "panels": [
+        {
+          "speaker": "Pinocchio",
+          "line": "It’s 100% accurate!"
+        },
+        {
+          "speaker": "Pinocchio",
+          "line": "I checked. By asking it."
+        },
+        {
+          "speaker": "Gandalf",
+          "line": "You shall not pass that test without a second opinion."
+        }
+      ]
+    },
+    {
       "date": "2026-12-05",
       "title": "The Trillion-Dollar Tuesday",
       "headline": "Keep AI under human control or risk extinction, Anthropic investor warns",
