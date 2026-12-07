@@ -83,9 +83,10 @@ def main():
     if now.weekday() >= 5:
         print("Weekend — nothing to check.")
         return
-    if now.time() < dtime(15, 50) and os.environ.get("STOCKLAB_FORCE") != "1":
+    # 15:45: the 15:47 starter task runs this right after the debrief finishes (seen at 15:49 IST on 7 Dec)
+    if now.time() < dtime(15, 45) and os.environ.get("STOCKLAB_FORCE") != "1":
         # GitHub often starts schedules hours late; a run landing the next morning must not report "today" as missing
-        print("Before 15:50 IST — too early to judge today (late-starting schedule?). Nothing to check.")
+        print("Before 15:45 IST — too early to judge today (late-starting schedule?). Nothing to check.")
         return
     is_open = market_open_today(now.date())
     if is_open is False:
