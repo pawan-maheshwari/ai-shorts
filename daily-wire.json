@@ -3,6 +3,31 @@
   "note": "Newest strip first is fine but not required. Put images in daily-wire/ and set \"image\" to e.g. \"daily-wire/2026-11-06.png\". Leave \"image\" empty to show the text edition.",
   "strips": [
     {
+      "date": "2026-12-07",
+      "title": "100x Before Breakfast",
+      "headline": "2 Artificial Intelligence (AI) Chip Stocks That Could Help Set You Up for Life",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQWXN3QWFGVHdXQkFEVDVaT0JFRlhyd1V2eEhQWDQyb0Y0SktMTjBmSDJpWWNCMVhvUzdvNHJySXFXcEFKN2tSUlo1blhjY2MtajdZWEpDZTRwLVZjLXc5cExLYmJwUy12TnpDdXpGdlVHQXdlWFRJVmVpbVJHb2hzNWNaUHpKMmNTNVhVQjd1ZENpc0JoMG8yRG5ZZkJxUQ?oc=5",
+      "image": "",
+      "alt": "",
+      "theme": "speed",
+      "auto": true,
+      "panels": [
+        {
+          "speaker": "Pinocchio",
+          "line": "This AI is 100x faster than last month."
+        },
+        {
+          "speaker": "Pinocchio",
+          "line": "And it costs nothing. Trust me."
+        },
+        {
+          "speaker": "Gandalf",
+          "line": "You shall not pass that number without a benchmark."
+        }
+      ]
+    },
+    {
       "date": "2026-12-06",
       "title": "Never Wrong (Mostly)",
       "headline": "UK spy chief warns of AI-amplified Russian misinformation threat in 2027",
