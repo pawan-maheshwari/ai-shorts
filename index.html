@@ -3238,6 +3238,8 @@ initFeed();
   var DELIVERY_EMAIL="maheshwari1382@gmail.com";
   /* >>> paste your Google Apps Script Web App /exec URL here to switch ON the 9 AM IST daily digest <<< */
   var SUBSCRIBE_ENDPOINT="";
+  /* >>> optional: paste your Loops form ID (Loops dashboard > Forms > Form endpoint) to keep a real subscriber list <<< */
+  var LOOPS_FORM_ID="";
 
   var amt=99;
   function $(id){return document.getElementById(id);}
@@ -3282,6 +3284,16 @@ initFeed();
   refreshPay();
 
   /* ----- subscribe ----- */
+  function mailFallback(email){
+    var n=$("subNote"); if(!n) return;
+    var to=(DELIVERY_EMAIL&&DELIVERY_EMAIL.indexOf("example.com")<0)?DELIVERY_EMAIL:"";
+    if(!to){ note("Couldn\u2019t subscribe right now. Please try again.","err"); return; }
+    var href="mailto:"+to+"?subject="+encodeURIComponent("Subscribe me to the AIShorts Daily")+"&body="+encodeURIComponent("Please add "+email+" to the AIShorts Daily.");
+    n.className="form-note err";
+    n.textContent="Our sign-up service didn\u2019t answer. ";
+    var a=document.createElement("a"); a.href=href; a.textContent="Tap here to subscribe by email instead"; a.style.fontWeight="700";
+    n.appendChild(a); n.appendChild(document.createTextNode(" \u2014 it opens a ready-to-send message."));
+  }
   function note(msg,kind){var n=$("subNote");if(!n)return;n.textContent=msg;n.className="form-note"+(kind?(" "+kind):"");}
   function valid(x){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x);}
   async function subscribe(){
@@ -3297,7 +3309,7 @@ initFeed();
       if(GS){
         try{ await fetch(GS,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body:"email="+encodeURIComponent(email)}); }catch(_e){}
       }
-      var ok=false;
+      var ok=false, why="";
       try{
         var r = API
           ? await fetch(API+"/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email})})
@@ -3307,13 +3319,20 @@ initFeed();
                   body:JSON.stringify({email:email,_subject:"New AIShorts subscriber",_template:"table",source:"AIShorts daily digest"})
                 })
               : null);
-        if(r){ var d={}; try{ d=await r.json(); }catch(_e){} ok = r.ok || String(d.success)==="true" || d.ok===true; }
-      }catch(_e){}
+        if(r){ var d={}; try{ d=await r.json(); }catch(_e){} ok = String(d.success)==="true" || d.ok===true || (r.ok && d.success===undefined); if(!ok) why=String(d.message||("HTTP "+r.status)); }
+      }catch(_e){ why=String(_e&&_e.message||_e); }
+      if(LOOPS_FORM_ID){
+        try{
+          var lr=await fetch("https://app.loops.so/api/newsletter-form/"+encodeURIComponent(LOOPS_FORM_ID),{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"email="+encodeURIComponent(email)+"&source=aishorts.biz&userGroup=AIShorts"});
+          var ld={}; try{ ld=await lr.json(); }catch(_e){} if(lr.ok&&ld.success!==false) ok=true;
+        }catch(_e){}
+      }
+      if(!ok&&why&&window.console) console.warn("AIShorts subscribe:",why);
       if(GS || ok){
         note(GS ? "You\u2019re on the list \u2014 your first 9\u202fAM IST digest is on its way." : "You\u2019re on the list. Thanks for subscribing!","ok");
         e.value="";
       } else {
-        note("Couldn\u2019t subscribe right now. Please try again.","err");
+        mailFallback(email);
       }
     }catch(err){ note("Network error \u2014 please try again in a moment.","err"); }
     finally{ btn.disabled=false; }
