@@ -284,6 +284,20 @@ def test_indstocks_nse_codes_prefer_eq():
     assert codes == {"RELIANCE": "NSE_2885", "HDFCBANK": "NSE_1333"}, codes
 
 
+def test_shadow_trade_carries_rupee_pnl():
+    # 07 Dec 2026: the shadow book saved only R — no exit price, quantity or ₹ P&L, so its P&L column was blank
+    import argparse
+    import research as rs
+    a = argparse.Namespace(capital=200000.0, risk_pct=0.5, leverage=5.0, cost_pct=0.1)
+    x = rs.shadow_result(entry=100.0, stop=99.0, side=1, exit_px=101.5, a=a)
+    assert x["qty"] == 1000 and x["exit"] == 101.5
+    assert abs(x["pnl"] - (1000 * 1.5 - 1000 * 100 * 0.001)) < 1e-6      # ₹1,400 after costs
+    assert abs(x["r"] - x["pnl"] / (1000 * 1.0)) < 1e-6                  # R and ₹ agree
+    s = rs.shadow_result(entry=100.0, stop=101.0, side=-1, exit_px=101.0, a=a)   # short stopped out
+    assert s["pnl"] < 0 and abs(s["r"] - (-1.1)) < 1e-6
+    assert rs.shadow_result(entry=100.0, stop=100.0, side=1, exit_px=101.0, a=a) is None
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):
