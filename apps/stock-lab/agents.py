@@ -998,6 +998,38 @@ SECTOR = {
 }
 
 
+def _naive_ist(x):
+    """A timestamp on the engine's clock (IST, no tz), or None."""
+    if x is None or (isinstance(x, float) and np.isnan(x)):
+        return None
+    ts = pd.Timestamp(x)
+    if pd.isna(ts):
+        return None
+    return ts.tz_convert("Asia/Kolkata").tz_localize(None) if ts.tzinfo else ts
+
+
+def book_from_paper(paper, day, skip_keys, capital, risk_rs):
+    """Today's paper trades already in the log that the current engine did not produce (another visit, another
+    engine), as Risk-book entries — so the day's caps count every trade taken, not only this run's signals.
+    7 Dec 2026: three VWAP buys logged by an earlier visit were invisible to Risk, which then reported 0 taken."""
+    out = []
+    if paper is None or len(paper) == 0:
+        return out
+    for r in paper.itertuples():
+        if str(r.day) != str(day) or r.key in skip_keys or r.status == "SKIPPED":
+            continue
+        d = r.data or {}
+        t = _naive_ist(r.rec_time)
+        if t is None:
+            continue
+        tx = _naive_ist(d.get("exit_time")) if r.status == "CLOSED" else None
+        rr = float(d.get("pnl") or 0) / risk_rs if risk_rs else float(d.get("r") or 0)
+        out.append(dict(symbol=r.symbol, side=int(d.get("side") or 0), t=t, t_exit=tx, r=rr if tx is not None else 0.0,
+                        value_x=float(d.get("qty") or 0) * float(d.get("entry") or 0) / capital if capital else 0.0,
+                        setup=d.get("setup")))
+    return out
+
+
 def risk_check(c, book, cfg, corr):
     """c: candidate (symbol, side, setup, t, exp_r, sentinel, value_x). book: earlier ALLOWED trades today with
     symbol, side, t, t_exit (None while open), r and value_x. value_x = position value as a multiple of capital
@@ -1012,8 +1044,9 @@ def risk_check(c, book, cfg, corr):
         return "BLOCK", 0.0, [f"{c['setup']} setup is paused (approved by reviewer)"]
     if realized <= -cfg["daily_loss_R"]:
         return "BLOCK", 0.0, [f"Daily loss limit reached ({realized:+.1f}R vs −{cfg['daily_loss_R']:g}R cap)"]
-    if len(book) >= cfg["max_trades"]:
-        return "BLOCK", 0.0, [f"Already {len(book)} trades today (cap {cfg['max_trades']})"]
+    taken = [b for b in book if b["t"] <= t]     # the book may hold trades logged later in the day (book_from_paper)
+    if len(taken) >= cfg["max_trades"]:
+        return "BLOCK", 0.0, [f"Already {len(taken)} trades today (cap {cfg['max_trades']})"]
     if len(open_now) >= cfg["max_open"]:
         return "BLOCK", 0.0, [f"{len(open_now)} positions already open (cap {cfg['max_open']})"]
     if cfg.get("sentinel_block") and c.get("sentinel") == "HIGH":
@@ -1048,7 +1081,7 @@ def risk_check(c, book, cfg, corr):
         mult *= m
         reasons.append(f"Edge sizing ×{m:.2f} from Coach expected {c['exp_r']:+.2f}R")
     if not reasons:
-        reasons.append(f"Within limits: {len(open_now)} open, {len(book)} taken, day {realized:+.1f}R")
+        reasons.append(f"Within limits: {len(open_now)} open, {len(taken)} taken, day {realized:+.1f}R")
     return ("REDUCE" if mult < 0.999 else "ALLOW"), mult, reasons
 
 

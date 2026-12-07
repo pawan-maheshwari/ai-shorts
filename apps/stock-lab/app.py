@@ -1007,6 +1007,9 @@ try:
 except Exception as e:                  # the panel must never take the app down
     STORE.log("Selector", "error", f"Panel could not run: {e}", dkey=f"panel-err|{now_ist():%Y%m%d%H}")
 RACE = bool(CFG_BASE.get("panel") and CFG_BASE.get("panel_mode", "race") == "race")
+# Panel on but nothing to trade (not built yet, failed, or nothing reliably positive): stand aside. The engine below
+# still runs the classic scan for the screen, but none of it is journaled, paper-traded or counted.
+STAND_ASIDE = rs.panel_stands_aside(CFG_BASE, PANEL)
 if CFG_BASE.get("panel") and PANEL:
     # first-to-fire: every armed specialist watches the focus stocks; the earliest signal on a stock is traded.
     # Selector: today's pick drives the engine. Neither is saved (see rs.live_overlay).
@@ -1035,9 +1038,9 @@ with eng_slot:
         + (f'Signal engine <b>🏛️ First to fire</b> → <b>{len(CFG["race"])}</b> specialists armed '
            f'({html.escape(", ".join(a_["name"] for a_ in CFG["race"]))}) on the top <b>{FOCUS_N or "all"}</b> Nifty stocks<br>'
            f'Costs <b>{A.cost_pct:g}%</b><br>' if CFG.get("race") else
-           f'Signal engine <b>🏛️ First to fire</b> → no specialist armed today (classic engine, practice only)<br>'
+           f'Signal engine <b>🏛️ First to fire</b> → no specialist armed today — <b>standing aside</b> (no trades logged)<br>'
            f'Costs <b>{A.cost_pct:g}%</b><br>' if RACE else
-           f'Signal engine <b>🏛️ Recommendation panel</b> → today <b>{html.escape(PANEL["pick"]["label"]) if PANEL and PANEL["pick"] else "standing aside (classic engine, practice only)"}</b><br>'
+           f'Signal engine <b>🏛️ Recommendation panel</b> → today <b>{html.escape(PANEL["pick"]["label"]) if PANEL and PANEL["pick"] else "standing aside (no trades logged)"}</b><br>'
            f'Costs <b>{A.cost_pct:g}%</b><br>' if CFG_BASE.get("panel") else
            f'Signal engine <b>🔭 {html.escape(rs.label(CFG["strategy"]))}</b> (Scout strategy)<br>'
            f'Costs <b>{A.cost_pct:g}%</b>' + (f' · min stop <b>{A.min_stop_pct:g}%</b>' if A.min_stop_pct else '') + '<br>' if CFG.get("strategy") else
@@ -1234,6 +1237,11 @@ with tab_i:
             unsafe_allow_html=True)
 
         sig = S[S.setup.notna()].copy()
+        if STAND_ASIDE and len(sig):
+            st.markdown(f'<div class="sl note">🏛️ The panel has nothing armed for this visit, so Stock Lab is standing aside: '
+                        f'{len(sig)} classic-engine signal(s) are not traded, journaled or paper-logged.</div>',
+                        unsafe_allow_html=True)
+            sig = sig.iloc[0:0]
 
         # ------------------------------------------------ Shadow book (practice only — never a recommendation)
         # Every family's plain signal on the scanned stocks, paper-traded and kept apart from the live book, the
@@ -1390,7 +1398,9 @@ with tab_i:
 
         # Risk agent — chronological, so each decision only knows what had happened by then
         corr = ag.corr_pairs(data, sorted(set(sig.symbol)), day) if len(sig) > 1 else {}
-        book = []
+        paper_prev = STORE.paper_list(days=3)
+        # every paper trade already logged today counts toward the caps — including ones from another engine/visit
+        book = ag.book_from_paper(paper_prev, day, set(sig.key), A.capital, RISK_RS)
         for ix, r in sig.sort_values("signal_time").iterrows():
             a = agt[r.key]
             sm = a["m_at"]["mult"] if CFG["pulse_sizing"] else 1.0      # mood at the moment the signal fired
@@ -1426,7 +1436,7 @@ with tab_i:
         sig["is_open"] = sig.status == "OPEN"
 
         # ------------------------------------------------ Paper Trader + Analyst
-        prev = STORE.paper_list(days=3)
+        prev = paper_prev
         prev = {k: row for k, row in zip(prev.key, prev.itertuples())} if not prev.empty else {}
         now_seen = pd.Timestamp.now(tz=ce.IST)
         prow = []

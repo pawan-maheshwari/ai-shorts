@@ -984,6 +984,13 @@ def live_overlay(cfg, res):
     return {"strategy": res["pick"]["spec"]} if res.get("pick") else {}
 
 
+def panel_stands_aside(cfg, res):
+    """True when the panel is switched on but has nothing to trade today (not built yet, failed, or no specialist /
+    pick reliably positive). The live engine must then stand aside — never fall back to the classic ORB + VWAP engine,
+    whose VWAP pullback the panel excludes for its ≈ 0.2% stops (7 Dec 2026: three such buys, two stop-outs)."""
+    return bool(cfg.get("panel")) and not live_overlay(cfg, res)
+
+
 VARIANT_MIN_TRADES = 20
 VARIANT_MARGIN = 0.02      # R per session a variant must add in each half of the test days
 

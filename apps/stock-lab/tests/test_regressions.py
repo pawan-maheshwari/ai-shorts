@@ -298,6 +298,45 @@ def test_shadow_trade_carries_rupee_pnl():
     assert rs.shadow_result(entry=100.0, stop=100.0, side=1, exit_px=101.0, a=a) is None
 
 
+def test_panel_unready_stands_aside_not_classic():
+    # 07 Dec 2026: the panel was not ready on one visit, so the engine fell back to the classic ORB + VWAP engine and
+    # logged three VWAP-pullback buys (a family the panel never arms — stops ≈ 0.2%) that two stop-outs followed.
+    import research as rs
+    on = {"panel": True, "panel_mode": "race"}
+    assert rs.panel_stands_aside(on, None)
+    assert rs.panel_stands_aside(on, {"armed": []})
+    assert not rs.panel_stands_aside(on, {"armed": [dict(spec={}, label="x", name="HOUR-BRK", lcb=0.1)]})
+    assert rs.panel_stands_aside({"panel": True, "panel_mode": "selector"}, {"pick": None})
+    assert not rs.panel_stands_aside({"panel": False}, None)          # panel off: the classic engine is the plan
+
+
+def test_risk_counts_trades_logged_by_other_engines():
+    # 07 Dec 2026: at 11:10 Risk said "0 open, 0 taken" although three paper trades were already logged that morning
+    # (by a visit on another engine), so the 3-trades-a-day cap could be passed.
+    paper = pd.DataFrame([
+        dict(key=f"k{i}", day="2026-12-07", symbol=s, status=st_,
+             rec_time=pd.Timestamp(f"2026-12-07 {t}", tz="Asia/Kolkata"),
+             data=dict(side=1, entry=100.0, qty=10, r=r_, pnl=r_ * 1000.0, setup="VWAP",
+                       exit_time=(f"2026-12-07T{x}:00+05:30" if x else None)))
+        for i, (s, st_, t, x, r_) in enumerate([("TCS", "CLOSED", "10:25", "10:40", -1.1),
+                                                 ("INFY", "CLOSED", "10:20", "10:35", -1.1),
+                                                 ("HCLTECH", "OPEN", "10:15", None, 0.4),
+                                                 ("ITC", "SKIPPED", "10:30", "10:50", -1.0),
+                                                 ("LT", "CLOSED", "10:05", "10:30", 1.0)])])
+    paper.loc[4, "day"] = "2026-12-04"                                     # another day: ignored
+    book = ag.book_from_paper(paper, "2026-12-07", skip_keys={"k2x"}, capital=200000.0, risk_rs=1000.0)
+    assert sorted(b["symbol"] for b in book) == ["HCLTECH", "INFY", "TCS"]
+    assert all(b["t"].tzinfo is None for b in book)                       # same clock as the engine's bars
+    cfg = dict(risk_enabled=True, daily_loss_R=2.0, max_trades=3, max_open=3, paused_setups=[], max_exposure_x=5.0, corr_limit=0.7)
+    c = dict(symbol="HCLTECH", side=1, setup="HOUR-BRK", t=pd.Timestamp("2026-12-07 11:10"), exp_r=0.4,
+             sentinel=None, value_x=0.2)
+    v, _, why = ag.risk_check(c, book, cfg, {})
+    assert v == "BLOCK", why
+    # a candidate earlier than every logged trade is not blocked by trades that came after it
+    c0 = dict(c, symbol="SBIN", t=pd.Timestamp("2026-12-07 10:00"))
+    assert ag.risk_check(c0, book, cfg, {})[0] != "BLOCK"
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):
