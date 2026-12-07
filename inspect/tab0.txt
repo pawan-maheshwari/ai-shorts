@@ -1,0 +1,187 @@
+Stock LabBeta · Under trials
+CHEETAH ENGINE · NSE · AISHORTS
+Rule-based setups with entry, stop and target. Educational tool — not investment advice. Prices can lag a few minutes; confirm on your broker's chart. Settings: tap › top-left.
+
+⚡ Intraday
+
+📒 Trade log
+
+🔭 Strategy lab
+
+🌅 Pre-market
+
+🌇 Post-market
+
+🧠 Analyst desk
+
+🎯 Agent scores
+
+🧪 Backtest
+
+📈 Swing picks
+
+🗂 Audit log
+
+Auto-refresh
+
+↻ Refresh now
+
+Market closed
+Last refreshed 18:43:23 IST · 07 Dec
+Latest bar 15:25
+Next 18:45:23 (every 2 min)
+🧭 PULSE · RISK-ON
+New signals sized ×1
+Nifty ▲ 0.57%
+Nifty up 0.57% and above its intraday average · Daily trend up (above 20 and 50-day averages) · India VIX 15.1 (+0.0% vs previous day) · NSE breadth 2026-12-07: 1519 stocks up, 1446 down (mixed); 89% of indices rose (broad advance)
+⚖️ 09:30 arbiter · Pulse (Risk-on) has no clear direction — the desk's view is recorded but changes nothing. The desk would avoid armed GAP-GO.
+keyboard_arrow_down
+
+🔔 Alerts · 1 · 1 new
+
+18:43
+🧭
+Market mood: Risk-on — position size ×1
+
+Alerts show while this page is open. Everything is also kept in the Audit log tab for 7 days.
+
+keyboard_arrow_down
+
+🧪 Shadow book · 130 today (-13.3R · −₹12,927) · 720 closed, -0.11R avg
+
+Practice only — not recommendations. Each family's plain signal (both sides, no market or volume filter, stop ≥ 0.3%, target 1.5R, after costs) on the scanned stocks, kept apart from the live book and the agents' records.
+
+P&L ₹ is after 0.1% costs, sized like the live book (₹1,000 risk a trade); open trades show their P&L at the last price.
+
+Record by family (closed shadow trades, last 60 days)
+
+SESSION
+07 Dec 2026
+35 stocks scanned
+BREADTH
+▲23 ▼11
+up vs down on the day
+IN PLAY
+5
+rel. vol ≥ 1.5×
+SIGNALS
+1
+triggered today
+OPEN
+0
+exit by 15:15
+SIGNALS
+Risk agent: max 3 trades, 3 open, stop at −2R a day
+🏛️ First to fire: GAP-GO, REL-STR, 1ST-CANDLE, HOUR-BRK are armed on the top 35 Nifty stocks. The first armed strategy to trigger on a stock is traded at once; the Risk agent still applies its caps. Details in 🔭 Strategy lab.
+keyboard_arrow_down
+
+Blocked by agents · 1 signal(s) — not to be taken
+
+HCLTECH HOUR-BRK: Already 3 trades today (cap 3)
+
+HCLTECH▲ LONGHOUR-BRK
+✓ CLOSED (TIME) 15:15
+Last ₹1,509.00 ▲ 4.88% on the day · BUY at 11:10 · hold to stop, target or 15:15
+ENTRY
+₹1,486.50
+STOP-LOSS
+₹1,448.00
+▼ 2.59%
+TARGET
+₹1,544.25
+▲ 3.88%
+QUANTITY
+0
+RISK
+₹0
+Entry
+STOP ₹1,448.00
+EXIT ₹1,512.00
+TARGET ₹1,544.25
+Closed at ₹1,512.00 → +0.62R · ₹+0 before costs.
+Pulse · Risk-on ×1▲ with market
+SentinelWatch
+Coach70% win odds · Neutral
+Expected+0.41R ≈ ₹411
+Exit · fixedCLOSED (time) 15:15
+📝 Paperskipped · would be +0.62R
+RiskBLOCK · qty 0
+keyboard_arrow_down
+
+Why this signal · agents · HCLTECH
+
+Narrator
+HCLTECH pulled back to VWAP in an established trend and held, so the engine took a long at ₹1,486.50 with the stop at ₹1,448.00 and a 2R target. Market mood is risk-on, which supports this direction. News check: Material event disclosed: “Top gainers and losers, Dec 7: TechM, HCLTech, TCS soar 5%; Kotak Mahindra Bank drops 1%” (Upstox). In its favour: news or corporate-event day (won 76% of 86).
+Coach — what past trades say
+Expected +0.41R after costs · win odds 70%
+▲ Moderately away from VWAP at entry — averages +0.40R, won 69% of 358
+▲ News or corporate-event day — averages +0.47R, won 76% of 86
+All signals: +0.33R per trade, 66% win rate
+Exit — fixed
+Fixed — stop, target or 15:15, whichever first
+Result +0.62R after costs
+Same trade under each policy so far: fixed +0.62R · breakeven +0.62R · trail +0.62R · partial +0.62R · time +0.62R
+Risk — BLOCK
+Already 3 trades today (cap 3)
+Quantity 25 × Pulse 1 (Risk-on at 11:10) × Risk 0.00 = 0
+Sentinel — Watch
+Material event disclosed: “Top gainers and losers, Dec 7: TechM, HCLTech, TCS soar 5%; Kotak Mahindra Bank drops 1%” (Upstox)
+Operational disruption: “HCL Technologies (NSE: HCLTECH): Technology Services and Engineering Demand” (Kalkine India)
+Material event disclosed: “Nifty IT Jumps Nearly 3% in Early Trade as Infosys, Tech Mahindra, TCS and HCL Technologies Lead Gains” (Kotak Neo)
+Material event disclosed: “HCL Technologies Ltd Technical Momentum Shifts Signal Bullish Outlook” (MarketsMojo)
+Other news: “Rs 1,400 Puts Draw 2,181 Contracts on HCL Technologies Ltd as Stock Holds Above Key Moving Averages” (MarketsMojo)
+Dividend: “HCL Technologies - ONGC, Coal India among top 10 dividend-yield stocks. Do you own any?” (The Economic Times)
+NSE · NSE last ₹1,512.00 (+5.09% on the day, +5.0% over 30 days) · as of 2026-12-07 16:00:28
+NSE · Volume last session +90% vs its 20-day average
+NSE · At 64% of its 52-week range (₹1,030–₹1,780, unadjusted)
+Checked: NSE filings, Results calendar, Corporate actions, NSE MCP, Google News, F&O ban list · Headlines read by Groq
+Recent headlines about the company
+· Nifty IT Jumps Nearly 3% in Early Trade as Infosys, Tech Mahindra, TCS and HCL Technologies Lead Gains Kotak Neo
+· HCL Technologies Ltd Technical Momentum Shifts Signal Bullish Outlook MarketsMojo
+· HCL Technologies (NSE: HCLTECH): Technology Services and Engineering Demand Kalkine India
+· Rs 1,400 Puts Draw 2,181 Contracts on HCL Technologies Ltd as Stock Holds Above Key Moving Averages MarketsMojo
+keyboard_arrow_down
+
+Chart · HCLTECH
+
+10:00Dec 7, 2026
+11:00
+12:00
+13:00
+14:00
+15:00
+1460
+1480
+1500
+1520
+1540
+Price
+VWAP
+Signal
+OR high 1,480.50
+new text
+Entry 1,486.50
+Stop 1,448.00
+Target 1,544.25
+WATCHLIST
+sorted by in play, then relative volume
+
+Chart a stock
+
+10:00Dec 7, 2026
+11:00
+12:00
+13:00
+14:00
+15:00
+196
+197
+198
+199
+200
+201
+202
+Price
+VWAP
+OR high 201.10
+OR low 195.51

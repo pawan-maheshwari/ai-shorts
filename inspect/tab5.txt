@@ -1,0 +1,153 @@
+Stock LabBeta · Under trials
+CHEETAH ENGINE · NSE · AISHORTS
+Rule-based setups with entry, stop and target. Educational tool — not investment advice. Prices can lag a few minutes; confirm on your broker's chart. Settings: tap › top-left.
+
+⚡ Intraday
+
+📒 Trade log
+
+🔭 Strategy lab
+
+🌅 Pre-market
+
+🌇 Post-market
+
+🧠 Analyst desk
+
+🎯 Agent scores
+
+🧪 Backtest
+
+📈 Swing picks
+
+🗂 Audit log
+
+ANALYST DESK
+research analysts · macro strategist · portfolio manager — shadow mode
+At 09:30 IST the desk meets with only what is known by then — the first 15 minutes, earlier sessions and the Sentinel's pre-open notes. Each research analyst gives a view on one stock for the rest of the day (long, short or no view) with a thesis and what would prove it wrong; the portfolio manager turns the views, the market regime and the armed strategy specialists into a plan. Every view is scored like a real desk scores its analysts: the stock's move from 09:30 to 15:15 in the called direction, minus 0.1% costs. An LLM (Groq) writes the views when its API key is set; a rule-based analyst runs alongside as the benchmark it has to beat. Shadow mode: the desk never changes a live trade — its record decides whether it should.
+DESK
+Groq
+writes today's views
+REGIME
+Range-bound
+rule read: Range-bound
+NIFTY FIRST 15 MIN
+-0.08%
+gap +0.16%
+BREADTH
+50%
+focus stocks up
+STANCE
+Cautious
+session 07 Dec
+Practice only — not trade recommendations. These calls are for paper trading because the desk has 39 scored calls over 14 sessions — it needs 40 calls over 15 sessions before its calls count as recommendations. They count as recommendations once the record is long enough and still positive after costs.
+Portfolio manager — today's plan
+Range market, keep size modest, target 3R stops ~0.8%; monitor Nifty for any breakout before 10:00.
+• M&M ▲ long · size 1.00× · Analyst long, gap reversed, low volume, early upside
+• SUNPHARMA ▲ long · size 1.00× · Analyst long, strong gap +1.06% in 15m, bullish momentum
+Favour: GAP-FADE, REL-STR · Avoid: VWAP, GAP-GO, TREND, REVERT
+TRACK RECORD
+after 0.1% costs · views held 09:30 → 15:15 · 'no view' scores zero
+LLM ANALYSTS
++0.05%
+per call · 94 calls · right 51% · 15 sessions
+LLM PM FOCUS
++0.11%
+per call · 39 calls · right 54% · 14 sessions
+RULE ANALYSTS
+-0.06%
+per call · 818 calls · right 47% · 53 sessions
+RULE PM FOCUS
+-0.20%
+per call · 129 calls · right 37% · 43 sessions
+
+LLM desk notes written by: Groq · openai/gpt-oss-120b. Compare records only across enough sessions.
+
+Thu 17
+Sat 19
+Mon 21
+Wed 23
+Fri 25
+Sep 27
+Tue 29
+October
+Sat 03
+Mon 05
+Wed 07
+Fri 09
+Oct 11
+Tue 13
+Thu 15
+Sat 17
+Mon 19
+Wed 21
+Fri 23
+Oct 25
+Tue 27
+Thu 29
+Sat 31
+November
+Tue 03
+Thu 05
+Sat 07
+Mon 09
+Wed 11
+Fri 13
+Nov 15
+Tue 17
+Thu 19
+Sat 21
+Mon 23
+Wed 25
+Fri 27
+Nov 29
+December
+Thu 03
+Sat 05
+Mon 07
+−60
+−40
+−20
+0
+20
+LLM analysts
+Rule analysts
+
+Cumulative % after costs, summed over each session's calls. Every point is a view written before the outcome — a desk earns its place only if this keeps rising.
+
+DESK AS A FILTER
+the live engine's own signals after 09:30, grouped by the desk's view
+AGREES
++0.21R
+213 signals · won 60%
+OPPOSES
++0.11R
+39 signals · won 49%
+NO VIEW
++0.25R
+106 signals · won 58%
+
+If signals the desk agrees with clearly beat those it opposes, over enough signals, the desk is adding judgement the rules lack and can be promoted from shadow mode to a filter.
+
+keyboard_arrow_down
+
+Lessons the desk keeps (costliest recent calls)
+
+- 2026-12-07: called SHORT HINDUNILVR (0.60) — "Gap +0.29% fell to -0.40% in 15m on low volume, near top of range, downside bias." — it moved +0.63%, net -0.73%
+- 2026-12-07: called LONG M&M (0.58) — "Gap -0.56% reversed to +0.56% in 15m on low volume, at 16% of range, upside potential." — it moved -0.40%, net -0.50%
+- 2026-12-07: called SHORT ICICIBANK (0.64) — "Flat gap, 15m -0.61% on low volume, at 78% of 20‑day range, bearish pressure." — it moved +0.30%, net -0.40%
+- 2026-12-07: called SHORT HDFCBANK (0.62) — "Gap +0.55% faded to -0.42% in 15m on 0.2× volume, near 79% of 20‑day range." — it moved +0.29%, net -0.39%
+- 2026-12-07: called SHORT AXISBANK (0.61) — "Gap +0.07% faded to -0.33% in 15m on 0.2× volume, 76% of range, downside bias." — it moved +0.26%, net -0.36%
+- 2026-12-07: called SHORT BHARTIARTL (0.60) — "Gap +0.08% slipped to -0.42% in 15m, low volume, 22% of 20‑day range, weak momentum." — it moved +0.23%, net -0.33%
+- 2026-12-07: called SHORT ITC (0.59) — "Gap +0.28% slipped to -0.26% in 15m on low volume, 28% of range, bearish pressure." — it moved +0.17%, net -0.27%
+- 2026-12-04: called SHORT AXISBANK (0.55) — "Gap +0.31% faded -0.45% on 0.4× volume, mid‑range, downside bias." — it moved +2.64%, net -2.74%
+NSE RESEARCH AGENT
+ask about any NSE stock or index — answered from NSE's own MCP data
+
+Question
+
+Stock symbol (optional — used for the snapshot when no LLM key is set)
+
+Ask the NSE agent
+
+Exchange data via NSE's MCP servers — for information and education only, not investment advice.

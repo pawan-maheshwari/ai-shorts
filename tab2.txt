@@ -1,0 +1,180 @@
+Stock LabBeta · Under trials
+CHEETAH ENGINE · NSE · AISHORTS
+Rule-based setups with entry, stop and target. Educational tool — not investment advice. Prices can lag a few minutes; confirm on your broker's chart. Settings: tap › top-left.
+
+⚡ Intraday
+
+📒 Trade log
+
+🔭 Strategy lab
+
+🌅 Pre-market
+
+🌇 Post-market
+
+🧠 Analyst desk
+
+🎯 Agent scores
+
+🧪 Backtest
+
+📈 Swing picks
+
+🗂 Audit log
+
+🏛️ RECOMMENDATION PANEL
+9 specialist sub-agents · the Selector picks one each day
+Each specialist owns one setup family and every morning tunes itself on the last 15 sessions (side, market filter, volume bar, target), always with stops at least 0.8% away so costs stay small. The Selector compares the specialists on what their picks actually earned on the following days and chooses the one with the best record after a confidence haircut — or stands aside when none is reliably positive. Every decision only uses days before the one it is made for, so the record below is out-of-sample end to end.
+TODAY'S PICK
+REL-STR
+30 recent trades · +0.19R each
+PANEL, UNSEEN DAYS
+-0.12R
+per trade · 46 trades · won 39%
+CLASSIC, SAME DAYS
+-0.20R
+per trade · 243 trades
+STOOD ASIDE
+2 of 38
+sessions
+STATUS
+ON
+picks today's strategy
+ARMED TODAY
+4
+GAP-GO, REL-STR, 1ST-CANDLE, HOUR-BRK
+FIRST TO FIRE
++0.19R
+per trade · 68 trades · won 53%
+SELECTOR, SAME LIMITS
++0.02R
+per trade · 33 trades
+LIMITS
+top all
+stocks · 3 trade cap · 1 per stock
+MODE
+First to fire
+set in 🎯 Agent scores → Fine-tune
+
+Who fired first on unseen days: 1ST-CANDLE 20 · REL-STR 17 · GAP-FADE 11 · GAP-GO 11 · ORB 7 · HOUR-BRK 2
+
+Today: REL-STR (by 10:00, ≥0.7% vs Nifty) · long · with Nifty · stop ≥0.8% · 3R
+Relative strength: by 10:00 the stock has beaten (lagged) Nifty by at least 0.7% and is on the right side of VWAP. Trade in that direction; stop at the day's low (high) so far. Longs only; only when Nifty is moving the same way; stop at least 0.8% away (keeps costs small relative to risk); target 3× risk, otherwise out at 15:15.
+2026-10-09
+2026-10-12
+2026-10-13
+2026-10-14
+2026-10-15
+2026-10-16
+2026-10-19
+2026-10-21
+2026-10-22
+2026-10-23
+2026-10-26
+2026-10-27
+2026-10-28
+2026-10-29
+2026-10-30
+2026-11-02
+2026-11-03
+2026-11-04
+2026-11-05
+2026-11-06
+2026-11-09
+2026-11-11
+2026-11-12
+2026-11-13
+2026-11-16
+2026-11-17
+2026-11-18
+2026-11-19
+2026-11-20
+2026-11-23
+2026-11-25
+2026-11-26
+2026-11-27
+2026-11-30
+2026-12-01
+2026-12-02
+2026-12-03
+2026-12-04
+−50
+0
+Classic engine
+First to fire
+Panel
+Selector (capped)
+
+Cumulative R per session, after 0.1% costs, every signal taken (before the Risk agent's caps). 3,020 variants across the specialists, 58 sessions. A short record is weak evidence — the Selector can only pick the best of what is available, and if none of it has an edge the honest answer is to stand aside.
+
+🔭 Scout is the strategy-research agent. The other agents can only filter, size or exit the signals they are given; Scout looks for better signals. Every day it tests thousands of intraday strategies — 9 setup families with different timings, sides, market and volume filters, stop sizes and targets — using the same fills and costs as the live engine. It picks candidates on the older sessions and keeps only those that stayed profitable on the newest sessions, which played no part in choosing them. A strategy only goes live after a reviewer approves it.
+
+Scout is looking for
+
+Highest win rate (must still be profitable)
+
+Most profit per trade
+
+Most profit per month
+
+STRATEGIES TESTED
+7,688
+58 sessions · 35,771 signals
+CURRENT ENGINE
+39% won
+-0.22R per trade on unseen days
+BEST THAT HELD UP
+67% won
++0.23R per trade · ~18 signals/month
+HELD UP
+7 of 24
+shortlisted strategies, on unseen days
+
+Chosen on 34 older sessions (2026-09-09 → before 2026-10-30); checked on the newest 24 sessions (2026-10-30 → 2026-12-04). Results are after 0.1% round-trip costs, one trade per stock per strategy per day.
+
+SHORTLIST
+picked on older days → tested on unseen days
+
+Win rate alone can mislead: a strategy with a small target wins often but may still lose money. Scout only shortlists strategies whose profit per trade was positive, and 'Held up' means it stayed profitable on the unseen days. Signals per month are before the Risk agent's daily caps.
+
+INSPECT A STRATEGY
+rules, results by day, what-if with all agents
+
+Strategy
+
+1ST-CANDLE (3 closes, vwap stop) · short · strong Nifty trend · stop ≥0.8% · 1R
+First-candle breakout: mark the 9:15 candle's high and low and ignore everything inside. 3 5-min closes in a row beyond that range, on the right side of VWAP, the last one on above-average volume. Stop beyond VWAP or the breakout candles, whichever is further, plus a small buffer. No new entries after 14:40. Shorts only; only when Nifty's opening trend (to 9:55) is at least 0.4% the same way; stop at least 0.8% away (keeps costs small relative to risk); target 1× risk, otherwise out at 15:15.
+Older sessions: 34 trades, won 74%, +0.24R each · Unseen sessions: 21 trades, won 67%, +0.23R each
+Sep 202026
+Oct 4
+Oct 18
+Nov 1
+Nov 15
+Nov 29
+−100
+−50
+0
+Classic engine
+This strategy
+Cumulative R (every signal)
+unseen →
+
+What-if: run this strategy through all the agents (Coach, Risk, Exit, Trader)
+
+keyboard_arrow_down
+
+What Scout explores
+
+ORB — Opening-range breakout
+VWAP — VWAP pullback
+GAP-GO — Gap-and-go
+GAP-FADE — Gap fade
+TREND — Trend day
+HOUR-BRK — First-hour breakout
+REVERT — Stretch reversal
+1ST-CANDLE — First-candle breakout
+REL-STR — Relative strength
+
+Each family is crossed with: longs / shorts / both · market filter: none, with Nifty, or strong Nifty trend (opening move ≥ 0.4% the same way) · opening volume ≥ 0, 1.2 or 1.5× · minimum stop 0, 0.4 or 0.8% (a wider stop keeps costs small relative to risk) · target 1, 1.5, 2 or 3× risk.
+
+Why the unseen-days check matters: with thousands of strategies, some always look great on past data by luck. The share that held up tells you how much luck was involved — if few hold up, treat the winners with suspicion. 59 sessions is still a short history; paper trade an adopted strategy for a few weeks before trusting it.
