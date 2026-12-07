@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       force:
-        description: "Check before 15:50 IST (testing)"
+        description: "Check before 15:45 IST (testing)"
         type: boolean
         default: false
 
