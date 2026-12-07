@@ -667,6 +667,19 @@ def shadow_signals(g, prev_close, avg_or_vol, p):
     return out
 
 
+def shadow_result(entry, stop, side, exit_px, a):
+    """One shadow trade's outcome at the live book's sizing: exit price, quantity, R and ₹ P&L after costs.
+    None when the stop sits on the entry (no risk to size on)."""
+    import cheetah_engine as ce
+    risk = abs(entry - stop)
+    if not risk:
+        return None
+    qty = ce.size(entry, stop, a)
+    r = (exit_px - entry) * side / risk - a.cost_pct / 100 * entry / risk
+    pnl = qty * (exit_px - entry) * side - qty * entry * a.cost_pct / 100
+    return dict(exit=round(float(exit_px), 2), qty=int(qty), r=round(float(r), 3), pnl=round(float(pnl), 2))
+
+
 def study_spec(spec):
     """A looser version of a strategy for the models' practice set: both sides, no volume / stop / market filter."""
     return dict(spec, side="both", nifty="any", relvol=0.0, minstop=0.0)
@@ -969,6 +982,13 @@ def live_overlay(cfg, res):
         return {"strategy": None, "race": [dict(spec=a["spec"], label=a["label"], name=a["name"], lcb=round(a["lcb"], 4))
                                            for a in res["armed"]]}
     return {"strategy": res["pick"]["spec"]} if res.get("pick") else {}
+
+
+def panel_stands_aside(cfg, res):
+    """True when the panel is switched on but has nothing to trade today (not built yet, failed, or no specialist /
+    pick reliably positive). The live engine must then stand aside — never fall back to the classic ORB + VWAP engine,
+    whose VWAP pullback the panel excludes for its ≈ 0.2% stops (7 Dec 2026: three such buys, two stop-outs)."""
+    return bool(cfg.get("panel")) and not live_overlay(cfg, res)
 
 
 VARIANT_MIN_TRADES = 20

@@ -791,8 +791,14 @@ def shadow_view(today_rows):
     """Shadow book: today's practice trades from every family + the running record by family."""
     hist = STORE.memory_list("shadow", "v1", days=60)
     H = pd.DataFrame([r["data"] for r in hist if r.get("data")]) if hist else pd.DataFrame()
+    if not H.empty and "pnl" not in H:
+        H["pnl"] = np.nan                       # rows saved before 07 Dec 2026 carry R only
     closed = H[H.status != "OPEN"] if not H.empty else H
     head = f"🧪 Shadow book · {len(today_rows)} today"
+    if today_rows:
+        _tr = sum(float(x.get("r") or 0) for x in today_rows)
+        _tp = sum(float(x.get("pnl") or 0) for x in today_rows)
+        head += f" ({_tr:+.1f}R · {'₹' if _tp >= 0 else '−₹'}{abs(_tp):,.0f})"
     if not closed.empty:
         head += f" · {len(closed)} closed, {closed.r.mean():+.2f}R avg"
     with st.expander(head, expanded=False):
@@ -802,19 +808,27 @@ def shadow_view(today_rows):
         if today_rows:
             T = pd.DataFrame(today_rows).sort_values("time")
             T["side"] = T.side.map({1: "LONG", -1: "SHORT"})
-            st.dataframe(T[["time", "symbol", "code", "side", "entry", "stop", "target", "status", "exit_t", "r"]]
-                         .rename(columns={"code": "family", "exit_t": "exit", "r": "R"}),
+            for c_ in ("exit", "qty", "pnl"):
+                if c_ not in T:
+                    T[c_] = np.nan
+            st.dataframe(T[["time", "symbol", "code", "side", "entry", "stop", "target", "status", "exit_t", "exit",
+                            "qty", "r", "pnl"]]
+                         .rename(columns={"code": "family", "exit_t": "exit time", "exit": "exit / last ₹",
+                                          "r": "R", "pnl": "P&L ₹"}),
                          hide_index=True, width='stretch')
+            st.caption(f"P&L ₹ is after {A.cost_pct:g}% costs, sized like the live book (₹{RISK_RS:,.0f} risk a trade); "
+                       f"open trades show their P&L at the last price.")
         else:
             st.markdown('<div class="sl note">No family has signalled on the scanned stocks yet today.</div>',
                         unsafe_allow_html=True)
         if not closed.empty:
             g = closed.assign(win=closed.r > 0).groupby("code").agg(trades=("r", "size"), days=("day", "nunique"),
                                                                      win_pct=("win", "mean"), avg_R=("r", "mean"),
-                                                                     total_R=("r", "sum"))
+                                                                     total_R=("r", "sum"),
+                                                                     pnl_rs=("pnl", "sum"))
             g["win_pct"] = (g.win_pct * 100).round(0)
             st.markdown("**Record by family (closed shadow trades, last 60 days)**")
-            st.dataframe(g.sort_values("avg_R", ascending=False).round(2), width='stretch')
+            st.dataframe(g.sort_values("avg_R", ascending=False).round(2).rename(columns={"pnl_rs": "P&L ₹ (from 07 Dec)"}), width='stretch')
 
 
 def section(title, aside=""):
@@ -993,6 +1007,9 @@ try:
 except Exception as e:                  # the panel must never take the app down
     STORE.log("Selector", "error", f"Panel could not run: {e}", dkey=f"panel-err|{now_ist():%Y%m%d%H}")
 RACE = bool(CFG_BASE.get("panel") and CFG_BASE.get("panel_mode", "race") == "race")
+# Panel on but nothing to trade (not built yet, failed, or nothing reliably positive): stand aside. The engine below
+# still runs the classic scan for the screen, but none of it is journaled, paper-traded or counted.
+STAND_ASIDE = rs.panel_stands_aside(CFG_BASE, PANEL)
 if CFG_BASE.get("panel") and PANEL:
     # first-to-fire: every armed specialist watches the focus stocks; the earliest signal on a stock is traded.
     # Selector: today's pick drives the engine. Neither is saved (see rs.live_overlay).
@@ -1021,9 +1038,9 @@ with eng_slot:
         + (f'Signal engine <b>🏛️ First to fire</b> → <b>{len(CFG["race"])}</b> specialists armed '
            f'({html.escape(", ".join(a_["name"] for a_ in CFG["race"]))}) on the top <b>{FOCUS_N or "all"}</b> Nifty stocks<br>'
            f'Costs <b>{A.cost_pct:g}%</b><br>' if CFG.get("race") else
-           f'Signal engine <b>🏛️ First to fire</b> → no specialist armed today (classic engine, practice only)<br>'
+           f'Signal engine <b>🏛️ First to fire</b> → no specialist armed today — <b>standing aside</b> (no trades logged)<br>'
            f'Costs <b>{A.cost_pct:g}%</b><br>' if RACE else
-           f'Signal engine <b>🏛️ Recommendation panel</b> → today <b>{html.escape(PANEL["pick"]["label"]) if PANEL and PANEL["pick"] else "standing aside (classic engine, practice only)"}</b><br>'
+           f'Signal engine <b>🏛️ Recommendation panel</b> → today <b>{html.escape(PANEL["pick"]["label"]) if PANEL and PANEL["pick"] else "standing aside (no trades logged)"}</b><br>'
            f'Costs <b>{A.cost_pct:g}%</b><br>' if CFG_BASE.get("panel") else
            f'Signal engine <b>🔭 {html.escape(rs.label(CFG["strategy"]))}</b> (Scout strategy)<br>'
            f'Costs <b>{A.cost_pct:g}%</b>' + (f' · min stop <b>{A.min_stop_pct:g}%</b>' if A.min_stop_pct else '') + '<br>' if CFG.get("strategy") else
@@ -1220,6 +1237,11 @@ with tab_i:
             unsafe_allow_html=True)
 
         sig = S[S.setup.notna()].copy()
+        if STAND_ASIDE and len(sig):
+            st.markdown(f'<div class="sl note">🏛️ The panel has nothing armed for this visit, so Stock Lab is standing aside: '
+                        f'{len(sig)} classic-engine signal(s) are not traded, journaled or paper-logged.</div>',
+                        unsafe_allow_html=True)
+            sig = sig.iloc[0:0]
 
         # ------------------------------------------------ Shadow book (practice only — never a recommendation)
         # Every family's plain signal on the scanned stocks, paper-traded and kept apart from the live book, the
@@ -1235,18 +1257,17 @@ with tab_i:
                     continue
                 for x in rs.shadow_signals(_g, _pc, _avg, A):
                     px, t_out, why = ce.exit_trade(_g, x, A)
-                    risk = abs(x["entry"] - x["stop"])
-                    if not risk:
+                    res = rs.shadow_result(x["entry"], x["stop"], x["side"], px, A)
+                    if res is None:
                         continue
                     live_ = why == "close" and pd.Timestamp(t_out).time() < _exit_t
-                    r_ = (px - x["entry"]) * x["side"] / risk - A.cost_pct / 100 * x["entry"] / risk
                     shadow.append(dict(key=f"{_d}|{_sym}|{x['fam']}|{x['side']}", day=str(_d), symbol=_sym,
                                        code=x["code"], fam=x["fam"], side=int(x["side"]),
                                        time=pd.Timestamp(x["time"]).strftime("%H:%M"), entry=float(x["entry"]),
                                        stop=float(x["stop"]), target=float(x["target"]),
                                        status="OPEN" if live_ else {"close": "TIME"}.get(why, why.upper()),
                                        exit_t=None if live_ else pd.Timestamp(t_out).strftime("%H:%M"),
-                                       r=round(float(r_), 3)))
+                                       **res))      # exit price (last price while open), qty, r, ₹ pnl
             if shadow:
                 STORE.memory_upsert("shadow", "v1", [dict(key=r_["key"], day=r_["day"], symbol=r_["symbol"],
                                                           data=r_) for r_ in shadow])
@@ -1377,7 +1398,9 @@ with tab_i:
 
         # Risk agent — chronological, so each decision only knows what had happened by then
         corr = ag.corr_pairs(data, sorted(set(sig.symbol)), day) if len(sig) > 1 else {}
-        book = []
+        paper_prev = STORE.paper_list(days=3)
+        # every paper trade already logged today counts toward the caps — including ones from another engine/visit
+        book = ag.book_from_paper(paper_prev, day, set(sig.key), A.capital, RISK_RS)
         for ix, r in sig.sort_values("signal_time").iterrows():
             a = agt[r.key]
             sm = a["m_at"]["mult"] if CFG["pulse_sizing"] else 1.0      # mood at the moment the signal fired
@@ -1413,7 +1436,7 @@ with tab_i:
         sig["is_open"] = sig.status == "OPEN"
 
         # ------------------------------------------------ Paper Trader + Analyst
-        prev = STORE.paper_list(days=3)
+        prev = paper_prev
         prev = {k: row for k, row in zip(prev.key, prev.itertuples())} if not prev.empty else {}
         now_seen = pd.Timestamp.now(tz=ce.IST)
         prow = []
