@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T08:25:51.395Z",
+ "updated": "2026-12-08T11:16:36.428Z",
  "checked": "2026-11-14",
  "sources": [
   "Organisers’ own pages",
@@ -21,19 +21,6 @@
    "lat": -33.87,
    "lon": 151.21,
    "venue": "International Convention Centre Sydney"
-  },
-  {
-   "title": "Fly with Copilot: London",
-   "type": "Community day",
-   "start": "2026-12-07",
-   "end": "2026-12-07",
-   "url": "https://globalai.community/e/ffvuxxjj",
-   "source": "Global AI Community",
-   "city": "London",
-   "country": "United Kingdom",
-   "cc": "GB",
-   "lat": 51.51,
-   "lon": -0.13
   },
   {
    "title": "Global AI Nights: Budapest",
