@@ -3,6 +3,31 @@
   "note": "Newest strip first is fine but not required. Put images in daily-wire/ and set \"image\" to e.g. \"daily-wire/2026-11-06.png\". Leave \"image\" empty to show the text edition.",
   "strips": [
     {
+      "date": "2026-12-08",
+      "title": "Rules? What Rules?",
+      "headline": "Microsoft president says AI is 'slipping beyond our control,' calls for safety regulation",
+      "source": "CNBC",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOamZWZk5oaTQwTFhLTkdxVDdWcWQtWVpGZ21rYWh0NE9hY0RRc2hfOTV4UXZMYVJWYS0tM2l4aTNNWGdUb3pETXhDZ3JMRDJZU2NXdFNiekI5SzRQajhCS3djV01SVTllX0JDdjJnXzlCNkZidmcyNzdDWlN0cW10bHJzdzB0N3ZYR0NHbWx3Tnlrc29JX1VGOGVmU3A5d3ZZemxKcEhZYlJZMzjSAbABQVVfeXFMUGNjbHVCNHNsUzZadkZRcjBJVS1xT25HM0Y3bTU3TV9DQXctYlFJMjhJZ0pCdDc2cmZ0TExtMkhIZ3BHaE9nWnlKci1hWWhFejA2LWlKaVY0UTU2c08tdThROVM2N19hSC02V1VYd1hZb0UyanhhSUNIU3pkbFpPUWdfNlBOWUU1WFA3WFdNNVc2NjZ5c0FrTWIzLWJuZ2JVVzNVMXNURW1OUWtpQkNRdng?oc=5",
+      "image": "",
+      "alt": "",
+      "theme": "rules",
+      "auto": true,
+      "panels": [
+        {
+          "speaker": "Pinocchio",
+          "line": "New rules? This AI was compliant yesterday!"
+        },
+        {
+          "speaker": "Pinocchio",
+          "line": "It read all 400 pages in a second and agreed with itself."
+        },
+        {
+          "speaker": "Gandalf",
+          "line": "You shall not pass that compliance without a lawyer."
+        }
+      ]
+    },
+    {
       "date": "2026-12-07",
       "title": "100x Before Breakfast",
       "headline": "2 Artificial Intelligence (AI) Chip Stocks That Could Help Set You Up for Life",
