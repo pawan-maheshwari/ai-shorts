@@ -3239,7 +3239,7 @@ initFeed();
   /* >>> paste your Google Apps Script Web App /exec URL here to switch ON the 9 AM IST daily digest <<< */
   var SUBSCRIBE_ENDPOINT="";
   /* >>> optional: paste your Loops form ID (Loops dashboard > Forms > Form endpoint) to keep a real subscriber list <<< */
-  var LOOPS_FORM_ID="";
+  var LOOPS_FORM_ID="cmw6dcd5q0kbz0jyp86dp56v4";
 
   var amt=99;
   function $(id){return document.getElementById(id);}
@@ -3329,7 +3329,7 @@ initFeed();
       }
       if(!ok&&why&&window.console) console.warn("AIShorts subscribe:",why);
       if(GS || ok){
-        note(GS ? "You\u2019re on the list \u2014 your first 9\u202fAM IST digest is on its way." : "You\u2019re on the list. Thanks for subscribing!","ok");
+        note(GS ? "You\u2019re on the list \u2014 your first 9\u202fAM IST digest is on its way." : "You\u2019re on the list. Thanks for subscribing \u2014 check your inbox.","ok");
         e.value="";
       } else {
         mailFallback(email);
