@@ -5,7 +5,7 @@
   <id>tag:aishorts.biz,2026:feed</id>
   <link rel="self" type="application/atom+xml" href="https://aishorts.biz/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://aishorts.biz/"/>
-  <updated>2026-12-08T07:00:58.766Z</updated>
+  <updated>2026-12-08T12:38:36.849Z</updated>
   <icon>https://aishorts.biz/assets/icon-192.png</icon>
   <logo>https://aishorts.biz/assets/icon-512.png</logo>
   <author><name>AIShorts</name><uri>https://aishorts.biz/</uri></author>
@@ -34,6 +34,39 @@
     <rights type="text">Headline and summary belong to Temple Now. Linked, not republished.</rights>
   </entry>
   <entry>
+    <title type="text">From Guidelines to Bedside Practice: Can Artificial Intelligence Close the Infection Prevention Gap in Intensive Care Units?</title>
+    <id>tag:aishorts.biz,2026-12-08:story/1068ae010735739e</id>
+    <link rel="alternate" type="text/html" href="https://www.cureus.com/articles/550861-from-guidelines-to-bedside-practice-can-artificial-intelligence-close-the-infection-prevention-gap-in-intensive-care-units"/>
+    <updated>2026-12-08T07:21:38.000Z</updated>
+    <published>2026-12-08T07:21:38.000Z</published>
+    <author><name>Cureus</name></author>
+    <category term="Business"/>
+    <summary type="text">Open the full report at Cureus for the complete story.</summary>
+    <rights type="text">Headline and summary belong to Cureus. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">Principles for AI Agents Accessing Customers’ Bank Accounts</title>
+    <id>tag:aishorts.biz,2026-12-08:story/61a6590df56209bc</id>
+    <link rel="alternate" type="text/html" href="https://bpi.com/principles-for-ai-agents-accessing-customers-bank-accounts/"/>
+    <updated>2026-12-08T12:30:00.000Z</updated>
+    <published>2026-12-08T12:30:00.000Z</published>
+    <author><name>Bank Policy Institute</name></author>
+    <category term="Policy"/>
+    <summary type="text">Open the full report at Bank Policy Institute for the complete story.</summary>
+    <rights type="text">Headline and summary belong to Bank Policy Institute. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">Why &quot;unstable intelligence&quot; is a more accurate name for AI than Trump&apos;s exaggerated &quot;super&quot; propaganda</title>
+    <id>tag:aishorts.biz,2026-12-08:story/22064ab426d53124</id>
+    <link rel="alternate" type="text/html" href="https://www.milwaukeeindependent.com/explainers/unstable-intelligence-accurate-name-ai-trumps-exaggerated-super-propaganda/"/>
+    <updated>2026-12-08T11:00:00.000Z</updated>
+    <published>2026-12-08T11:00:00.000Z</published>
+    <author><name>Milwaukee Independent</name></author>
+    <category term="Business"/>
+    <summary type="text">Open the full report at Milwaukee Independent for the complete story.</summary>
+    <rights type="text">Headline and summary belong to Milwaukee Independent. Linked, not republished.</rights>
+  </entry>
+  <entry>
     <title type="text">Artificial Intelligence Job Impacts Defy a Single Quantifying Measure</title>
     <id>tag:aishorts.biz,2026-12-08:story/8ec083a20d0919bd</id>
     <link rel="alternate" type="text/html" href="https://legis1.com/news/ai-job-impacts-artificial-intelligence-defy"/>
@@ -45,26 +78,48 @@
     <rights type="text">Headline and summary belong to Legis1. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">PAHO Promotes the Responsible Use of Artificial Intelligence to Strengthen Civil Registration and Vital Statistics Systems</title>
-    <id>tag:aishorts.biz,2026-12-08:story/d4fe1042c59acbf2</id>
-    <link rel="alternate" type="text/html" href="https://www.paho.org/en/news/7-12-2026-paho-promotes-responsible-use-artificial-intelligence-strengthen-civil-registration"/>
-    <updated>2026-12-07T13:00:13.000Z</updated>
-    <published>2026-12-07T13:00:13.000Z</published>
-    <author><name>Pan American Health Organization (PAHO)</name></author>
+    <title type="text">Legal Aid turns to AI to help clients after NC lawmakers slash budget</title>
+    <id>tag:aishorts.biz,2026-12-08:story/2d9eb5c48e474d17</id>
+    <link rel="alternate" type="text/html" href="https://www.wral.com/news/nccapitol/legal-aid-nc-ai-artificial-intelligence-pilot-lawyer-budget-cut-legislature-december-2026/"/>
+    <updated>2026-12-08T10:37:44.000Z</updated>
+    <published>2026-12-08T10:37:44.000Z</published>
+    <author><name>WRAL</name></author>
     <category term="Business"/>
-    <summary type="text">&amp;nbsp;&amp;nbsp; Pan American Health Organization (PAHO)</summary>
-    <rights type="text">Headline and summary belong to Pan American Health Organization (PAHO). Linked, not republished.</rights>
+    <summary type="text">The nonprofit law firm provides free lawyers to low-income people who need help in civil cases. Leaders say that using artificial intelligence and other new strategies have lessened the impact of recent budget cuts.</summary>
+    <rights type="text">Headline and summary belong to WRAL. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">California Lawmakers to Consider Legislation to Put Guardrails on Artificial Intelligence</title>
-    <id>tag:aishorts.biz,2026-12-08:story/2f18930c22fe18af</id>
-    <link rel="alternate" type="text/html" href="https://kost1035.iheart.com/featured/la-local-news/content/2026-12-07-california-lawmakers-to-consider-legislation-to-put-guardrails-on-artificial-intelligence/"/>
-    <updated>2026-12-08T02:19:00.000Z</updated>
-    <published>2026-12-08T02:19:00.000Z</published>
-    <author><name>KOST 103.5</name></author>
-    <category term="Safety"/>
-    <summary type="text">Lawmakers are being asked to pass a Bill aimed at putting up guardrails on artificial intelligence</summary>
-    <rights type="text">Headline and summary belong to KOST 103.5. Linked, not republished.</rights>
+    <title type="text">How AI makes ocean finance viable through blue bonds</title>
+    <id>tag:aishorts.biz,2026-12-08:story/ac4bfac57d13f938</id>
+    <link rel="alternate" type="text/html" href="https://www.weforum.org/stories/artificial-intelligence/blue-bonds-ai-ocean-finance-viable"/>
+    <updated>2026-12-08T09:04:05.000Z</updated>
+    <published>2026-12-08T09:04:05.000Z</published>
+    <author><name>World Economic Forum</name></author>
+    <category term="Business"/>
+    <summary type="text">Open the full report at World Economic Forum for the complete story.</summary>
+    <rights type="text">Headline and summary belong to World Economic Forum. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">BigBear.ai vs. Nebius: Which Artificial Intelligence Stock Is a Better Buy for 2027?</title>
+    <id>tag:aishorts.biz,2026-12-08:story/7651cc76ce4eac7f</id>
+    <link rel="alternate" type="text/html" href="https://www.nasdaq.com/articles/bigbearai-vs-nebius-which-artificial-intelligence-stock-better-buy-2027"/>
+    <updated>2026-12-07T19:57:00.000Z</updated>
+    <published>2026-12-07T19:57:00.000Z</published>
+    <author><name>Nasdaq</name></author>
+    <category term="Business"/>
+    <summary type="text">Open the full report at Nasdaq for the complete story.</summary>
+    <rights type="text">Headline and summary belong to Nasdaq. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">How is artificial intelligence impacting journalism?</title>
+    <id>tag:aishorts.biz,2026-12-08:story/bfc6fb0eb1e1ccfe</id>
+    <link rel="alternate" type="text/html" href="https://www.wvxu.org/show/cincinnati-edition/2026-12-08/how-is-artificial-intelligence-impacting-journalism"/>
+    <updated>2026-12-08T09:00:00.000Z</updated>
+    <published>2026-12-08T09:00:00.000Z</published>
+    <author><name>WVXU</name></author>
+    <category term="Business"/>
+    <summary type="text">On Cincinnati Edition, we discuss how the journalism industry is interacting with AI tools.</summary>
+    <rights type="text">Headline and summary belong to WVXU. Linked, not republished.</rights>
   </entry>
   <entry>
     <title type="text">SVG Summit 2026 Preview: AI Innovation Lab Workshop Places Artificial Intelligence Under the Microscope, Contemplates Next Steps</title>
@@ -78,6 +133,50 @@
     <rights type="text">Headline and summary belong to Sports Video Group. Linked, not republished.</rights>
   </entry>
   <entry>
+    <title type="text">Inside OpenAI’s Scramble to Stop A.I. Agents From Going Rogue</title>
+    <id>tag:aishorts.biz,2026-12-08:story/5e5fab5ae26c1db9</id>
+    <link rel="alternate" type="text/html" href="https://www.nytimes.com/2026/12/08/science/openai-artificial-intelligence-rogue-misalignment.html"/>
+    <updated>2026-12-08T10:01:57.000Z</updated>
+    <published>2026-12-08T10:01:57.000Z</published>
+    <author><name>The New York Times</name></author>
+    <category term="Business"/>
+    <summary type="text">Open the full report at The New York Times for the complete story.</summary>
+    <rights type="text">Headline and summary belong to The New York Times. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">Joint statement from OpenAI and Anthropic on recent advances in cryptography</title>
+    <id>tag:aishorts.biz,2026-12-08:story/a386d7bd0625a3f6</id>
+    <link rel="alternate" type="text/html" href="https://openai.com/index/joint-statement-recent-advances-cryptography/"/>
+    <updated>2026-12-05T17:35:04.000Z</updated>
+    <published>2026-12-05T17:35:04.000Z</published>
+    <author><name>OpenAI</name></author>
+    <category term="Models"/>
+    <summary type="text">OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected.</summary>
+    <rights type="text">Headline and summary belong to OpenAI. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">Google doubles API prices for Gemini coding models</title>
+    <id>tag:aishorts.biz,2026-12-08:story/d2149f24926a1b4e</id>
+    <link rel="alternate" type="text/html" href="https://www.theregister.com/ai-and-ml/2026/12/07/google-doubles-api-prices-for-gemini-coding-models/5315004"/>
+    <updated>2026-12-07T15:31:00.000Z</updated>
+    <published>2026-12-07T15:31:00.000Z</published>
+    <author><name>The Register</name></author>
+    <category term="Models"/>
+    <summary type="text">Carbon and Argon launch discounts expire, with Flash users facing the same jump in January</summary>
+    <rights type="text">Headline and summary belong to The Register. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">White House Moves to Fill ‘Void’ on AI and Cyber Policy After Staff Upheavals</title>
+    <id>tag:aishorts.biz,2026-12-08:story/aa094bd2e22ebeae</id>
+    <link rel="alternate" type="text/html" href="https://www.theinformation.com/articles/white-house-void-ai-cyber-policy-staff-upheavals"/>
+    <updated>2026-12-07T14:01:00.000Z</updated>
+    <published>2026-12-07T14:01:00.000Z</published>
+    <author><name>The Information</name></author>
+    <category term="Models"/>
+    <summary type="text">For the past eight months, as the Trump administration grappled with the implications of advancing AI models, then–Chief of Staff Susie Wiles was the White House’s undisputed AI wrangler. Wiles orchestrated the array of departments and agencies tasked with AI policy, routing…</summary>
+    <rights type="text">Headline and summary belong to The Information. Linked, not republished.</rights>
+  </entry>
+  <entry>
     <title type="text">Why AI Regulation May Be Optimizing the Wrong Frontier</title>
     <id>tag:aishorts.biz,2026-12-08:story/bbe990b9a85a66ff</id>
     <link rel="alternate" type="text/html" href="https://www.theregreview.org/2026/12/08/hasan-why-ai-regulation-may-be-optimizing-the-wrong-frontier/"/>
@@ -89,114 +188,15 @@
     <rights type="text">Headline and summary belong to The Regulatory Review. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">The Role Of Linear Algebra In Modern Artificial Intelligence – Analysis</title>
-    <id>tag:aishorts.biz,2026-12-08:story/bdcfe29b666d3e25</id>
-    <link rel="alternate" type="text/html" href="https://www.eurasiareview.com/08122026-the-role-of-linear-algebra-in-modern-artificial-intelligence-analysis/"/>
-    <updated>2026-12-08T02:22:37.000Z</updated>
-    <published>2026-12-08T02:22:37.000Z</published>
-    <author><name>Eurasia Review</name></author>
-    <category term="Business"/>
-    <summary type="text">Artificial intelligence has become one of the most influential technologies of the modern era. AI systems are now used to recognize images, understand speech,</summary>
-    <rights type="text">Headline and summary belong to Eurasia Review. Linked, not republished.</rights>
-  </entry>
-  <entry>
-    <title type="text">Digital Assets Thoughts Of The Week: Where Artificial Intelligence Heads In 2027</title>
-    <id>tag:aishorts.biz,2026-12-08:story/52cb21044419a53d</id>
-    <link rel="alternate" type="text/html" href="https://www.crowdfundinsider.com/2026/12/327022-digital-assets-thoughts-of-the-week-where-artificial-intelligence-heads-in-2027/"/>
-    <updated>2026-12-08T04:07:53.000Z</updated>
-    <published>2026-12-08T04:07:53.000Z</published>
-    <author><name>Crowdfund Insider</name></author>
-    <category term="Business"/>
-    <summary type="text">Open the full report at Crowdfund Insider for the complete story.</summary>
-    <rights type="text">Headline and summary belong to Crowdfund Insider. Linked, not republished.</rights>
-  </entry>
-  <entry>
-    <title type="text">Artificial intelligence in healthcare at ADOPT AI 2026</title>
-    <id>tag:aishorts.biz,2026-12-08:story/83d26a8862af665d</id>
-    <link rel="alternate" type="text/html" href="https://servier.com/en/newsroom/adopt-ai-vision-patients/"/>
-    <updated>2026-12-07T12:30:00.000Z</updated>
-    <published>2026-12-07T12:30:00.000Z</published>
-    <author><name>Servier</name></author>
-    <category term="Business"/>
-    <summary type="text">At ADOPT AI 2026, Servier shares how artificial intelligence supports therapeutic research, patient engagement and its digital transformation.</summary>
-    <rights type="text">Headline and summary belong to Servier. Linked, not republished.</rights>
-  </entry>
-  <entry>
-    <title type="text">Foundation first: an agentic approach to foundation model development</title>
-    <id>tag:aishorts.biz,2026-12-08:story/5ceadf36088ec00d</id>
-    <link rel="alternate" type="text/html" href="https://aws.amazon.com/blogs/machine-learning/foundation-first-an-agentic-approach-to-foundation-model-development/"/>
-    <updated>2026-12-07T16:12:16.000Z</updated>
-    <published>2026-12-07T16:12:16.000Z</published>
-    <author><name>Amazon Web Services (AWS)</name></author>
-    <category term="Models"/>
-    <summary type="text">Learn an agentic approach to foundation model development that begins with the system around the model instead of the model itself. Combine an existing model with your data, tools, and guardrails, prove business value quickly, and train a custom model only when…</summary>
-    <rights type="text">Headline and summary belong to Amazon Web Services (AWS). Linked, not republished.</rights>
-  </entry>
-  <entry>
-    <title type="text">California state senator proposes AI oversight bill focused on safety and transparency</title>
-    <id>tag:aishorts.biz,2026-12-08:story/0276a3dfd91c566e</id>
-    <link rel="alternate" type="text/html" href="https://abc7.com/story/california-state-senator-proposes-ai-oversight-bill-focused-safety-transparency/20129548/"/>
-    <updated>2026-12-08T06:56:34.000Z</updated>
-    <published>2026-12-08T06:56:34.000Z</published>
-    <author><name>ABC7 Los Angeles</name></author>
-    <category term="Safety"/>
-    <summary type="text">California state leaders called for new safeguards on AI, warning that the tech is advancing faster than regulators and the public can fully understand or control.</summary>
-    <rights type="text">Headline and summary belong to ABC7 Los Angeles. Linked, not republished.</rights>
-  </entry>
-  <entry>
-    <title type="text">Mistral Crash Dynamics (Crashtral): physics foundation model</title>
-    <id>tag:aishorts.biz,2026-12-08:story/1b5038c00a53d779</id>
-    <link rel="alternate" type="text/html" href="https://mistral.ai/news/mistral-crash-dynamics/"/>
-    <updated>2026-12-07T18:40:16.000Z</updated>
-    <published>2026-12-07T18:40:16.000Z</published>
-    <author><name>mistral.ai</name></author>
-    <category term="Models"/>
-    <summary type="text">Mistral Crash Dynamics, aka Crashtral, predicts full-vehicle crash trajectories in seconds with millimeter-scale accuracy.</summary>
-    <rights type="text">Headline and summary belong to mistral.ai. Linked, not republished.</rights>
-  </entry>
-  <entry>
-    <title type="text">Joint statement from OpenAI and Anthropic on recent advances in cryptography</title>
-    <id>tag:aishorts.biz,2026-12-08:story/a386d7bd0625a3f6</id>
-    <link rel="alternate" type="text/html" href="https://news.google.com/rss/articles/CBMiekFVX3lxTE8xSEIwcG4ycnFXZUJOQmVkYWxsX2lMbngyQ1FtbWo1VzFwRWczWWhVMHktaksyZXgxQTFBbXF4T1RyVkNETjJXYTZseHZlSUNmdEZVaTJSLTVkdXFiVTNFNTlIbFpfZ3FmcC1QdjF5NDVic2ZLdU45eGN3?oc=5"/>
-    <updated>2026-12-05T17:35:04.000Z</updated>
-    <published>2026-12-05T17:35:04.000Z</published>
-    <author><name>OpenAI</name></author>
-    <category term="Models"/>
-    <summary type="text">Open the full report at OpenAI for the complete story.</summary>
-    <rights type="text">Headline and summary belong to OpenAI. Linked, not republished.</rights>
-  </entry>
-  <entry>
-    <title type="text">What the Blue Wave Means for AI Policy</title>
-    <id>tag:aishorts.biz,2026-12-08:story/803989780a2244f4</id>
-    <link rel="alternate" type="text/html" href="https://www.lawfaremedia.org/article/what-the-blue-wave-means-for-ai-policy"/>
-    <updated>2026-12-07T13:41:07.000Z</updated>
-    <published>2026-12-07T13:41:07.000Z</published>
-    <author><name>Lawfare</name></author>
+    <title type="text">Microsoft president says AI is &apos;slipping beyond our control,&apos; calls for safety regulation</title>
+    <id>tag:aishorts.biz,2026-12-08:story/cdc97610c53325c2</id>
+    <link rel="alternate" type="text/html" href="https://www.cnbc.com/2026/12/08/microsoft-president-asks-congress-to-pass-ai-safety-regulation-in-2027.html"/>
+    <updated>2026-12-08T12:00:01.000Z</updated>
+    <published>2026-12-08T12:00:01.000Z</published>
+    <author><name>CNBC</name></author>
     <category term="Policy"/>
-    <summary type="text">The midterms won’t end America’s AI patchwork. But they could bring a federal standard, tougher oversight, and closer ties to Europe.</summary>
-    <rights type="text">Headline and summary belong to Lawfare. Linked, not republished.</rights>
-  </entry>
-  <entry>
-    <title type="text">AI @ CLS: Expanding Curricular Opportunities in the Age of AI</title>
-    <id>tag:aishorts.biz,2026-12-08:story/569a197dc4574332</id>
-    <link rel="alternate" type="text/html" href="https://www.law.columbia.edu/news/archive/ai-cls-expanding-curricular-opportunities-age-ai"/>
-    <updated>2026-12-07T18:19:43.000Z</updated>
-    <published>2026-12-07T18:19:43.000Z</published>
-    <author><name>Columbia Law School</name></author>
-    <category term="Policy"/>
-    <summary type="text">An array of AI-related courses, curricular modules, and learning opportunities led by faculty experts support Columbia Law’s efforts to prepare students for an AI-enabled future while providing a legal education emphasizing critical, original, and rigorous thinking.</summary>
-    <rights type="text">Headline and summary belong to Columbia Law School. Linked, not republished.</rights>
-  </entry>
-  <entry>
-    <title type="text">AI tools have limits when interpreting medical research, study shows</title>
-    <id>tag:aishorts.biz,2026-12-08:story/ea773f277b1ea34a</id>
-    <link rel="alternate" type="text/html" href="https://medicalxpress.com/news/2026-12-ai-tools-limits-medical.html"/>
-    <updated>2026-12-07T21:40:06.000Z</updated>
-    <published>2026-12-07T21:40:06.000Z</published>
-    <author><name>Medical Xpress</name></author>
-    <category term="Research"/>
-    <summary type="text">AI tools are widely used in medicine, but can they parse and interpret medical findings? Only sometimes, according to new research from Princeton Engineering posted to the arXiv preprint server.</summary>
-    <rights type="text">Headline and summary belong to Medical Xpress. Linked, not republished.</rights>
+    <summary type="text">Governments will inevitably step in and protect people from unsafe artificial intelligence, Smith argued.</summary>
+    <rights type="text">Headline and summary belong to CNBC. Linked, not republished.</rights>
   </entry>
   <entry>
     <title type="text">NPS Board of Education rejects AI research study, amends abuse policy</title>
@@ -210,15 +210,48 @@
     <rights type="text">Headline and summary belong to OU Daily. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">How California’s robot-building boom depends on China for parts</title>
-    <id>tag:aishorts.biz,2026-12-08:story/6f0e5907e53f14f4</id>
-    <link rel="alternate" type="text/html" href="https://www.latimes.com/business/story/2026-12-07/how-silicon-valley-is-tethered-to-chinas-robot-valley"/>
-    <updated>2026-12-07T23:49:00.000Z</updated>
-    <published>2026-12-07T23:49:00.000Z</published>
-    <author><name>Los Angeles Times</name></author>
+    <title type="text">AI tools have limits when interpreting medical research, study shows</title>
+    <id>tag:aishorts.biz,2026-12-08:story/ea773f277b1ea34a</id>
+    <link rel="alternate" type="text/html" href="https://medicalxpress.com/news/2026-12-ai-tools-limits-medical.html"/>
+    <updated>2026-12-07T21:40:06.000Z</updated>
+    <published>2026-12-07T21:40:06.000Z</published>
+    <author><name>Medical Xpress</name></author>
+    <category term="Research"/>
+    <summary type="text">AI tools are widely used in medicine, but can they parse and interpret medical findings? Only sometimes, according to new research from Princeton Engineering posted to the arXiv preprint server.</summary>
+    <rights type="text">Headline and summary belong to Medical Xpress. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">AI safety can’t wait</title>
+    <id>tag:aishorts.biz,2026-12-08:story/0a02c660d88f389b</id>
+    <link rel="alternate" type="text/html" href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/"/>
+    <updated>2026-12-08T12:07:34.000Z</updated>
+    <published>2026-12-08T12:07:34.000Z</published>
+    <author><name>The Official Microsoft Blog</name></author>
+    <category term="Safety"/>
+    <summary type="text">We need bold action now to protect the public AI must remain under human control. Yet in 2026, AI systems have defied instructions, AI-enabled cyberattacks have penetrated and taken down services and experts warn that frontier model capabilities may soon outpace effective…</summary>
+    <rights type="text">Headline and summary belong to The Official Microsoft Blog. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">Microsoft calls for AI safety law that would let the government halt dangerous model releases</title>
+    <id>tag:aishorts.biz,2026-12-08:story/74b4fc5291611337</id>
+    <link rel="alternate" type="text/html" href="https://www.geekwire.com/?p=975976"/>
+    <updated>2026-12-08T12:00:00.000Z</updated>
+    <published>2026-12-08T12:00:00.000Z</published>
+    <author><name>GeekWire</name></author>
+    <category term="Safety"/>
+    <summary type="text">Open the full report at GeekWire for the complete story.</summary>
+    <rights type="text">Headline and summary belong to GeekWire. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">Robots Are the Latest Casualty in the US-China AI Fight</title>
+    <id>tag:aishorts.biz,2026-12-08:story/56b096f4792be4f1</id>
+    <link rel="alternate" type="text/html" href="https://www.bloomberg.com/news/newsletters/2026-12-08/china-targets-us-ai-lead-with-new-humanoid-robot-export-controls"/>
+    <updated>2026-12-08T11:30:07.000Z</updated>
+    <published>2026-12-08T11:30:07.000Z</published>
+    <author><name>Bloomberg.com</name></author>
     <category term="Robotics"/>
-    <summary type="text">China dominates the emerging humanoid robot industry even though Silicon Valley excels in algorithms and operating systems; the U.S. lacks the large-scale production capacity and manufacturing expertise needed to rapidly bring these products to market.</summary>
-    <rights type="text">Headline and summary belong to Los Angeles Times. Linked, not republished.</rights>
+    <summary type="text">Open the full report at Bloomberg.com for the complete story.</summary>
+    <rights type="text">Headline and summary belong to Bloomberg.com. Linked, not republished.</rights>
   </entry>
   <entry>
     <title type="text">Ex-NASA robotics chief: Keep safety-critical physical AI on the robot, not the network</title>
@@ -234,7 +267,7 @@
   <entry>
     <title type="text">Webcast: Robot Brains: Physical AI and the Next Phase of Robotics</title>
     <id>tag:aishorts.biz,2026-12-08:story/0580106dd4e8272d</id>
-    <link rel="alternate" type="text/html" href="https://news.google.com/rss/articles/CBMilgFBVV95cUxQVWtNZEJZV1hTSGVRMlVZWFc2aXczRVRsS3NRNFZUeEtCU1d6dTdQREtHLVdqMGEwYVlmVjVxZ05BVGpLX05va09XQnNoaWhaQTJCSTBBY0cyQUdqMFpWYzQ5SXM3UktDb3lkTFlsb2xXejhuWjEyM1pBSGVKRDUxd0hrTk1CVEZibF9hMTRHMG1xMlRuTHc?oc=5"/>
+    <link rel="alternate" type="text/html" href="https://www.etftrends.com/webcasts/robot-brains-physical-ai-and-the-next-phase-of-robotics/"/>
     <updated>2026-12-07T21:07:44.000Z</updated>
     <published>2026-12-07T21:07:44.000Z</published>
     <author><name>ETF Trends</name></author>
@@ -243,36 +276,36 @@
     <rights type="text">Headline and summary belong to ETF Trends. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">VEIR and the Superconducting Future of AI Data Center Power</title>
-    <id>tag:aishorts.biz,2026-12-08:story/cdf91960d29e0f1f</id>
-    <link rel="alternate" type="text/html" href="https://www.datacenterfrontier.com/energy/article/55420023/veir-and-the-superconducting-future-of-ai-data-center-power"/>
-    <updated>2026-12-07T19:14:19.000Z</updated>
-    <published>2026-12-07T19:14:19.000Z</published>
-    <author><name>Data Center Frontier</name></author>
+    <title type="text">The AI Data Center Rush Squeezes Black Communities</title>
+    <id>tag:aishorts.biz,2026-12-08:story/b10ebf8c8d8c38f3</id>
+    <link rel="alternate" type="text/html" href="https://wordinblack.com/2026/12/the-ai-data-center-rush-squeezes-black-communities/"/>
+    <updated>2026-12-08T12:01:00.000Z</updated>
+    <published>2026-12-08T12:01:00.000Z</published>
+    <author><name>Word In Black</name></author>
     <category term="Infrastructure"/>
-    <summary type="text">Open the full report at Data Center Frontier for the complete story.</summary>
-    <rights type="text">Headline and summary belong to Data Center Frontier. Linked, not republished.</rights>
+    <summary type="text">Black and Brown communities often experience the fallout of the speedy decisions andgeographic realities driving America’s AI Data Center boom.</summary>
+    <rights type="text">Headline and summary belong to Word In Black. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">Could AI data centers come to Fall River? Two councilors want rules first</title>
+    <id>tag:aishorts.biz,2026-12-08:story/1854adebfff10024</id>
+    <link rel="alternate" type="text/html" href="https://www.heraldnews.com/story/news/politics/2026/12/08/fall-river-city-council-ai-data-center-moratorium-proposed-michael-canuel-michelle-dionne/93134121007/"/>
+    <updated>2026-12-08T09:20:00.000Z</updated>
+    <published>2026-12-08T09:20:00.000Z</published>
+    <author><name>Fall River Herald News</name></author>
+    <category term="Infrastructure"/>
+    <summary type="text">Open the full report at Fall River Herald News for the complete story.</summary>
+    <rights type="text">Headline and summary belong to Fall River Herald News. Linked, not republished.</rights>
   </entry>
   <entry>
     <title type="text">AI data center boom is eating away homebuilders&apos; construction cost relief—these two charts tell the story</title>
     <id>tag:aishorts.biz,2026-12-08:story/5ce2940607b9d1da</id>
-    <link rel="alternate" type="text/html" href="https://news.google.com/rss/articles/CBMirAFBVV95cUxQdzhiTkR0dW1MMmx4NGUwRFhzNnV0OFEzcnVEOGxEbEVKdHBWZERiS1VURjVqTVF2QnlFaXRJSDljZTVGeWl0YUZHYzZaVmNnazNJUGp2RlhodVFHV1BjeTVYVVlEZFN1X29FcEpLLXhycmlfU1h1bEhmaHMwaTFTZGw3MjhXUW1Md1Fvb2NaMjVLelBJVEFra2tndGs5N01jQUlsYWpfSEU1aGtF?oc=5"/>
+    <link rel="alternate" type="text/html" href="https://www.resiclubanalytics.com/p/ai-data-center-boom-is-eating-away-homebuilders-construction-cost-relief"/>
     <updated>2026-12-08T03:28:36.000Z</updated>
     <published>2026-12-08T03:28:36.000Z</published>
     <author><name>ResiClub</name></author>
     <category term="Infrastructure"/>
-    <summary type="text">Open the full report at ResiClub for the complete story.</summary>
+    <summary type="text">Residential construction is cooling, but the AI data center buildout is soaking up labor and materials—and the cost relief homebuilders were counting is fading.</summary>
     <rights type="text">Headline and summary belong to ResiClub. Linked, not republished.</rights>
-  </entry>
-  <entry>
-    <title type="text">Meta Ends Confidentiality Agreements for Data Center Projects</title>
-    <id>tag:aishorts.biz,2026-12-08:story/127753270f88bf48</id>
-    <link rel="alternate" type="text/html" href="https://www.nytimes.com/2026/12/07/technology/meta-data-center-nda.html"/>
-    <updated>2026-12-08T01:06:58.000Z</updated>
-    <published>2026-12-08T01:06:58.000Z</published>
-    <author><name>The New York Times</name></author>
-    <category term="Infrastructure"/>
-    <summary type="text">Open the full report at The New York Times for the complete story.</summary>
-    <rights type="text">Headline and summary belong to The New York Times. Linked, not republished.</rights>
   </entry>
 </feed>

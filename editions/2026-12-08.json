@@ -1,8 +1,8 @@
 {
   "edition": "2026-12-08",
-  "updated": "2026-12-08T07:00:58.766Z",
+  "updated": "2026-12-08T12:38:36.849Z",
   "source": "Google News · artificial intelligence",
-  "count": 24,
+  "count": 27,
   "briefs": {
     "model": "",
     "attempted": 0,
@@ -11,7 +11,7 @@
     "reused": 0,
     "off": true,
     "publisherLines": 16,
-    "publisherLinks": 20
+    "publisherLinks": 26
   },
   "items": [
     {
@@ -38,6 +38,39 @@
       "image": "https://now.temple.edu/sites/now/files/styles/tu_image_style_open_graph/public/media/image/Screenshot%202026-12-07%20140515.png.jpg?h=d1d5fce8&itok=068O_VaB"
     },
     {
+      "id": "tag:aishorts.biz,2026-12-08:story/1068ae010735739e",
+      "headline": "From Guidelines to Bedside Practice: Can Artificial Intelligence Close the Infection Prevention Gap in Intensive Care Units?",
+      "summary": "Open the full report at Cureus for the complete story.",
+      "source": "Cureus",
+      "url": "https://www.cureus.com/articles/550861-from-guidelines-to-bedside-practice-can-artificial-intelligence-close-the-infection-prevention-gap-in-intensive-care-units",
+      "category": "Business",
+      "region": "Global",
+      "date": "2026-12-08T07:21:38.000Z",
+      "note": "via Google News"
+    },
+    {
+      "id": "tag:aishorts.biz,2026-12-08:story/61a6590df56209bc",
+      "headline": "Principles for AI Agents Accessing Customers’ Bank Accounts",
+      "summary": "Open the full report at Bank Policy Institute for the complete story.",
+      "source": "Bank Policy Institute",
+      "url": "https://bpi.com/principles-for-ai-agents-accessing-customers-bank-accounts/",
+      "category": "Policy",
+      "region": "Global",
+      "date": "2026-12-08T12:30:00.000Z",
+      "note": "via Google News"
+    },
+    {
+      "id": "tag:aishorts.biz,2026-12-08:story/22064ab426d53124",
+      "headline": "Why \"unstable intelligence\" is a more accurate name for AI than Trump's exaggerated \"super\" propaganda",
+      "summary": "Open the full report at Milwaukee Independent for the complete story.",
+      "source": "Milwaukee Independent",
+      "url": "https://www.milwaukeeindependent.com/explainers/unstable-intelligence-accurate-name-ai-trumps-exaggerated-super-propaganda/",
+      "category": "Business",
+      "region": "Global",
+      "date": "2026-12-08T11:00:00.000Z",
+      "note": "via Google News"
+    },
+    {
       "id": "tag:aishorts.biz,2026-12-08:story/8ec083a20d0919bd",
       "headline": "Artificial Intelligence Job Impacts Defy a Single Quantifying Measure",
       "summary": "A Congressional Research Service report finds AI&#x27;s labor market effects cannot be measured by a single metric and catalogs the data that tracks them.",
@@ -50,28 +83,50 @@
       "image": "https://legis1.com/og/article/ai-job-impacts-artificial-intelligence-defy/0471519c-aac4-4783-a3f7-859bcaf4b995"
     },
     {
-      "id": "tag:aishorts.biz,2026-12-08:story/d4fe1042c59acbf2",
-      "headline": "PAHO Promotes the Responsible Use of Artificial Intelligence to Strengthen Civil Registration and Vital Statistics Systems",
-      "summary": "&nbsp;&nbsp; Pan American Health Organization (PAHO)",
-      "source": "Pan American Health Organization (PAHO)",
-      "url": "https://www.paho.org/en/news/7-12-2026-paho-promotes-responsible-use-artificial-intelligence-strengthen-civil-registration",
+      "id": "tag:aishorts.biz,2026-12-08:story/2d9eb5c48e474d17",
+      "headline": "Legal Aid turns to AI to help clients after NC lawmakers slash budget",
+      "summary": "The nonprofit law firm provides free lawyers to low-income people who need help in civil cases. Leaders say that using artificial intelligence and other new strategies have lessened the impact of recent budget cuts.",
+      "source": "WRAL",
+      "url": "https://www.wral.com/news/nccapitol/legal-aid-nc-ai-artificial-intelligence-pilot-lawyer-budget-cut-legislature-december-2026/",
       "category": "Business",
       "region": "Global",
-      "date": "2026-12-07T13:00:13.000Z",
+      "date": "2026-12-08T10:37:44.000Z",
       "note": "via Google News",
-      "image": "https://www.paho.org/sites/default/files/styles/max_650x650/public/2026/12/workshop-ia-and-crvs.jpg?itok=Gfjl5PF5"
+      "image": "https://images.wral.com/ae3e2474-47c9-5ca8-8cae-807f11e14af0?w=1200&#x26;h=630&#x26;height=630"
     },
     {
-      "id": "tag:aishorts.biz,2026-12-08:story/2f18930c22fe18af",
-      "headline": "California Lawmakers to Consider Legislation to Put Guardrails on Artificial Intelligence",
-      "summary": "Lawmakers are being asked to pass a Bill aimed at putting up guardrails on artificial intelligence",
-      "source": "KOST 103.5",
-      "url": "https://kost1035.iheart.com/featured/la-local-news/content/2026-12-07-california-lawmakers-to-consider-legislation-to-put-guardrails-on-artificial-intelligence/",
-      "category": "Safety",
+      "id": "tag:aishorts.biz,2026-12-08:story/ac4bfac57d13f938",
+      "headline": "How AI makes ocean finance viable through blue bonds",
+      "summary": "Open the full report at World Economic Forum for the complete story.",
+      "source": "World Economic Forum",
+      "url": "https://www.weforum.org/stories/artificial-intelligence/blue-bonds-ai-ocean-finance-viable",
+      "category": "Business",
       "region": "Global",
-      "date": "2026-12-08T02:19:00.000Z",
+      "date": "2026-12-08T09:04:05.000Z",
+      "note": "via Google News"
+    },
+    {
+      "id": "tag:aishorts.biz,2026-12-08:story/7651cc76ce4eac7f",
+      "headline": "BigBear.ai vs. Nebius: Which Artificial Intelligence Stock Is a Better Buy for 2027?",
+      "summary": "Open the full report at Nasdaq for the complete story.",
+      "source": "Nasdaq",
+      "url": "https://www.nasdaq.com/articles/bigbearai-vs-nebius-which-artificial-intelligence-stock-better-buy-2027",
+      "category": "Business",
+      "region": "Global",
+      "date": "2026-12-07T19:57:00.000Z",
+      "note": "via Google News"
+    },
+    {
+      "id": "tag:aishorts.biz,2026-12-08:story/bfc6fb0eb1e1ccfe",
+      "headline": "How is artificial intelligence impacting journalism?",
+      "summary": "On Cincinnati Edition, we discuss how the journalism industry is interacting with AI tools.",
+      "source": "WVXU",
+      "url": "https://www.wvxu.org/show/cincinnati-edition/2026-12-08/how-is-artificial-intelligence-impacting-journalism",
+      "category": "Business",
+      "region": "Global",
+      "date": "2026-12-08T09:00:00.000Z",
       "note": "via Google News",
-      "image": "https://i.iheart.com/v3/re/assets.getty/6b1767cab856fb1d1427cb47?ops=gravity(%22north%22),fit(1200,675),quality(65)"
+      "image": "https://npr.brightspotcdn.com/dims4/default/356e49f/2147483647/strip/true/crop/6016x3158+0+548/resize/1200x630!/quality/90/?url=https%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2Fa6%2Fdc%2Fce5969854dd5b0b9984ce7c0a57a%2Froman-kraft-zua2hyvtbk-unsplash.jpg"
     },
     {
       "id": "tag:aishorts.biz,2026-12-08:story/f1b94627a2db9c62",
@@ -86,6 +141,53 @@
       "image": "https://www.sportsvideo.org/wp-content/uploads/2026/12/SVG-Summit-Preview-Featured-949x535.jpg"
     },
     {
+      "id": "tag:aishorts.biz,2026-12-08:story/5e5fab5ae26c1db9",
+      "headline": "Inside OpenAI’s Scramble to Stop A.I. Agents From Going Rogue",
+      "summary": "Open the full report at The New York Times for the complete story.",
+      "source": "The New York Times",
+      "url": "https://www.nytimes.com/2026/12/08/science/openai-artificial-intelligence-rogue-misalignment.html",
+      "category": "Business",
+      "region": "Global",
+      "date": "2026-12-08T10:01:57.000Z",
+      "note": "via Google News"
+    },
+    {
+      "id": "tag:aishorts.biz,2026-12-08:story/a386d7bd0625a3f6",
+      "headline": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+      "summary": "OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected.",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+      "category": "Models",
+      "region": "Global",
+      "date": "2026-12-05T17:35:04.000Z",
+      "note": "via Google News",
+      "image": "https://images.ctfassets.net/kftzwdyauwt9/2MJtI9kaVZZBILsFWfrO3Y/820e9939bd9ffdd70ee79e74cca8b6de/joint-statement-openai-anthropic-cryptography-social.png?w=1600&h=900&fit=fill"
+    },
+    {
+      "id": "tag:aishorts.biz,2026-12-08:story/d2149f24926a1b4e",
+      "headline": "Google doubles API prices for Gemini coding models",
+      "summary": "Carbon and Argon launch discounts expire, with Flash users facing the same jump in January",
+      "source": "The Register",
+      "url": "https://www.theregister.com/ai-and-ml/2026/12/07/google-doubles-api-prices-for-gemini-coding-models/5315004",
+      "category": "Models",
+      "region": "Global",
+      "date": "2026-12-07T15:31:00.000Z",
+      "note": "via Google News",
+      "image": "https://image.theregister.com/248218.jpg?imageId=248218&x=0&y=8.88&cropw=100&croph=84.87&panox=0&panoy=8.88&panow=100&panoh=84.87&width=1200&height=683"
+    },
+    {
+      "id": "tag:aishorts.biz,2026-12-08:story/aa094bd2e22ebeae",
+      "headline": "White House Moves to Fill ‘Void’ on AI and Cyber Policy After Staff Upheavals",
+      "summary": "For the past eight months, as the Trump administration grappled with the implications of advancing AI models, then–Chief of Staff Susie Wiles was the White House’s undisputed AI wrangler. Wiles orchestrated the array of departments and agencies tasked with AI policy, routing…",
+      "source": "The Information",
+      "url": "https://www.theinformation.com/articles/white-house-void-ai-cyber-policy-staff-upheavals",
+      "category": "Models",
+      "region": "Global",
+      "date": "2026-12-07T14:01:00.000Z",
+      "note": "via Google News",
+      "image": "https://tii.imgix.net/production/articles/18341/78cd4f64-20e8-438a-acf6-6210c8b398eb.jpg?fm=jpg&auto=compress&w=1200&frame=0"
+    },
+    {
       "id": "tag:aishorts.biz,2026-12-08:story/bbe990b9a85a66ff",
       "headline": "Why AI Regulation May Be Optimizing the Wrong Frontier",
       "summary": "Regulators should distinguish between AI working alone and AI working together with humans.",
@@ -98,122 +200,16 @@
       "image": "https://www.theregreview.org/wp-content/uploads/2026/12/hasan147456329.jpg"
     },
     {
-      "id": "tag:aishorts.biz,2026-12-08:story/bdcfe29b666d3e25",
-      "headline": "The Role Of Linear Algebra In Modern Artificial Intelligence – Analysis",
-      "summary": "Artificial intelligence has become one of the most influential technologies of the modern era. AI systems are now used to recognize images, understand speech,",
-      "source": "Eurasia Review",
-      "url": "https://www.eurasiareview.com/08122026-the-role-of-linear-algebra-in-modern-artificial-intelligence-analysis/",
-      "category": "Business",
-      "region": "Global",
-      "date": "2026-12-08T02:22:37.000Z",
-      "note": "via Google News",
-      "image": "https://www.eurasiareview.com/wp-content/uploads/2026/12/b-60.jpeg"
-    },
-    {
-      "id": "tag:aishorts.biz,2026-12-08:story/52cb21044419a53d",
-      "headline": "Digital Assets Thoughts Of The Week: Where Artificial Intelligence Heads In 2027",
-      "summary": "Open the full report at Crowdfund Insider for the complete story.",
-      "source": "Crowdfund Insider",
-      "url": "https://www.crowdfundinsider.com/2026/12/327022-digital-assets-thoughts-of-the-week-where-artificial-intelligence-heads-in-2027/",
-      "category": "Business",
-      "region": "Global",
-      "date": "2026-12-08T04:07:53.000Z",
-      "note": "via Google News"
-    },
-    {
-      "id": "tag:aishorts.biz,2026-12-08:story/83d26a8862af665d",
-      "headline": "Artificial intelligence in healthcare at ADOPT AI 2026",
-      "summary": "At ADOPT AI 2026, Servier shares how artificial intelligence supports therapeutic research, patient engagement and its digital transformation.",
-      "source": "Servier",
-      "url": "https://servier.com/en/newsroom/adopt-ai-vision-patients/",
-      "category": "Business",
-      "region": "Global",
-      "date": "2026-12-07T12:30:00.000Z",
-      "note": "via Google News",
-      "image": "https://servier.com/wp-content/uploads/2026/12/servier-adopai-patient-ai.webp"
-    },
-    {
-      "id": "tag:aishorts.biz,2026-12-08:story/5ceadf36088ec00d",
-      "headline": "Foundation first: an agentic approach to foundation model development",
-      "summary": "Learn an agentic approach to foundation model development that begins with the system around the model instead of the model itself. Combine an existing model with your data, tools, and guardrails, prove business value quickly, and train a custom model only when…",
-      "source": "Amazon Web Services (AWS)",
-      "url": "https://aws.amazon.com/blogs/machine-learning/foundation-first-an-agentic-approach-to-foundation-model-development/",
-      "category": "Models",
-      "region": "Global",
-      "date": "2026-12-07T16:12:16.000Z",
-      "note": "via Google News",
-      "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/30/ML-21425-featured-image.png"
-    },
-    {
-      "id": "tag:aishorts.biz,2026-12-08:story/0276a3dfd91c566e",
-      "headline": "California state senator proposes AI oversight bill focused on safety and transparency",
-      "summary": "California state leaders called for new safeguards on AI, warning that the tech is advancing faster than regulators and the public can fully understand or control.",
-      "source": "ABC7 Los Angeles",
-      "url": "https://abc7.com/story/california-state-senator-proposes-ai-oversight-bill-focused-safety-transparency/20129548/",
-      "category": "Safety",
-      "region": "Global",
-      "date": "2026-12-08T06:56:34.000Z",
-      "note": "via Google News",
-      "image": "https://cdn.abcotvs.com/dip/images/20129572_120726-kabc-3pm-bonta-ai-safety-vid.jpg?w=1600"
-    },
-    {
-      "id": "tag:aishorts.biz,2026-12-08:story/1b5038c00a53d779",
-      "headline": "Mistral Crash Dynamics (Crashtral): physics foundation model",
-      "summary": "Mistral Crash Dynamics, aka Crashtral, predicts full-vehicle crash trajectories in seconds with millimeter-scale accuracy.",
-      "source": "mistral.ai",
-      "url": "https://mistral.ai/news/mistral-crash-dynamics/",
-      "category": "Models",
-      "region": "Global",
-      "date": "2026-12-07T18:40:16.000Z",
-      "note": "via Google News",
-      "image": "https://mistral.ai/cms-media/api/media/file/Thumbnail-Blog%20(1).png"
-    },
-    {
-      "id": "tag:aishorts.biz,2026-12-08:story/a386d7bd0625a3f6",
-      "headline": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
-      "summary": "Open the full report at OpenAI for the complete story.",
-      "source": "OpenAI",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE8xSEIwcG4ycnFXZUJOQmVkYWxsX2lMbngyQ1FtbWo1VzFwRWczWWhVMHktaksyZXgxQTFBbXF4T1RyVkNETjJXYTZseHZlSUNmdEZVaTJSLTVkdXFiVTNFNTlIbFpfZ3FmcC1QdjF5NDVic2ZLdU45eGN3?oc=5",
-      "category": "Models",
-      "region": "Global",
-      "date": "2026-12-05T17:35:04.000Z",
-      "note": "via Google News"
-    },
-    {
-      "id": "tag:aishorts.biz,2026-12-08:story/803989780a2244f4",
-      "headline": "What the Blue Wave Means for AI Policy",
-      "summary": "The midterms won’t end America’s AI patchwork. But they could bring a federal standard, tougher oversight, and closer ties to Europe.",
-      "source": "Lawfare",
-      "url": "https://www.lawfaremedia.org/article/what-the-blue-wave-means-for-ai-policy",
+      "id": "tag:aishorts.biz,2026-12-08:story/cdc97610c53325c2",
+      "headline": "Microsoft president says AI is 'slipping beyond our control,' calls for safety regulation",
+      "summary": "Governments will inevitably step in and protect people from unsafe artificial intelligence, Smith argued.",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/08/microsoft-president-asks-congress-to-pass-ai-safety-regulation-in-2027.html",
       "category": "Policy",
       "region": "Global",
-      "date": "2026-12-07T13:41:07.000Z",
+      "date": "2026-12-08T12:00:01.000Z",
       "note": "via Google News",
-      "image": "https://lawfare-assets-new.azureedge.net/assets/images/default-source/article-images/capitol_flag.jpeg?sfvrsn=4b9ac110_5"
-    },
-    {
-      "id": "tag:aishorts.biz,2026-12-08:story/569a197dc4574332",
-      "headline": "AI @ CLS: Expanding Curricular Opportunities in the Age of AI",
-      "summary": "An array of AI-related courses, curricular modules, and learning opportunities led by faculty experts support Columbia Law’s efforts to prepare students for an AI-enabled future while providing a legal education emphasizing critical, original, and rigorous thinking.",
-      "source": "Columbia Law School",
-      "url": "https://www.law.columbia.edu/news/archive/ai-cls-expanding-curricular-opportunities-age-ai",
-      "category": "Policy",
-      "region": "Global",
-      "date": "2026-12-07T18:19:43.000Z",
-      "note": "via Google News",
-      "image": "https://www.law.columbia.edu/sites/default/files/2026-12/120126_ai_storyart_2_0.jpg"
-    },
-    {
-      "id": "tag:aishorts.biz,2026-12-08:story/ea773f277b1ea34a",
-      "headline": "AI tools have limits when interpreting medical research, study shows",
-      "summary": "AI tools are widely used in medicine, but can they parse and interpret medical findings? Only sometimes, according to new research from Princeton Engineering posted to the arXiv preprint server.",
-      "source": "Medical Xpress",
-      "url": "https://medicalxpress.com/news/2026-12-ai-tools-limits-medical.html",
-      "category": "Research",
-      "region": "Global",
-      "date": "2026-12-07T21:40:06.000Z",
-      "note": "via Google News",
-      "image": "https://scx2.b-cdn.net/gfx/news/hires/2022/doctors-in-hallway.jpg"
+      "image": "https://image.cnbcfm.com/api/v1/image/108267429-17715196232026-02-19t075426z_2016979423_rc2voja1zh04_rtrmadp_0_india-ai.jpeg?v=1796686686&w=1920&h=1080"
     },
     {
       "id": "tag:aishorts.biz,2026-12-08:story/47e27c6b64fabf82",
@@ -228,16 +224,50 @@
       "image": "https://bloximages.newyork1.vip.townnews.com/oudaily.com/content/tncms/assets/v3/editorial/4/a2/4a2eb046-ba56-463b-8552-3287bc8b172e/69f941c9551ee.image.jpg?crop=1919%2C1007%2C0%2C36&resize=1200%2C630&order=crop%2Cresize"
     },
     {
-      "id": "tag:aishorts.biz,2026-12-08:story/6f0e5907e53f14f4",
-      "headline": "How California’s robot-building boom depends on China for parts",
-      "summary": "China dominates the emerging humanoid robot industry even though Silicon Valley excels in algorithms and operating systems; the U.S. lacks the large-scale production capacity and manufacturing expertise needed to rapidly bring these products to market.",
-      "source": "Los Angeles Times",
-      "url": "https://www.latimes.com/business/story/2026-12-07/how-silicon-valley-is-tethered-to-chinas-robot-valley",
+      "id": "tag:aishorts.biz,2026-12-08:story/ea773f277b1ea34a",
+      "headline": "AI tools have limits when interpreting medical research, study shows",
+      "summary": "AI tools are widely used in medicine, but can they parse and interpret medical findings? Only sometimes, according to new research from Princeton Engineering posted to the arXiv preprint server.",
+      "source": "Medical Xpress",
+      "url": "https://medicalxpress.com/news/2026-12-ai-tools-limits-medical.html",
+      "category": "Research",
+      "region": "Global",
+      "date": "2026-12-07T21:40:06.000Z",
+      "note": "via Google News",
+      "image": "https://scx2.b-cdn.net/gfx/news/hires/2022/doctors-in-hallway.jpg"
+    },
+    {
+      "id": "tag:aishorts.biz,2026-12-08:story/0a02c660d88f389b",
+      "headline": "AI safety can’t wait",
+      "summary": "We need bold action now to protect the public AI must remain under human control. Yet in 2026, AI systems have defied instructions, AI-enabled cyberattacks have penetrated and taken down services and experts warn that frontier model capabilities may soon outpace effective…",
+      "source": "The Official Microsoft Blog",
+      "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+      "category": "Safety",
+      "region": "Global",
+      "date": "2026-12-08T12:07:34.000Z",
+      "note": "via Google News",
+      "image": "https://blogs.microsoft.com/wp-content/uploads/2026/12/OPTION-A_MOB_BANNER-1024x576.png"
+    },
+    {
+      "id": "tag:aishorts.biz,2026-12-08:story/74b4fc5291611337",
+      "headline": "Microsoft calls for AI safety law that would let the government halt dangerous model releases",
+      "summary": "Open the full report at GeekWire for the complete story.",
+      "source": "GeekWire",
+      "url": "https://www.geekwire.com/?p=975976",
+      "category": "Safety",
+      "region": "Global",
+      "date": "2026-12-08T12:00:00.000Z",
+      "note": "via Google News"
+    },
+    {
+      "id": "tag:aishorts.biz,2026-12-08:story/56b096f4792be4f1",
+      "headline": "Robots Are the Latest Casualty in the US-China AI Fight",
+      "summary": "Open the full report at Bloomberg.com for the complete story.",
+      "source": "Bloomberg.com",
+      "url": "https://www.bloomberg.com/news/newsletters/2026-12-08/china-targets-us-ai-lead-with-new-humanoid-robot-export-controls",
       "category": "Robotics",
       "region": "Global",
-      "date": "2026-12-07T23:49:00.000Z",
-      "note": "via Google News",
-      "image": "https://ca-times.brightspotcdn.com/dims4/default/2f83a02/2147483647/strip/true/crop/8149x4278+0+577/resize/1200x630!/quality/75/?url=https%3A%2F%2Fcalifornia-times-brightspot.s3.amazonaws.com%2Fc1%2F5e%2Ff5cbdd894649b8de52c8cad31ba3%2Ff4bb415f1e8e457286a898a81950aff2.jpg"
+      "date": "2026-12-08T11:30:07.000Z",
+      "note": "via Google News"
     },
     {
       "id": "tag:aishorts.biz,2026-12-08:story/71e8c279d4b2c45d",
@@ -256,45 +286,46 @@
       "headline": "Webcast: Robot Brains: Physical AI and the Next Phase of Robotics",
       "summary": "Open the full report at ETF Trends for the complete story.",
       "source": "ETF Trends",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQVWtNZEJZV1hTSGVRMlVZWFc2aXczRVRsS3NRNFZUeEtCU1d6dTdQREtHLVdqMGEwYVlmVjVxZ05BVGpLX05va09XQnNoaWhaQTJCSTBBY0cyQUdqMFpWYzQ5SXM3UktDb3lkTFlsb2xXejhuWjEyM1pBSGVKRDUxd0hrTk1CVEZibF9hMTRHMG1xMlRuTHc?oc=5",
+      "url": "https://www.etftrends.com/webcasts/robot-brains-physical-ai-and-the-next-phase-of-robotics/",
       "category": "Robotics",
       "region": "Global",
       "date": "2026-12-07T21:07:44.000Z",
       "note": "via Google News"
     },
     {
-      "id": "tag:aishorts.biz,2026-12-08:story/cdf91960d29e0f1f",
-      "headline": "VEIR and the Superconducting Future of AI Data Center Power",
-      "summary": "Open the full report at Data Center Frontier for the complete story.",
-      "source": "Data Center Frontier",
-      "url": "https://www.datacenterfrontier.com/energy/article/55420023/veir-and-the-superconducting-future-of-ai-data-center-power",
+      "id": "tag:aishorts.biz,2026-12-08:story/b10ebf8c8d8c38f3",
+      "headline": "The AI Data Center Rush Squeezes Black Communities",
+      "summary": "Black and Brown communities often experience the fallout of the speedy decisions andgeographic realities driving America’s AI Data Center boom.",
+      "source": "Word In Black",
+      "url": "https://wordinblack.com/2026/12/the-ai-data-center-rush-squeezes-black-communities/",
       "category": "Infrastructure",
       "region": "Global",
-      "date": "2026-12-07T19:14:19.000Z",
+      "date": "2026-12-08T12:01:00.000Z",
       "note": "via Google News",
-      "image": "https://img.datacenterfrontier.com/files/base/ebm/datacenterfrontier/image/2026/12/6b17010a72e445204b441218-veirhero.png?auto=format,compress&fit=fill&fill=blur&w=1200&h=630"
+      "image": "https://i0.wp.com/wordinblack.com/wp-content/uploads/2026/12/GettyImages-AIDataCtr.jpg?fit=682%2C511&ssl=1"
+    },
+    {
+      "id": "tag:aishorts.biz,2026-12-08:story/1854adebfff10024",
+      "headline": "Could AI data centers come to Fall River? Two councilors want rules first",
+      "summary": "Open the full report at Fall River Herald News for the complete story.",
+      "source": "Fall River Herald News",
+      "url": "https://www.heraldnews.com/story/news/politics/2026/12/08/fall-river-city-council-ai-data-center-moratorium-proposed-michael-canuel-michelle-dionne/93134121007/",
+      "category": "Infrastructure",
+      "region": "Global",
+      "date": "2026-12-08T09:20:00.000Z",
+      "note": "via Google News"
     },
     {
       "id": "tag:aishorts.biz,2026-12-08:story/5ce2940607b9d1da",
       "headline": "AI data center boom is eating away homebuilders' construction cost relief—these two charts tell the story",
-      "summary": "Open the full report at ResiClub for the complete story.",
+      "summary": "Residential construction is cooling, but the AI data center buildout is soaking up labor and materials—and the cost relief homebuilders were counting is fading.",
       "source": "ResiClub",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQdzhiTkR0dW1MMmx4NGUwRFhzNnV0OFEzcnVEOGxEbEVKdHBWZERiS1VURjVqTVF2QnlFaXRJSDljZTVGeWl0YUZHYzZaVmNnazNJUGp2RlhodVFHV1BjeTVYVVlEZFN1X29FcEpLLXhycmlfU1h1bEhmaHMwaTFTZGw3MjhXUW1Md1Fvb2NaMjVLelBJVEFra2tndGs5N01jQUlsYWpfSEU1aGtF?oc=5",
+      "url": "https://www.resiclubanalytics.com/p/ai-data-center-boom-is-eating-away-homebuilders-construction-cost-relief",
       "category": "Infrastructure",
       "region": "Global",
       "date": "2026-12-08T03:28:36.000Z",
-      "note": "via Google News"
-    },
-    {
-      "id": "tag:aishorts.biz,2026-12-08:story/127753270f88bf48",
-      "headline": "Meta Ends Confidentiality Agreements for Data Center Projects",
-      "summary": "Open the full report at The New York Times for the complete story.",
-      "source": "The New York Times",
-      "url": "https://www.nytimes.com/2026/12/07/technology/meta-data-center-nda.html",
-      "category": "Infrastructure",
-      "region": "Global",
-      "date": "2026-12-08T01:06:58.000Z",
-      "note": "via Google News"
+      "note": "via Google News",
+      "image": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,quality=80,width=1200,onerror=redirect/uploads/asset/file/c175bc17-f8c4-4090-bb28-1e6f50685635/Data_Center_Construction_and_Spending_Chart.png?t=1796699869"
     }
   ]
 }
