@@ -110,9 +110,12 @@ async function main(){
   if(process.env.DIGEST_REPLY_TO) msg.replyToEmail = process.env.DIGEST_REPLY_TO;
   const saved = await loops("POST", `/email-messages/${camp.emailMessageId}`, msg);
   for(const w of saved.warnings || []) console.warn(`digest warning: ${w.message}`);
-  const guard = await loops("GET", `/email-messages/${camp.emailMessageId}/guardian`).catch(e => ({error: e.message}));
-  const errors = guard.errors || [];
-  if(errors.length){ throw new Error(`digest: Loops Guardian blocked the email: ${errors.map(e => e.message || JSON.stringify(e)).join("; ")}`); }
+  // Fail closed: send only when Guardian answered and reported no errors.
+  let guard;
+  try { guard = await loops("GET", `/email-messages/${camp.emailMessageId}/guardian`); }
+  catch(e){ throw new Error(`digest: Guardian check failed (${e.message}); draft left unsent → ${camp.url}`); }
+  if(!guard || !Array.isArray(guard.errors)) throw new Error(`digest: Guardian gave no verdict; draft left unsent → ${camp.url}`);
+  if(guard.errors.length){ throw new Error(`digest: Loops Guardian blocked the email: ${guard.errors.map(e => e.message || JSON.stringify(e)).join("; ")}; draft left unsent → ${camp.url}`); }
   if(process.env.DIGEST_AUTOSEND === "1"){
     const sent = await loops("POST", `/campaigns/${camp.id}`, {scheduling: {method: "now"}});
     console.log(`digest: ${mail.name} → ${sent.status} (${camp.url})`);
