@@ -22,7 +22,12 @@ const DRY = process.argv.includes("--dry") || !KEY;
 
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const clip = (s, n) => { s = String(s || "").replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : s; };
-const usable = t => t && t.length > 40 && !/^open the full report/i.test(t.trim());
+const decode = s => String(s ?? "")
+  .replace(/&nbsp;/gi, " ").replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+  .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/&quot;/g, '"').replace(/&apos;/g, "'")
+  .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+const usable = (t, src = "") => { t = decode(t); const s = decode(src).toLowerCase().replace(/[^a-z]/g, "");
+  return t.length > 40 && !/^open the full report/i.test(t) && !(s && t.toLowerCase().replace(/[^a-z]/g, "") === s); };
 const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : SITE;
 const utm = (u, day) => { try { const x = new URL(u); if(x.hostname.endsWith("aishorts.biz")){ x.searchParams.set("utm_source","digest"); x.searchParams.set("utm_campaign", day); } return x.toString(); } catch { return SITE; } };
 
@@ -32,9 +37,9 @@ export function buildEmail(edition){
   if(items.length < 3) throw new Error(`digest: only ${items.length} stories in ${day}, not sending`);
   const nice = new Date(day + "T00:00:00Z").toLocaleDateString("en-GB", {weekday:"long", day:"numeric", month:"long", year:"numeric", timeZone:"UTC"});
   const stories = items.map((it, i) => [
-    `<H3>${i + 1}. <Link href="${esc(safeUrl(it.url))}">${esc(clip(it.headline, 140))}</Link></H3>`,
-    usable(it.summary) ? `<Paragraph>${esc(clip(it.summary, 260))}</Paragraph>` : "",
-    `<Paragraph>${esc([it.source, it.category].filter(Boolean).join(" · "))}</Paragraph>`
+    `<H3>${i + 1}. <Link href="${esc(safeUrl(it.url))}">${esc(clip(decode(it.headline), 140))}</Link></H3>`,
+    usable(it.summary, it.source) ? `<Paragraph>${esc(clip(decode(it.summary), 260))}</Paragraph>` : "",
+    `<Paragraph>${esc([decode(it.source), it.category].filter(Boolean).join(" · "))}</Paragraph>`
   ].filter(Boolean).join("\n")).join("\n<Divider />\n");
   const lmx = [
     `<H1>The AIShorts Daily</H1>`,
@@ -48,8 +53,8 @@ export function buildEmail(edition){
   return {
     day,
     name: `AIShorts Daily · ${day}`,
-    subject: `AI today: ${clip(items[0].headline, 70)}`,
-    previewText: clip(`Plus ${items.slice(1, 3).map(i => clip(i.headline, 50)).join("; ")}`, 140),
+    subject: `AI today: ${clip(decode(items[0].headline), 70)}`,
+    previewText: clip(`Plus ${items.slice(1, 3).map(i => clip(decode(i.headline), 50)).join("; ")}`, 140),
     lmx
   };
 }
