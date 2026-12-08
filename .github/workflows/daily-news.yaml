@@ -34,6 +34,17 @@ jobs:
       - name: Write today's headlines into the front page HTML
         run: node tools/static-front.mjs
 
+      - name: Email the AIShorts Daily to subscribers (Loops)
+        # Dry run until the LOOPS_API_KEY secret exists. Leaves a draft in Loops
+        # unless the repo variable DIGEST_AUTOSEND is set to 1. Never blocks the edition.
+        continue-on-error: true
+        env:
+          LOOPS_API_KEY: ${{ secrets.LOOPS_API_KEY }}
+          DIGEST_AUTOSEND: ${{ vars.DIGEST_AUTOSEND }}
+          DIGEST_FROM: ${{ vars.DIGEST_FROM }}
+          DIGEST_REPLY_TO: ${{ vars.DIGEST_REPLY_TO }}
+        run: node tools/digest.mjs
+
       - name: Fetch headlines and write anchor script
         run: |
           node - <<'EOF'
