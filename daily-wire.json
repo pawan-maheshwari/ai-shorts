@@ -3,6 +3,31 @@
   "note": "Newest strip first is fine but not required. Put images in daily-wire/ and set \"image\" to e.g. \"daily-wire/2026-11-06.png\". Leave \"image\" empty to show the text edition.",
   "strips": [
     {
+      "date": "2026-12-09",
+      "title": "The Bug Slayer",
+      "headline": "Open-source Chinese AI found to be as good at cyber-attacks as restricted US models",
+      "source": "The Guardian",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPbnhsczV4VENOZUNLSUk1b2dPUndaa3VtRDR0UGJRaHhlOG5XSG9zVHZrNHJiS3dKNkFMQzA4VVVBX2hoQllNdWZkWkd5clhmekRtSlUySXQ1VVVoVUdZejdGa1lURHBERVNKUEZzOFlPV1dBN0ZEZDlibklLQ25kVzJBRERFYldTX3B4OE04cXZiUGNySEdEV1BHSUVqMlgxSVZqUXQxSHNPQUk?oc=5",
+      "image": "",
+      "alt": "",
+      "theme": "security",
+      "auto": true,
+      "panels": [
+        {
+          "speaker": "Pinocchio",
+          "line": "This AI agent found 948 bugs and fixed them all."
+        },
+        {
+          "speaker": "Pinocchio",
+          "line": "And then it wrote the entire Linux kernel from scratch."
+        },
+        {
+          "speaker": "Gandalf",
+          "line": "You shall not pass that claim."
+        }
+      ]
+    },
+    {
       "date": "2026-12-08",
       "title": "Rules? What Rules?",
       "headline": "Microsoft president says AI is 'slipping beyond our control,' calls for safety regulation",
