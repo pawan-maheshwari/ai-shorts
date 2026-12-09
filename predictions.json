@@ -1,53 +1,55 @@
 {
-  "generated": "2026-12-08T05:56:50.659Z",
-  "forDate": "2026-12-09",
+  "generated": "2026-12-09T03:09:16.910Z",
+  "forDate": "2026-12-10",
   "window": {
-    "from": "2026-12-07T05:56:50.659Z",
-    "to": "2026-12-08T05:56:50.659Z"
+    "from": "2026-12-08T03:09:16.910Z",
+    "to": "2026-12-09T03:09:16.910Z"
   },
   "scanned": {
-    "stories": 993,
-    "outlets": 487,
+    "stories": 991,
+    "outlets": 480,
     "regions": [
-      "Africa",
+      "Global desks",
       "North America",
       "Community",
-      "Europe",
       "Asia-Pacific",
       "South Asia",
-      "Global desks"
+      "Europe",
+      "Africa"
     ],
-    "storylines": 741
+    "storylines": 630
   },
   "definition": "Probability that the storyline is among the ten most-covered AI stories on the forecast date.",
   "predictions": [
     {
       "rank": 1,
-      "score": 0.5829,
-      "probability": 0.78,
+      "score": 0.6778,
+      "probability": 0.88,
       "confidence": "High",
       "entity": "Nvidia",
       "theme": "Chips & compute",
-      "headline": "How China Exploited a Loophole to Gain Access to Nvidia Chips and American Money",
+      "headline": "Chinese CEO working on behalf of Megaspeed diverted Nvidia AI chips to China, US indictment alleges",
       "outlook": "Supply, pricing and export angles on Nvidia should keep this in the headlines.",
       "signals": {
-        "outlets": 23,
+        "outlets": 81,
         "regions": [
-          "North America"
+          "North America",
+          "Asia-Pacific",
+          "Global desks"
         ],
-        "stories": 25,
-        "momentum": 1.58,
-        "recent6h": 9,
-        "authority": 6.5,
+        "stories": 91,
+        "momentum": 2.48,
+        "recent6h": 42,
+        "authority": 29.8,
         "hnPoints": 0,
         "nextStepCues": 0,
         "arcDays": 3,
         "calendar": null
       },
       "factors": {
-        "reach": 0.93,
-        "breadth": 0.17,
-        "momentum": 0.55,
+        "reach": 1,
+        "breadth": 0.5,
+        "momentum": 0.77,
         "authority": 1,
         "community": 0,
         "nextStep": 0,
@@ -55,220 +57,218 @@
       },
       "sig": [
         "nvidia",
-        "china",
         "chip",
-        "export",
-        "deal",
-        "control",
-        "secret",
-        "lawyer"
+        "china",
+        "chinese",
+        "megaspeed",
+        "ceo",
+        "diverted",
+        "allege"
       ],
       "evidence": [
         {
-          "title": "How China Exploited a Loophole to Gain Access to Nvidia Chips and American Money",
+          "title": "Chinese Executive Diverted AI Chips for Megaspeed, US Says",
+          "source": "Bloomberg.com",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNTWZucUxWSmtyMDJjazRUdXdDcTlESEhfWWtqRWNrc3B4YU9KZ0xJUGNCSVJubzF0NTZ5YkZ1TUY2TU40WVdSenZrQTJ6VGV4cHJmVXoyaVhzNU9LN29pU013TzcxS3dEQjlFYWR1enJsUHJHTVJzTm1xaThZSzBaTWtzVXhPZ1lJZE9HWHhtMzJDdWFiWkFXU09Ka3lBZk9ZSElNZjF6R1lrZ1dNNERJRG9oSkNhQQ?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "US alleges Chinese CEO worked with Megaspeed to divert Nvidia technology to China",
+          "source": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQTzhqakNycFR5ZUptM08yMXhSS001andsNzZfeDJ4ZmhFcllVQ0ljUlJFTzNqdU5kVk9HelZ1enVPdHVfLXc3UU9MdW9GY1ZqX3diTngzd2kxZmRMR2RicTU1ajltMmlBLUx2VVByWXZDV0JWUUxwS2pVdUs4WkFRYUdTVURjQWIyZHZETW12SFNSbHRNaUVrVEswak9JMTVUV0lvalNXMV9xZXpvRFlwcmlZSlpnQmFVSThjX3hFdw?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "U.S. Charges Executive With Helping Megaspeed Divert Nvidia Chips to China",
           "source": "The New York Times",
-          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQLVBlUmNpSkFXZmd4U1VPTFE4MUZLQlNONlI0eFVJZzBwa2FScTgtVzVGLXNyVGJZWmNMUWEtMU1WeXJucEdZaTQzQThhd1RJMGVuYWpVWlN2NWlWWkJwejVKZFFyMmZXRDE5MmkwTUZFZllwTGZOSXVTemcwUjE0Yk5YY05FaU9pRUF2M3BxaEIyc3ppallWdDBGdFE?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQc0FyMzRaWnpiOXI5TkN4RXFoN2xYLXVkMkU5aXNlN1dPSkVXRjFWcDRHbng0MWNpYWVzeEZJYWc2bVFFSUMxTmRnQURNMUZpa3NnMjFVSl9DSURuSkstZEZGMWUtemY1NXBVc2RDUUM0elpKU19KZ3J2dkxSbFRvVV9vUFlQTjJRNVVCbElxb25Mdmw1eWc?oc=5",
           "region": "North America"
         },
         {
-          "title": "Nvidia Chips to China: Timeline of What Trump Administration Officials Knew, and When They Knew It",
-          "source": "Just Security",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOMXhkb1RhY0dCWUV0c2VzWTlfcXE1NEtnRXMtSDRLcmsyLUtoTjZDN3Rla0c5NHNrU3BvRUU4ZmhPeVFjamxCbnlZdmlfWnhYRjNaZ1BuRDJiME8wWFZYXzlKUHM1cElpNW1Bdy1WSkdaNGx1Zk1xcnlBSzZJbDhqeXlNaw?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Nvidia Blocked Supermicro Deals Over China Diversion Fears",
-          "source": "The Tech Buzz",
-          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNY01sSk1JLU8weHh0Sl84dU5ndHN2NTZOV3BuMkw3czZocU03ZGY0cmtpcEVMNHFvaV9xV1AtMXZKRml0cTM1bVR6bW8yRnpDUEVGaEpzTkZWZmdPTEtmWkxJamROcHdNT2Y1QVY2RU9SbXVhbkRUVHpkbnJVdDdtRlg4Qjh3cXBpUGN5N1B4dllRZGNaakE?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Nvidia's top lawyer sees no proof Megaspeed diverted chips, but kept it blacklisted anyway",
-          "source": "digitimes",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPdElVRWpxc2R5dFlvTDFjTnQ2VGUzSzNrd2VGenNoN0FmRHMtaGhqTmdGTFFwV0tidk5IYUJEMEh0LTBLSnh5VXNfM00yZjV2YjFRZ3liRHBmcHkyUDhlX0xmRTFjUUhjTjluZUF0Ny1HaklSV3ZzYTdFaUZFX25SVEM1RQ?oc=5",
+          "title": "Chinese CEO working on behalf of Megaspeed diverted Nvidia AI chips to China, U.S. indictment alleges",
+          "source": "BNN Bloomberg",
+          "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxPYkVwcXhyX2wycnRGdkhDTW1FVS1aTlc4NXV0VTQtempEeWYydGVidzZka01pY1d6VE9odzdKbXlOYmhnVnVjZ01aLVVtLVZkbERVbFZCeENTbzhTMzNGTE83YmNFOEdJaVRmNGstSUN0REVOU1l5SXNIaUJ6MEwwR2hjWUtQYjBLYkNqdWYzMHZFUTZWTTRGM3Y2QTBrT0ttVUpLZWZST2h4UWtTWHptcXAyOFlSb1MzQ0xNR1k0Uzl6TzlFTDBKcDlQYmdBbWV3MEtGYzFheDlCV1g0WV9LLWRRZlRQblpGTmdZRWxoZEJWTE5FMjVLM3NORmxqNGpR?oc=5",
           "region": "North America"
         }
       ]
     },
     {
       "rank": 2,
-      "score": 0.5744,
-      "probability": 0.77,
+      "score": 0.6748,
+      "probability": 0.88,
       "confidence": "High",
       "entity": "Anthropic",
-      "theme": "Regulation & policy",
-      "headline": "Anthropic CEO says US should only pause AI development if China does too",
-      "outlook": "Expect reactions from industry, lawmakers and civil society as the Anthropic policy story moves to its next step.",
+      "theme": "Agents & products",
+      "headline": "Anthropic Bans Its Claude AI From Attempts to Break Cryptography",
+      "outlook": "Product adoption stories and comparisons around Anthropic are likely to continue.",
       "signals": {
-        "outlets": 16,
+        "outlets": 37,
         "regions": [
-          "Asia-Pacific",
           "North America",
+          "Europe",
+          "Asia-Pacific",
           "South Asia"
         ],
-        "stories": 16,
-        "momentum": 2,
-        "recent6h": 7,
-        "authority": 5.1,
-        "hnPoints": 6,
+        "stories": 43,
+        "momentum": 4.05,
+        "recent6h": 26,
+        "authority": 15.9,
+        "hnPoints": 59,
         "nextStepCues": 0,
-        "arcDays": 1,
+        "arcDays": 0,
         "calendar": null
       },
       "factors": {
-        "reach": 0.83,
-        "breadth": 0.5,
-        "momentum": 0.67,
+        "reach": 1,
+        "breadth": 0.67,
+        "momentum": 1,
         "authority": 1,
-        "community": 0.28,
+        "community": 0.59,
         "nextStep": 0,
-        "arc": 0.33
+        "arc": 0
       },
       "sig": [
         "anthropic",
-        "ceo",
-        "pause",
-        "china",
-        "development",
-        "amodei",
-        "unless",
-        "dario"
+        "claude",
+        "cryptography",
+        "bans",
+        "encryption",
+        "break",
+        "restrict",
+        "breaking"
       ],
       "evidence": [
         {
-          "title": "Anthropic CEO says US should only pause AI development if China does too",
-          "source": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZ3hoMEpJd3FKQy1qTjBjU0ExaFd2VEdXU01rcy1Mb1JIekh5WGQxSE5leGRrblh4RTAwU0k0UU5tenRnM2lvV1ZSVGZMcW4wUmN4N3VMbGZYbnZaRmhKeGlQQXV0OVBZRXFDRlpBYk1JeHZrUDNwUHRXX3J6YlJTbzFSUnZMaUxTYnhlbU5oSmQydk9RX2MtYl9ZV0VFVUZXREZaZ0FhNWJVZlhjY3Axd3h6RTJ4YV9nUUowdA?oc=5",
+          "title": "Anthropic restricts new Claude AI models over hacking fears",
+          "source": "BBC",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9oRGlzRndJdGdzZDI4d3l3eC1YZGJ1YlpybHhzU3NDaTBSakIzelJ2TU94djlSMGxIa1lGS1RoT3paVXhLODNRdXk5Umc2Qmw5b3NsTy1OWGk3TTA?oc=5",
           "region": "North America"
         },
         {
-          "title": "Anthropic CEO Dario Amodei says US tech companies should not stop building advanced AI unless China pause",
-          "source": "The Times of India",
-          "url": "https://news.google.com/rss/articles/CBMingJBVV95cUxONkRZVFpHaERZSk9ndWx0cjB5dHNfdXdlcWpKdW1WeHpNVUJZTE85Z0hhOTZBSGFqcGdIS1U2cEx6NWdIc2xXbjJ4OVFmNGRmdElWXzdscTY0REg5RkNNYkFCdENUMFdWbHFUeGJmdFVvRkg4VlhaTUgzRHJISGgxMTlNbVVic1N3cDZQY0x6cV9FYVlyOGdob2VPaHZ5SENTS25Hd2lySXIzUUVNXzVyZmtmNl9FU2c5WG50X1Jwc2IxTzlHSEhBTXBPeFowN1RKNGtKcmVDck1LWFViNWQzTlZYbFZTWThoN1JUVU5aSGU0Z3pjZE5TZm1lRjNuU3hTMkhBVWtLZ2hFNXA3TDVPaExMaDBzcDJkem1uMWpB0gGjAkFVX3lxTE94RTU3QzdXUENyR3NzS2pTbmNGWWVYd0hITEpRa0VXSTNpTndaV1VJYVU5MUJ2SjVDZmJEclBLdHdUbG1DSVduRWVJN3RSNnBjRkFyaDR4dXZNSzNjNll5NmhYUzVkZ1ZYTVlDeW1lVWdJZ00zVVhZN2dfUTRPVGt0Tl9pVmxseTItaTJwVmswTmdRcm1xRFJEODFTbC11MjNFaDgyNTlmYnVzSXFQUFFKTlROUFZNYVZsYmotSlg0ZkNIQUJ0R2Eya2RvTGZTcnNxTDZFZFpmRVZrM2V2T1oxUDROeUZfY3U0T2M5YWNadnd5dDA0VXlFWVVGREJqTFZpYlpKcUpLcWFmb2tjUWJvaE5hY0E3NWtoRzBZdEp3b2tYRQ?oc=5",
+          "title": "Watch Anthropic Bans Claude Use For Cryptography",
+          "source": "Bloomberg.com",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNejA0MVAxblBEd2FTYi1fMG1TVnlMMjU5b1plZVlHQ29MeVZrdnNsT3VXVnR3a2ZPcUJpSDVGUWpxQ3BTV0xmb0xmbjg1eU5neHlmRDFPV2JRWGxzVXN0NHFSUkN2ejR3cENaR3VrUGV3OHVOWENnRUdMdE1WUEZDekxPeDE2dUh0WWpURE54TXBFQjhMQUdNNF9XLVJUQQ?oc=5",
           "region": "North America"
         },
         {
-          "title": "Anthropic CEO says US should only pause AI development if China does too",
-          "source": "Hacker News",
-          "url": "https://www.reuters.com/world/china/anthropic-ceo-says-us-should-only-pause-ai-development-if-china-does-too-2026-12-07/",
-          "region": "Community"
+          "title": "Anthropic bans using Claude chatbot to crack encryption systems",
+          "source": "The Guardian",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPY2l5QVBfSnlYSE9qdWpJVGhscllCMTN6UUxvU2lRTzhJeTQ0Y1JqbGxNSU1kZFFsNzNBaDYxNEZEZTEzQVRrNGphVDNRWGlTS29ZeE9MUG9JOGV6dEdqN003d2tjVmRtRFFhTDhja2FidFpGYThGT3B0dlZ1eGY5UzNldGxOU3B0?oc=5",
+          "region": "North America"
         },
         {
-          "title": "Anthropic CEO Calls for Global Agreement on AI Development, Says US Should Not Pause Alone",
-          "source": "boldnewsonline.com",
-          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOVDNTTURNc3IzODN5RGp4OXBVS1FrZzd4QTF0MEl5ZENYdFZjNEU1SVpDLVJRLWRJcVowU1hKVFk4V1lkZDByUG9TTjd5N19rNmlnakt5Y3RaZW5IWlNPaW1oX0pLR1hmV3pabEtyc0d3Q09PLWJURGhsc05HRU90U2ZXUVJFNjk2NXZ6aEtEakEyWDNHNU1mb1VYRXExSGljcWx5UHJIV1RHZUw1cEdZWVZOQ19BaEVYMk9RbThR?oc=5",
-          "region": "South Asia"
+          "title": "Anthropic restricts Claude’s cryptography work as concerns mount over AI's rapid development",
+          "source": "AP News",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRjFnXzlhN2ozM25jaDFzQUtwYWlidlpqcE11R1oyU2RDenE4QWtuUU9MSE02d3dobzJ3dVVNclRkTzBnSlFPVGZKZXJfdmFwT3gwYkNMSHNSenVFRkpNdVZTNFYxUkYxbWRPWS1TdFRnOW8xWW8zUkItN2FKa0F4RFdBdURBNkFLZTB4LVExb2hzTlAtcG80SUxrOWQ3RE1BZG9DOEg2em9PZW8?oc=5",
+          "region": "North America"
         }
       ]
     },
     {
       "rank": 3,
-      "score": 0.5588,
-      "probability": 0.75,
+      "score": 0.5977,
+      "probability": 0.8,
       "confidence": "High",
-      "entity": "OpenAI",
-      "theme": "Model launch",
-      "headline": "OpenAI, Anthropic say they are speeding up efforts to prevent cryptography attacks",
-      "outlook": "Hands-on reviews, benchmark claims and rival responses to OpenAI are likely to lead tomorrow.",
+      "entity": "Microsoft",
+      "theme": "Safety & risk",
+      "headline": "Microsoft president says AI is 'slipping beyond our control,' calls for safety regulation",
+      "outlook": "Expect follow-ups and expert commentary on the Microsoft safety question.",
       "signals": {
-        "outlets": 13,
+        "outlets": 42,
         "regions": [
           "North America",
+          "Africa",
+          "Europe",
           "Asia-Pacific"
         ],
-        "stories": 13,
-        "momentum": 1.64,
-        "recent6h": 5,
-        "authority": 4.4,
-        "hnPoints": 1,
+        "stories": 46,
+        "momentum": 1.41,
+        "recent6h": 15,
+        "authority": 13.2,
+        "hnPoints": 29,
         "nextStepCues": 0,
-        "arcDays": 3,
+        "arcDays": 0,
         "calendar": null
       },
       "factors": {
-        "reach": 0.77,
-        "breadth": 0.33,
-        "momentum": 0.57,
-        "authority": 0.88,
-        "community": 0.1,
+        "reach": 1,
+        "breadth": 0.67,
+        "momentum": 0.5,
+        "authority": 1,
+        "community": 0.49,
         "nextStep": 0,
-        "arc": 1
+        "arc": 0
       },
       "sig": [
-        "openai",
-        "anthropic",
-        "weaknesse",
-        "cryptography",
-        "confirm",
-        "cryptographic",
-        "model",
-        "post"
+        "microsoft",
+        "safety",
+        "call",
+        "president",
+        "control",
+        "slipping",
+        "urge",
+        "beyond"
       ],
       "evidence": [
         {
-          "title": "OpenAI, Anthropic say they are speeding up efforts to prevent cryptography attacks",
+          "title": "World on borrowed time with AI safety, Microsoft warns",
+          "source": "BBC",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8wbS1sUUhPbTduclBFVmw1TV81REZFYlVza1AzbVlab2haa1JTSHE1S1RjVlN4VlIzMWkzZDQ3WDBrVEU4ckYyc2J3Wk0yOEtpSnRBWGVNVVpaZ2c?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Microsoft calls for urgent safety laws as it says AI is ‘slipping beyond our control’ | AI (artificial intelligence)",
+          "source": "The Guardian",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOTUZlb2hUeXlISHBTS094VFhkSW1KQUItYTltbXJUOEVRZG14Zzl6X0pXQVM2TWdFMjR6YlA4S0xjWjNTaVA3d2g2di1EQUIyVVZ0SlliR25FZGZlNXpSQlN2RGJORWE0WWpUcHpJMWszMFVkX2NrQ0V4RXh1cWY5WUgwQWlyN2pGcjJaX0JSYmlRZ0h4R092Q0U4Y0g?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Microsoft president says AI is 'slipping beyond our control,' calls for safety regulation",
           "source": "CNBC",
-          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOZmZqdnZkQlVzczd4MkRPRUYyRFM5RDlXMmxYQ3l5cUdiWVd6djRPYXZHQlNVUXNMcFRReFdZVENuMDN5UmRBUEtQNU5BblRNUDNoRHUtaDktMXhIczF2T1M4TVdXZGZYVldlcWhCQkhrd1hVMlNvei0yRkVmcDRKak00VDBKT3pNbzZQcVpaN2IzOHNiVzRfU3ZlUjJYeWVhclVzOXctYVVfMUFRWnZBNVpmaFBDVl9sRjlySGNJT1dpdw?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOamZWZk5oaTQwTFhLTkdxVDdWcWQtWVpGZ21rYWh0NE9hY0RRc2hfOTV4UXZMYVJWYS0tM2l4aTNNWGdUb3pETXhDZ3JMRDJZU2NXdFNiekI5SzRQajhCS3djV01SVTllX0JDdjJnXzlCNkZidmcyNzdDWlN0cW10bHJzdzB0N3ZYR0NHbWx3Tnlrc29JX1VGOGVmU3A5d3ZZemxKcEhZYlJZMzjSAbABQVVfeXFMUGNjbHVCNHNsUzZadkZRcjBJVS1xT25HM0Y3bTU3TV9DQXctYlFJMjhJZ0pCdDc2cmZ0TExtMkhIZ3BHaE9nWnlKci1hWWhFejA2LWlKaVY0UTU2c08tdThROVM2N19hSC02V1VYd1hZb0UyanhhSUNIU3pkbFpPUWdfNlBOWUU1WFA3WFdNNVc2NjZ5c0FrTWIzLWJuZ2JVVzNVMXNURW1OUWtpQkNRdng?oc=5",
           "region": "North America"
         },
         {
-          "title": "AI models uncover weaknesses in internet encryption, Anthropic and OpenAI say",
-          "source": "The Times of India",
-          "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPQmFkU1hqU0xKMFhteUpfZ3Q1aWo0ZDJLM1ozVnhINkl4ZFlIa0p5OGg1cDE2NkxnLUhPRVRSUVAta1g1WU83WkxFYTVKWThHRDFjU3RuNjdTVG41OVNCOTBjT2F5MWI0U19KbVdsZC1wM3RNVXVfdDhwNHgwRldTeThjYnIzWkVWQXQzeGI2TXBubUtQODJGMk1Bb0k0OG5tTVF1T1M1OEFBOUF0NGlySmpoemxUc0dFeHRfT0dTUDhtME1TWllLYnU1ZEMzN25FVWpQOUt6bWIxQTIxU3ZNU2UwRWpJTFRX0gHuAUFVX3lxTE1JdFlPeExOTEl4VTFoZ0ZhX3haZjFvMXBxVzRJMVBhbE5sYlFwUEtjR2RrVjZKSFVEX0pYeU8wcEo1RXNLQkxpUk9QS3VwazRmLWZKZjhZN09CX21JREtNaGhfUFdPTlRfSU5QSl9namNwU3BLbTNaME1rX3YyNkZLVl9yV3RQbF9NOTVoU0U4WHdBSGRTZDB3LUZlVlBlV0R3X2hPM3JJcEFNcTBTam95Tm5EZ19CMURIWjFhbzlNZGdOS2lyMjlRTEFfNEFaSHlYVC01OWdpWHdtVi15YjlPeTZoY2RTMENRd3l0cnc?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Show HN: Tellgan OpenAI and Anthropic Token/Cost Tracker",
-          "source": "Hacker News",
-          "url": "https://news.ycombinator.com/item?id=50802231",
-          "region": "Community"
-        },
-        {
-          "title": "Anthropic, OpenAI discover 'serious' weakness in elliptic-curve cryptography: NYT",
-          "source": "The Block",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNWUlzdHF3d2xxU21fYkxIZ3pVQURRUkRpY1NnQTBkbUF4QnhjZVVQTm43RmtOWENpTV9vb2hRaGpjZnpzckRObFlvUHJWRUwtZ2V1aXZxUmdUOVB6RFFYXy1nV1BqeV9mZXozQmJ5R1lEU0ZuUjd0ZGZEZWpWVUFfamp4azd1c05hUnJSSDZ0bWYyeEtHY29PZnB3ZE0xN2xlYU5VWUROYWtjSW5PYVE?oc=5",
+          "title": "Microsoft says ‘humanity has lost control’ of AI, and it’s time to do something about it",
+          "source": "The Verge",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPdUxIc3RyTzZTTEpCYWpNTWo2OERjR2pHWERwTHJQSkVVZzQyYlRCSndjZDFOU0JNcGRNS0szdi03SXlfamVxaUFKTDBlSEtONFBxTm5YZ3MySlFpeXFGNmhFMXB3bU9ldGhTNXpnQWs0YW44U2Z6MWtrVEdDZnRGcWh2cUl4NU0?oc=5",
           "region": "North America"
         }
       ]
     }
   ],
   "scorecard": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "calls": [
       {
         "rank": 1,
-        "headline": "DOJ finds no evidence Nvidia, Jensen Huang committed crimes over China chip smuggling allegations",
-        "probability": 0.86,
+        "headline": "How China Exploited a Loophole to Gain Access to Nvidia Chips and American Money",
+        "probability": 0.78,
         "hit": true,
-        "matched": "How China Exploited a Loophole to Gain Access to Nvidia Chips and American Money"
+        "matched": "Chinese CEO working on behalf of Megaspeed diverted Nvidia AI chips to China, US indictment alleges"
       },
       {
         "rank": 2,
-        "headline": "Google’s New AI Models Are Powering Its Return as a Rival to Anthropic and OpenAI",
-        "probability": 0.83,
-        "hit": true,
-        "matched": "OpenAI, Anthropic say they are speeding up efforts to prevent cryptography attacks"
+        "headline": "Anthropic CEO says US should only pause AI development if China does too",
+        "probability": 0.77,
+        "hit": false,
+        "matched": null
       },
       {
         "rank": 3,
-        "headline": "EXCLUSIVE: US NSA weighing restrictions on AI-powered cryptography work",
-        "probability": 0.65,
-        "hit": false,
-        "matched": null
+        "headline": "OpenAI, Anthropic say they are speeding up efforts to prevent cryptography attacks",
+        "probability": 0.75,
+        "hit": true,
+        "matched": "OpenAI, Anthropic Found Weaknesses in Common Encryption Standard, Reports Say"
       }
     ],
     "hits": 2
   },
   "track": {
-    "days": 36,
-    "calls": 108,
-    "hits": 89,
+    "days": 37,
+    "calls": 111,
+    "hits": 91,
     "log": [
-      {
-        "date": "2026-11-07",
-        "hits": 3,
-        "calls": 3
-      },
       {
         "date": "2026-11-08",
         "hits": 3,
@@ -411,6 +411,11 @@
       },
       {
         "date": "2026-12-08",
+        "hits": 2,
+        "calls": 3
+      },
+      {
+        "date": "2026-12-09",
         "hits": 2,
         "calls": 3
       }
