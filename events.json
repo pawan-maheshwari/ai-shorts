@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T11:16:36.428Z",
+ "updated": "2026-12-09T11:58:13.322Z",
  "checked": "2026-11-14",
  "sources": [
   "Organisers’ own pages",
@@ -21,19 +21,6 @@
    "lat": -33.87,
    "lon": 151.21,
    "venue": "International Convention Centre Sydney"
-  },
-  {
-   "title": "Global AI Nights: Budapest",
-   "type": "Meetup",
-   "start": "2026-12-08",
-   "end": "2026-12-08",
-   "url": "https://globalai.community/e/ud9g0ud2",
-   "source": "Global AI Community",
-   "city": "Budapest",
-   "country": "Hungary",
-   "cc": "HU",
-   "lat": 47.5,
-   "lon": 19.04
   },
   {
    "title": "Global AI Nights: Helsinki",
