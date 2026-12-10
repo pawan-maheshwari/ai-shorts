@@ -3,6 +3,31 @@
   "note": "Newest strip first is fine but not required. Put images in daily-wire/ and set \"image\" to e.g. \"daily-wire/2026-11-06.png\". Leave \"image\" empty to show the text edition.",
   "strips": [
     {
+      "date": "2026-12-10",
+      "title": "The Trillion-Dollar Tuesday",
+      "headline": "Jensen Huang Has Nearly 90% of Nvidia's $48 Billion Stock Portfolio Invested in Just 3 Artificial Intelligence (AI) Stocks",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQblg5MXAxYVo3NVBDaFJvLUNZdjdLQVRyamlUbFl5S3YxUkJRODJHd25YMXVLVldsUmxtZllpZlBYMHJFVG1JZU1vdkdTRFVWcVRxcWxzZnJKVS1kVlJTNktjQVplenBidkpSWkRqR1BBay1GOEh5Y012ZFdRa3JxbkhuUnUxQ1ZKTS1FeW9ZbHRkV3haN3E5Sk1ZZEtEUm5xMDR2SVE0LWdIWnI4dWd1WjIwSkRYY1M5MGhyd2hBYWM3U3NGLU53NWhiZnk2RFAwY3l0RVVwaW9hUW8zZmFyRGswdEJLMnhCaTNRa0VjblBaSUNYbS04?oc=5",
+      "image": "",
+      "alt": "",
+      "theme": "valuation",
+      "auto": true,
+      "panels": [
+        {
+          "speaker": "Pinocchio",
+          "line": "They just raised more money than the moon costs!"
+        },
+        {
+          "speaker": "Pinocchio",
+          "line": "The pitch deck was one slide. It said “AI”."
+        },
+        {
+          "speaker": "Gandalf",
+          "line": "You shall not pass that round without a business model."
+        }
+      ]
+    },
+    {
       "date": "2026-12-09",
       "title": "The Bug Slayer",
       "headline": "Open-source Chinese AI found to be as good at cyber-attacks as restricted US models",
