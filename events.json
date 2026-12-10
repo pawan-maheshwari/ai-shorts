@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T11:58:13.322Z",
+ "updated": "2026-12-10T14:51:23.565Z",
  "checked": "2026-11-14",
  "sources": [
   "Organisers’ own pages",
@@ -21,19 +21,6 @@
    "lat": -33.87,
    "lon": 151.21,
    "venue": "International Convention Centre Sydney"
-  },
-  {
-   "title": "Global AI Nights: Helsinki",
-   "type": "Meetup",
-   "start": "2026-12-09",
-   "end": "2026-12-09",
-   "url": "https://globalai.community/e/y4ve3xnc",
-   "source": "Global AI Community",
-   "city": "Helsinki",
-   "country": "Finland",
-   "cc": "FI",
-   "lat": 60.17,
-   "lon": 24.94
   },
   {
    "title": "Great International AI Native Summit (GAINS)",
