@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T14:51:23.565Z",
+ "updated": "2026-12-11T15:46:37.801Z",
  "checked": "2026-11-14",
  "sources": [
   "Organisers’ own pages",
@@ -23,19 +23,6 @@
    "venue": "International Convention Centre Sydney"
   },
   {
-   "title": "Great International AI Native Summit (GAINS)",
-   "type": "Conference",
-   "start": "2026-12-09",
-   "end": "2026-12-10",
-   "url": "https://ainativesummit.com",
-   "source": "confs.tech",
-   "city": "Bengaluru",
-   "country": "India",
-   "cc": "IN",
-   "lat": 12.97,
-   "lon": 77.59
-  },
-  {
    "title": "NeurIPS 2026 (Atlanta satellite)",
    "type": "Research conference",
    "start": "2026-12-09",
@@ -48,15 +35,6 @@
    "lat": 33.75,
    "lon": -84.39,
    "venue": "Georgia World Congress Center"
-  },
-  {
-   "title": "AI Fika: Winter Edition",
-   "type": "Online session",
-   "start": "2026-12-10",
-   "end": "2026-12-10",
-   "url": "https://globalai.community/e/35pkmgwz",
-   "source": "Global AI Community",
-   "online": true
   },
   {
    "title": "Intuit India AI Summit 2026",
