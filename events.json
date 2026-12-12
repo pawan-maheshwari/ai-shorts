@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T15:46:37.801Z",
+ "updated": "2026-12-12T15:04:28.022Z",
  "checked": "2026-11-14",
  "sources": [
   "Organisers’ own pages",
@@ -35,19 +35,6 @@
    "lat": 33.75,
    "lon": -84.39,
    "venue": "Georgia World Congress Center"
-  },
-  {
-   "title": "Intuit India AI Summit 2026",
-   "type": "Summit",
-   "start": "2026-12-11",
-   "end": "2026-12-11",
-   "url": "https://aim.media/discover-events/intuit-india-ai-summit-2026",
-   "source": "AIM Media House",
-   "city": "Bengaluru",
-   "country": "India",
-   "cc": "IN",
-   "lat": 12.97,
-   "lon": 77.59
   },
   {
    "title": "Solving African Challenges with Data Science",
