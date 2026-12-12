@@ -1,6 +1,57 @@
 {
- "updated": "2026-12-05T15:43:33.283Z",
+ "updated": "2026-12-12T22:20:56.092Z",
  "issues": [
+  {
+   "week": "2026-W50",
+   "number": 50,
+   "title": "AI Briefs — Week 50, 7–11 December 2026",
+   "range": "7–11 December 2026",
+   "start": "2026-12-07",
+   "end": "2026-12-11",
+   "pages": 6,
+   "bytes": 345843,
+   "pdf": "briefs/2026-W50.pdf",
+   "html": "briefs/2026-W50.html",
+   "cover": "briefs/2026-W50.png",
+   "mirror": "https://cfesklvtzwcmknjrmdzl.supabase.co/storage/v1/object/public/weekly-briefs/2026-W50.pdf",
+   "stories": [
+    {
+     "day": "Monday",
+     "date": "2026-12-07",
+     "category": "Business",
+     "headline": "AI data startup Datology raises $100 million at $1 billion valuation",
+     "source": "Reuters"
+    },
+    {
+     "day": "Tuesday",
+     "date": "2026-12-08",
+     "category": "Policy",
+     "headline": "Microsoft president says AI is 'slipping beyond our control,' calls for safety regulation",
+     "source": "CNBC"
+    },
+    {
+     "day": "Wednesday",
+     "date": "2026-12-09",
+     "category": "Policy",
+     "headline": "UN human rights chief urges AI regulation amid growing risk concerns",
+     "source": "Reuters"
+    },
+    {
+     "day": "Thursday",
+     "date": "2026-12-10",
+     "category": "Robotics",
+     "headline": "Humanoid robot soldier wows China air show, but combat use may be years away",
+     "source": "Reuters"
+    },
+    {
+     "day": "Friday",
+     "date": "2026-12-11",
+     "category": "Models",
+     "headline": "OpenAI announces GPT-6.3 Astra after lukewarm reception to its previous model",
+     "source": "CNBC"
+    }
+   ]
+  },
   {
    "week": "2026-W49",
    "number": 49,

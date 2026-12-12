@@ -1,0 +1,312 @@
+{
+ "week": "2026-W50",
+ "number": 50,
+ "year": 2026,
+ "title": "AI Briefs — Week 50, 7–11 December 2026",
+ "range": "7–11 December 2026",
+ "start": "2026-12-07",
+ "end": "2026-12-11",
+ "generated": "2026-12-12T22:20:56.092Z",
+ "pages": 6,
+ "stories": [
+  {
+   "dayName": "Monday",
+   "date": "2026-12-07",
+   "dateLabel": "7 December 2026",
+   "moved": false,
+   "category": "Business",
+   "headline": "AI data startup Datology raises $100 million at $1 billion valuation",
+   "summary": "",
+   "why": "",
+   "watch": "",
+   "briefBy": "publisher",
+   "source": "Reuters",
+   "url": "https://www.reuters.com/technology/ai-data-startup-datology-raises-100-million-1-billion-valuation-2026-12-07/",
+   "stats": {
+    "count": 26,
+    "sources": 26,
+    "cats": [
+     [
+      "Business",
+      11
+     ],
+     [
+      "Models",
+      3
+     ],
+     [
+      "Research",
+      3
+     ],
+     [
+      "Safety",
+      3
+     ]
+    ]
+   },
+   "also": [
+    {
+     "headline": "Nvidia Chips and Wall Street Money: How Southeast Asia Became an A.I. Hub for China",
+     "source": "The New York Times",
+     "url": "https://www.nytimes.com/2026/12/07/technology/nvidia-chips-wall-street-china-southeast-asia.html"
+    },
+    {
+     "headline": "Google doubles API prices for Gemini coding models",
+     "source": "The Register",
+     "url": "https://www.theregister.com/ai-and-ml/2026/12/07/google-doubles-api-prices-for-gemini-coding-models/5315004"
+    },
+    {
+     "headline": "White House Moves to Fill ‘Void’ on AI and Cyber Policy After Staff Upheavals",
+     "source": "The Information",
+     "url": "https://www.theinformation.com/articles/white-house-void-ai-cyber-policy-staff-upheavals"
+    },
+    {
+     "headline": "Exclusive: Anthropic CEO calls for stronger regulation of AI - ABC News",
+     "source": "ABC News - Breaking News, Latest News and Videos",
+     "url": "https://abcnews.com/Business/exclusive-anthropic-ceo-calls-stronger-regulation-ai/story?id=133753620"
+    }
+   ]
+  },
+  {
+   "dayName": "Tuesday",
+   "date": "2026-12-08",
+   "dateLabel": "8 December 2026",
+   "moved": false,
+   "category": "Policy",
+   "headline": "Microsoft president says AI is 'slipping beyond our control,' calls for safety regulation",
+   "summary": "Governments will inevitably step in and protect people from unsafe artificial intelligence, Smith argued.",
+   "why": "",
+   "watch": "",
+   "briefBy": "publisher",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/08/microsoft-president-asks-congress-to-pass-ai-safety-regulation-in-2027.html",
+   "stats": {
+    "count": 24,
+    "sources": 23,
+    "cats": [
+     [
+      "Business",
+      7
+     ],
+     [
+      "Safety",
+      4
+     ],
+     [
+      "Policy",
+      4
+     ],
+     [
+      "Infrastructure",
+      3
+     ]
+    ]
+   },
+   "also": [
+    {
+     "headline": "Anthropic is building robots in-house, a job posting revealed. It took the listing down after we asked.",
+     "source": "Business Insider",
+     "url": "https://www.businessinsider.com/anthropic-is-building-robots-in-house-deleted-job-posting-reveals-2026-12"
+    },
+    {
+     "headline": "Anthropic Released Fable 5.2 and Mythos 5.2 [2026]",
+     "source": "shattered.io",
+     "url": "https://shattered.io/anthropic-two-new-claude-models-rumor-2026/"
+    },
+    {
+     "headline": "AI safety can't wait—We need bold action now to protect the public",
+     "source": "The Official Microsoft Blog",
+     "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/"
+    },
+    {
+     "headline": "Inside OpenAI’s Scramble to Stop A.I. Agents From Going Rogue",
+     "source": "The New York Times",
+     "url": "https://www.nytimes.com/2026/12/08/science/openai-artificial-intelligence-rogue-misalignment.html"
+    }
+   ]
+  },
+  {
+   "dayName": "Wednesday",
+   "date": "2026-12-09",
+   "dateLabel": "9 December 2026",
+   "moved": false,
+   "category": "Policy",
+   "headline": "UN human rights chief urges AI regulation amid growing risk concerns",
+   "summary": "",
+   "why": "",
+   "watch": "",
+   "briefBy": "publisher",
+   "source": "Reuters",
+   "url": "https://www.reuters.com/legal/litigation/un-human-rights-chief-urges-ai-regulation-amid-growing-risk-concerns-2026-12-09/",
+   "stats": {
+    "count": 23,
+    "sources": 23,
+    "cats": [
+     [
+      "Business",
+      8
+     ],
+     [
+      "Infrastructure",
+      5
+     ],
+     [
+      "Models",
+      3
+     ],
+     [
+      "Safety",
+      3
+     ]
+    ]
+   },
+   "also": [
+    {
+     "headline": "Hawley Introduces AI Data Center Moratorium Bill to Protect American Families",
+     "source": "U.S. Senate (.gov)",
+     "url": "https://www.hawley.senate.gov/hawley-introduces-ai-data-center-moratorium-bill-to-protect-american-families/"
+    },
+    {
+     "headline": "California Lawmakers Seek to Embed Safety Auditors in AI Companies",
+     "source": "WSJ",
+     "url": "https://www.wsj.com/tech/ai/california-assure-act-ai-safety-law-3725ee23"
+    },
+    {
+     "headline": "Whats new with the Gemini agent",
+     "source": "Google Cloud",
+     "url": "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent"
+    },
+    {
+     "headline": "CIA is sharing secret economic intelligence with top AI companies, officials say",
+     "source": "The Washington Post",
+     "url": "https://www.washingtonpost.com/national-security/2026/12/08/cia-is-sharing-secret-economic-intelligence-with-top-ai-companies-officials-say/"
+    }
+   ]
+  },
+  {
+   "dayName": "Thursday",
+   "date": "2026-12-10",
+   "dateLabel": "10 December 2026",
+   "moved": false,
+   "category": "Robotics",
+   "headline": "Humanoid robot soldier wows China air show, but combat use may be years away",
+   "summary": "",
+   "why": "",
+   "watch": "",
+   "briefBy": "publisher",
+   "source": "Reuters",
+   "url": "https://www.reuters.com/world/china/humanoid-robot-soldier-wows-china-air-show-combat-use-may-be-years-away-2026-12-10/",
+   "stats": {
+    "count": 17,
+    "sources": 16,
+    "cats": [
+     [
+      "Business",
+      6
+     ],
+     [
+      "Policy",
+      3
+     ],
+     [
+      "Research",
+      3
+     ],
+     [
+      "Robotics",
+      3
+     ]
+    ]
+   },
+   "also": [
+    {
+     "headline": "Britain publishes draft AI safety standards before G20 talks",
+     "source": "Reuters",
+     "url": "https://www.reuters.com/world/britain-publishes-draft-ai-safety-standards-before-g20-talks-2026-12-10/"
+    },
+    {
+     "headline": "Understanding the acceleration in AI capabilities",
+     "source": "Anthropic",
+     "url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities"
+    },
+    {
+     "headline": "Noble Machines Introduces Latest Moby Humanoid Robot, Secures New Investment",
+     "source": "AI Insider",
+     "url": "https://theaiinsider.tech/2026/12/10/noble-machines-introduces-latest-moby-humanoid-robot-secures-new-investment/"
+    },
+    {
+     "headline": "Can cryptography help us trust artificial intelligence?",
+     "source": "Tech Xplore",
+     "url": "https://techxplore.com/news/2026-12-cryptography-artificial-intelligence.html"
+    }
+   ]
+  },
+  {
+   "dayName": "Friday",
+   "date": "2026-12-11",
+   "dateLabel": "11 December 2026",
+   "moved": false,
+   "category": "Models",
+   "headline": "OpenAI announces GPT-6.3 Astra after lukewarm reception to its previous model",
+   "summary": "OpenAI's latest release lands roughly a month after the launch of GPT-6.2 Astra, which disappointed users.",
+   "why": "",
+   "watch": "",
+   "briefBy": "publisher",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html",
+   "stats": {
+    "count": 28,
+    "sources": 27,
+    "cats": [
+     [
+      "Business",
+      8
+     ],
+     [
+      "Models",
+      4
+     ],
+     [
+      "Infrastructure",
+      4
+     ],
+     [
+      "Safety",
+      4
+     ]
+    ]
+   },
+   "also": [
+    {
+     "headline": "GPT-6.3 Astra System Card",
+     "source": "OpenAI",
+     "url": "https://deploymentsafety.openai.com/gpt-6-3-astra"
+    },
+    {
+     "headline": "White House weighs new industry-backed AI safety group",
+     "source": "Politico",
+     "url": "https://www.politico.com/news/2026/12/11/white-house-weighs-ai-safety-01207240"
+    },
+    {
+     "headline": "Introducing Claude Managed Agents for Amazon Bedrock (preview)",
+     "source": "Amazon Web Services (AWS)",
+     "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/"
+    },
+    {
+     "headline": "Newsom sets out new AI safety measures in final days of office",
+     "source": "Politico",
+     "url": "https://www.politico.com/news/2026/12/11/newsom-new-ai-safety-measures-01206254"
+    }
+   ]
+  }
+ ],
+ "method": "One lead per weekday, chosen from the AIShorts daily editions by publisher standing, the kind of event and how prominently the story ran. Each story links to the publisher's own report.",
+ "bytes": 345843,
+ "pdf": "briefs/2026-W50.pdf",
+ "html": "briefs/2026-W50.html",
+ "cover": "briefs/2026-W50.png",
+ "mirror": {
+  "pdf": "https://cfesklvtzwcmknjrmdzl.supabase.co/storage/v1/object/public/weekly-briefs/2026-W50.pdf",
+  "cover": "https://cfesklvtzwcmknjrmdzl.supabase.co/storage/v1/object/public/weekly-briefs/2026-W50.png"
+ }
+}
