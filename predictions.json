@@ -1,280 +1,269 @@
 {
-  "generated": "2026-12-11T08:49:54.997Z",
-  "forDate": "2026-12-12",
+  "generated": "2026-12-12T09:06:12.680Z",
+  "forDate": "2026-12-13",
   "window": {
-    "from": "2026-12-10T08:49:54.997Z",
-    "to": "2026-12-11T08:49:54.997Z"
+    "from": "2026-12-11T09:06:12.680Z",
+    "to": "2026-12-12T09:06:12.680Z"
   },
   "scanned": {
-    "stories": 1012,
-    "outlets": 505,
+    "stories": 963,
+    "outlets": 481,
     "regions": [
       "Global desks",
       "Community",
       "North America",
       "South Asia",
       "Africa",
-      "Europe",
       "Asia-Pacific",
-      "Middle East"
+      "Europe"
     ],
-    "storylines": 712
+    "storylines": 657
   },
   "definition": "Probability that the storyline is among the ten most-covered AI stories on the forecast date.",
   "predictions": [
     {
       "rank": 1,
-      "score": 0.7952,
+      "score": 0.7443,
       "probability": 0.92,
       "confidence": "High",
       "entity": "Nvidia",
       "theme": "Chips & compute",
-      "headline": "Jensen Huang unveils sweeping plan to combat Nvidia chip diversion",
+      "headline": "Nvidia CEO to address AI chip diversion to China",
       "outlook": "Supply, pricing and export angles on Nvidia should keep this in the headlines.",
       "signals": {
-        "outlets": 50,
+        "outlets": 48,
         "regions": [
           "North America",
-          "Asia-Pacific",
-          "Global desks",
-          "South Asia"
+          "Asia-Pacific"
         ],
-        "stories": 55,
-        "momentum": 0.85,
-        "recent6h": 12,
-        "authority": 18.7,
-        "hnPoints": 4,
-        "nextStepCues": 9,
+        "stories": 54,
+        "momentum": 0.63,
+        "recent6h": 9,
+        "authority": 15.3,
+        "hnPoints": 24,
+        "nextStepCues": 4,
         "arcDays": 3,
         "calendar": null
       },
       "factors": {
         "reach": 1,
-        "breadth": 0.67,
-        "momentum": 0.25,
+        "breadth": 0.33,
+        "momentum": 0.11,
         "authority": 1,
-        "community": 0.23,
+        "community": 0.47,
         "nextStep": 1,
         "arc": 1
       },
       "sig": [
         "nvidia",
         "chip",
-        "huang",
-        "jensen",
         "china",
+        "huang",
         "smuggling",
+        "export",
         "ceo",
-        "capitol"
+        "control"
       ],
       "evidence": [
         {
-          "title": "Nvidia CEO Jensen Huang’s apology does little to calm roiling anger on Capitol Hill",
-          "source": "AP News",
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQd2h2bUd1Y1RXVGFKamp6My1BUmE4amlCRndub1pFdURoVEhFUWhfLTlHdTFrNG1oZFN5QVRUckFiWnlLa25rVXFyV1FzbkRuRzBNYmNub2VERVAxS3dRS1ZFZ3Z5WVcxWDYwbGRLVjVtMWZYajRBRVZ4djd2OTU0NG5RbG84cDMxT1NpSmE4LVlPeTQ5TXh1dUN3?oc=5",
+          "title": "Nvidia's leasing plan could slow AI chip sales, market expert says",
+          "source": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE14TGEyZ05kaWduUTZqWjN5TjFSVmdxRVY0bXZ4QV9iQUVYVERBcE9TWXIxQkJzNl9NLTktcTZCYl9oaVl6dW5QS3VvbnF1STdzRlJzTnNua0lxUUtiTDVWemRTQUtBaEU?oc=5",
           "region": "North America"
         },
         {
-          "title": "Nvidia Shift to Renting Out Chips Could Ease Neoclouds’ Credit Crisis",
-          "source": "The Information",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOcE9UZWNmM3FXTzlQOWxrcWpSM2k4cEtXVVp6cVBZM016MjBqelRzY1VUUEdqbEI0UktYWkVoNGRRTWtEWl83TjNwZGZqR0ZfX0x2WEhIclZhT2VhclJWZ05aN1U2YjcwRXJHczNCc1JqZk94TTNVSzMtTlVqMFYtT0NBSzAtbTdhSThjbkZETlBlS0pCRlFoVDlMMA?oc=5",
+          "title": "Watch Nvidia Tightens Chip Controls, AI Safety Warnings Grow",
+          "source": "Bloomberg",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNSEI5dng2ejhRNEZMVjl5dzFmSXV4RjF4aGhTMUY4SFp1bkVHNHN5OS1Sb3R6M1VtdFZMbmhaeEoyVnNxMUktMTY1MzZGTDNNZzExZF8tc0tUMFp1NC02Zkk2bkxQV0NTM21iZERBckZDanVYanl5TTdqcFJKZDNVek9NX09kOHc?oc=5",
           "region": "North America"
         },
         {
-          "title": "Jensen Huang unveils sweeping plan to combat Nvidia chip diversion",
-          "source": "Axios",
-          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPaHEtUm95bzl1dDVzaTd1eEVsYjctdF9hcGo5bTdrLWlnWWt1VEwwOFNrWS1WR2lzdlUtM0Q3Q2JkLTk3MWdSWkFqUGFGXzIwekFMY2t2NFdPSTFyUzlDMHlFTS1aVlJzNHhaMXdLcFQ0SnR2T1FtUEdKNmpWNUcxWHVB?oc=5",
+          "title": "Nvidia CEO to address AI chip diversion to China",
+          "source": "The Guardian Nigeria News",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxON3BoMDFmRjhJd3lqUzJYY2lneHBUc3laUjI4SGRCV0NnYTJ1M25FOVhZa1dPRGVCN21PNG1LMzJTRWtvdUdHdl9ZaTVkZVRTbW9CYlVsQkFyTFhmNjVmcTFmRDFJVWY0LU9YQUJpSWh6alIwUlFEeFJOQmhTTEp5TkRpMHNKSEE?oc=5",
           "region": "North America"
         },
         {
-          "title": "Nvidia Cuts Jensen Huang’s Salary to $1 and Flags New Risks in Filings",
-          "source": "The New York Times",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNQ01GOW9xYUgxeGlYdnNPamt1ODZFMjR0cUE0c0lyeFNhby14aGE3YkZ6X2NoTzBueThNM2JjWVgyQUZDRzNqNWNiTmoxbzBSVUpEOGVMM1N4bUlDcUZjQk8wOXFvR2FqeXZSRTNERXZsVHFrZXFVY1pKZGItZUdnTExIT2VVUQ?oc=5",
+          "title": "Nvidia trades chip sales for rentals, taking on risks of aging hardware",
+          "source": "The Economic Times",
+          "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQUjhlNW4yZkw4R0FPZzZHVTBoVUdfU2VwdVdCNDJlTU9Rei1RWTltRTFhaVFuSTBTc3QwaWFNLW1BU0Q2VWpqU0xEX243dl9fV1p0bnRQUFdFZG55ZlN1RWJIekNEQ3V5TEdJcjNYUmVxN0J5cEl0MkZ0dnU2aDFDWEE5Y05vNUlxQTVRWDFVeDI2SWxvcUJjUTBqZzZIWjhVY3JNNllCQjlQQzA5YmNpZEk1Q2E2Qm9mZEJsZHZvQ1J1QVZYVy1OY3VWWk5KSkdaUmlILUVCONIB3AFBVV95cUxQa1c2cDJsdUo5blkzQ0xXdDhEMXV0V25DVUJjd3VLWDRWcmtEY3lHQ3JYNld3VmdWT2pQRnJGUU9ZWWx2YlRJbFRSa21BX3RUdFB4V2FBYU1yUU9yVG5YN0FfUlRITUlGSnNFQnZMSlhTNG5FOExvRmptVzEwa0UwV2stUXpaSTduRkNXSjI5UUpCWldhZzlCQzE4UTdTUGxDOHFkMC1oWGcwcS1DM2N0VWp0dmphVjIwUlpHcmdvbTc3NFJ6NjRDWlFFSFY3b3RYRUpGVVNaOFh6QnRB?oc=5",
           "region": "North America"
         }
       ]
     },
     {
       "rank": 2,
-      "score": 0.7058,
-      "probability": 0.9,
+      "score": 0.6883,
+      "probability": 0.89,
       "confidence": "High",
-      "entity": "Anthropic",
-      "theme": "Safety & risk",
-      "headline": "Anthropic CEO Dario Amodei named Time's 'Person of the Year'",
-      "outlook": "Expect follow-ups and expert commentary on the Anthropic safety question.",
+      "entity": "OpenAI",
+      "theme": "Model launch",
+      "headline": "OpenAI unveils GPT-6.3 Astra as it seeks to keep pace with Anthropic",
+      "outlook": "Hands-on reviews, benchmark claims and rival responses to OpenAI are likely to lead tomorrow.",
       "signals": {
-        "outlets": 28,
+        "outlets": 40,
         "regions": [
           "North America",
-          "Europe",
           "Asia-Pacific",
           "South Asia"
         ],
-        "stories": 34,
-        "momentum": 3,
-        "recent6h": 18,
-        "authority": 11,
-        "hnPoints": 18,
+        "stories": 51,
+        "momentum": 1.02,
+        "recent6h": 13,
+        "authority": 13.7,
+        "hnPoints": 1836,
         "nextStepCues": 0,
-        "arcDays": 2,
+        "arcDays": 3,
         "calendar": null
       },
       "factors": {
-        "reach": 0.98,
-        "breadth": 0.67,
-        "momentum": 0.86,
+        "reach": 1,
+        "breadth": 0.5,
+        "momentum": 0.34,
         "authority": 1,
-        "community": 0.43,
+        "community": 1,
         "nextStep": 0,
-        "arc": 0.67
+        "arc": 1
       },
       "sig": [
-        "anthropic",
-        "ceo",
-        "amodei",
-        "person",
-        "dario",
-        "time",
-        "risk",
-        "named"
+        "astra",
+        "gpt",
+        "6.3",
+        "openai",
+        "model",
+        "launche",
+        "unveil",
+        "video"
       ],
       "evidence": [
         {
-          "title": "Who is Time Person of The Year Dario Amodei?",
-          "source": "BBC",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5FZW95VERyX2t3NkZEbUNqRl96VXVzZWNzS1o5RTlPNlV1Q1JNWVBEemg5ZkVUbGUtRWhyelJhQjR6M0RXbzk2S0Y0NFc0dmxUU1NaQno4VERubHc?oc=5",
-          "region": "North America"
+          "title": "Exclusive | OpenAI Financials Show Just How Much It Has Riding on New Model Launches",
+          "source": "WSJ",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQVzBZNVZheHkwbkhYM2wzMV9BenFzcnpUd1FxVjV0bDcwQTlCTk5ndHRLWjMzNTExeEE5THZJOUJfWHprRVl0MWQzZ0lOZmJKaU1qcmU3WGhQRHBQNGQ5SVBzbVRSZ2htMXBFLWdPdVZCb2g2UVVaX0h3QXhoNUZBdEtySHZYVjJxVTJxSTdZRjRkZTFoSEdRMFJQc3hmazVpbWVKUm1QUE9iMmFLV1E?oc=5",
+          "region": "Asia-Pacific"
         },
         {
-          "title": "Anthropic raises catastrophic AI risk assessment, CEO criticizes tech leaders",
+          "title": "OpenAI unveils GPT-6.3 Astra as it seeks to keep pace with Anthropic",
           "source": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQdzA2Q2pEX0ZhQVV6Q1hUenV2cDRUd3lmZXhxV0VkY2xMd2luZURqQS10RnhJYWFVUFY3NGtJX3llSVBLMkhTaHRLeDdieldWdjhQbUwyRU5iOXJZV3QxblJINzVIVnh3U3hCT2NhdkQwXzRPRTdGZmdlZmxyTjJ2Y3FJeUpwQm04ZFB1d19kdWFtY2taSXJHTmd3ajg0bUs4eTZ3dllfQjdQQjNWMzFyRzIwd2d5M2hH?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQ0l3WVFGajh6ZTVmYzdkd19Mcy1jVDg3ZXJVMUtuSjNBRm9YM01Pd0tOaW85YXkxNTlIaGtELVZ3c1dJVTlqZ296Q1NHWEFGTXhjV0E3SEFqTENiQm5nM2VVZ1VFV3J0U1daZEhVWS1xMkgyWGpEX1AtNXdnZjdqNEFtTHJvRjI5LXJ3QndKYzh2Rk80NXNfMUExd0hDUEtHd1U5azBTeFlJdw?oc=5",
           "region": "North America"
         },
         {
-          "title": "Time magazine names Anthropic CEO Dario Amodei ‘Person of the Year’",
-          "source": "The Guardian",
-          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQQTlqbFFQay1VSVY4eWtuY1NNdlZNVkFnV2o2YXpjR2Z2cldXeXFMOWM0RENUbnlXSW55ekZsOXNGX3phOXZWY0ZGZlEydzlPeGNiTkpZM1B2MDNSVk45V3JDajhqR1lYRzZPTnlwRWdWcDZLOWRyanQ5QTRRVTFGSkNzV0FvQXlLR0ZfSEdMMVFKTFBLNFVIZ043QmhFZw?oc=5",
-          "region": "Europe"
+          "title": "OpenAI announces GPT-6.3 Astra after lukewarm reception to its previous model",
+          "source": "CNBC",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOdXBnVTFOSndtWnBhc2doWTNNelIzUy1COXRyd1lEeUdONk1kQjY4UzZ3SVdFSENOSVUtbUxDeXNndGhvVUlGSnVaQzRGWmJhQThKcXp6WjBnU1ExYVlDQmtQX1Z6X1JoVHFrRjVrWDkwMmkwdi12RS0tYjk1cG8wWHdKOWdqZjdvZHoxSXF0QXdueE5VVVHSAZsBQVVfeXFMT25oTVdpUW5lR0tlMlFpZ1BVeEZfNXNmN1RlV05ENjNpWDFSVHUzbXVJWjBMWXdyYS1wYWp2T1hwZlRaeVg5VjhUUzd3MFhjclVXQTYtWll0aW5BMjhCczVnWXBFQTllVzR5ajFiMkUzOFJDbEdDMDIySzV5SU1tTXY4SjlOZ2xCM2lManB0MmtVVjRxTHpTdUxhdG8?oc=5",
+          "region": "Asia-Pacific"
         },
         {
-          "title": "Anthropic Raises AI Risk Assessment As CEO Criticizes Tech Leaders",
-          "source": "Forbes Middle East",
-          "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPdFhPSFVYV3FJbEtTTkY0LVJFMWhNdEh2OVFxMTBwLVEzaEx6M0lsZUtDUUFRWE5QS1ZScWxSb0tPdUZDYlR0WEo4czlNTm5hU2l0ZlFjdWNBVFRud0hBa04tSDNrNHFsMXREWGNabnM0TFk1N1hsem9uZ0oxRUpCdUwxZi00TFk1bmRZMDh3cTdnWXFmbUhZVTN3MUIyZXRFcnVJYXNualhJbWlOZDNCNVFON3NsdWpsNnZQZ093U1hqT0RmNzhZN3Z2OXdPcVZLdk9KYzB3VzUyTHA4dXNDUXpoQjBEMGY5N21PeDEweFZOWEdETU1z?oc=5",
+          "title": "OpenAI launches new model amid growing calls to slow AI race",
+          "source": "The Straits Times",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNODhlYXMtWnVuVWM2akNXenFncUZhbkJxS1FvUU5hZDJLUkZSQkpPUlVySnplRW50YUY2Rm1PUEdYeTRPd3RFdW5CVFNmWUNCUDhEVE0wZ19QWHV4R1BYQVpVTER2N3RmdTlFWFYxVVZROUNWblVvMV91c0JuVzhrMU1vcXhEUkNubC1LRzAzM1FxNm9sVDVqcmtRWkFOcXBmUVdqdkhxSGtoVkM2WWc?oc=5",
           "region": "North America"
         }
       ]
     },
     {
       "rank": 3,
-      "score": 0.6139,
-      "probability": 0.82,
+      "score": 0.516,
+      "probability": 0.68,
       "confidence": "High",
-      "entity": "DeepSeek",
+      "entity": "Anthropic",
       "theme": "Funding & markets",
-      "headline": "EXCLUSIVE: DeepSeek weighs $250 billion IPO valuation, filing by early February, sources say",
-      "outlook": "Market reaction, analyst notes and deal details around DeepSeek are the likely next chapter.",
+      "headline": "Anthropic co-founder Tom Brown to donate shares to nearly 20 million children via Trump Accounts",
+      "outlook": "Market reaction, analyst notes and deal details around Anthropic are the likely next chapter.",
       "signals": {
-        "outlets": 24,
+        "outlets": 15,
         "regions": [
-          "North America",
-          "Asia-Pacific",
-          "South Asia"
+          "North America"
         ],
-        "stories": 24,
-        "momentum": 1.2,
-        "recent6h": 7,
-        "authority": 7.4,
-        "hnPoints": 0,
-        "nextStepCues": 2,
-        "arcDays": 0,
+        "stories": 16,
+        "momentum": 0.33,
+        "recent6h": 1,
+        "authority": 7.1,
+        "hnPoints": 8,
+        "nextStepCues": 1,
+        "arcDays": 2,
         "calendar": null
       },
       "factors": {
-        "reach": 0.94,
-        "breadth": 0.5,
-        "momentum": 0.42,
+        "reach": 0.81,
+        "breadth": 0.17,
+        "momentum": 0,
         "authority": 1,
-        "community": 0,
-        "nextStep": 0.67,
-        "arc": 0
+        "community": 0.32,
+        "nextStep": 0.33,
+        "arc": 0.67
       },
       "sig": [
-        "deepseek",
-        "ipo",
-        "valuation",
-        "target",
-        "$250",
-        "chinese",
-        "shanghai",
-        "eyes"
+        "anthropic",
+        "founder",
+        "share",
+        "trump",
+        "account",
+        "tom",
+        "brown",
+        "kids"
       ],
       "evidence": [
         {
-          "title": "EXCLUSIVE: DeepSeek weighs $250 billion IPO valuation, filing by early February, sources say",
-          "source": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPTFVlbW5IVWRTbGdLWjQ5ejFJdGp0Tkx1Rnh2SUpSVnlpRW9pQkNCTHNRZkpuUnpid3ZINUNmWVJ3X1JuXzN0bF9BZnRTOTlKN2w4QUdoQ0Y3R25oTWtuLWlZcGlnWl9GclJWMmRoLTkzdkc2ME1Fd2FaS0hsaHc3aDFoSXZOcU5DMXVSbmdqSjZCMnFRajJfX3M3NXQ5c05NQ2ZSYkx2LXRZc2I5MEtTRTRLY1diVWZsTGlBaHlZVHVKVUU?oc=5",
+          "title": "Anthropic co-founder gifts shares to U.S. children",
+          "source": "Axios",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE53OVBjS1ZzQ194S09Ja3JTX29OMllCMlBWcXU0bHV1aTBTcHFjTFNJWmJUOHlReTdYT2plUXhSUklBQlZPZmR3a3dNaHNRUUY4WG5ZLW9mWVllZE1Eb0lzQlhMOVVaLTBfNWJ4TTlGc0N5UQ?oc=5",
           "region": "North America"
         },
         {
-          "title": "DeepSeek's big IPO bet: Chinese AI startup targets $250 billion valuation by next year",
-          "source": "The Times of India",
-          "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQeVI1eTJUVzJ1OFZ1cmgySDdPYlJKV3JNU2FqWDVuLU4zZGxBRUJQNS1CTElaaTNfY0F5U3VJOWlXcHBuY1JBRGR6NHZEZnJReFhRZGtJd0JlZU9FNVVNM0N3TTZDR21WVU5rWEw1MVp6ekg5YVRPNmR6SFYtRFRNWXVuTVdJM2JaZmdBakZlYi14dVJxd2x3TVBXN0J1MW94dTcwZTJRdU0zTkxDWW9JUGpkeHEtUy1ZckhvclIzSEl0SzQxZW1zeGlGemJkT3NYWXhlcHltU1BfUWhnQ1A0SWVkQWJ4a045cTl1Mlo1bWNkUHBQZFh1WFNzdC1OSU1CakVzQWk1b2LSAY4CQVVfeXFMTTBRdEFnV0dSTFV2Tm5xNFZMY3l5NWdvTEhNQVdQb1Z4VzBHYWdjSVBwekJnSXVJV3pRakg1OHBzTG1pT1dQN1htWDc1ZDFMZnpvZ2xJZEQwOWJ2MTZvOTR4bmROYnVZYkZ6NTRvTkMxUUl4a1RKU05CZDVlcE5SS21GODdad09fYTZBUWpGdlN6NzF1WTZHNlptN2ZnME5Ea0V4RkZsRFFHMTNYMGhYcGZqckRpUzFNaE1LTm1fb19rNlRYTkx5OXdpYlJRQVBTaGFvb1J5VXFMS2xxc0tBcDdlY3VDbmdCcEhTdEg1SFJMVkdQZEQ2WUdYZmg1ZlA4UnJzTm5Qa0RjMjk1YlJB?oc=5",
+          "title": "Anthropic co-founder Tom Brown to donate shares to nearly 20 million children via Trump Accounts",
+          "source": "CNBC",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5GM2xMVkJLQkFNZzN1VUpNSF9jekVRUVhBQjByZS1WMnVTVnk3YWFrLS05S1pEaUpwR0k0RFVlN2NsMWI5SDZ4c3N0QUNvenAzakRFTlBleEs2VHNpckJZckgydmxzNER0MXJtZHNB0gFzQVVfeXFMUGRjY2gxRDhzV1V3OEhsZV9qX1plYTVXSlRUVDh4UFlHZFM3MXBGSHROX3BxSUlrQmwzYjV4U0NtalBJYkRITjhVYXljMmN4Z0FKQ3h1ZTFrOHh3RVM3ZEVEdUZJSDVjNDRfeW9WaU1XOUItaw?oc=5",
           "region": "North America"
         },
         {
-          "title": "DeepSeek stock listing could happen in Shanghai as AI startup eyes February IPO filing date: report",
+          "title": "Anthropic cofounder is giving away 20 million stock shares to children via Trump accounts",
           "source": "Fast Company",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNcFlxSkM2SUdsSy04cFdwNmxJQ1B1U2dZMGxjZzFpVmFCRkttSDZ4dndmWUs4UC1oTksxRllERk53OWFjXzU0b3pGZUN0UTNQQmh6d1ZjOWdGYnFaTE03eWg3RXg5Y1l1M3h2RHdMWWt6Vi1KWEJ5S04tLUlySWpQY2ktOS12QWxnQzd2a21vWWM2OHRBWDVaTlRMZm1PaElPM3E0?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNWkJHWUdxbVFHdElpMVNNaWVOLU1jajhpWndyaVRNQ1dpTTB5bFBKYXh5VVQ4Ty1WVlJ3LW81ODVrc0FwMUl1ZThZcHp5eksyNXRQcHRfSlpETlVLVmE0MXFZS0VuRTdSNWJxMUF3dG5LQ1ZhSmRUTU9EODdXNmVJbENPZTY0UGd2Y0REOE1zOUpJTXlYRkxnQmdxZkFyMVFORHk2NTJMV3I?oc=5",
           "region": "North America"
         },
         {
-          "title": "Chinese AI models lose ground as US rivals improve performance, cut costs",
-          "source": "Business Standard",
-          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOZEpUc3ZBb3FMdVVfSTdpTmRqT2V6UTIzVGMxbE1WZzhGeWtUMEV0Sjc1UWRJOUR1UE14bF8yUm9RUV84SDZ1elcweU5zeUtQeDgtb05lYmsyM0NiVkE4S3M0M1FDenh3cnJDemVfMDdSMzk2aks0REt6TW50ZHJtZ1JUYmhEa2Ryc0ZrMVFwVXpFTjdpTnFlM29FMlRXMXlTQkZmZ2E0bnpQU0xBS2ZFOEhoX0ZnTGPSAbwBQVVfeXFMT3RlVjhRVEtwcUNQZWVWa2R0b3VrUi11NlFvNUF0NzdNVVBRUjBsbmxxaXpnSUdPTkp3SnhRYl9FX1VmY1BMQk1VbHdidnZ4Wl8yNVVTcFhVSGl5NHVKWlpiQTNvdHp6V2JZbWpvZ05Ga2FacGlTSHotWUFtZW9qWmhLLWVXLTFqY3p3cG55cVhWRHhNU3ZUS0JLaTRCRzljdzB2UFMyYTExTnFpcmFkQTNwTjFlWWRDelVlVHY?oc=5",
-          "region": "South Asia"
+          "title": "Anthropic co-founder Tom Brown is giving kids a piece of the AI boom",
+          "source": "TechCrunch",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPc0pDWGN2NjVTejN6ZkdXbnlWRnNKUXBkRm9HV1JlSEFqMHBfOU9ONE5pX1pSUk1QZEc4X2RxdU4xTDB0VWRsUHZ6dEJHS1RCdnJpZHZadjZiYnV0amw1Snl0ZXBrdUxHQWowcU1YQ0gwY0xvYWVCNm92R1N0T1F1dWdGSkU0eGQ4SnJJakVvV1NWMDUzT3BpdldfLWRJVzI5eURNX1BB?oc=5",
+          "region": "North America"
         }
       ]
     }
   ],
   "scorecard": {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "calls": [
       {
         "rank": 1,
-        "headline": "US House to consider bill with new China tech curbs amid Nvidia scandal",
-        "probability": 0.8,
+        "headline": "Jensen Huang unveils sweeping plan to combat Nvidia chip diversion",
+        "probability": 0.92,
         "hit": true,
-        "matched": "Jensen Huang unveils sweeping plan to combat Nvidia chip diversion"
+        "matched": "Nvidia CEO to address AI chip diversion to China"
       },
       {
         "rank": 2,
-        "headline": "Executive Charged With Diverting Nvidia Chips to China",
-        "probability": 0.8,
+        "headline": "Anthropic CEO Dario Amodei named Time's 'Person of the Year'",
+        "probability": 0.9,
         "hit": true,
-        "matched": "Jensen Huang unveils sweeping plan to combat Nvidia chip diversion"
+        "matched": "Anthropic CEO Dario Amodei takes a dig at Huang, Zuckerberg over AI risks"
       },
       {
         "rank": 3,
-        "headline": "AI attacks targeted at least 17 US states’ unemployment systems",
-        "probability": 0.77,
-        "hit": false,
-        "matched": null
+        "headline": "EXCLUSIVE: DeepSeek weighs $250 billion IPO valuation, filing by early February, sources say",
+        "probability": 0.82,
+        "hit": true,
+        "matched": "DeepSeek IPO: AI pioneer eyes $250 billion valuation, likely to file papers by Feb 2027"
       }
     ],
-    "hits": 2
+    "hits": 3
   },
   "track": {
-    "days": 39,
-    "calls": 117,
-    "hits": 95,
+    "days": 40,
+    "calls": 120,
+    "hits": 98,
     "log": [
-      {
-        "date": "2026-11-10",
-        "hits": 2,
-        "calls": 3
-      },
       {
         "date": "2026-11-11",
         "hits": 2,
@@ -419,9 +408,14 @@
         "date": "2026-12-11",
         "hits": 2,
         "calls": 3
+      },
+      {
+        "date": "2026-12-12",
+        "hits": 3,
+        "calls": 3
       }
     ],
-    "hitRate": 0.81
+    "hitRate": 0.82
   },
   "method": "AIShorts Top AI Prediction v1 — storyline clustering + reach, breadth, momentum, authority, community, next-step, arc and calendar signals."
 }
