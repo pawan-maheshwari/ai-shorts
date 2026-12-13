@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T15:04:28.022Z",
+ "updated": "2026-12-13T13:51:46.581Z",
  "checked": "2026-11-14",
  "sources": [
   "Organisers’ own pages",
@@ -8,20 +8,6 @@
   "confs.tech open conference list"
  ],
  "events": [
-  {
-   "title": "NeurIPS 2026 (main conference)",
-   "type": "Research conference",
-   "start": "2026-12-06",
-   "end": "2026-12-12",
-   "url": "https://neurips.cc/",
-   "source": "NeurIPS",
-   "city": "Sydney",
-   "country": "Australia",
-   "cc": "AU",
-   "lat": -33.87,
-   "lon": 151.21,
-   "venue": "International Convention Centre Sydney"
-  },
   {
    "title": "NeurIPS 2026 (Atlanta satellite)",
    "type": "Research conference",
