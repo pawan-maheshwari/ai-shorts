@@ -1,274 +1,272 @@
 {
-  "generated": "2026-12-12T09:06:12.680Z",
-  "forDate": "2026-12-13",
+  "generated": "2026-12-13T07:16:28.007Z",
+  "forDate": "2026-12-14",
   "window": {
-    "from": "2026-12-11T09:06:12.680Z",
-    "to": "2026-12-12T09:06:12.680Z"
+    "from": "2026-12-12T07:16:28.007Z",
+    "to": "2026-12-13T07:16:28.007Z"
   },
   "scanned": {
-    "stories": 963,
-    "outlets": 481,
+    "stories": 765,
+    "outlets": 366,
     "regions": [
-      "Global desks",
-      "Community",
-      "North America",
-      "South Asia",
-      "Africa",
+      "Europe",
       "Asia-Pacific",
-      "Europe"
+      "North America",
+      "Africa",
+      "Community",
+      "South Asia",
+      "Global desks",
+      "Middle East"
     ],
-    "storylines": 657
+    "storylines": 589
   },
   "definition": "Probability that the storyline is among the ten most-covered AI stories on the forecast date.",
   "predictions": [
     {
       "rank": 1,
-      "score": 0.7443,
-      "probability": 0.92,
+      "score": 0.6683,
+      "probability": 0.87,
       "confidence": "High",
-      "entity": "Nvidia",
-      "theme": "Chips & compute",
-      "headline": "Nvidia CEO to address AI chip diversion to China",
-      "outlook": "Supply, pricing and export angles on Nvidia should keep this in the headlines.",
+      "entity": "OpenAI",
+      "theme": "Model launch",
+      "headline": "OpenAI Unveils GPT-6.3 Astra As AI Competition With Anthropic Intensifies",
+      "outlook": "Hands-on reviews, benchmark claims and rival responses to OpenAI are likely to lead tomorrow.",
       "signals": {
-        "outlets": 48,
+        "outlets": 23,
         "regions": [
           "North America",
-          "Asia-Pacific"
+          "Africa",
+          "Europe",
+          "Asia-Pacific",
+          "South Asia"
         ],
-        "stories": 54,
-        "momentum": 0.63,
-        "recent6h": 9,
-        "authority": 15.3,
-        "hnPoints": 24,
-        "nextStepCues": 4,
+        "stories": 25,
+        "momentum": 0.95,
+        "recent6h": 6,
+        "authority": 6.5,
+        "hnPoints": 12,
+        "nextStepCues": 0,
         "arcDays": 3,
         "calendar": null
       },
       "factors": {
-        "reach": 1,
-        "breadth": 0.33,
-        "momentum": 0.11,
+        "reach": 0.93,
+        "breadth": 0.83,
+        "momentum": 0.31,
         "authority": 1,
-        "community": 0.47,
-        "nextStep": 1,
+        "community": 0.37,
+        "nextStep": 0,
         "arc": 1
       },
       "sig": [
-        "nvidia",
-        "chip",
-        "china",
-        "huang",
-        "smuggling",
-        "export",
-        "ceo",
-        "control"
+        "gpt",
+        "6.3",
+        "astra",
+        "openai",
+        "video",
+        "unveil",
+        "launche",
+        "model"
       ],
       "evidence": [
         {
-          "title": "Nvidia's leasing plan could slow AI chip sales, market expert says",
-          "source": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE14TGEyZ05kaWduUTZqWjN5TjFSVmdxRVY0bXZ4QV9iQUVYVERBcE9TWXIxQkJzNl9NLTktcTZCYl9oaVl6dW5QS3VvbnF1STdzRlJzTnNua0lxUUtiTDVWemRTQUtBaEU?oc=5",
+          "title": "OpenAI GPT-6.3 Astra explained: New AI model can analyse videos, understand audio and work for up to 24 h",
+          "source": "The Times of India",
+          "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxQZ2pJRzhtS0p0cmE5ZVZ1aUVmUjVIV2JnbFUwNzhxTkk5TXRvOXpReHdVeFVzNnV6QjZOR08wc0N2aXFRenVlWVduTDJRd0ZLczRXUnJFNENndHRqSVhqVU5KMXNhazJnbEJ4d0F3ejlwS0trUmNnVjFMMThjQXpSdXJYNzNzZmJHVUx3MldvYjNFTHloNTBXcU1VUU5MWXJ4VlhybEZDbzV0My0yY1ViV3BVQzl2b0s0di02cG1QMTlqaUxURGZhZ3pYcWZnV3FKU1BMYzlyWWktUXlqWEhVR1ZxbFhCdlNmU1RRQ2NodTVWckw2VXNYWGVIMGJCbXAxb0tMZWdCY1ExZTdrNXVGazVR0gGXAkFVX3lxTE90VmZYMXQ1NWhIN005M3VGUzlsdlRrdDktZ2k5QUxNNndadVc2azVSQVZoVWdrMllNWjR6WE8tTkUwZ191UFZyUVdVcGtqQ3gyRkNIZVpFMk53bE5TV09ENzkwQVUyTE5waGhhbzczcHJUZ3Z2eU1Nc3hLWnV3YkhZc2NWYWt6S1UzTGdHQXpSaXJFT281NVhlWHlQT3lNak92eDZ0QTAtNFRNTHJRdHdraVRhNnZCZWdqcnkwclBlbDJLcnN0ODhxM29RZjRJYVlQUzctcnJxNDJESXpmTnhQVmJEREwzT1UzODlqOHBBMHZORzZGYWhlWnFWa0xYWG5SamtjSUhyNUNDN3EzblRlZUpUbWFxaw?oc=5",
           "region": "North America"
         },
         {
-          "title": "Watch Nvidia Tightens Chip Controls, AI Safety Warnings Grow",
-          "source": "Bloomberg",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNSEI5dng2ejhRNEZMVjl5dzFmSXV4RjF4aGhTMUY4SFp1bkVHNHN5OS1Sb3R6M1VtdFZMbmhaeEoyVnNxMUktMTY1MzZGTDNNZzExZF8tc0tUMFp1NC02Zkk2bkxQV0NTM21iZERBckZDanVYanl5TTdqcFJKZDNVek9NX09kOHc?oc=5",
-          "region": "North America"
+          "title": "OpenAI Unveils GPT-6.3 Astra As AI Competition With Anthropic Intensifies",
+          "source": "Forbes Middle East",
+          "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOOUszOUhhQ1VqeUtITmNjLTdlVXBWOTQtVWVWS1hzVllBaThWNkNMWWYwZ3Z4WHdBY3pCc2pZWVFHRW1DakJWRGszZnRUaXZLaGJjVnR0bzM4S1ZHb2YwWDFKV3FjekNlT3RkRmZmeE52SHVVUWNFMEs5SUQzUFpMMldfaVdiZVBDMDdaS3hQVFV2VHRPRGNXTFdYQ3EtRUJuZF9CQmhvYXUyck1zOVpPcW9hd1ZlZ2xpUUdRS0JENi1IQXNiUjhwdlM0dDhnR3dJNGZUVUE5SmpCSzRxWXRNRUhqbTBmeE44T2VoODhkZ3JnZVp4SGZNYXhKdw?oc=5",
+          "region": "Africa"
         },
         {
-          "title": "Nvidia CEO to address AI chip diversion to China",
-          "source": "The Guardian Nigeria News",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxON3BoMDFmRjhJd3lqUzJYY2lneHBUc3laUjI4SGRCV0NnYTJ1M25FOVhZa1dPRGVCN21PNG1LMzJTRWtvdUdHdl9ZaTVkZVRTbW9CYlVsQkFyTFhmNjVmcTFmRDFJVWY0LU9YQUJpSWh6alIwUlFEeFJOQmhTTEp5TkRpMHNKSEE?oc=5",
-          "region": "North America"
+          "title": "GPT-6.3 Astra First model to get all of the hardest radiology images right",
+          "source": "Hacker News",
+          "url": "https://twitter.com/elietoubiana/status/2131530157823594789",
+          "region": "Community"
         },
         {
-          "title": "Nvidia trades chip sales for rentals, taking on risks of aging hardware",
-          "source": "The Economic Times",
-          "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQUjhlNW4yZkw4R0FPZzZHVTBoVUdfU2VwdVdCNDJlTU9Rei1RWTltRTFhaVFuSTBTc3QwaWFNLW1BU0Q2VWpqU0xEX243dl9fV1p0bnRQUFdFZG55ZlN1RWJIekNEQ3V5TEdJcjNYUmVxN0J5cEl0MkZ0dnU2aDFDWEE5Y05vNUlxQTVRWDFVeDI2SWxvcUJjUTBqZzZIWjhVY3JNNllCQjlQQzA5YmNpZEk1Q2E2Qm9mZEJsZHZvQ1J1QVZYVy1OY3VWWk5KSkdaUmlILUVCONIB3AFBVV95cUxQa1c2cDJsdUo5blkzQ0xXdDhEMXV0V25DVUJjd3VLWDRWcmtEY3lHQ3JYNld3VmdWT2pQRnJGUU9ZWWx2YlRJbFRSa21BX3RUdFB4V2FBYU1yUU9yVG5YN0FfUlRITUlGSnNFQnZMSlhTNG5FOExvRmptVzEwa0UwV2stUXpaSTduRkNXSjI5UUpCWldhZzlCQzE4UTdTUGxDOHFkMC1oWGcwcS1DM2N0VWp0dmphVjIwUlpHcmdvbTc3NFJ6NjRDWlFFSFY3b3RYRUpGVVNaOFh6QnRB?oc=5",
+          "title": "OpenAI unveils GPT-6.3 Astra as it seeks to keep pace with Anthropic",
+          "source": "Jamaica Gleaner",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOWm9KbDVqRHhScndrdWFuSXZUN1FjS3AtUXhITE1ieUJTbGtCY2p4NC1hMDZzdHRvLUFEWldtOUZVSGdtY2RZc2xPWmdOdUY1Rm43OGt3eEJZbzBidkI0REJoQVkzaXZac0NyQl9aUTlLeXNfcGtRZDhOT01mQ19GUHIwbFRJV1ljQXZYRkxieEJXZzdTUzdiUVR4TVhVRklOOXV5UGNUU3JJYm4wSTlRX0pEdHdOWWpMUTcw?oc=5",
           "region": "North America"
         }
       ]
     },
     {
       "rank": 2,
-      "score": 0.6883,
-      "probability": 0.89,
+      "score": 0.4866,
+      "probability": 0.63,
       "confidence": "High",
-      "entity": "OpenAI",
-      "theme": "Model launch",
-      "headline": "OpenAI unveils GPT-6.3 Astra as it seeks to keep pace with Anthropic",
-      "outlook": "Hands-on reviews, benchmark claims and rival responses to OpenAI are likely to lead tomorrow.",
+      "entity": "Nvidia",
+      "theme": "Chips & compute",
+      "headline": "Howard Lutnick blames Scott Bessent for Nvidia chip diversion to China ahead of senate hearing: Report",
+      "outlook": "Supply, pricing and export angles on Nvidia should keep this in the headlines.",
       "signals": {
-        "outlets": 40,
+        "outlets": 8,
         "regions": [
           "North America",
-          "Asia-Pacific",
-          "South Asia"
+          "Africa"
         ],
-        "stories": 51,
-        "momentum": 1.02,
-        "recent6h": 13,
-        "authority": 13.7,
-        "hnPoints": 1836,
-        "nextStepCues": 0,
+        "stories": 9,
+        "momentum": 0.25,
+        "recent6h": 0,
+        "authority": 2.7,
+        "hnPoints": 0,
+        "nextStepCues": 2,
         "arcDays": 3,
         "calendar": null
       },
       "factors": {
-        "reach": 1,
-        "breadth": 0.5,
-        "momentum": 0.34,
-        "authority": 1,
-        "community": 1,
-        "nextStep": 0,
+        "reach": 0.64,
+        "breadth": 0.33,
+        "momentum": 0,
+        "authority": 0.54,
+        "community": 0,
+        "nextStep": 0.67,
         "arc": 1
       },
       "sig": [
-        "astra",
-        "gpt",
-        "6.3",
-        "openai",
-        "model",
-        "launche",
-        "unveil",
-        "video"
+        "nvidia",
+        "chip",
+        "china",
+        "bessent",
+        "lutnick",
+        "blame",
+        "selling",
+        "prevent"
       ],
       "evidence": [
         {
-          "title": "Exclusive | OpenAI Financials Show Just How Much It Has Riding on New Model Launches",
-          "source": "WSJ",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQVzBZNVZheHkwbkhYM2wzMV9BenFzcnpUd1FxVjV0bDcwQTlCTk5ndHRLWjMzNTExeEE5THZJOUJfWHprRVl0MWQzZ0lOZmJKaU1qcmU3WGhQRHBQNGQ5SVBzbVRSZ2htMXBFLWdPdVZCb2g2UVVaX0h3QXhoNUZBdEtySHZYVjJxVTJxSTdZRjRkZTFoSEdRMFJQc3hmazVpbWVKUm1QUE9iMmFLV1E?oc=5",
-          "region": "Asia-Pacific"
-        },
-        {
-          "title": "OpenAI unveils GPT-6.3 Astra as it seeks to keep pace with Anthropic",
-          "source": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQ0l3WVFGajh6ZTVmYzdkd19Mcy1jVDg3ZXJVMUtuSjNBRm9YM01Pd0tOaW85YXkxNTlIaGtELVZ3c1dJVTlqZ296Q1NHWEFGTXhjV0E3SEFqTENiQm5nM2VVZ1VFV3J0U1daZEhVWS1xMkgyWGpEX1AtNXdnZjdqNEFtTHJvRjI5LXJ3QndKYzh2Rk80NXNfMUExd0hDUEtHd1U5azBTeFlJdw?oc=5",
+          "title": "why Nvidia AI chips reached China under Bessent",
+          "source": "Startup Fortune",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPTkcyUEpvY0hpeEVNLTRQaUZNcEFXQVpYTHZuTUtUZmdtMWl3QWtKR1A5VVIxenVMbVEzSExia1dlR0JORE5VNHFnRUk5cjlWekV3UEF4Y09FMlRhVlpBajRBdnBuU3IxV0d4WGp0bm9oRll2LVE2YVIwZ2dnM2xsNl91QlZDZw?oc=5",
           "region": "North America"
         },
         {
-          "title": "OpenAI announces GPT-6.3 Astra after lukewarm reception to its previous model",
-          "source": "CNBC",
-          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOdXBnVTFOSndtWnBhc2doWTNNelIzUy1COXRyd1lEeUdONk1kQjY4UzZ3SVdFSENOSVUtbUxDeXNndGhvVUlGSnVaQzRGWmJhQThKcXp6WjBnU1ExYVlDQmtQX1Z6X1JoVHFrRjVrWDkwMmkwdi12RS0tYjk1cG8wWHdKOWdqZjdvZHoxSXF0QXdueE5VVVHSAZsBQVVfeXFMT25oTVdpUW5lR0tlMlFpZ1BVeEZfNXNmN1RlV05ENjNpWDFSVHUzbXVJWjBMWXdyYS1wYWp2T1hwZlRaeVg5VjhUUzd3MFhjclVXQTYtWll0aW5BMjhCczVnWXBFQTllVzR5ajFiMkUzOFJDbEdDMDIySzV5SU1tTXY4SjlOZ2xCM2lManB0MmtVVjRxTHpTdUxhdG8?oc=5",
-          "region": "Asia-Pacific"
+          "title": "Howard Lutnick blames Scott Bessent for Nvidia chip diversion to China ahead of senate hearing: Report",
+          "source": "The Times of India",
+          "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPNy14U0laODZLNnNoM2h4TWpuTG1pYnc0cHdpSDZ3WS1RNzYzakxKX3lKR1daaVZlSHd2WXlDbHFWNi1ZakgtOWxCWlN0VnlxUm5yUmNxLWt4OExYMWZpRU5NeHBGVzgyRGFTYWRCVi1GdGlYRHZuelFFLVptQjFuMlR2VEdtd19FTDNpYW9hVHN0aUpidFFzcjVGQUVlSUVpV3lFSmxWRWs5YWItS3FIOTJtcmhMWUxBLWtTaE5XWmY3Mk9rOWVGSDZFa3g1UkdkbHN0Nkk1ajhlazVLeW1JOGZTWWNWYnV4NUhiZTBiMVYzdldUWF9XWWJ1X3BVUUVhaXfSAYcCQVVfeXFMTndXeHdsUm5SczJTTlkxbmVrRklDVFd3dDc4OS1OQjFKNEJfeUNMY01NX0JvUVBqdU92QTM0bnlGdHphdjJ0S3JBZnhpVVNwbFYyeG5mWllWWncxS2ljdm1GTTU3c3lDdHNibUJvbW9NdXE5QnJkbU9aS1prWEcwVFdTYnYzV05hV195cUp2N0dMZDMwWms4U240ejZvMXRnYm05dXN4cVVWNFRoXzg5cEhuSnBfT3VWT1dNVVNTV1ppbGJDTnJQMEE5TlBpZTVzYk1UN0phamEzVGRBcWw1X21mS1BSWHRGZ0Fod3FncFFJbDVVNE11bzdkRjNnZURMSjRtUjk0WEU?oc=5",
+          "region": "North America"
         },
         {
-          "title": "OpenAI launches new model amid growing calls to slow AI race",
-          "source": "The Straits Times",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNODhlYXMtWnVuVWM2akNXenFncUZhbkJxS1FvUU5hZDJLUkZSQkpPUlVySnplRW50YUY2Rm1PUEdYeTRPd3RFdW5CVFNmWUNCUDhEVE0wZ19QWHV4R1BYQVpVTER2N3RmdTlFWFYxVVZROUNWblVvMV91c0JuVzhrMU1vcXhEUkNubC1LRzAzM1FxNm9sVDVqcmtRWkFOcXBmUVdqdkhxSGtoVkM2WWc?oc=5",
+          "title": "Howard Lutnick reportedly blames Scott Bessent for Nvidia chips diverted to China",
+          "source": "Crypto Briefing",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOSkhfeTBqc2xiMmEzNHh6dnZRTjBzcm15c01scDV3V28yaUxsZUxuQ3I3cEdoeG5yclM4SnF0X2s3dThSNjQ3SkxMNjdyYU4zZjNzOFZjVEkzY04yc0l6d1FnbXVWTjlDYTU4c2N4cXZHaEFNUlU3bWlvb2R4bnN0MUpqQlFueWotVjZLdGt5b0piaFJGb04wdnp1Qm9rbUlNMXhCX0ln?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Nvidia turns landlord, renting rather than selling AI chips",
+          "source": "Daily Times Of Bangladesh",
+          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNSFJkNFNuUFlEa1R1cVZzcTRrRDliRUY5X3FVUGVubUdja25zQ1FIQWxCWFUzU1hzM3Rrd2g5aWVlY1dpYkZnSzdfTEd2alVuc3RhVHptTmNaUkJWdkZGeHpYSVZzT29TQXo0b2dleTZIazlrenRNY2hqb3ZyTEpIb2x3?oc=5",
           "region": "North America"
         }
       ]
     },
     {
       "rank": 3,
-      "score": 0.516,
-      "probability": 0.68,
+      "score": 0.4786,
+      "probability": 0.62,
       "confidence": "High",
-      "entity": "Anthropic",
-      "theme": "Funding & markets",
-      "headline": "Anthropic co-founder Tom Brown to donate shares to nearly 20 million children via Trump Accounts",
-      "outlook": "Market reaction, analyst notes and deal details around Anthropic are the likely next chapter.",
+      "entity": "UK",
+      "theme": "Model launch",
+      "headline": "Britain’s Burnham to push for global AI safety agreement at G20 summit",
+      "outlook": "Hands-on reviews, benchmark claims and rival responses to UK are likely to lead tomorrow.",
       "signals": {
-        "outlets": 15,
+        "outlets": 5,
         "regions": [
           "North America"
         ],
-        "stories": 16,
-        "momentum": 0.33,
-        "recent6h": 1,
-        "authority": 7.1,
-        "hnPoints": 8,
-        "nextStepCues": 1,
-        "arcDays": 2,
+        "stories": 5,
+        "momentum": 6,
+        "recent6h": 5,
+        "authority": 1.3,
+        "hnPoints": 0,
+        "nextStepCues": 3,
+        "arcDays": 0,
         "calendar": null
       },
       "factors": {
-        "reach": 0.81,
+        "reach": 0.52,
         "breadth": 0.17,
-        "momentum": 0,
-        "authority": 1,
-        "community": 0.32,
-        "nextStep": 0.33,
-        "arc": 0.67
+        "momentum": 1,
+        "authority": 0.25,
+        "community": 0,
+        "nextStep": 1,
+        "arc": 0
       },
       "sig": [
-        "anthropic",
-        "founder",
-        "share",
-        "trump",
-        "account",
-        "tom",
-        "brown",
-        "kids"
+        "safety",
+        "g20",
+        "burnham",
+        "summit",
+        "push",
+        "draft",
+        "ahead",
+        "deal"
       ],
       "evidence": [
         {
-          "title": "Anthropic co-founder gifts shares to U.S. children",
-          "source": "Axios",
-          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE53OVBjS1ZzQ194S09Ja3JTX29OMllCMlBWcXU0bHV1aTBTcHFjTFNJWmJUOHlReTdYT2plUXhSUklBQlZPZmR3a3dNaHNRUUY4WG5ZLW9mWVllZE1Eb0lzQlhMOVVaLTBfNWJ4TTlGc0N5UQ?oc=5",
+          "title": "UK releases draft AI safety guidelines ahead of G20 summit",
+          "source": "NewsBytes",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQeXVZMUsyaDZOWGRhN3UwVlFhekljVlBOMUdzRFBfS0U1bnZCTzdlbVdxR3hfNWFXc0FvRUM5b3kySlZMdG5teEI0YV9ySkE5M0ctRVZiUS1sX2MtdktuSEd6ZDVNRGJrdjd4bXVwVkhVWU95ZzV2WmduMVUzc2Z5c2lySEgtcnl6UlNydGtXLVJpUUVMNnppUnBiakMzb2RQREQ0THM5LU0?oc=5",
           "region": "North America"
         },
         {
-          "title": "Anthropic co-founder Tom Brown to donate shares to nearly 20 million children via Trump Accounts",
-          "source": "CNBC",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5GM2xMVkJLQkFNZzN1VUpNSF9jekVRUVhBQjByZS1WMnVTVnk3YWFrLS05S1pEaUpwR0k0RFVlN2NsMWI5SDZ4c3N0QUNvenAzakRFTlBleEs2VHNpckJZckgydmxzNER0MXJtZHNB0gFzQVVfeXFMUGRjY2gxRDhzV1V3OEhsZV9qX1plYTVXSlRUVDh4UFlHZFM3MXBGSHROX3BxSUlrQmwzYjV4U0NtalBJYkRITjhVYXljMmN4Z0FKQ3h1ZTFrOHh3RVM3ZEVEdUZJSDVjNDRfeW9WaU1XOUItaw?oc=5",
+          "title": "UK unveils draft AI safety standards ahead of G20 Summit",
+          "source": "Livemint",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNd19uWXpMMUo5SkpieE1NZTJCaGhPVVlHaTVLLUxPUnVYclFHeW1oUHNacDJURkVYWUJzbzE1dnFfelFtalMyRGFWSnluWjVLdWZLSkJSMDhSeVU3MVhFQnhfUWgzUkhrTnZ1akppbTFOaXp3cnEzdV8yLTBOeWxyQVBXeU9XSjd4NzdUd24xczZjekxjbHpZVHJmUlcxQnNyQXVsZEdPcUhJamJ6R0xPR1lB0gG3AUFVX3lxTE5ySlJDMFNsQ01oR0lmb29sa1V2ZzJtU05GeXdEZjM4ejRVRkJjMUZHRjM5VzdxVVlRVXZPdkpsbUYyaHBMTzlVamk5UzFVQ1JzN0NwOWh6NVhiZC1jNWtwQXBXbGxtZ3BPallrUDRqam9aUGZudU5iLVp2SmdQTU43U0d4RVRfbnV0dlhiSWt2SHRRclBUTkxQRVN5TDM1ejBwRDFUd0hTd1dNOWRtQTZoTWh0bFNRNA?oc=5",
           "region": "North America"
         },
         {
-          "title": "Anthropic cofounder is giving away 20 million stock shares to children via Trump accounts",
-          "source": "Fast Company",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNWkJHWUdxbVFHdElpMVNNaWVOLU1jajhpWndyaVRNQ1dpTTB5bFBKYXh5VVQ4Ty1WVlJ3LW81ODVrc0FwMUl1ZThZcHp5eksyNXRQcHRfSlpETlVLVmE0MXFZS0VuRTdSNWJxMUF3dG5LQ1ZhSmRUTU9EODdXNmVJbENPZTY0UGd2Y0REOE1zOUpJTXlYRkxnQmdxZkFyMVFORHk2NTJMV3I?oc=5",
+          "title": "UK PM Andy Burnham pushes for global AI safety rules at G20",
+          "source": "شبكة تواصل الإخبارية",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9BZTV4cE5kcDNPaFQyQjRsbDdfS2JJUWJVZGJPUm9kWTZaczUzbEJ2NmdwRHM3ZlNGVGJ3b0NETVkzeDFSWjg1WFI5and2MnIzeUVF?oc=5",
           "region": "North America"
         },
         {
-          "title": "Anthropic co-founder Tom Brown is giving kids a piece of the AI boom",
-          "source": "TechCrunch",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPc0pDWGN2NjVTejN6ZkdXbnlWRnNKUXBkRm9HV1JlSEFqMHBfOU9ONE5pX1pSUk1QZEc4X2RxdU4xTDB0VWRsUHZ6dEJHS1RCdnJpZHZadjZiYnV0amw1Snl0ZXBrdUxHQWowcU1YQ0gwY0xvYWVCNm92R1N0T1F1dWdGSkU0eGQ4SnJJakVvV1NWMDUzT3BpdldfLWRJVzI5eURNX1BB?oc=5",
+          "title": "Britain’s Burnham to push for global AI safety agreement at G20 summit",
+          "source": "Investing.com",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQZGo5RnU4bjdCUTBHMUkwXzJRQlRCbWx6UkZ5MUpsYTJzM01JR2hpeUVpRFZUZU0xMFVXTHh3YnN6M2JNaW5NOVRXWmdlbnRlQ0N1Z1l6bl8xQkdtY0ZxdUlMZmJKSHFKSWxOWXE0Skk3ZV9zZVdyZ0ZqQlBiVS1UWkhuZ0dSTGtjdmp1aUw2RHdFb19Qdm9lQ2E0WWJuYzFrMGdXTlVoa194UVUzV082eHZhWnA2UVVKeVlSN01n?oc=5",
           "region": "North America"
         }
       ]
     }
   ],
   "scorecard": {
-    "date": "2026-12-12",
+    "date": "2026-12-13",
     "calls": [
       {
         "rank": 1,
-        "headline": "Jensen Huang unveils sweeping plan to combat Nvidia chip diversion",
+        "headline": "Nvidia CEO to address AI chip diversion to China",
         "probability": 0.92,
         "hit": true,
-        "matched": "Nvidia CEO to address AI chip diversion to China"
+        "matched": "Howard Lutnick blames Scott Bessent for Nvidia chip diversion to China ahead of senate hearing: Report"
       },
       {
         "rank": 2,
-        "headline": "Anthropic CEO Dario Amodei named Time's 'Person of the Year'",
-        "probability": 0.9,
+        "headline": "OpenAI unveils GPT-6.3 Astra as it seeks to keep pace with Anthropic",
+        "probability": 0.89,
         "hit": true,
-        "matched": "Anthropic CEO Dario Amodei takes a dig at Huang, Zuckerberg over AI risks"
+        "matched": "OpenAI Unveils GPT-6.3 Astra As AI Competition With Anthropic Intensifies"
       },
       {
         "rank": 3,
-        "headline": "EXCLUSIVE: DeepSeek weighs $250 billion IPO valuation, filing by early February, sources say",
-        "probability": 0.82,
-        "hit": true,
-        "matched": "DeepSeek IPO: AI pioneer eyes $250 billion valuation, likely to file papers by Feb 2027"
+        "headline": "Anthropic co-founder Tom Brown to donate shares to nearly 20 million children via Trump Accounts",
+        "probability": 0.68,
+        "hit": false,
+        "matched": null
       }
     ],
-    "hits": 3
+    "hits": 2
   },
   "track": {
-    "days": 40,
-    "calls": 120,
-    "hits": 98,
+    "days": 41,
+    "calls": 123,
+    "hits": 100,
     "log": [
-      {
-        "date": "2026-11-11",
-        "hits": 2,
-        "calls": 3
-      },
       {
         "date": "2026-11-12",
         "hits": 3,
@@ -413,9 +411,14 @@
         "date": "2026-12-12",
         "hits": 3,
         "calls": 3
+      },
+      {
+        "date": "2026-12-13",
+        "hits": 2,
+        "calls": 3
       }
     ],
-    "hitRate": 0.82
+    "hitRate": 0.81
   },
   "method": "AIShorts Top AI Prediction v1 — storyline clustering + reach, breadth, momentum, authority, community, next-step, arc and calendar signals."
 }
