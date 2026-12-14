@@ -769,7 +769,10 @@ def load_watchlist(path):
 
 def bars_needed(a):
     """5-minute bars a session must have before day_signals will read it."""
-    return 15 if (getattr(a, "strategy", None) or getattr(a, "race", None)) else a.or_bars + 6
+    if getattr(a, "strategy", None) or getattr(a, "race", None):
+        import research
+        return research.MIN_SESSION_BARS
+    return a.or_bars + 6
 
 
 def session_progress(data, a):

@@ -27,6 +27,16 @@ FCB_STOP_TXT = {"vwap": "beyond VWAP or the breakout candles, whichever is furth
                 "range": "at the far side of the 9:15 candle"}
 EXIT_MIN = 15 * 60 + 15            # everything closed at 15:15
 RRS = [1.0, 1.5, 2.0, 3.0]
+# The panel (first-to-fire) picks its R:R from these only. 14 Dec 2026 study (58 sessions, top-20 heavyweights,
+# stops >= 0.8%): a 3R target was further than the stock's typical move from the signal to 15:15 on 97% of
+# signals and was reached on under 1% of them, so 3R trades almost always ended at the 15:15 close, "missing
+# target". Walk-forward without 3R: +0.18R/trade (46 trades) vs +0.14R (42). RRS still feeds raw_signals' columns.
+PANEL_RRS = [1.0, 1.5, 2.0]
+# Fewest 5-minute bars of a session that generate() needs. Every input it uses is point-in-time (VWAP, volume
+# baselines, Nifty move and breadth are all "so far"), and each family checks its own bars, so a signal found
+# on a partial session is the same one the full-day backtest finds. Was 15: on 14 Dec 2026 the live scan
+# could not show the 09:20 GAP-FADE signals until 10:26, after TITAN and ULTRACEMCO had made their move.
+MIN_SESSION_BARS = 2
 
 FAMILIES = {   # family: (short code shown on cards, plain description, list of parameter dicts)
     "orb": ("ORB", "Opening-range breakout: a 5-min close beyond the first {nb_min} minutes' range, above/below "
@@ -231,7 +241,7 @@ def breadth_by_day(data):
 def generate(fam, prm, side, A):
     """First signal of one family/variant/side for a stock-day → (i_entry, entry, stop) or None."""
     o, h, l, c, tm, vw, n = A["o"], A["h"], A["l"], A["c"], A["tm"], A["vwap"], A["n"]
-    if n < 15 or not np.isfinite(A["gap"]) or abs(A["gap"]) > 4:
+    if n < MIN_SESSION_BARS or not np.isfinite(A["gap"]) or abs(A["gap"]) > 4:
         return None
     ok = _entry_ok(A)
     idx = np.arange(n)
@@ -269,7 +279,7 @@ def generate(fam, prm, side, A):
     if fam in ("gapgo", "gapfade"):
         g, nb = prm["g"], prm["nb"]
         want = np.sign(A["gap"]) * (1 if fam == "gapgo" else -1)
-        if abs(A["gap"]) < g or want != s or not ok[nb - 1]:
+        if n <= nb or abs(A["gap"]) < g or want != s or not ok[nb - 1]:
             return None
         if (c[nb - 1] - o[0]) * s <= 0:
             return None
@@ -575,7 +585,7 @@ def proposal(res, cfg):
 def day_signals(g, prev_close, avg_or_vol, p):
     """Drop-in replacement for cheetah_engine.day_signals when a Scout strategy is approved (p.strategy)."""
     spec = p.strategy
-    if len(g) < 15 or prev_close is None:
+    if len(g) < MIN_SESSION_BARS or prev_close is None:
         return [], {}
     ib = getattr(p, "idx_bars", None)
     idd = None
@@ -792,7 +802,7 @@ def panel(raw, today=None, minstop=PANEL_MINSTOP, has_idx=None, focus_n=None, ca
                 ix = s2.index.values[m]
                 if len(ix) < MIN_N_SPEC:
                     continue
-                for rr in RRS:
+                for rr in PANEL_RRS:
                     n, s_, q, w = daily(ix, rr)
                     cand.append(dict(fam=fam, prm=prm, side=sd, nifty=nf, relvol=rl, minstop=minstop, rr=rr))
                     cvi.append(int(vi))

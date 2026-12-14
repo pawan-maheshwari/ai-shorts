@@ -337,6 +337,43 @@ def test_risk_counts_trades_logged_by_other_engines():
     assert ag.risk_check(c0, book, cfg, {})[0] != "BLOCK"
 
 
+def _gap_fade_session(n_bars):
+    """A stock that gaps up 1% and whose 09:15 candle closes back below its open: a GAP-FADE short at 09:20."""
+    t = pd.date_range("2026-12-14 09:15", periods=n_bars, freq="5min")
+    o = np.array([101.0, 100.6, 100.4, 100.2, 100.0, 99.9][:n_bars] + [99.8] * max(0, n_bars - 6))
+    g = pd.DataFrame(dict(Open=o, High=o + 0.2, Low=o - 0.3, Close=o - 0.1, Volume=1000.0), index=t)
+    g.loc[t[0], ["High", "Close"]] = [101.4, 100.6]
+    return g
+
+
+def test_live_scan_sees_early_signals_without_waiting_for_15_bars():
+    # 14 Dec 2026: GAP-FADE shorts on ULTRACEMCO, M&M and TITAN fired at 09:20, but the live scan read nothing
+    # until 15 bars existed (10:26). TITAN reached 2R by 09:50 and ULTRACEMCO 1R by 09:45, so by the time the
+    # card showed the trade the move was over; the backtest had entered at 09:20. A signal must show as soon
+    # as the bars it needs exist.
+    import argparse
+    import research as rs
+    import cheetah_engine as ce
+    spec = dict(fam="gapfade", prm=dict(g=0.5, nb=1), side="short", nifty="any", relvol=0.0, minstop=0.0, rr=2.0)
+    p = argparse.Namespace(strategy=spec, race=None, idx_bars=None, breadth=None, min_stop_pct=0)
+    early, _ = rs.day_signals(_gap_fade_session(3), 100.0, 3000.0, p)
+    full, _ = rs.day_signals(_gap_fade_session(75), 100.0, 3000.0, p)
+    assert len(full) == 1 and full[0]["time"].strftime("%H:%M") == "09:20"
+    assert len(early) == 1, "the 09:20 signal is not visible at 09:25"
+    assert early[0]["entry"] == full[0]["entry"] and early[0]["stop"] == full[0]["stop"]
+    a = argparse.Namespace(strategy=None, race=[dict(spec=spec)], or_bars=3)
+    assert ce.bars_needed(a) <= 3
+
+
+def test_panel_targets_stay_within_reach():
+    # 14 Dec 2026: the panel armed GAP-FADE and others at 3R. In the 58-session study a 3R target with the
+    # panel's 0.8%+ stops sat beyond the stock's typical remaining move in 97% of signals and was reached on
+    # under 1% of them, so trades closed at 15:15 "missing target". The panel picks its R:R from 1R–2R.
+    import research as rs
+    assert max(rs.PANEL_RRS) <= 2.0
+    assert set(rs.PANEL_RRS) <= set(rs.RRS)          # raw_signals has an R column for each
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):
