@@ -3,6 +3,31 @@
   "note": "Newest strip first is fine but not required. Put images in daily-wire/ and set \"image\" to e.g. \"daily-wire/2026-11-06.png\". Leave \"image\" empty to show the text edition.",
   "strips": [
     {
+      "date": "2026-12-14",
+      "title": "The Launch to End All Launches",
+      "headline": "South Korea to launch free homegrown AI service taking on foreign rivals",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQM3RYVl9KbWVWc095ODNZdnNLYUNsSEFNb0Z2Y0FxQnNCektzSjNWUldpUVJzdnRqUURLOW9wZE9KMDh0N09mNkpPYU5yWU83NERYcHk4VEhaU19FRmRiaFZSSUxxTEdGWDYwR3dCNTZTY0ZVM3B2dG9mN1F6WEVSSDI3MzVPZjJ1NGtrQktYZjFSaHYweVp5SWpiOEptR2ZjWGlHcnVsWTFYbi1mQ1Y1Z0NqNFZhUlBQWTR6aG5YenVqOFItZUxN?oc=5",
+      "image": "",
+      "alt": "",
+      "theme": "launch",
+      "auto": true,
+      "panels": [
+        {
+          "speaker": "Pinocchio",
+          "line": "Every app now has AI inside!"
+        },
+        {
+          "speaker": "Pinocchio",
+          "line": "Even my toaster. It writes poems about bread."
+        },
+        {
+          "speaker": "Gandalf",
+          "line": "You shall not pass that feature without a use case."
+        }
+      ]
+    },
+    {
       "date": "2026-12-13",
       "title": "100x Before Breakfast",
       "headline": "OpenAI to finalise AI and data centre roadmap in Telangana",
