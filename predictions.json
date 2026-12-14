@@ -1,277 +1,274 @@
 {
-  "generated": "2026-12-13T07:16:28.007Z",
-  "forDate": "2026-12-14",
+  "generated": "2026-12-14T07:20:55.605Z",
+  "forDate": "2026-12-15",
   "window": {
-    "from": "2026-12-12T07:16:28.007Z",
-    "to": "2026-12-13T07:16:28.007Z"
+    "from": "2026-12-13T07:20:55.605Z",
+    "to": "2026-12-14T07:20:55.605Z"
   },
   "scanned": {
-    "stories": 765,
-    "outlets": 366,
+    "stories": 795,
+    "outlets": 376,
     "regions": [
-      "Europe",
-      "Asia-Pacific",
-      "North America",
-      "Africa",
       "Community",
-      "South Asia",
+      "North America",
+      "Asia-Pacific",
+      "Europe",
+      "Africa",
       "Global desks",
-      "Middle East"
+      "South Asia"
     ],
-    "storylines": 589
+    "storylines": 580
   },
   "definition": "Probability that the storyline is among the ten most-covered AI stories on the forecast date.",
   "predictions": [
     {
       "rank": 1,
-      "score": 0.6683,
-      "probability": 0.87,
+      "score": 0.7434,
+      "probability": 0.92,
       "confidence": "High",
-      "entity": "OpenAI",
-      "theme": "Model launch",
-      "headline": "OpenAI Unveils GPT-6.3 Astra As AI Competition With Anthropic Intensifies",
-      "outlook": "Hands-on reviews, benchmark claims and rival responses to OpenAI are likely to lead tomorrow.",
+      "entity": "Anthropic",
+      "theme": "Safety & risk",
+      "headline": "Anthropic boss says 'we don't know how' AI models work",
+      "outlook": "Expect follow-ups and expert commentary on the Anthropic safety question.",
       "signals": {
-        "outlets": 23,
+        "outlets": 26,
         "regions": [
           "North America",
           "Africa",
           "Europe",
-          "Asia-Pacific",
-          "South Asia"
+          "Asia-Pacific"
         ],
-        "stories": 25,
-        "momentum": 0.95,
-        "recent6h": 6,
-        "authority": 6.5,
-        "hnPoints": 12,
+        "stories": 38,
+        "momentum": 8.45,
+        "recent6h": 30,
+        "authority": 9.1,
+        "hnPoints": 6,
         "nextStepCues": 0,
         "arcDays": 3,
         "calendar": null
       },
       "factors": {
-        "reach": 0.93,
-        "breadth": 0.83,
-        "momentum": 0.31,
+        "reach": 0.96,
+        "breadth": 0.67,
+        "momentum": 1,
         "authority": 1,
-        "community": 0.37,
+        "community": 0.28,
         "nextStep": 0,
         "arc": 1
       },
       "sig": [
-        "gpt",
-        "6.3",
-        "astra",
-        "openai",
-        "video",
-        "unveil",
-        "launche",
-        "model"
+        "anthropic",
+        "ceo",
+        "amodei",
+        "dario",
+        "model",
+        "work",
+        "risk",
+        "warn"
       ],
       "evidence": [
         {
-          "title": "OpenAI GPT-6.3 Astra explained: New AI model can analyse videos, understand audio and work for up to 24 h",
-          "source": "The Times of India",
-          "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxQZ2pJRzhtS0p0cmE5ZVZ1aUVmUjVIV2JnbFUwNzhxTkk5TXRvOXpReHdVeFVzNnV6QjZOR08wc0N2aXFRenVlWVduTDJRd0ZLczRXUnJFNENndHRqSVhqVU5KMXNhazJnbEJ4d0F3ejlwS0trUmNnVjFMMThjQXpSdXJYNzNzZmJHVUx3MldvYjNFTHloNTBXcU1VUU5MWXJ4VlhybEZDbzV0My0yY1ViV3BVQzl2b0s0di02cG1QMTlqaUxURGZhZ3pYcWZnV3FKU1BMYzlyWWktUXlqWEhVR1ZxbFhCdlNmU1RRQ2NodTVWckw2VXNYWGVIMGJCbXAxb0tMZWdCY1ExZTdrNXVGazVR0gGXAkFVX3lxTE90VmZYMXQ1NWhIN005M3VGUzlsdlRrdDktZ2k5QUxNNndadVc2azVSQVZoVWdrMllNWjR6WE8tTkUwZ191UFZyUVdVcGtqQ3gyRkNIZVpFMk53bE5TV09ENzkwQVUyTE5waGhhbzczcHJUZ3Z2eU1Nc3hLWnV3YkhZc2NWYWt6S1UzTGdHQXpSaXJFT281NVhlWHlQT3lNak92eDZ0QTAtNFRNTHJRdHdraVRhNnZCZWdqcnkwclBlbDJLcnN0ODhxM29RZjRJYVlQUzctcnJxNDJESXpmTnhQVmJEREwzT1UzODlqOHBBMHZORzZGYWhlWnFWa0xYWG5SamtjSUhyNUNDN3EzblRlZUpUbWFxaw?oc=5",
+          "title": "Anthropic boss says 'we don't know how' AI models work",
+          "source": "BBC",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBqajdDZXVCejVtamQ0QW5hSWg1NUxPclZoSUF2VmRzTTRYU2ttWTRoMDdGTEE5c3FJNzA4OUFjTWVZX1JzZjB2bUZjVTBWaXFCT29TeUVEdk1tVlU?oc=5",
           "region": "North America"
         },
         {
-          "title": "OpenAI Unveils GPT-6.3 Astra As AI Competition With Anthropic Intensifies",
-          "source": "Forbes Middle East",
-          "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOOUszOUhhQ1VqeUtITmNjLTdlVXBWOTQtVWVWS1hzVllBaThWNkNMWWYwZ3Z4WHdBY3pCc2pZWVFHRW1DakJWRGszZnRUaXZLaGJjVnR0bzM4S1ZHb2YwWDFKV3FjekNlT3RkRmZmeE52SHVVUWNFMEs5SUQzUFpMMldfaVdiZVBDMDdaS3hQVFV2VHRPRGNXTFdYQ3EtRUJuZF9CQmhvYXUyck1zOVpPcW9hd1ZlZ2xpUUdRS0JENi1IQXNiUjhwdlM0dDhnR3dJNGZUVUE5SmpCSzRxWXRNRUhqbTBmeE44T2VoODhkZ3JnZVp4SGZNYXhKdw?oc=5",
-          "region": "Africa"
+          "title": "Anthropic CEO Amodei says AI technology is 'unpredictable' and industry leaders need to be deeply concerned",
+          "source": "CNBC",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1YNk1iM0VJb2dQTXN2MFhQRlp5QTdWNDEwUFVJRS1nRWJvcU5pV1BGVkZKVWxPc1BzMTQ2WXNkUDdpS1BRWE9JZzc2YTJGVGRRMDIyZzZvY1dzSnF4YjUtYU4wemZuZVRKaWtIdVVhTXpkRVhTUV9UVNIBfkFVX3lxTE9Ic01TRUJKcWNuVXFBNzZqVmRiTkxMMlgwQndNc0tQZGVRV1NCalJraWxlT0VuMGFSN24wQnQwbWNJSE41aTVKZEdGS0JvRk0zMmxrX0tHTzdwQ3ZET2FJOTFXUE5SWnZOUjZtdFgxVTFMbXAtVTJGek9HeWxFUQ?oc=5",
+          "region": "North America"
         },
         {
-          "title": "GPT-6.3 Astra First model to get all of the hardest radiology images right",
-          "source": "Hacker News",
-          "url": "https://twitter.com/elietoubiana/status/2131530157823594789",
-          "region": "Community"
+          "title": "Anthropic’s Billionaire CEO Dario Amodei Says Risk Of AI Causing Human Extinction Is ‘Much Lower’ Than 10%",
+          "source": "Forbes",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNczA0THNOcmloYXFQRFV2eUUzN1hEOEdNWkZNbG4zWnZuWE5ic0tyYzB5X0E0RTBfY1dWVDFWQTBXaEVGRm9OcGNhQ0pxUFVJekJhNFhBR3pjSXFLRUNMcDVlWGh5QWRkQkFJMnpWMkhDNDlWTUExNEZpVjIyem5YNmQ4TmUyWGZ2ZGpfekk5bmVLNnUxeVQyckEyczVBUThIRWJNN1ducDA0R0lCMUlBQXgxYVFod2VrbDZZNlVvZDlUTUk?oc=5",
+          "region": "North America"
         },
         {
-          "title": "OpenAI unveils GPT-6.3 Astra as it seeks to keep pace with Anthropic",
-          "source": "Jamaica Gleaner",
-          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOWm9KbDVqRHhScndrdWFuSXZUN1FjS3AtUXhITE1ieUJTbGtCY2p4NC1hMDZzdHRvLUFEWldtOUZVSGdtY2RZc2xPWmdOdUY1Rm43OGt3eEJZbzBidkI0REJoQVkzaXZac0NyQl9aUTlLeXNfcGtRZDhOT01mQ19GUHIwbFRJV1ljQXZYRkxieEJXZzdTUzdiUVR4TVhVRklOOXV5UGNUU3JJYm4wSTlRX0pEdHdOWWpMUTcw?oc=5",
+          "title": "Anthropic CEO Dario Amodei tells 60 Minutes 'we don't know how' AI works",
+          "source": "Startup Fortune",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQTFprMHM3Q0d1LW5UOVpreVNYU3hTRy1HWHF1NTBxVy1QMTdvaEItSi12LVVVczBFSFdMNlM4c1VpWnY0MDk4N0NRSk5Oc0RxRVdJN2hWeldmMGJEcnpSRmNRZWdDVU5KZXN2Wi1reVBPQTVacDNmMGNDZ1ZCZ256UFJlUjNrNGxhVzYzbktBeTgwVmVJckxLRld0QjBhdw?oc=5",
           "region": "North America"
         }
       ]
     },
     {
       "rank": 2,
-      "score": 0.4866,
-      "probability": 0.63,
+      "score": 0.7016,
+      "probability": 0.9,
       "confidence": "High",
-      "entity": "Nvidia",
-      "theme": "Chips & compute",
-      "headline": "Howard Lutnick blames Scott Bessent for Nvidia chip diversion to China ahead of senate hearing: Report",
-      "outlook": "Supply, pricing and export angles on Nvidia should keep this in the headlines.",
+      "entity": "OpenAI",
+      "theme": "Model launch",
+      "headline": "South Korea to launch free homegrown AI service in challenge to foreign rivals",
+      "outlook": "Hands-on reviews, benchmark claims and rival responses to OpenAI are likely to lead tomorrow.",
       "signals": {
         "outlets": 8,
         "regions": [
-          "North America",
-          "Africa"
+          "Europe",
+          "Asia-Pacific",
+          "North America"
         ],
-        "stories": 9,
-        "momentum": 0.25,
-        "recent6h": 0,
-        "authority": 2.7,
+        "stories": 8,
+        "momentum": 9,
+        "recent6h": 8,
+        "authority": 2.8,
         "hnPoints": 0,
-        "nextStepCues": 2,
+        "nextStepCues": 7,
         "arcDays": 3,
         "calendar": null
       },
       "factors": {
         "reach": 0.64,
-        "breadth": 0.33,
-        "momentum": 0,
-        "authority": 0.54,
+        "breadth": 0.5,
+        "momentum": 1,
+        "authority": 0.55,
         "community": 0,
-        "nextStep": 0.67,
+        "nextStep": 1,
         "arc": 1
       },
       "sig": [
-        "nvidia",
-        "chip",
-        "china",
-        "bessent",
-        "lutnick",
-        "blame",
-        "selling",
-        "prevent"
+        "south",
+        "korea",
+        "free",
+        "homegrown",
+        "service",
+        "rival",
+        "launch",
+        "foreign"
       ],
       "evidence": [
         {
-          "title": "why Nvidia AI chips reached China under Bessent",
-          "source": "Startup Fortune",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPTkcyUEpvY0hpeEVNLTRQaUZNcEFXQVpYTHZuTUtUZmdtMWl3QWtKR1A5VVIxenVMbVEzSExia1dlR0JORE5VNHFnRUk5cjlWekV3UEF4Y09FMlRhVlpBajRBdnBuU3IxV0d4WGp0bm9oRll2LVE2YVIwZ2dnM2xsNl91QlZDZw?oc=5",
+          "title": "South Korea to launch free homegrown AI service in challenge to foreign rivals",
+          "source": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQM3RYVl9KbWVWc095ODNZdnNLYUNsSEFNb0Z2Y0FxQnNCektzSjNWUldpUVJzdnRqUURLOW9wZE9KMDh0N09mNkpPYU5yWU83NERYcHk4VEhaU19FRmRiaFZSSUxxTEdGWDYwR3dCNTZTY0ZVM3B2dG9mN1F6WEVSSDI3MzVPZjJ1NGtrQktYZjFSaHYweVp5SWpiOEptR2ZjWGlHcnVsWTFYbi1mQ1Y1Z0NqNFZhUlBQWTR6aG5YenVqOFItZUxN?oc=5",
           "region": "North America"
         },
         {
-          "title": "Howard Lutnick blames Scott Bessent for Nvidia chip diversion to China ahead of senate hearing: Report",
-          "source": "The Times of India",
-          "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPNy14U0laODZLNnNoM2h4TWpuTG1pYnc0cHdpSDZ3WS1RNzYzakxKX3lKR1daaVZlSHd2WXlDbHFWNi1ZakgtOWxCWlN0VnlxUm5yUmNxLWt4OExYMWZpRU5NeHBGVzgyRGFTYWRCVi1GdGlYRHZuelFFLVptQjFuMlR2VEdtd19FTDNpYW9hVHN0aUpidFFzcjVGQUVlSUVpV3lFSmxWRWs5YWItS3FIOTJtcmhMWUxBLWtTaE5XWmY3Mk9rOWVGSDZFa3g1UkdkbHN0Nkk1ajhlazVLeW1JOGZTWWNWYnV4NUhiZTBiMVYzdldUWF9XWWJ1X3BVUUVhaXfSAYcCQVVfeXFMTndXeHdsUm5SczJTTlkxbmVrRklDVFd3dDc4OS1OQjFKNEJfeUNMY01NX0JvUVBqdU92QTM0bnlGdHphdjJ0S3JBZnhpVVNwbFYyeG5mWllWWncxS2ljdm1GTTU3c3lDdHNibUJvbW9NdXE5QnJkbU9aS1prWEcwVFdTYnYzV05hV195cUp2N0dMZDMwWms4U240ejZvMXRnYm05dXN4cVVWNFRoXzg5cEhuSnBfT3VWT1dNVVNTV1ppbGJDTnJQMEE5TlBpZTVzYk1UN0phamEzVGRBcWw1X21mS1BSWHRGZ0Fod3FncFFJbDVVNE11bzdkRjNnZURMSjRtUjk0WEU?oc=5",
+          "title": "South Korea to launch free homegrown AI service taking on foreign rivals",
+          "source": "شبكة تواصل الإخبارية",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFB6eWplYkM1ZDA0clY0Rlpva2Jud0hHaWk2X1pPMTkya1ZOdHd2eTRGd1hqREtBSk5jM0RZQ1pnSjBYQmtHWExNNlk0bFhuTzRjaEdr?oc=5",
           "region": "North America"
         },
         {
-          "title": "Howard Lutnick reportedly blames Scott Bessent for Nvidia chips diverted to China",
-          "source": "Crypto Briefing",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOSkhfeTBqc2xiMmEzNHh6dnZRTjBzcm15c01scDV3V28yaUxsZUxuQ3I3cEdoeG5yclM4SnF0X2s3dThSNjQ3SkxMNjdyYU4zZjNzOFZjVEkzY04yc0l6d1FnbXVWTjlDYTU4c2N4cXZHaEFNUlU3bWlvb2R4bnN0MUpqQlFueWotVjZLdGt5b0piaFJGb04wdnp1Qm9rbUlNMXhCX0ln?oc=5",
+          "title": "South Korea to launch free homegrown AI service taking on foreign rivals",
+          "source": "The Lufkin Daily News",
+          "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPd2lzMURpd2U1ZnNrTTBEUHZMNlN3QmoxWm1TeTVBOW5IcDN4eE9hc0FkbF9tTjJTQlY5NUpFazFGMVA1Rk5UVGRHcVJZWV9VUEY4c3RWOGZDNnpHZUdvbGRiaDROLXdiVVdfdklEcG9FQ2lRMXZQOFFXSWJzRmhUUjVCd2lWZHZmUmhDeFZyQVRhVjNUenFvbG1iM3dYZ0FsT0g4ZjZFT21taC1BeVpaMjE0RUVDZzBCU2d3VXVEYWMwODJCSFhxbThidXhYeGxWTktFbVRqNHUydDMzWVdWZnVOMEp0UFZINUdNakxoT1RteUl6c2JxOWNHYVZWN01yeGc?oc=5",
           "region": "North America"
         },
         {
-          "title": "Nvidia turns landlord, renting rather than selling AI chips",
-          "source": "Daily Times Of Bangladesh",
-          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNSFJkNFNuUFlEa1R1cVZzcTRrRDliRUY5X3FVUGVubUdja25zQ1FIQWxCWFUzU1hzM3Rrd2g5aWVlY1dpYkZnSzdfTEd2alVuc3RhVHptTmNaUkJWdkZGeHpYSVZzT29TQXo0b2dleTZIazlrenRNY2hqb3ZyTEpIb2x3?oc=5",
+          "title": "South Korea to launch free homegrown AI service to challenge foreign rivals",
+          "source": "The Japan Times",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPME0yMVUxampqdUZ1U3VnWUh0N1NCZzJ6ZTdWeGd4eTJHd045REpRbmJUN21kWjJ1UVlRR29VVmlDZjNHaWxLZTJLZnFZSThBSE9aMjBjdWV0QXBsd1o0dTRoUVUzX0x6Uk9ONW9oUGRlSzVqV1psQnJWRVhKZGQzSk0xMmk0eVVpMzJ4SA?oc=5",
           "region": "North America"
         }
       ]
     },
     {
       "rank": 3,
-      "score": 0.4786,
-      "probability": 0.62,
+      "score": 0.6387,
+      "probability": 0.84,
       "confidence": "High",
       "entity": "UK",
-      "theme": "Model launch",
-      "headline": "Britain’s Burnham to push for global AI safety agreement at G20 summit",
-      "outlook": "Hands-on reviews, benchmark claims and rival responses to UK are likely to lead tomorrow.",
+      "theme": "Safety & risk",
+      "headline": "Carney in Miami for G20 summit hosted by Trump; pushes for AI safeguards",
+      "outlook": "Expect follow-ups and expert commentary on the UK safety question.",
       "signals": {
-        "outlets": 5,
+        "outlets": 17,
         "regions": [
-          "North America"
+          "North America",
+          "South Asia",
+          "Europe",
+          "Asia-Pacific"
         ],
-        "stories": 5,
-        "momentum": 6,
-        "recent6h": 5,
-        "authority": 1.3,
+        "stories": 18,
+        "momentum": 0.3,
+        "recent6h": 1,
+        "authority": 5,
         "hnPoints": 0,
-        "nextStepCues": 3,
-        "arcDays": 0,
+        "nextStepCues": 14,
+        "arcDays": 1,
         "calendar": null
       },
       "factors": {
-        "reach": 0.52,
-        "breadth": 0.17,
-        "momentum": 1,
-        "authority": 0.25,
+        "reach": 0.84,
+        "breadth": 0.67,
+        "momentum": 0,
+        "authority": 1,
         "community": 0,
         "nextStep": 1,
-        "arc": 0
+        "arc": 0.33
       },
       "sig": [
-        "safety",
         "g20",
-        "burnham",
         "summit",
+        "safety",
+        "burnham",
+        "miami",
         "push",
-        "draft",
-        "ahead",
-        "deal"
+        "agreement",
+        "take"
       ],
       "evidence": [
         {
-          "title": "UK releases draft AI safety guidelines ahead of G20 summit",
-          "source": "NewsBytes",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQeXVZMUsyaDZOWGRhN3UwVlFhekljVlBOMUdzRFBfS0U1bnZCTzdlbVdxR3hfNWFXc0FvRUM5b3kySlZMdG5teEI0YV9ySkE5M0ctRVZiUS1sX2MtdktuSEd6ZDVNRGJrdjd4bXVwVkhVWU95ZzV2WmduMVUzc2Z5c2lySEgtcnl6UlNydGtXLVJpUUVMNnppUnBiakMzb2RQREQ0THM5LU0?oc=5",
+          "title": "Carney in Miami for G20 summit hosted by Trump; pushes for AI safeguards",
+          "source": "BNN Bloomberg",
+          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQMkllZnBJRHhmRW1oTjdRSF9GeW5QeU9ZUDhiYUhFbVdhVXNhbGhtMXc2amU4Y2hRblYxRmVzRXRRQ1JLMTh6c3NTYzFnNEs2NWJhSWoxaUwtZGdvNW5EM3cwdnlwTHhCX3VZcW9wcC1Xb1M3VzVuX01fdVpCRkZaZ1ZPMUl4UFREa0ExWURYRmt0dDVVVG0tNkpOTjg4cG9TYnhHNmtCMXp0OE1ySWU3d29OU21JY3Y2elJ2Q1NMdEFXMXRKVFJNcUhHYWJfWXFFVnMxWGpVenVMSU91?oc=5",
           "region": "North America"
         },
         {
-          "title": "UK unveils draft AI safety standards ahead of G20 Summit",
-          "source": "Livemint",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNd19uWXpMMUo5SkpieE1NZTJCaGhPVVlHaTVLLUxPUnVYclFHeW1oUHNacDJURkVYWUJzbzE1dnFfelFtalMyRGFWSnluWjVLdWZLSkJSMDhSeVU3MVhFQnhfUWgzUkhrTnZ1akppbTFOaXp3cnEzdV8yLTBOeWxyQVBXeU9XSjd4NzdUd24xczZjekxjbHpZVHJmUlcxQnNyQXVsZEdPcUhJamJ6R0xPR1lB0gG3AUFVX3lxTE5ySlJDMFNsQ01oR0lmb29sa1V2ZzJtU05GeXdEZjM4ejRVRkJjMUZHRjM5VzdxVVlRVXZPdkpsbUYyaHBMTzlVamk5UzFVQ1JzN0NwOWh6NVhiZC1jNWtwQXBXbGxtZ3BPallrUDRqam9aUGZudU5iLVp2SmdQTU43U0d4RVRfbnV0dlhiSWt2SHRRclBUTkxQRVN5TDM1ejBwRDFUd0hTd1dNOWRtQTZoTWh0bFNRNA?oc=5",
+          "title": "G20 Summit Begins Today: Will AI Regulation Take Centre Stage As Leaders Differ With Trump?",
+          "source": "The Daily Jagran",
+          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPcE5CQ1czY1NkRlc5aWtyVW9qLVVoWkdtcGhRalJmUzBMNjhLR1BucDNCR1I1RVB5QW5pdzFqQmhEVFR6YmRaOHk0LWdyU0thY25vcUZLZ2NvaUdvVmJacmQ2R3EzLU1GWWJfdmZaSmJKallPdmJlV1NBQTJLWFRfMFdrMGFaaWNlcjdpRHFEVVN5SzVMS0lFVTBOUkduRjVpRWtIbE1wbXlOWXRuVmtITzFwaVhzVVlZenhUakJ3YTZPSlJ6amlqR0JsOHZKTHMtcUJnQkNQRnBXSXZsLVlrQWo4VHlqak3SAe4BQVVfeXFMUHp2TzZPbWR5NDMzZ0g1SDRHUTZTckpVSnp6akV1eVNaWkJfTHdUM1laRzFheVE0ZEhoS2xzM2VzS2FmMmZUQm04dGloeF92Q3pFczFURmNibmRmeDYtc1VReGp0ZUo3eWdYWnhURExnWnNFbm10QXd6X0hINlZOdjdLeVZMRFlhRnRUWFZGNi1GX2ZoQk1KNHNiNnJ2N3lTSW54ZjZIN2VLX0hRUUJkWE9LMkJOa003NDg1RnJiRlBtZWd4aGdLS0paM1NNS19ZNFJ6MEM5U1dJXzNEczJDeGhuZDgwby1ybURZVHU2QQ?oc=5",
           "region": "North America"
         },
         {
-          "title": "UK PM Andy Burnham pushes for global AI safety rules at G20",
-          "source": "شبكة تواصل الإخبارية",
-          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9BZTV4cE5kcDNPaFQyQjRsbDdfS2JJUWJVZGJPUm9kWTZaczUzbEJ2NmdwRHM3ZlNGVGJ3b0NETVkzeDFSWjg1WFI5and2MnIzeUVF?oc=5",
+          "title": "Carney arrives in Miami today for Trump’s G20 summit to push for AI safety",
+          "source": "CTV News",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOZVBqSUJfSVdCV1NxbTdPZFdEMmFOUzhzSEFpMjQ0VFhYQ3VhNGo1aEk2Q2dOcGhuY2Ytc2RkbUctbGQ2M0hWOEpZaUVpLV82a0pwT0pIdlA3aDVtUEVYc1ZXOVk5MFdWYmVGZ3BMSkFyeWdUS1BYVUdacXFfQzRHdS16aWxfaEFHRE42eFhNbjc1dEQ5RmhzZGI4aWFkblppVmRrVElzZDhOcjV4MGZDV3pn?oc=5",
           "region": "North America"
         },
         {
-          "title": "Britain’s Burnham to push for global AI safety agreement at G20 summit",
-          "source": "Investing.com",
-          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQZGo5RnU4bjdCUTBHMUkwXzJRQlRCbWx6UkZ5MUpsYTJzM01JR2hpeUVpRFZUZU0xMFVXTHh3YnN6M2JNaW5NOVRXWmdlbnRlQ0N1Z1l6bl8xQkdtY0ZxdUlMZmJKSHFKSWxOWXE0Skk3ZV9zZVdyZ0ZqQlBiVS1UWkhuZ0dSTGtjdmp1aUw2RHdFb19Qdm9lQ2E0WWJuYzFrMGdXTlVoa194UVUzV082eHZhWnA2UVVKeVlSN01n?oc=5",
-          "region": "North America"
+          "title": "Britain's Burnham heads to G20 with ambitious AI aims",
+          "source": "The Rural",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQNWx1ek0tLVE2VzhubVpoSmo2Y2M1SWdxcW1rUm41YzYzLU1LVGw3M3NVcDQtRkdDNHZqcnhLLTN6b2JsRWRjcFoyR3pBeEVkV0VPUFEwdjIzamhYY2VWUjdkV3VJQWZHSlFaa3dzQmItY2R6Z1BKZHF6Q3B3ZEdrREZmdHdaRnh6UWxhN0d3d1JOcFdkb0NWTThQMA?oc=5",
+          "region": "Asia-Pacific"
         }
       ]
     }
   ],
   "scorecard": {
-    "date": "2026-12-13",
+    "date": "2026-12-14",
     "calls": [
       {
         "rank": 1,
-        "headline": "Nvidia CEO to address AI chip diversion to China",
-        "probability": 0.92,
+        "headline": "OpenAI Unveils GPT-6.3 Astra As AI Competition With Anthropic Intensifies",
+        "probability": 0.87,
         "hit": true,
-        "matched": "Howard Lutnick blames Scott Bessent for Nvidia chip diversion to China ahead of senate hearing: Report"
+        "matched": "South Korea to launch free homegrown AI service in challenge to foreign rivals"
       },
       {
         "rank": 2,
-        "headline": "OpenAI unveils GPT-6.3 Astra as it seeks to keep pace with Anthropic",
-        "probability": 0.89,
+        "headline": "Howard Lutnick blames Scott Bessent for Nvidia chip diversion to China ahead of senate hearing: Report",
+        "probability": 0.63,
         "hit": true,
-        "matched": "OpenAI Unveils GPT-6.3 Astra As AI Competition With Anthropic Intensifies"
+        "matched": "The One-Millisecond Test Designed to Keep Nvidia AI Chips Out of China"
       },
       {
         "rank": 3,
-        "headline": "Anthropic co-founder Tom Brown to donate shares to nearly 20 million children via Trump Accounts",
-        "probability": 0.68,
-        "hit": false,
-        "matched": null
+        "headline": "Britain’s Burnham to push for global AI safety agreement at G20 summit",
+        "probability": 0.62,
+        "hit": true,
+        "matched": "Carney in Miami for G20 summit hosted by Trump; pushes for AI safeguards"
       }
     ],
-    "hits": 2
+    "hits": 3
   },
   "track": {
-    "days": 41,
-    "calls": 123,
-    "hits": 100,
+    "days": 42,
+    "calls": 126,
+    "hits": 103,
     "log": [
-      {
-        "date": "2026-11-12",
-        "hits": 3,
-        "calls": 3
-      },
       {
         "date": "2026-11-13",
         "hits": 2,
@@ -416,9 +413,14 @@
         "date": "2026-12-13",
         "hits": 2,
         "calls": 3
+      },
+      {
+        "date": "2026-12-14",
+        "hits": 3,
+        "calls": 3
       }
     ],
-    "hitRate": 0.81
+    "hitRate": 0.82
   },
   "method": "AIShorts Top AI Prediction v1 — storyline clustering + reach, breadth, momentum, authority, community, next-step, arc and calendar signals."
 }
