@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T13:51:46.581Z",
+ "updated": "2026-12-14T14:53:47.026Z",
  "checked": "2026-11-14",
  "sources": [
   "Organisers’ own pages",
@@ -8,33 +8,6 @@
   "confs.tech open conference list"
  ],
  "events": [
-  {
-   "title": "NeurIPS 2026 (Atlanta satellite)",
-   "type": "Research conference",
-   "start": "2026-12-09",
-   "end": "2026-12-13",
-   "url": "https://neurips.cc/",
-   "source": "NeurIPS",
-   "city": "Atlanta",
-   "country": "United States",
-   "cc": "US",
-   "lat": 33.75,
-   "lon": -84.39,
-   "venue": "Georgia World Congress Center"
-  },
-  {
-   "title": "Solving African Challenges with Data Science",
-   "type": "Meetup",
-   "start": "2026-12-13",
-   "end": "2026-12-13",
-   "url": "https://luma.com/i4l6oj0y",
-   "source": "Global AI Community",
-   "city": "Mbarara",
-   "country": "Uganda",
-   "cc": "UG",
-   "lat": -0.61,
-   "lon": 30.66
-  },
   {
    "title": "Global AI Nights: Sofia",
    "type": "Meetup",
