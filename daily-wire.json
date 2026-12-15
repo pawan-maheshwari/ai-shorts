@@ -3,6 +3,31 @@
   "note": "Newest strip first is fine but not required. Put images in daily-wire/ and set \"image\" to e.g. \"daily-wire/2026-11-06.png\". Leave \"image\" empty to show the text edition.",
   "strips": [
     {
+      "date": "2026-12-16",
+      "title": "Rules? What Rules?",
+      "headline": "Trump rejects global AI rules at G20 as Xi, Europeans urge cooperation",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPb081NWRjeV9RZzBUT0tiRU12Q0hoc1V6Zm5Qd3NXOEdPdkhoQkRwUERncXdQUEptQTFiTWdsdDlSQ19zRVMxOV9hLTJLdHpPb3ROREpZZkNfMEZSaXlJdnB6bGVfa01rUWRmdVozdjVhNmdUc25ST3d1MUYyUV9aNElHdG0xSUVXTUU2Uk8xUURkS2V6UzV1QU8yUnVtdjAyRXMwNjNn?oc=5",
+      "image": "",
+      "alt": "",
+      "theme": "rules",
+      "auto": true,
+      "panels": [
+        {
+          "speaker": "Pinocchio",
+          "line": "New rules? This AI was compliant yesterday!"
+        },
+        {
+          "speaker": "Pinocchio",
+          "line": "It read all 400 pages in a second and agreed with itself."
+        },
+        {
+          "speaker": "Gandalf",
+          "line": "You shall not pass that compliance without a lawyer."
+        }
+      ]
+    },
+    {
       "date": "2026-12-14",
       "title": "The Launch to End All Launches",
       "headline": "South Korea to launch free homegrown AI service taking on foreign rivals",
