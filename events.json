@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T14:53:47.026Z",
+ "updated": "2026-12-16T11:55:29.039Z",
  "checked": "2026-11-14",
  "sources": [
   "Organisers’ own pages",
@@ -8,19 +8,6 @@
   "confs.tech open conference list"
  ],
  "events": [
-  {
-   "title": "Global AI Nights: Sofia",
-   "type": "Meetup",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "url": "https://globalai.community/e/3bpbrt9d",
-   "source": "Global AI Community",
-   "city": "Sofia",
-   "country": "Bulgaria",
-   "cc": "BG",
-   "lat": 42.7,
-   "lon": 23.32
-  },
   {
    "title": "AI for Developers",
    "type": "Conference",
