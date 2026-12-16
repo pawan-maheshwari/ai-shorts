@@ -374,6 +374,84 @@ def test_panel_targets_stay_within_reach():
     assert set(rs.PANEL_RRS) <= set(rs.RRS)          # raw_signals has an R column for each
 
 
+def test_carbon_index_follows_green_llm_bands():
+    # 16 Dec 2026: Carbon Index = g CO2e per agent run on the GREEN-LLM "G" bands (0.05 / 0.5 / 2 / 8 g).
+    import carbon as cb
+    assert cb.carbon_index(0.001) == 100 and cb.carbon_index(100) == 0
+    assert cb.carbon_index(0.05) == 80 and cb.carbon_index(0.5) == 60 and cb.carbon_index(2) == 40
+    assert cb.grade(cb.carbon_index(0.01))[0] == "A" and cb.grade(cb.carbon_index(1.0))[0] == "C"
+    assert cb.grade(cb.carbon_index(20))[0] == "E"
+    assert cb.carbon_index(0.2) > cb.carbon_index(0.3)               # monotone inside a band
+
+
+def test_carbon_llm_estimate_uses_tokens_and_model_class():
+    import carbon as cb
+    # frontier: 1,000 output tokens = 0.85 Wh; input tokens at 1/30
+    assert abs(cb.llm_wh("claude-sonnet-5-5", 0, 1000) - 0.85) < 1e-9
+    assert abs(cb.llm_wh("claude-sonnet-5-5", 3000, 0) - 0.085) < 1e-9
+    assert cb.model_class("openai/gpt-oss-120b") == "mid"
+    assert cb.llm_wh("openai/gpt-oss-120b", 0, 1000) < cb.llm_wh("claude-sonnet-5-5", 0, 1000)
+    assert cb.usage_tokens({"prompt_tokens": 10, "completion_tokens": 5}) == (10, 5, True)
+    assert cb.usage_tokens({"input_tokens": 7, "output_tokens": 3}) == (7, 3, True)
+    assert cb.usage_tokens(None, 400, 80) == (100, 20, False)
+
+
+def test_carbon_nested_runs_and_llm_calls_are_counted_once():
+    import carbon as cb
+    cb.RUNS.clear()
+    cb._UNFLUSHED.clear()
+    with cb.run("Outer", measure=False):
+        with cb.run("Inner", measure=False):
+            cb.add_llm("groq", "openai/gpt-oss-120b", {"prompt_tokens": 1000, "completion_tokens": 500})
+    cb.add_llm("groq", "openai/gpt-oss-120b", {"prompt_tokens": 10, "completion_tokens": 10})   # outside any run
+    runs = list(cb.RUNS)
+    assert [r["agent"] for r in runs] == ["Outer", "Other LLM call"]
+    assert runs[0]["tok_out"] == 500 and runs[0]["llm_calls"] == 1 and runs[0]["g_llm"] > 0
+    assert runs[0]["measured"] is False and runs[0]["g_total"] == runs[0]["g_llm"]
+
+
+def test_carbon_flush_adds_to_daily_log():
+    import carbon as cb
+
+    class FakeStore:
+        def __init__(self):
+            self.kv = {}
+
+        def kv_get(self, key, default=None, strict=False):
+            return self.kv.get(key, default)
+
+        def kv_set(self, key, value):
+            self.kv[key] = value
+            return True
+
+    st_ = FakeStore()
+    cb.RUNS.clear()
+    cb._UNFLUSHED.clear()
+    for _ in range(2):
+        with cb.run("Scout", measure=False):
+            cb.add_llm("groq", "openai/gpt-oss-120b", {"prompt_tokens": 100, "completion_tokens": 100})
+    assert cb.flush(st_) and not cb._UNFLUSHED
+    with cb.run("Scout", measure=False):
+        pass
+    assert cb.flush(st_)
+    rows = st_.kv["carbon_log"]
+    assert len(rows) == 1 and rows[0]["runs"] == 3 and rows[0]["llm_calls"] == 2
+    assert cb.daily(rows, rows[0]["day"])["runs"] == 3
+
+
+def test_carbon_measures_locally_or_says_it_did_not():
+    # CodeCarbon installed → the run is measured; missing or failing → recorded as "not measured", never raises.
+    import carbon as cb
+    cb.RUNS.clear()
+    with cb.run("Local work"):
+        sum(i * i for i in range(200000))
+    r = cb.RUNS[-1]
+    if cb._codecarbon() is not None and r["measured"]:
+        assert r["kwh_local"] >= 0 and r["g_local"] >= 0
+    else:
+        assert r["g_local"] == 0
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):

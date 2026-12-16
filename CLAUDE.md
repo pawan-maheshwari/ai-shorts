@@ -47,6 +47,9 @@ Owner: Pawan Maheshwari (planetAI LLP).
   `research.py`, `store.py`, `learning.py`, `morning.py`, `desk.py`, `premarket.py`, `postmarket.py`, `models.py`).
   `loop.py` = learning loop (proposal → history gate → shadow trading on unseen sessions → human approval →
   audit/revert offer), state in Supabase kv `learning_loop`, run once a day from the 🎯 Agent scores page.
+  `carbon.py` = carbon meter: CodeCarbon per agent run (`@cb.track` under `@st.cache_data`, `cb.run(...)`) plus a
+  token-based estimate for remote LLM calls (GREEN-LLM Index coefficients) → live 🌱 Carbon Index strip + section in
+  🎯 Agent scores; daily totals in Supabase kv `carbon_log` (app + pre/post-market jobs).
   Theme in `.streamlit/config.toml`. Secrets via `st.secrets`/env (`_secret()` in app.py).
 - Brand: white paper `#ffffff`/`#f7f7f5`, ink `#121212`, serif type. Editorial tone,
   corrections logged in `corrections.json`, standards in `standards.html`.

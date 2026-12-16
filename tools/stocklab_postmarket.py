@@ -20,6 +20,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 import agents as ag  # noqa: E402
+import carbon as cb  # noqa: E402
 import cheetah_engine as ce  # noqa: E402
 import desk as dk  # noqa: E402
 import postmarket as po  # noqa: E402
@@ -54,6 +55,7 @@ def main():
     prov = (env("LLM_PROVIDER") or "").lower()
     prov = prov if prov in keys else next((p for p in ("anthropic", "groq", "gemini") if keys[p]), "anthropic")
     ag.configure_llm(prov, env("LLM_MODEL_FAST"), env("LLM_MODEL_SMART"))
+    cb.setup_from_env(env, source="postmarket job")
 
     cfg = ag.merged((store.kv_get("agent_config", {}) or {}).get("active") or {})
     syms = sorted({str(s).strip().upper() for s in cfg["watchlist"] if str(s).strip()})
@@ -86,9 +88,10 @@ def main():
     paper = store.paper_list(days=2)
     paper = paper[paper.day.astype(str) == str(today)] if len(paper) else paper
 
-    entry = po.build(today, {s: data[s] for s in focus if s in data}, idx.get("intraday"), pre, views, by, paper,
-                     {s: v["level"] for s, v in sent.items()}, cost)
-    entry, err = po.finish(entry, {s: data[s] for s in syms if s in data}, keys[prov])
+    with cb.run("Post-market debrief"):     # CodeCarbon + estimated LLM carbon → kv carbon_log (🌱 Carbon Index)
+        entry = po.build(today, {s: data[s] for s in focus if s in data}, idx.get("intraday"), pre, views, by, paper,
+                         {s: v["level"] for s, v in sent.items()}, cost)
+        entry, err = po.finish(entry, {s: data[s] for s in syms if s in data}, keys[prov])
     entry["source"] = "scheduled job"
     if entry.get("llm"):
         entry.update(provider=prov, model=ag.llm_model("smart"))
@@ -98,6 +101,7 @@ def main():
     store.log("PostMarket", "debrief", f"Debrief ({'LLM' if entry.get('llm') else 'rules'}): 08:30 {t['pre']:+.2f}% "
               f"over {t['pre_n']}, 09:30 {t['desk']:+.2f}% over {t['desk_n']}, revision {t['rev']:+.2f}%; "
               f"{len(entry['causes'])} misses" + (f" (LLM fell back: {err})" if err else ""), dkey=f"postmarket|{today}")
+    cb.flush(store)
     store.flush()
     print(("saved" if ok else "SAVE FAILED") + " · " + " | ".join(entry["lessons"]))
     if not ok:

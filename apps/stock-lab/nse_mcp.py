@@ -23,6 +23,8 @@ from concurrent.futures import ThreadPoolExecutor
 import pandas as pd
 import requests
 
+import carbon as cb
+
 SERVERS = {"bhavcopy": dict(name="NSE Bhavcopy", url="https://mcp.nseindia.in/bhavcopy/cm/mcp"),
            "live": dict(name="NSE Live", url="https://mcp.nseindia.in/cmmkt/mcp")}
 CFG = dict(enabled=True, timeout=12)
@@ -425,6 +427,7 @@ def research(question, api_key, max_steps=6, tier="smart"):
                 if r.status_code != 200:
                     return dict(answer=None, steps=steps, error=f"{ag.llm_name()} HTTP {r.status_code}: {r.text[:200]}")
                 j = r.json()
+                cb.add_llm(prov, model, j.get("usage"), len(json.dumps(msgs)), len(json.dumps(j.get("content") or [])))
                 content = j.get("content") or []
                 uses = [b for b in content if b.get("type") == "tool_use"]
                 if not uses or len(steps) >= max_steps * 3:
@@ -443,7 +446,9 @@ def research(question, api_key, max_steps=6, tier="smart"):
                                   json={"model": model, "max_tokens": 3000, "messages": msgs, "tools": spec})
                 if r.status_code != 200:
                     return dict(answer=None, steps=steps, error=f"{ag.llm_name()} HTTP {r.status_code}: {r.text[:200]}")
-                msg = ((r.json().get("choices") or [{}])[0]).get("message") or {}
+                j = r.json()
+                msg = ((j.get("choices") or [{}])[0]).get("message") or {}
+                cb.add_llm(prov, model, j.get("usage"), len(json.dumps(msgs)), len(json.dumps(msg)))
                 calls = msg.get("tool_calls") or []
                 if not calls or len(steps) >= max_steps * 3:
                     txt = (msg.get("content") or "").strip()

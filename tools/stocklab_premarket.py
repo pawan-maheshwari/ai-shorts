@@ -21,6 +21,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 import agents as ag  # noqa: E402
+import carbon as cb  # noqa: E402
 import cheetah_engine as ce  # noqa: E402
 import desk as dk  # noqa: E402
 import nse_mcp as nsemcp  # noqa: E402
@@ -65,6 +66,7 @@ def main():
     prov = (env("LLM_PROVIDER") or "").lower()
     prov = prov if prov in keys else next((p for p in ("anthropic", "groq", "gemini") if keys[p]), "anthropic")
     ag.configure_llm(prov, env("LLM_MODEL_FAST"), env("LLM_MODEL_SMART"))
+    cb.setup_from_env(env, source="premarket job")
     api_key = keys[prov]
     nsemcp.configure(enabled=(env("NSE_MCP") or "on").lower() not in ("off", "0", "false", "no"),
                      bhavcopy_url=env("NSE_BHAVCOPY_MCP_URL"), live_url=env("NSE_LIVE_MCP_URL"))
@@ -112,8 +114,9 @@ def main():
     import postmarket as po
     plog = [e for e in (store.kv_get("postmarket_log", []) or []) if str(e.get("day")) < str(today)]
     lessons = po.lessons_text(plog[-1]) if plog else None
-    entry, err = pm.build(series, today, prev[-1], focus, ag.SECTOR, hist, vix, sent, exch, record, api_key, cost,
-                          prov, ag.llm_model("smart"), lessons)
+    with cb.run("Pre-market desk"):     # CodeCarbon + estimated LLM carbon → kv carbon_log (🌱 Carbon Index)
+        entry, err = pm.build(series, today, prev[-1], focus, ag.SECTOR, hist, vix, sent, exch, record, api_key, cost,
+                              prov, ag.llm_model("smart"), lessons)
     if not entry:
         print(f"No brief: {err}")
         sys.exit(1)
@@ -124,6 +127,7 @@ def main():
     store.log("PreMarket", "brief", f"08:30 brief ({'LLM' if entry.get('llm') else 'rules'}): {pm.REGIME_TXT[b['regime']]}, "
               f"implied Nifty open {b['implied_gap']:+.2f}%, {sum(p['bias'] != 'none' for p in b['plans'])} biases"
               + (f" (LLM fell back: {err})" if err else ""), dkey=f"premarket|{today}")
+    cb.flush(store)
     store.flush()
     print(("saved" if ok else "SAVE FAILED") + f" · {b['note']}")
     if not ok:

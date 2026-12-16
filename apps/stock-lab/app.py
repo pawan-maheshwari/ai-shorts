@@ -24,7 +24,7 @@ def _fresh_local_modules():
     """Streamlit Cloud keeps imported helper modules in memory across redeploys, so an update can run new
     app.py against old store/agents code. Reload any local module whose file changed since it was loaded."""
     here = os.path.dirname(os.path.abspath(__file__))
-    for name in ("cheetah_engine", "store", "models", "research", "learning", "nse_mcp", "agents", "desk", "premarket", "postmarket", "swing", "indstocks"):          # dependency order
+    for name in ("carbon", "cheetah_engine", "store", "models", "research", "learning", "nse_mcp", "agents", "desk", "premarket", "postmarket", "swing", "indstocks"):          # dependency order
         mod = sys.modules.get(name)
         path = os.path.join(here, name + ".py")
         if mod is None or not os.path.exists(path):
@@ -36,6 +36,7 @@ def _fresh_local_modules():
 
 
 _fresh_local_modules()
+import carbon as cb  # noqa: E402
 import agents as ag
 import research as rs  # noqa: E402
 import desk as dk  # noqa: E402
@@ -90,6 +91,14 @@ header[data-testid="stHeader"]{background:transparent}
 .kpi label{display:block;font-size:10.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--meta)}
 .kpi b{display:block;font-size:24px;font-weight:800;line-height:1.15;margin-top:3px}
 .kpi small{font-size:12px;color:var(--meta)}
+/* carbon index */
+.co2{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--rule);background:var(--paper2);
+ padding:7px 12px;margin:4px 0 10px;font-size:13px}
+.co2 .ci{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700;font-size:20px;line-height:1}
+.co2 .gr{display:inline-block;min-width:22px;text-align:center;font-weight:800;color:#fff;padding:2px 6px;font-size:12px}
+.co2 .gA{background:#0f7b3f}.co2 .gB{background:#4f8f2f}.co2 .gC{background:#9a6700}.co2 .gD{background:#c2501f}
+.co2 .gE{background:#c2181f}.co2 .gx{background:#999}
+.co2 small{color:var(--meta)}
 @media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.kpi:first-child{grid-column:1/-1}.brand{font-size:28px}}
 /* section heads */
 .sh{font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;border-top:2px solid var(--ink);
@@ -293,6 +302,9 @@ LLM_NAME = ag.llm_name()
 # NSE's MCP servers (NSE Bhavcopy + NSE Live): public, no key. NSE_MCP = "off" in Secrets turns them off.
 nsemcp.configure(enabled=str(_secret("NSE_MCP") or "on").strip().lower() not in ("off", "0", "false", "no"),
              bhavcopy_url=_secret("NSE_BHAVCOPY_MCP_URL"), live_url=_secret("NSE_LIVE_MCP_URL"))
+# Carbon meter: CodeCarbon per agent run + estimated remote-LLM carbon (see carbon.py). CARBON_COUNTRY (ISO-3, where
+# this app runs, default USA), CARBON_LLM_GRID (gCO2e/kWh for the LLM provider, default 445) and CARBON_TRACKING=off.
+cb.setup_from_env(_secret, source="app")
 LLM_SETUP = ("add a free GROQ_API_KEY (console.groq.com) or GEMINI_API_KEY (aistudio.google.com), "
              "or ANTHROPIC_API_KEY for Claude, in Settings → Secrets")
 
@@ -345,6 +357,7 @@ def nse_desk_cached(syms, day):
 
 
 @st.cache_data(ttl=1800, show_spinner=False, max_entries=40)
+@cb.track("Sentinel")
 def sentinel_batch(syms, demo, day, use_llm):
     """Sentinel verdicts for the stocks that matter right now (signals + in play), refreshed every 30 minutes."""
     return ag.sentinel_many(list(syms), demo, API_KEY if use_llm else None, pd.Timestamp(day).date())
@@ -432,6 +445,7 @@ def ensure_daily_scan(demo, symbols, store):
 
 
 @st.cache_data(ttl=3600, show_spinner=False, max_entries=300)
+@cb.track("Narrator")
 def narrate_cached(key, status, row_json, mood_json, sent_json, score_json, use_llm):
     return ag.narrate(pd.Series(json.loads(row_json)), json.loads(mood_json), json.loads(sent_json),
                       json.loads(score_json), API_KEY if use_llm else None)
@@ -472,6 +486,7 @@ def history_cached(demo, symbols, day, args_key, _a):
 
 
 @st.cache_data(ttl=86400, show_spinner=False, max_entries=6)
+@cb.track("Coach")
 def train_coach(demo, symbols, day, args_key, _a):
     """Once a day: replay recent sessions so the Coach learns from every signal, not just the ones you saw."""
     rows, _, _ = history_cached(demo, symbols, day, args_key, _a)
@@ -544,6 +559,7 @@ def raw_cached(demo, symbols, day, cost_pct, data_v=ag.CACHE_VERSION):
 
 
 @st.cache_data(ttl=86400, show_spinner=False, max_entries=4)
+@cb.track("Panel · specialists")
 def panel_cached(demo, symbols, day, cost_pct, focus_n=None, cap=None, fams=(), sides=(), arm_z=None,
                  data_v=ag.CACHE_VERSION):
     """Recommendation panel: the specialist sub-agents nominate, the Selector picks one (or none) for today.
@@ -595,6 +611,7 @@ def with_panel(cfg, demo):
 
 
 @st.cache_data(ttl=86400, show_spinner=False, max_entries=6)
+@cb.track("Scout")
 def scout_cached(demo, symbols, day, cost_pct, objective, current_json, data_v=ag.CACHE_VERSION):
     """Scout: test thousands of strategies on older sessions, confirm on the newest ones."""
     data, idx = intraday_history(demo, symbols, day)
@@ -640,6 +657,7 @@ def brain_cached(demo, symbols, day, study_key, plan, kind, _cfg):
 
 
 @st.cache_data(ttl=3600, show_spinner=False, max_entries=24)
+@cb.track("Scorecard")
 def scorecard_cached(demo, symbols, day, args_key, cfg_json, risk_rs, live_token, _a, lab=False):
     rows, corr, stats = history_cached(demo, symbols, day, args_key, _a)
     cfg = json.loads(cfg_json)
@@ -968,6 +986,110 @@ def agent_strip(a):
     return f'<div class="agents">{"".join(chips)}</div>{pm}'
 
 
+# ============================================================================ carbon index (CodeCarbon, live)
+@st.cache_resource
+def _carbon_flush_state():
+    return dict(t=time.time(), lock=__import__("threading").Lock())
+
+
+def carbon_flush(store, every_s=300):
+    """Save this server's finished agent runs to the store's daily carbon log at most every `every_s` seconds."""
+    fs = _carbon_flush_state()
+    if time.time() - fs["t"] < every_s or not fs["lock"].acquire(blocking=False):
+        return
+    try:
+        fs["t"] = time.time()
+        cb.flush(store)
+    finally:
+        fs["lock"].release()
+
+
+@st.cache_data(ttl=60, show_spinner=False)
+def carbon_log_cached(demo, tick):
+    return get_store(demo).kv_get("carbon_log", []) or []
+
+
+def carbon_strip_html(sm, running=None):
+    if not sm["runs"]:
+        head = '<span class="gr gx">–</span><span>Carbon Index · waiting for the first agent run on this server</span>'
+    else:
+        head = (f'<span class="ci">{sm["index"]:.0f}</span><span class="gr g{sm["grade"]}">{sm["grade"]}</span>'
+                f'<span><b>Carbon Index</b> · {sm["label"]} · <b>{cb.fmt_g(sm["g_per_run"])}</b> CO₂e per agent run '
+                f'<small>({sm["runs"]} run{"s" if sm["runs"] != 1 else ""} today: {cb.fmt_g(sm["g_local"])} measured by '
+                f'CodeCarbon + {cb.fmt_g(sm["g_llm"])} estimated for LLM calls)</small></span>')
+    now_ = ", ".join("%s %.0fs" % (r_["agent"], r_["secs"]) for r_ in (running or []))
+    run_ = f'<small>⏳ running now: {html.escape(now_)}</small>' if now_ else ""
+    return f'<div class="sl co2">🌱 {head}{run_}</div>'
+
+
+@st.fragment(run_every="5s")
+def carbon_live_strip():
+    """Live line under the masthead: refreshes every 5 seconds without rerunning the page."""
+    snap = cb.snapshot()
+    st.markdown(carbon_strip_html(snap["summary"], snap["open"]), unsafe_allow_html=True)
+    carbon_flush(STORE)
+
+
+@st.fragment(run_every="10s")
+def carbon_live_detail():
+    snap = cb.snapshot()
+    sm = snap["summary"]
+    st.markdown(carbon_strip_html(sm, snap["open"]), unsafe_allow_html=True)
+    kpis([("Carbon Index", f'{sm["index"]:.0f} · {sm["grade"]}' if sm["index"] is not None else "–", sm["label"]),
+          ("Per agent run", cb.fmt_g(sm["g_per_run"]), "CO₂e, today on this server"),
+          ("Measured locally", cb.fmt_g(sm["g_local"]), f'{sm["kwh_local"] * 1000:,.3f} Wh · CodeCarbon'),
+          ("LLM (estimated)", cb.fmt_g(sm["g_llm"]), f'{int(sm["tok_in"]):,} in / {int(sm["tok_out"]):,} out tokens'),
+          ("Agent runs", f'{sm["runs"]}', f'{sm["measured_runs"]} measured · {sm["secs"]:,.0f}s compute')])
+    if snap["agents"]:
+        st.dataframe(pd.DataFrame([{"Agent": a_, "Runs": t_["runs"], "Index": t_["index"], "Grade": t_["grade"],
+                                    "g CO₂e / run": t_["g_per_run"], "Local g (measured)": t_["g_local"],
+                                    "LLM g (estimated)": t_["g_llm"], "LLM calls": int(t_["llm_calls"]),
+                                    "Tokens out": int(t_["tok_out"]), "Seconds": t_["secs"]}
+                                   for a_, t_ in snap["agents"]]).round(4), hide_index=True, width="stretch")
+        with st.expander("Latest agent runs"):
+            st.dataframe(pd.DataFrame([{"Time (IST)": r_["at"][11:], "Agent": r_["agent"], "Index": r_["index"],
+                                        "g CO₂e": round(r_["g_total"], 5), "Local g": round(r_["g_local"], 5),
+                                        "LLM g": round(r_["g_llm"], 5), "Measured": "yes" if r_["measured"] else "no",
+                                        "Models": ", ".join(r_["models"]), "Seconds": r_["secs"]}
+                                       for r_ in reversed(snap["runs"][-40:])]), hide_index=True, width="stretch")
+    st.caption(snap["status"] + " · refreshes every 10 s")
+
+
+def carbon_section(demo):
+    section("🌱 Carbon Index", "CodeCarbon per agent run · live")
+    carbon_live_detail()
+    log_ = carbon_log_cached(demo, int(time.time() // 60))
+    if log_:
+        d_ = pd.DataFrame(log_)
+        d_ = d_.groupby("day")[["g_local", "g_llm", "runs"]].sum().reset_index().tail(30)
+        d_["index"] = [cb.carbon_index((a + b) / n) if n else None for a, b, n in zip(d_.g_local, d_.g_llm, d_.runs)]
+        fig_ = go.Figure()
+        fig_.add_bar(x=d_.day, y=d_.g_local, name="Measured locally (CodeCarbon)", marker_color="#1f5f99")
+        fig_.add_bar(x=d_.day, y=d_.g_llm, name="LLM calls (estimated)", marker_color="#9a6700")
+        fig_.add_scatter(x=d_.day, y=d_["index"], name="Carbon Index (right)", yaxis="y2", mode="lines+markers",
+                         line=dict(color="#0f7b3f"))
+        fig_.update_layout(barmode="stack", height=280, margin=dict(l=10, r=10, t=10, b=10),
+                           yaxis=dict(title="g CO₂e per day"), yaxis2=dict(overlaying="y", side="right", range=[0, 100],
+                                                                           title="Index"),
+                           legend=dict(orientation="h", y=-0.25), plot_bgcolor="#fff")
+        st.plotly_chart(fig_, width="stretch", config={"displayModeBar": False})
+        st.caption("Saved daily totals across Stock Lab: this app plus the scheduled pre-market and post-market jobs.")
+    with st.expander("What the Carbon Index measures"):
+        st.markdown(
+            "- **Measured locally (CodeCarbon):** the energy this Python process uses on the server it runs on, during "
+            f"each agent run, times the grid carbon intensity of **{cb.CFG['country']}** "
+            "(set `CARBON_COUNTRY` in Secrets if the app runs elsewhere).\n"
+            "- **LLM calls (estimated):** the models run on the provider's servers, which CodeCarbon cannot see. Each "
+            "reply's token count is turned into energy with the GREEN-LLM Index coefficients (8.5×10⁻⁴ Wh per output "
+            "token for frontier models, input tokens at one thirtieth of that, mid-tier models such as gpt-oss-120b, "
+            "Haiku and Gemini Flash at about a third), at "
+            f"**{cb.CFG['llm_grid']:g} gCO₂e/kWh** (global average; `CARBON_LLM_GRID` changes it).\n"
+            "- **Carbon Index (0–100):** grams CO₂e per agent run on the GREEN-LLM Index generation-footprint bands: "
+            "under 0.05 g = A Regenerative (80+), 0.05–0.5 g = B Efficient, 0.5–2 g = C Acceptable, "
+            "2–8 g = D Wasteful, over 8 g = E Critical. Cached results cost nothing and are not counted.\n"
+            "- Not included: the hardware's embodied carbon, network transfer, and the market-data servers.")
+
+
 # ============================================================================ sidebar
 with st.sidebar:
     st.markdown('<div class="sl" style="font-weight:800;font-size:18px">Settings</div>', unsafe_allow_html=True)
@@ -1096,6 +1218,7 @@ st.markdown(
     unsafe_allow_html=True)
 if demo:
     st.info("Demo mode: synthetic prices. Switch it off in Settings for the live market feed.")
+carbon_live_strip()
 
 
 
@@ -2300,7 +2423,7 @@ with tab_d:
     if can_llm and entry is None and time.time() - att.get(str(d_live), 0) > 1800:
         att[str(d_live)] = time.time()
         armed_ = PANEL.get("armed") if PANEL else None
-        with st.spinner(f"The analyst desk is writing today's notes ({LLM_NAME})…"):
+        with st.spinner(f"The analyst desk is writing today's notes ({LLM_NAME})…"), cb.run("Analyst desk"):
             xc_ = nse_desk_cached(tuple(focus_), str(d_live)) if nsemcp.CFG["enabled"] else {}
             if xc_.get("macro"):
                 mac = dict(mac, exchange=xc_["macro"])
@@ -2432,7 +2555,7 @@ with tab_d:
             go_ = st.form_submit_button("Ask the NSE agent")
         if go_ and (q_.strip() or sym_.strip()):
             if API_KEY and q_.strip():
-                with st.spinner(f"{LLM_NAME} is calling NSE's tools…"):
+                with st.spinner(f"{LLM_NAME} is calling NSE's tools…"), cb.run("NSE research agent"):
                     res_ = nsemcp.research(q_.strip() + (f" (symbol: {sym_.strip().upper()})" if sym_.strip() else ""), API_KEY)
                 if res_["answer"]:
                     st.markdown(res_["answer"])
@@ -3124,6 +3247,7 @@ with tab_g:
                 'that only learned from earlier days, so the scores show how they would really have done. '
                 'Agents can only <b>propose</b> changes — you approve, reject or fine-tune them here, and every '
                 'decision is versioned and logged.</div>', unsafe_allow_html=True)
+    carbon_section(demo)
     with st.spinner("Scoring the agents on recent sessions…"):
         SC = score_for(CFG, demo, ss.get("tok", 0) // 10, lab=True)
     if SC is None:

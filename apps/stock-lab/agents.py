@@ -34,6 +34,7 @@ import numpy as np
 import pandas as pd
 import requests
 
+import carbon as cb
 import cheetah_engine as ce
 import models as ml
 import nse_mcp as nm
@@ -85,7 +86,10 @@ def llm_call(prompt, api_key, max_tokens=300, system=None, tier="fast", timeout=
                                     "messages": [{"role": "user", "content": prompt}]})
             if r.status_code != 200:
                 return None, f"{llm_name()} HTTP {r.status_code}: {r.text[:200]}"
-            return "".join(b.get("text", "") for b in r.json().get("content", [])).strip(), None
+            j = r.json()
+            txt = "".join(b.get("text", "") for b in j.get("content", [])).strip()
+            cb.add_llm(prov, model, j.get("usage"), len(prompt) + len(system), len(txt))
+            return txt, None
         # OpenAI-compatible (Groq, Gemini). Their default models reason before answering, and that thinking
         # counts against max_tokens — so allow room and ask for low reasoning effort.
         body = {"model": model, "max_tokens": max(max_tokens * 4, 2000), "reasoning_effort": "low",
@@ -97,8 +101,10 @@ def llm_call(prompt, api_key, max_tokens=300, system=None, tier="fast", timeout=
             r = requests.post(PROVIDERS[prov]["url"], timeout=timeout, headers=hdr, json=body)
         if r.status_code != 200:
             return None, f"{llm_name()} HTTP {r.status_code}: {r.text[:200]}"
-        ch = (r.json().get("choices") or [{}])[0]
+        j = r.json()
+        ch = (j.get("choices") or [{}])[0]
         txt = ((ch.get("message") or {}).get("content") or "").strip()
+        cb.add_llm(prov, model, j.get("usage"), len(prompt) + len(system), len(txt))
         return (txt or None), (None if txt else f"{llm_name()} returned no text ({ch.get('finish_reason')})")
     except Exception as e:
         return None, f"{llm_name()}: {str(e)[:200]}"
