@@ -1,273 +1,277 @@
 {
-  "generated": "2026-12-15T13:39:11.175Z",
-  "forDate": "2026-12-16",
+  "generated": "2026-12-16T08:19:38.588Z",
+  "forDate": "2026-12-17",
   "window": {
-    "from": "2026-12-14T13:39:11.175Z",
-    "to": "2026-12-15T13:39:11.175Z"
+    "from": "2026-12-15T08:19:38.588Z",
+    "to": "2026-12-16T08:19:38.588Z"
   },
   "scanned": {
-    "stories": 1032,
-    "outlets": 483,
+    "stories": 1108,
+    "outlets": 554,
     "regions": [
-      "Global desks",
       "North America",
+      "Global desks",
       "Community",
-      "Asia-Pacific",
       "Africa",
       "Europe",
+      "Asia-Pacific",
       "South Asia",
       "Middle East"
     ],
-    "storylines": 703
+    "storylines": 741
   },
   "definition": "Probability that the storyline is among the ten most-covered AI stories on the forecast date.",
   "predictions": [
     {
       "rank": 1,
-      "score": 0.7576,
+      "score": 0.7881,
       "probability": 0.92,
       "confidence": "High",
       "entity": "US Government",
       "theme": "Regulation & policy",
-      "headline": "G20 leaders press Trump to rein in AI",
+      "headline": "Trump says he’s open to AI guardrail talks but rejects establishing broad global regulation",
       "outlook": "Expect reactions from industry, lawmakers and civil society as the US Government policy story moves to its next step.",
       "signals": {
-        "outlets": 15,
+        "outlets": 53,
         "regions": [
           "North America",
-          "Africa"
+          "South Asia",
+          "Asia-Pacific",
+          "Europe",
+          "Middle East"
         ],
-        "stories": 15,
-        "momentum": 2.7,
-        "recent6h": 8,
-        "authority": 4.8,
+        "stories": 55,
+        "momentum": 0.69,
+        "recent6h": 10,
+        "authority": 17.3,
         "hnPoints": 0,
-        "nextStepCues": 8,
+        "nextStepCues": 12,
         "arcDays": 3,
         "calendar": null
       },
       "factors": {
-        "reach": 0.81,
-        "breadth": 0.33,
-        "momentum": 0.81,
-        "authority": 0.96,
+        "reach": 1,
+        "breadth": 0.83,
+        "momentum": 0.15,
+        "authority": 1,
         "community": 0,
         "nextStep": 1,
         "arc": 1
       },
       "sig": [
-        "g20",
         "trump",
-        "leader",
         "regulation",
-        "summit",
-        "push",
-        "meeting",
-        "carney"
+        "reject",
+        "g20",
+        "china",
+        "open",
+        "talk",
+        "guardrail"
       ],
       "evidence": [
         {
-          "title": "AI regulation set to dominate Trump-Xi meeting",
-          "source": "Semafor",
-          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPdXdOM2lBb2ZlYVRZcVlIRTJlT1RqSUJPb1E3TTVqNFZILVZ2VG94aU12NlFtd0E5YzNRRjFfcmtnUmI1dzE4RHVrVGw4ME93WWpSNy1XcDNoUHh1ZjVpUkdPZndHMlplalpBX0tQT0J5S3ExakhVUFpaQ3JoUGhmOC1QWGlIaHZVcm9rUjFVcHZaR1k?oc=5",
+          "title": "Trump, Xi and Europeans differ over global AI rules",
+          "source": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPb081NWRjeV9RZzBUT0tiRU12Q0hoc1V6Zm5Qd3NXOEdPdkhoQkRwUERncXdQUEptQTFiTWdsdDlSQ19zRVMxOV9hLTJLdHpPb3ROREpZZkNfMEZSaXlJdnB6bGVfa01rUWRmdVozdjVhNmdUc25ST3d1MUYyUV9aNElHdG0xSUVXTUU2Uk8xUURkS2V6UzV1QU8yUnVtdjAyRXMwNjNn?oc=5",
           "region": "North America"
         },
         {
-          "title": "Trump-Xi meeting, regulation of AI in focus on final day of G20 summit",
-          "source": "Al Jazeera",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPTzBQeS0xa2I5bGVDZTgwbEpMOENnQldVMkRDR1pWUDZGZ3lXdVg4d2lMdjh0Q19vR0tXMVlGT0duQWFzNWNKS3Z0cmZUWGFRRkhYbnU2YmZmeUNzLXp3UzFDQmJSRmJQSFozSllDc0FKRjFVVDlGd1lYN0F0NmVkc3JMaExBNi1qLXBBenZNSW5RUk1yR01aWklZWFMxNHY5X1hIVElyUUpPM1Z0ZjJia3NKVVXSAboBQVVfeXFMTmJ1cVlwRDBlRkZxb1VmNG1QTHBKaUc4N25OZ21ITVJCcmZlZGJFU0hDZVptcDd3T09KYV9CdWpWMXVNejItMEFCck5KNTBxQ1YxVlN1Tkd3QWdIMUFoS1pzemNMaWpOWXFBMWxxejRET2xPR2I4TUxNUHFfUU1wU0ZBbDhLOS1UNlBmY2E5MlpobVNuLWxIVmkwekFrWGFtRXBOVFVOVE9nVm5pSUwtRkZjUWNWN1RBYUl3?oc=5",
+          "title": "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
+          "source": "The Guardian",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNT3RndzdqNGl0TC05X2ktbWsyZUlqdUhMMW1kd3pPVDREbXg2VnlrY1B5Uzh6NWlwN3NYYjhTcXVWNjFERVk1ZHVHc1dza3VqUEY5MC1kc2R2NG12NXNXZS1URlBoWGN1MXg1d0RHRjl5dndoNldUVnVlLTZFcXJqN2ZBYTNhQkhSTXl3MnBoYkhUM2gxNnN6V19PUzJPYWJEWTJLN3JR?oc=5",
           "region": "North America"
         },
         {
-          "title": "G20 leaders press Trump to rein in AI",
-          "source": "The Straits Times",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPakxUdDh6c0RJclQzZFhCTzZndG1ybTdlWENqOUJCblU0R0ZhSXpDSzNDUzFTNFJzSUFDdTVmNGo0ZWRxeGF4aEZWTUd5OC1Td29TSmg3N2hOSEhYNUhWU1VScC1MTFJoSjZCRU9UVHFoZU45Sy15RE04TmVReUVZMDhUbXdBTm5xODZLdWdfbw?oc=5",
+          "title": "Trump says he’s open to AI guardrail talks but rejects establishing broad global regulation",
+          "source": "BNN Bloomberg",
+          "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNZmpfbzVrUTVrZzdDZ1BJTmVOQ2JvcXh0VGZHa3RtZnY5c0N5dmZpanhHQ3dLVUFBZkpIdDd3SGF0em5wT3Y4V3NJUEtxcGp1MHRHdkFocmpaZ2lCU1JjNnVoMUJGeFBEaEZhUjZjQW5xcU5GUVpPMkFieEFBbHJwUV9WV1Fmazh2Qmt5Y1F6cjBQSjhhMjIyVTZNWm9FaW1ta19STHpqbDhMVUFYOGxHaThjQ2Rla25MXzBFVXhaVDAxZks0eTg5TlgxQVNNQS1rcV82dmlLT3kxTDZVamU2b2ZnSDdIR3RlRC1jX0tjOFZoUWxMMUE?oc=5",
           "region": "North America"
         },
         {
-          "title": "From filet mignon to AI: Trump mixes diplomacy and business at G20 summit",
-          "source": "KJRH",
-          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNelpEUzlOMDB5R2JIMkExaEpOcWp5QThXR3dJT1dxX2h1M1pDaWs0aHAwSk5Yc19rb09DR2YtODVJR3g1cGtIa1NCUUVkYnBXZjMtSjNVcVBCckFPS01reXBoaFcwa0hIT2FwOUVHd2J1ekVWN1V0VHBuOXNfT0NrYmRobm9jSXpGbEpRSk5jbDBheGx6d0ZEZ2MyNXBudy1GZnptLWtaeU44LTZaREJiV2F0cnNBV2s?oc=5",
+          "title": "Trump says he’s open to ‘some regulation’ on AI",
+          "source": "Politico",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNdDZuV051OFJFeDZadnMwLVZzcUJUaUFBVjlrcURqUW1yNzhxb0JGTWlMdDNVbC1KcU1xTnBGM3JtTkViVVROQmNLc2xON3pKR1BiWGk3dEVsdmIzTzJXcGtvcUxjbzNKaXlrOUsyRWN2U0ltUGtvZ0ZnbkczaUxPaFowamFCbmZFTUk0QWdINjBuYUo3Z2pPaHhB?oc=5",
           "region": "North America"
         }
       ]
     },
     {
       "rank": 2,
-      "score": 0.6901,
-      "probability": 0.89,
+      "score": 0.6652,
+      "probability": 0.87,
       "confidence": "High",
-      "entity": "Nvidia",
+      "entity": "China",
       "theme": "Chips & compute",
       "headline": "Nvidia halts China shipment of export-compliant AI chips",
-      "outlook": "Supply, pricing and export angles on Nvidia should keep this in the headlines.",
+      "outlook": "Supply, pricing and export angles on China should keep this in the headlines.",
       "signals": {
-        "outlets": 46,
+        "outlets": 64,
         "regions": [
-          "North America"
+          "North America",
+          "Asia-Pacific",
+          "Global desks",
+          "Europe",
+          "South Asia"
         ],
-        "stories": 55,
-        "momentum": 5.85,
-        "recent6h": 38,
-        "authority": 15.3,
-        "hnPoints": 13,
+        "stories": 78,
+        "momentum": 0.78,
+        "recent6h": 16,
+        "authority": 22,
+        "hnPoints": 5,
         "nextStepCues": 0,
         "arcDays": 3,
         "calendar": null
       },
       "factors": {
         "reach": 1,
-        "breadth": 0.17,
-        "momentum": 1,
+        "breadth": 0.83,
+        "momentum": 0.22,
         "authority": 1,
-        "community": 0.38,
+        "community": 0.26,
         "nextStep": 0,
         "arc": 1
       },
       "sig": [
         "nvidia",
-        "chip",
         "china",
+        "chip",
         "shipment",
         "halt",
-        "export",
-        "rule",
-        "suspend"
+        "reportedly",
+        "trump",
+        "export"
       ],
       "evidence": [
         {
-          "title": "EXCLUSIVE: Nvidia halts China shipments of several AI chips that meet US export rules, sources say",
+          "title": "Trump says US attitude to AI guardrails depends on China as he meets Xi at close of G20",
+          "source": "The Guardian",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOM2ZqcGhsVUF2UEF0aGIyX3FNSlhmZFg3ODVwOEo2ekJrWFN6ZVZYNEc4ZzZsU0ttdmtRbU13eVNEN3hab1Zud2NmQUlqMTc0V1ZFUFNhMEhvaGxOSnZXNHlPb1ZEWDhkTDF3Unh3ZTVYQU1KLVhtTDJjMTRFTHFOVEVBQjEtRjBaeWZOczd4ZWVUaWhiU2c?oc=5",
+          "region": "Europe"
+        },
+        {
+          "title": "Trump says he spoke to China's Xi about Nvidia's Huang",
           "source": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNNmRoMWVWS1JkVGpidHRvV2FVclBnbktER1FTdUJkMXZGNlI0bDdFWExqRkZoSmUxR3RkNEJwaTEzUkNKenZzbEk4eTA1LTNFbUZSYTlLcHZkS2ZoLWhDbG1WSzE2QnVEeXNTb1ltXzdhOEZxRUNJRENkMTZnbGJiZ01icjZlR0dDdmhXeTgwRDUzWmwxc1I0ZjJsTmtZMVhHTm1WWDEzUkRSaTUwcThrME5aSEh1MVFfQlhwVTF0dmNPb3lr?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNVXBsSnZveWZtOFk3NzFlQ1NHbkFKWElER2VIZHE0MXgtRC01ZGtiaVdOLUc5NUZvTENiWTlSdDM0T2FlbklxTTNyaVpLbEhFSjk4VU40OXZoVnZsV0FqXzJrZjJnVmxIN1B1czVhUk9oV2dRSU9vRWhiT2ZnZVFOSE9Ha0VuVjN5ekdUOUNoT2NkNllzbm9RR2JsXzZzUQ?oc=5",
           "region": "North America"
         },
         {
-          "title": "Nvidia halts China shipment of export-compliant AI chips",
-          "source": "The Information",
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQeG16VVVrR0puVFlNbFhfa25sUEdVNVdsNWEzTXNRYkVyZG9QQm05MmJ1QlVIX184anVGdUN3di14X0MtQjJoVG1yNDZQR0NEZnJONk9FdWJMSnI4X3BTSDVJWjg5aWJzZ0VUMjVLTVRRZ3Z0OEptWDNkZFJpbjhRZEdKaGNhQ1FPRVViVlJSanNveDFUU285Zjln?oc=5",
+          "title": "How Smuggling Nvidia Chips Into China Actually Works",
+          "source": "Bloomberg",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOSVcxU0VKWUtRUVVtck8teWRUVXRCcFhRSmd0bFhNM1o3SURHYlVqdFRYd1NUa2YtQlF5NHlKUFRmVFotYlkzdWpNcS1fQ1k1OEFTZHJLeHV0SjM0N29RYnFPV3pPbjY4dF9FbDAwd1Zqa3pYTklyYUlLbW95RUpadEJFRURnaHNSTi1lVEVJQzFqdU94RXlOc3JNRFE?oc=5",
           "region": "North America"
         },
         {
-          "title": "More Revelations Show Complex Web Surrounding Nvidia Chips in China",
-          "source": "Bloomberg.com",
-          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNMUpQMU44MHNISm1sY0pvVGNtNHlPSWo1Q2ZoTGVEaWNjNDA0bjd5aXY5ZnZfangtN2RRMFZJbms4dDdoV3pCcTZXZDRFLVg4aGdPQmNWaF9zWDl2WlJ6OU9CY2NzX0taQ2kyZTduS3ZpYmtSRWxib1pWT1d2Ykl6RENjUF9DUFJJcDlKejlYcGpiNE1lUXVCaGVFcG5UOGRvd1U0WGpNS1F3cnFvdDhYa0piSFloYTMxZG5uLWNR?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Nvidia halts China shipments of several AI chips that meet U.S. export rules: Reuters",
-          "source": "CNBC",
-          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOOFNHdi16WDl1Z3Nna1V5dkZ1Nm03RnpoNzJHUTNNbHlBclFaY3NmWDA4MENtQjhyYzhYLUYxY0xIb0hOSFZLaUg4dWhEY2tLejBCY25NVlJKU3doc2pqREVCd1d1X1VXaWRfMzk0WnBkeWx3WGdYVHFLb0tfMXFkMksxaTBGNkRXZE5tQnFNQmtfZU1WQVdkVEdEVEFHa2ZRMWM3TmIzeU5lRTBUQm1PMFBZRVVrVWZZVlZXQmF0b9IBxAFBVV95cUxQUklSd1V0bW9iRWxtTFRWeTdQTW0zNkhCREVZUHJwSkVwWTJBNmQ0bWFCdE9SdW52b3BiMEpPYjUzeGJteURlWF9kRGNuUDdUVmFoZUU5Nk9HVDk5Sml1dkJYRW5qZ1VKUEo0TTNwRWNoRU0yLXpGdGRfU1UtRHk0Q1hKbXlvejlUVl8zODNjLVVPVmd0TkpoT1VJcndieWh4SGtoMjV5RVFKR05hM1RRakhFbHdmbVNIcU1XZXVGNkJIazlr?oc=5",
+          "title": "The Nvidia Scandal and A.I. Are Disrupting Trump’s Détente With China",
+          "source": "The New York Times",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOQnpPUzZVMzRXWnRVUU9fdVdQazhkVVdRNmNFSm9zQm4wN3h4QXlMQ3g0SjNTVVk5M0lTQnlFTzJpUU5CaExxa1I0c0d2ZF9xNFFuR1ItV2NQOWVhNzF5X190SmhzS1g0bGJ5cXkyR25wdVFzU2tRdWlzQTNNcGQzYVllZVZWNkM5NnNBbFJ4cUNjUUlPRjFleDRkbWpKQ3c?oc=5",
           "region": "North America"
         }
       ]
     },
     {
       "rank": 3,
-      "score": 0.5578,
-      "probability": 0.75,
+      "score": 0.543,
+      "probability": 0.73,
       "confidence": "High",
-      "entity": "OpenAI",
+      "entity": "Anthropic",
       "theme": "Funding & markets",
-      "headline": "OpenAI Sells ChatGPT Ads Through Chinese Agencies Ahead of Its IPO. What It Means for Microsoft.",
-      "outlook": "Market reaction, analyst notes and deal details around OpenAI are the likely next chapter.",
+      "headline": "Anthropic Leads AI Stock Rebound as Chip Demand Fears Ease",
+      "outlook": "Market reaction, analyst notes and deal details around Anthropic are the likely next chapter.",
       "signals": {
-        "outlets": 4,
+        "outlets": 11,
         "regions": [
-          "North America"
+          "North America",
+          "Asia-Pacific",
+          "Europe"
         ],
-        "stories": 5,
-        "momentum": 6,
-        "recent6h": 5,
-        "authority": 1,
+        "stories": 18,
+        "momentum": 3,
+        "recent6h": 10,
+        "authority": 3.5,
         "hnPoints": 0,
-        "nextStepCues": 3,
-        "arcDays": 3,
+        "nextStepCues": 0,
+        "arcDays": 2,
         "calendar": null
       },
       "factors": {
-        "reach": 0.47,
-        "breadth": 0.17,
-        "momentum": 1,
-        "authority": 0.2,
+        "reach": 0.72,
+        "breadth": 0.5,
+        "momentum": 0.86,
+        "authority": 0.7,
         "community": 0,
-        "nextStep": 1,
-        "arc": 1
+        "nextStep": 0,
+        "arc": 0.67
       },
       "sig": [
-        "openai",
-        "ipo",
-        "chinese",
-        "ahead",
-        "agencie",
-        "sell",
-        "chatgpt",
-        "ads"
+        "stock",
+        "anthropic",
+        "better",
+        "buy",
+        "nvidia",
+        "best",
+        "own",
+        "alongside"
       ],
       "evidence": [
         {
-          "title": "OpenAI Sells ChatGPT Ads Through Chinese Agencies Ahead of Its IPO. What It Means for Microsoft.",
-          "source": "The Globe and Mail",
-          "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxOYXVlRzE2dVlhTXRvTXB2dk9XZkMwOFFYQXdTZmFYZFEtZUJ4YWRnb0VzQ2Z1dFZNVjIySm4zY3hNZ0dtRGpLejI2RnM5LVpEN1hVVWhfay1KN0ROR0N0N09wOGRocXo0cnVHUG1UYUpyaHpLSmNMeVBCV3lRTzRWLVQ0OVNIVUNPMFdueHNiaF9PejVXU1V5MzdDbl9Na2w4eXJWbGhveVZEUS1YeExxZzZLak1vTVBBUTRhR3FDbE4yejNlOEcxQVdVaVlmd0lhTlNBUUN1al9nWTBlQlVwWnFjMnVPUko1cWM2QmU5YV9CWTdMZk8zRnYtUmgwS1Y1VWdzcEo4QTVGVFE?oc=5",
+          "title": "Anthropic Leads AI Stock Rebound as Chip Demand Fears Ease",
+          "source": "Bloomberg",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOaEN5QmlfdElZdGJINW02OW9GckcxTlg3b203bUZRV2JrVUtlVGRpRUlud0lRMDAydFdUSncxSHZsckFaZTQwNGtMUkhSTEpSMmZ1V3F5a2ZSNVRVSnJuTjNrME9VOHdGZS1rNDVWSDg0cjl0VlZtOVBiUVp5OUFzTFZCc3NXdXNta1VKUW5kOEVld25zZkZWZG5uYWdxS2tJTDZwMXdoQlpsQnZENEE?oc=5",
           "region": "North America"
         },
         {
-          "title": "OpenAI Sells ChatGPT Ads Through Chinese Agencies Ahead of Its IPO. What It Means for Microsoft.",
-          "source": "24/7 Wall St.",
-          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxObFFYYm9aSDJxQmpzdHFCNTkzNFNuZTlnaEkwRFI1RzljdGJFZll3OFpYQkFhdkM1NzlWdTNLWVBrVm5fRmZFUThLY05BY3FDYzB3SkROckdMX1VYWW9EODJIbnNBZ0NBMVh4WTJ6OFU1MTk3cXhPam1aR19PZzJMMVVZZjBfVXJBS2Q5dUQ0RnRkZGppQm5oVThSbDYxczZzUlNZeEFhMFl6X19tSGVsMExfMEI2UWRpTl9LLXZ4bGtuRDBsNGtMN2JCS2lqR2pDMlM4Mg?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "OpenAI enlists Chinese ad agencies to attract overseas advertisers before 2027 IPO",
+          "title": "Anthropic Stock Draws Bullish Wall Street Price Targets Up To $300 After IPO Quiet Period",
           "source": "Yahoo Finance",
-          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQUUNHUW1UTm5pVi1LVzh1Q3BGTWJsY1RLVi10ak0wMkZNSm9WNWpwOGpkajNfX295czdRbHVrc0EwVGdSUmZxd2xFa2lmNGlGSDlZdkxfNFc5cFRqWUNkS2MxenU5X3A1bm8xUk9ObDlMZ3YtdzlRY0hiOHNmdUZXRENidkdIVXQzbGh1MWRiejZRcHVuT0hzdFRPcnlQOGZCOFhScw?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTEM5RUR3ZjIwUjJFVVBOX0xwcHp5MWl5UVg0WjFVbjZmZEdSVGs3RTh6Rl83WlZXZV9nOGNGLWtBMWxWbDV5b1BnWnNIYXdJc2xsTWJfdi1uV3BxQVc1U1F6SmtpOHdNcFdxNEtYa0k2dVNNVXJFRENLRzlmdmlCRmJaVC0wcGJy?oc=5",
           "region": "North America"
         },
         {
-          "title": "OpenAI Chinese Ad Firms: 3 Named Ahead of IPO",
-          "source": "shattered.io",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOMEMzb0xWV2trRmVZdEoxVzB1SktxVFhOcWVSdEl4SDBVWEFNZm9jMHpDazRtSmxTR0lWOXRaUDlIeGstUERaeWlBVGJDdjEtVDRnbG1iQ08wbWxVUVRaYWY3ODU1UGxObm1mbkxtTDdVdFdlMTF0Rjh6TWQzWUQyRVBKeTk5dlZHRnZVelFZWFlhazR4Q0RJ?oc=5",
+          "title": "Anthropic leads AI stock rebound on new model buzz, chip relief",
+          "source": "The Edge Singapore",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxORDAxQzBTcFVWLUdyXzkwWVVZN0oxVGFtOVB1MFZmeUl0LW1jZVNFSGQyd0ktcjRNb1ByemZaT2FZdXc5SE03Z0FucjR6WElaV1ZvSHFOOWh0S0IwSnJDcnlwTENWdTBIN2RzY29YUDc0TDU4bkQ5NTh3LXV5ZUhRa2k0ZUJPSENWNXBDU0gxMlJJRzVtOVctMGo4RUxOWlVpQ2lraGczck1oVGhiTWpaUUpWekxvdGlEZzg0TWN3?oc=5",
+          "region": "Asia-Pacific"
+        },
+        {
+          "title": "AI Stocks Rebound in Overnight Trading on Anthropic New-Model Optimism; Nvidia, AMD Up 2%",
+          "source": "BigGo Finance",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9PX2ExUUlIZ3o3cDh3WUtGRG8zQUdGZF9DbzZnUWwyeE5WYnQwVlBYdEhwQ24wMkdqdDJDU0lyNzBrMi1tN0pUYmdmQ0pjUVdRN1cxY1QtdERvZDhSMDJacl9ZUXdrM2F5MkJuc1ptOE1Qa1NWVlE?oc=5",
           "region": "North America"
         }
       ]
     }
   ],
   "scorecard": {
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "calls": [
       {
         "rank": 1,
-        "headline": "Anthropic boss says 'we don't know how' AI models work",
+        "headline": "G20 leaders press Trump to rein in AI",
         "probability": 0.92,
-        "hit": false,
-        "matched": null
+        "hit": true,
+        "matched": "Trump says he’s open to AI guardrail talks but rejects establishing broad global regulation"
       },
       {
         "rank": 2,
-        "headline": "South Korea to launch free homegrown AI service in challenge to foreign rivals",
-        "probability": 0.9,
+        "headline": "Nvidia halts China shipment of export-compliant AI chips",
+        "probability": 0.89,
         "hit": true,
-        "matched": "OpenAI claims ChatGPT will use your computer faster than you can with Skydive"
+        "matched": "Nvidia halts China shipment of export-compliant AI chips"
       },
       {
         "rank": 3,
-        "headline": "Carney in Miami for G20 summit hosted by Trump; pushes for AI safeguards",
-        "probability": 0.84,
-        "hit": true,
-        "matched": "G20 leaders press Trump to rein in AI"
+        "headline": "OpenAI Sells ChatGPT Ads Through Chinese Agencies Ahead of Its IPO. What It Means for Microsoft.",
+        "probability": 0.75,
+        "hit": false,
+        "matched": null
       }
     ],
     "hits": 2
   },
   "track": {
-    "days": 43,
-    "calls": 129,
-    "hits": 105,
+    "days": 44,
+    "calls": 132,
+    "hits": 107,
     "log": [
-      {
-        "date": "2026-11-14",
-        "hits": 3,
-        "calls": 3
-      },
       {
         "date": "2026-11-15",
         "hits": 3,
@@ -410,6 +414,11 @@
       },
       {
         "date": "2026-12-15",
+        "hits": 2,
+        "calls": 3
+      },
+      {
+        "date": "2026-12-16",
         "hits": 2,
         "calls": 3
       }
