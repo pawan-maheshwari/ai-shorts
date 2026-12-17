@@ -3,6 +3,31 @@
   "note": "Newest strip first is fine but not required. Put images in daily-wire/ and set \"image\" to e.g. \"daily-wire/2026-11-06.png\". Leave \"image\" empty to show the text edition.",
   "strips": [
     {
+      "date": "2026-12-17",
+      "title": "100x Before Breakfast",
+      "headline": "Artificial Intelligence data centres are getting digital twins before they are built",
+      "source": "The Hindu",
+      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPRnlwbW1sWXJUQ29wSlRQLVpkV05aRGpHUlpfX0hzNWFsUUJFSmJUeDlDY1ZzNDBidE5xQTVvdTB6NXpjWk1RWjJpVWRUSE1PWm15b3Y0TzZZTVNIUDNIakNIazZjV2lJdlpWYTNNSVo1QS0zY2ctekRjaE8zZm9wY0s0NklVbDBWVHBCUjJHN2Rybmd6OHRlZk1qdXpoeWs0MHhyZjNZcmhzRkxhRk1WSzhXa05DeFQzdVlhcFczRUxTWHlLdjRLMW91YW5ZbU8xc1ozRm5LQTlCNGVSaWJVRNIB5wFBVV95cUxOZVdyU3cwU2MtN0UtR1VpSDFvRTNIeWw1R0dmSGRKT0pXVjJZTG4yZV9vbFVkc3NqQzVKTzdZQWVvVkxTd19MWE9MTUdXamo3YWhsbWxpTjRTWDBGd3RSUFliMElLR0dxMDR6aHdkVGxlRFNfeWE1elVRQ2J3Ri1PY2JMNFhBNWJQQjNhZUh2V2h3Y3ZkSnRwRFdrOWxQYnhNVnhTX05rRE5XSXctR05qZU4yZ2JLMlFZYWFBMlJlTEZESXFVaGI3Ny1kWjc5blUzbXh6OFRGN3ZLaXg5WElHT3BGc2toVWc?oc=5",
+      "image": "",
+      "alt": "",
+      "theme": "speed",
+      "auto": true,
+      "panels": [
+        {
+          "speaker": "Pinocchio",
+          "line": "This AI is 100x faster than last month."
+        },
+        {
+          "speaker": "Pinocchio",
+          "line": "And it costs nothing. Trust me."
+        },
+        {
+          "speaker": "Gandalf",
+          "line": "You shall not pass that number without a benchmark."
+        }
+      ]
+    },
+    {
       "date": "2026-12-16",
       "title": "Rules? What Rules?",
       "headline": "Trump rejects global AI rules at G20 as Xi, Europeans urge cooperation",
