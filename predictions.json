@@ -1,277 +1,272 @@
 {
-  "generated": "2026-12-16T23:43:40.984Z",
-  "forDate": "2026-12-18",
+  "generated": "2026-12-17T21:43:47.667Z",
+  "forDate": "2026-12-19",
   "window": {
-    "from": "2026-12-15T23:43:40.984Z",
-    "to": "2026-12-16T23:43:40.984Z"
+    "from": "2026-12-16T21:43:47.667Z",
+    "to": "2026-12-17T21:43:47.667Z"
   },
   "scanned": {
-    "stories": 1021,
-    "outlets": 466,
+    "stories": 1105,
+    "outlets": 549,
     "regions": [
       "Global desks",
-      "Community",
       "North America",
-      "Europe",
+      "Community",
       "Asia-Pacific",
+      "Africa",
+      "Europe",
       "South Asia",
-      "Africa"
+      "Middle East"
     ],
-    "storylines": 660
+    "storylines": 764
   },
   "definition": "Probability that the storyline is among the ten most-covered AI stories on the forecast date.",
   "predictions": [
     {
       "rank": 1,
-      "score": 0.7565,
+      "score": 0.8833,
       "probability": 0.92,
       "confidence": "High",
-      "entity": "Google",
-      "theme": "Funding & markets",
-      "headline": "Google to Let Schools Opt Out of AI in Search Under FTC Deal",
-      "outlook": "Market reaction, analyst notes and deal details around Google are the likely next chapter.",
+      "entity": "Nvidia",
+      "theme": "Chips & compute",
+      "headline": "Commerce Secretary Lutnick shifts blame over Nvidia AI chip sales in combative Senate hearing",
+      "outlook": "Supply, pricing and export angles on Nvidia should keep this in the headlines.",
       "signals": {
-        "outlets": 21,
+        "outlets": 67,
         "regions": [
-          "Africa",
           "North America",
-          "Global desks",
-          "Europe"
+          "Asia-Pacific",
+          "Europe",
+          "Global desks"
         ],
-        "stories": 21,
-        "momentum": 7.71,
-        "recent6h": 17,
-        "authority": 10.4,
-        "hnPoints": 542,
-        "nextStepCues": 1,
-        "arcDays": 1,
+        "stories": 87,
+        "momentum": 7.5,
+        "recent6h": 64,
+        "authority": 25.5,
+        "hnPoints": 0,
+        "nextStepCues": 17,
+        "arcDays": 3,
         "calendar": null
       },
       "factors": {
-        "reach": 0.9,
+        "reach": 1,
         "breadth": 0.67,
         "momentum": 1,
         "authority": 1,
-        "community": 0.91,
-        "nextStep": 0.33,
-        "arc": 0.33
+        "community": 0,
+        "nextStep": 1,
+        "arc": 1
       },
       "sig": [
-        "google",
-        "school",
-        "settlement",
-        "search",
-        "let",
-        "opt",
-        "ftc",
-        "$1b"
+        "nvidia",
+        "chip",
+        "lutnick",
+        "china",
+        "senate",
+        "commerce",
+        "secretary",
+        "hearing"
       ],
       "evidence": [
         {
-          "title": "Google to pay record $1bn over 'pushing' AI tools on children and schools",
+          "title": "Commerce Secretary Lutnick, facing bipartisan anger, deflects blame for Nvidia scandal",
+          "source": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMjgzZE03NmFIYUtfSlVEWXNhaGtaTm1iejItVGtNaGp6aW1LUGVVMUtndXVtYTdQTmljamRINmVZZ1JCb1JmbmZJUXE5Nkd4aTc5RVh4aFJoTmxHa2ZlTzJlekdybUdjX2VCcnV0Y1VlVjh3b0Fid2VSbHltS3NLYjh4bkpEdlZOYU5xYzdsQzdmRm9FOUx6Vkk4cmdLdlNXZGh2c3d1QjN0VjNiTzVKZVFGZw?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Commerce Secretary Lutnick shifts blame over Nvidia AI chip sales in combative Senate hearing",
+          "source": "AP News",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNWWwyYkNQZ1lTNmN0cENRQ0RyWXJ2dnZLdVl1SG45U29XMWloMDNZNjJycWlqbnhpY0c4c0F5elBjb09LT2FDNFRSZ3VtOEctZU1feWZPUlhQYVBBOGJqWGhscEN3UEFxdXgwSkVuaFBjakNZZWhXdGZ3dDJwRmlpNmp4cWFDSVA1TEpoRWlqcU1SR2N5clM3cXFiaVhKaW1NS2lSck1hZw?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Lutnick faces calls to quit as he rejects blame for Nvidia chip smuggling in fiery hearing",
           "source": "BBC",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1HblJuaG9qX29XMlp5UUY3N2RLcldZRmVzZXJiTFNrdmtpeHJnYmtrYU1qTTQtQjVldHJtU0NaZmx3Tk91bjJ0eDc1ajM4VVE2RkF1S2U4RWlBSE0?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1nTVpKRUJybjFvbXZGQS1hbWlQRTZuYVVTajFyMDluajd2OGRQc1pRcUxnalViZ3Bkck0xMWVERWUybE5kS011b2hXY2dMMFNQZzdtN2ttN1dDaVU?oc=5",
           "region": "North America"
         },
         {
-          "title": "Google Agrees to Pay $1 Billion and Let Students Search Online Without A.I.",
+          "title": "Takeaways From Lutnick’s Senate Testimony on Nvidia and Megaspeed",
           "source": "The New York Times",
-          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQT1VqZWdhZ3h0NXJCUGlsa0tPRHYzZDZQZ3RVLWJjd216LW92dkctY1FrV1NaTTU0eWFuaDBiSWhtZ3dNdkhGZmFkQUJ4VlRFNmNkNi12dUR5ckNiUXZXSXhJVkZzdmR2M3pBd1Zlbk4wbmcwODJLdXl2bnZ4c3lZNw?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPeGZnY2d6YUVnNk4xZE5YOGNXTXRPN0ZOZzVScTdiUVc2VmUzbFQ0N3ZyS1hHRDVGRUZnajktbXVBcDZULUNaeVBac0RNSVJJX0ZwQVJ3LS1qTzg3VDFvWWZ1aWkxUUE5UjRzQno5Vkd6emZfXzE2NUM3T1JPRGhxVzlzRC13bFgzQ0hDS3NrOFBNVENYeTNwSUV3c0xuVlJaZjYyNA?oc=5",
           "region": "North America"
-        },
-        {
-          "title": "Google to Let Schools Opt Out of AI in Search Under FTC Deal",
-          "source": "Bloomberg",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQd0FtRGxYSklZVmlFTlk3NmVxdkU3bTI2X1ZjYWQ4XzlSOFRhREVkQ3k5UTV5VU8xbUx0Z0tneWM1LS1wcVhmMzRPRzZJTnFTSDQydVo4c2VfRm1JeEE5NFRibjBnWGV5eURPU29qSVFzd1h4Y05QaV90QnZHSjNDQTgxbWJnVEdtQ3pBdmY5UjhUc2lPZlBmSHFxZ1RmcUdjZl9rUno4NkpVOGZ3R2RoTg?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Google to pay $1bn and allow US schools to turn off AI mode as part of FTC deal",
-          "source": "The Guardian",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQVUFtWVppZV8wZG96QnFfM1J0QTdLYVFWOEtnNi1pLU5zektfMXJLNm5MYWo5OU1vanJtdjllNEhKWDJSUjNlUFZOVlJMQzNaNklHT3p0SEw1dFBBRVVSMGlSS1V5N0w1MEdnYTh0b2ZJZjRfVzQ2YV81X2IzRzM0dUtMNmJMdw?oc=5",
-          "region": "Europe"
         }
       ]
     },
     {
       "rank": 2,
-      "score": 0.6922,
+      "score": 0.6983,
       "probability": 0.89,
       "confidence": "High",
       "entity": "US Government",
-      "theme": "Regulation & policy",
-      "headline": "Trump says US attitude to AI guardrails depends on China as he meets Xi at close of G20",
-      "outlook": "Expect reactions from industry, lawmakers and civil society as the US Government policy story moves to its next step.",
+      "theme": "Model launch",
+      "headline": "House Democrats unveil an ‘AI Bill of Rights’",
+      "outlook": "Hands-on reviews, benchmark claims and rival responses to US Government are likely to lead tomorrow.",
       "signals": {
-        "outlets": 14,
+        "outlets": 27,
         "regions": [
-          "North America",
-          "South Asia",
-          "Asia-Pacific"
+          "North America"
         ],
-        "stories": 14,
-        "momentum": 1.15,
-        "recent6h": 4,
-        "authority": 5.3,
+        "stories": 27,
+        "momentum": 2.17,
+        "recent6h": 12,
+        "authority": 8.6,
         "hnPoints": 0,
-        "nextStepCues": 3,
-        "arcDays": 2,
+        "nextStepCues": 4,
+        "arcDays": 1,
         "calendar": null
       },
       "factors": {
-        "reach": 0.79,
-        "breadth": 0.5,
-        "momentum": 0.4,
+        "reach": 0.97,
+        "breadth": 0.17,
+        "momentum": 0.71,
         "authority": 1,
         "community": 0,
         "nextStep": 1,
-        "arc": 0.67
+        "arc": 0.33
       },
       "sig": [
-        "trump",
-        "regulation",
-        "g20",
-        "reject",
-        "guardrail",
-        "summit",
-        "back",
-        "china"
+        "democrat",
+        "bill",
+        "right",
+        "house",
+        "unveil",
+        "release",
+        "congress",
+        "trump"
       ],
       "evidence": [
         {
-          "title": "Trump says US attitude to AI guardrails depends on China as he meets Xi at close of G20",
-          "source": "The Guardian",
-          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOM2ZqcGhsVUF2UEF0aGIyX3FNSlhmZFg3ODVwOEo2ekJrWFN6ZVZYNEc4ZzZsU0ttdmtRbU13eVNEN3hab1Zud2NmQUlqMTc0V1ZFUFNhMEhvaGxOSnZXNHlPb1ZEWDhkTDF3Unh3ZTVYQU1KLVhtTDJjMTRFTHFOVEVBQjEtRjBaeWZOczd4ZWVUaWhiU2c?oc=5",
+          "title": "House Democrats unveil an ‘AI Bill of Rights’",
+          "source": "The Washington Post",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQelZ5cXNFbDlCRWFVbXBOY3hFSzdDMm5WTDRvUkswSGwxdUVRa2JpdFl0ZWh1ZkpBNVh6OEM2YlhSSk9HeTBVaC1IMnE1WXJKYXQ5ZWs2LWN0RlF1bWltc2xnUzN3MC1JVXFIT0lhSVZDZkxRVTBXTzJiT3hIRlVKOFZEV0wzMzNIOG1vME5PRDUtbEV3cDBB?oc=5",
           "region": "North America"
         },
         {
-          "title": "Trump tells Reuters that he and China’s Xi discussed AI guardrails",
-          "source": "The Straits Times",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQd050eWN3STVZYTN0QXRCMFM4SVBfQjNpcWVScDFfU0JNbTZQSXBqNXFyVFV0cjZLV0xCa3hKMDVLYUlPYVgzMC1FbUNNUkxhRWdCdGZKTE42WUNKdm9SRW1QWXVzUXZ3dHUzZ3gtWEk0N1lnZEk4VV9aOFhoOHZBTmZuTWtfRTNVN1F6ZG92LXpRN1MxcDZIR25LbEcyX3huOGNuelJvQm9UQ3BNSGdfSHhyMzQ?oc=5",
-          "region": "Asia-Pacific"
-        },
-        {
-          "title": "‘Let him go back to making his chips’: Trump defends Nvidia’s Jensen Huang after G20 summit",
-          "source": "Fortune",
-          "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPZ0FSXzBwRU5HSG0yTi02UzVRbkxrS2U2a0QwQWdIWGN3bmxQT2R2MHlSSTdXTmVVamtieHdTdjAzWFBHUEJCSTZSZlV2UXdfSFFVaGZRRmsteFBnOWlUV1ZRenFRbW1ZTE91d3VBRjA5Nkl5QWRadXJzSnBhcHpxN1dGd1k0ZXhENzVDTVgxRjVLbUp2eVAzNml3RmpPanNtMHEtS1BEUWMwTkJ5TVo1cmdRajNQaFN3ZDhIN3JiVk1xS05wbW5yanFYbDllSV9SYnkyXzJja293T0RiRWRYcXpIbHFsZw?oc=5",
+          "title": "House Democrats Release AI Bill of Rights",
+          "source": "The Information",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNczFUYThyd1ljbTBoeXlUeFY3QnZZNXExdGdJaFNJZmZDSGtwWUhSZ05nYjhYVHJ1Yjd0aUNPbjh5ZmF5aDZ6Yy0zbzRPWWtFaVJKenpPRXZjY1ByeHRjeEVXdjBFTXAxUXRGVTFneUZTeUNJbEFGZXZSLWZMY2dJYjl0S20tZw?oc=5",
           "region": "North America"
         },
         {
-          "title": "Argentina’s Milei rejects AI regulation at G20, backs Trump’s stance",
-          "source": "Al Jazeera",
-          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPZ1BUTjRsTkZITGFORmhPV2pmeHFNbXRfMkYwVW1NQzZ1ZkhEVkNmMEVtZVdvM1l4c2djTGpzenh4TUZZeTZSQkd3Nm96Zmxvc0JWQXk2VHVBb2N5UE04NmdKNGozbEVUbWxrZ01Pb0tVYmpKMUtHTXhjby1rRzdmcHdfZWtIaF8zak1iOWNRTGpMSUhtT2FCclN6VXEwRXBJMEgza2dZclBqdWhvaS1UenlSeTVvODV00gG-AUFVX3lxTE54OTVwOHFjQ3pYT1MzNUdrYjFRZTRGMzdEWmJkNHFjT3V2OWl2dTVzQ2xPSnhRMzJoV0oxa1M3VUsydjk2U25zZlRvLUV1N1doVFZrWHBreXVWenh3aHJDcjBETUtKQzhnSFdYYWhXcDUtU1VKb1h1MElCX3dfdWt6S3M5bzBaQmFBZEFCSUNuS0c5bk9mcnIxcjBFT2ZveXB0eVpzdXlGLUVjSkVNRXpTT3ZwS1hDN1pTQ0JGWkE?oc=5",
+          "title": "Democrats Unveil AI Bill Of Rights Challenging Trump",
+          "source": "Forbes Middle East",
+          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPTGJtSllGY2JqTC1PckxKVDJWQlZNc3AyNXBnVHZBaEI0cTQ4SkVXcE5jR09CRnFxSDNUd0R0VjVjNjFPNjQyX3JMYlhWRXkyWG5yd09mSUpYQzBCM09USll0cDNfRXdIY3B6TXRxLWo1ZGNEbkkwa1Q0TG1VZDlBcXpVRWxSa3lkaEh2T1B0WFltcmViSkxUTnlnR1g1RFE1SVFVUTREVnpNRGNyOG8tWmowZXZRbnRlYzhCcFF5VzNjcFVjNC1mcmNsSEZ4RG14eWZsVGh4Qm0zZ1NWQThNUVJpYnpJWTg?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "House Democrats Release 10-Part AI Bill of Rights",
+          "source": "MeriTalk",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOYnI0ZjlJR1puYWJjc1U0WG8tdlZWNzZ1RW1jd2pDWUtlb3BEOHJ2STJpcWJUN2hoT2I5RW41RGUzd1RjdHNYLW9vaTNxbml0NVQydU1DanN2SVdlZDBlc1UwX3VxN3RtZFpGWmNRbzh6aG04Q0YzMEFNM2RJMGNqQmh0N0hGOHM2TTN2bQ?oc=5",
           "region": "North America"
         }
       ]
     },
     {
       "rank": 3,
-      "score": 0.6785,
-      "probability": 0.88,
+      "score": 0.57,
+      "probability": 0.76,
       "confidence": "High",
-      "entity": "Nvidia",
-      "theme": "Chips & compute",
-      "headline": "Anthropic in talks for $17 billion financing to buy Nvidia chips, source says",
-      "outlook": "Supply, pricing and export angles on Nvidia should keep this in the headlines.",
+      "entity": "Google",
+      "theme": "Model launch",
+      "headline": "Google launches Titanium, its first dedicated frontier cyber model",
+      "outlook": "Hands-on reviews, benchmark claims and rival responses to Google are likely to lead tomorrow.",
       "signals": {
-        "outlets": 29,
+        "outlets": 32,
         "regions": [
           "North America",
-          "Asia-Pacific"
+          "South Asia",
+          "Europe"
         ],
-        "stories": 36,
-        "momentum": 3.67,
-        "recent6h": 21,
-        "authority": 10.9,
+        "stories": 33,
+        "momentum": 0.08,
+        "recent6h": 0,
+        "authority": 8.3,
         "hnPoints": 0,
         "nextStepCues": 0,
         "arcDays": 3,
         "calendar": null
       },
       "factors": {
-        "reach": 0.99,
-        "breadth": 0.33,
-        "momentum": 0.96,
+        "reach": 1,
+        "breadth": 0.5,
+        "momentum": 0,
         "authority": 1,
         "community": 0,
         "nextStep": 0,
         "arc": 1
       },
       "sig": [
-        "chip",
-        "nvidia",
-        "china",
-        "anthropic",
-        "$17",
-        "sale",
-        "talk",
-        "export"
+        "google",
+        "gemini",
+        "titanium",
+        "model",
+        "unveil",
+        "cybersecurity",
+        "cyber",
+        "security"
       ],
       "evidence": [
         {
-          "title": "Anthropic in talks for $17 billion financing to buy Nvidia chips, source says",
-          "source": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPY1VaeFg4RjUwaDBiQ3I1TTl2VGFXNzh0enBhbk03Vm1EUEFIcXkxazE5aG5xNnN2VmkxY19mOGh6MHVJdjU1T08wckpVek1sQ3ZHb1pWUG0xdDZPYTFMMWMyNU90MldvTHZsMFJ2b2k2VTQwc3pELUh5M3VyQTh4TWE2V2FMSjQ3a2RCYjRxTVR5UzZwU1lHYkJTNnFzNGxrTUR2SDBkTXZkekJoYnJ4MjF5aDZRUmJBaklWa2FZTnRFRjJrcHg4a3NGZS1FdDJrN1E?oc=5",
+          "title": "Google launches Titanium, its first dedicated frontier cyber model",
+          "source": "TechCrunch",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQTFNSalBoSUc3Nl9xSjF0UzVCT1BNWHVsN3E2Y213Q0tDam0yTExoaXVtSEhrX3UtM2gxbUxKcmhPcGFiWHZqREt4TUdYSDVsZ044VnMySjdDb0hqZGNNdTlrUkhvX3VaeTAzdkp3Y0dYc1NFc1h5eXR0V0FicnEtdlJFdEJySGRHZXp6Q1N1RURVanpyaC1SZ2VtRlE4YzR1WkE?oc=5",
           "region": "North America"
         },
         {
-          "title": "Apollo, Goldman Craft Novel Structure to Make $500 Billion Nvidia Chip Plan Work",
-          "source": "The Information",
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQaktjcHR5V2JMWXZndWtvTFJISVc0TmhNaFREcmY0enVuRl9rY2lqMDRIZXpHVkxmYVhmUlNmMVNXbjhlU3NnNlZSN1VWZS0tUUxXM0JHVDlQMnNqNEk4LU1UTmpuUk1TS3g3MFdhbFgtVk5UYlExWVdTN2s2UzFEa183OGhXa2psNndzdWRLQmZueEJuVE91anY0R2ZOQjBoUVUzQ2xESGQ0M3RkVkM2NUptQmdUZw?oc=5",
+          "title": "U.S. Stock Market Update | Google (GOOGL.US) Surges Over 3% with Launch of Cybersecurity AI Model Gemini Titanium",
+          "source": "Moomoo",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOdUNFOXVYWFMxa1R3OVZqY2otMFBmc0tOY3RNRnJMU0dVWHg0WHlQY0lkLW5lUVlHdGhYUTNRemtQMXFoOW5DcWpYUFpld0l0UURhVEhfRWdsMk1EV3lWNnVtQkFSTFlWVDA3REl0a3VxaDl2UnVpSkkxeFhsNDdZc1dCVkJBQUJYcEFmVTBtSF9icEdWUG5KbnZ4b1VNbl81YXc?oc=5",
           "region": "North America"
         },
         {
-          "title": "China Says Trump Vowed to ‘Cooperate’ on Chips at Xi Dinner",
-          "source": "Bloomberg",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQSllPV1oxRzhsbU9FS29kY3NLbDdZaGowNXhUNi1lVlZ0UXdFYmMtanZ5ZndRbDBrb2RvMDBtR2JoUE1VM1J5RkRmV3RTTnN5eXFyakNQVjNGdEdiVnZjVDY0aGlCckE3NkJlbmpWYTdLN2hlRFRVSmJ5a29wQTlkTlJjRU9KWEZYMWt5VGRtUnBwTF9xMGU4blRZNk94RjNQdTVpeWhJR19ZdjNCWlJlR213?oc=5",
+          "title": "Google Gemini Notebook Claims 93% Fewer AI Hallucinations",
+          "source": "AI Magazine",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQcU1zOXg5Tlc3MHNJMFB2QnpoUDFldmpVTVU4UmJEM2NBdFFkTjRFLUhVeE5yUnlSSkxmZ0s0R0FKMGt2MHpPYzlMMndRcEhRWER1dkg5YUMwbllLc1cwTE44M3VHY3RtZUVvWUpsU3JsRVR3RHNPM0tNazBJUTZyQUJiT1BqWXdrNDMtV1FWQzN1d0JOSzAzd0tpT0ZhUXdVRHV6WnBkS0tUYzR3ZTVTcWdjdU9Zdw?oc=5",
           "region": "North America"
         },
         {
-          "title": "China’s DeepSeek Releases AI Model Upgrade Trained on Nvidia, Huawei Chips",
-          "source": "WSJ",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNdzBnOHN6Y3dVdE9FTkU3b1RlYWhSM1J2WmY1QkZkcUNvaC1oRmNzV2dMb1BQSnluUzNyMGtFX0xzcno1d0ZWLWNtRFQyTVczZ3JwcWpCTV9kM2h3QlRXREppZmhKc2NZaEczb2puZkN0cU1nRFFDNnVMalk5LTRObG9HeEc3ZHlvaFJxS1NPb1czRlRGdnU0QkJVZUZ3R0tvZ05mbXJOeUdtckpIUEE?oc=5",
-          "region": "North America"
+          "title": "Google launches Gemini Titanium, putting enterprise patching under more pressure",
+          "source": "CSO Online",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOWWdsTkJ6WW4zd0JLSktreDdUS2ZHUC11dGlYaXJ2a2h1R3prcVVfdXZkRjRmalJWMlkyMmo5QXFfTk0tTFhyR1VaVVhMMm5UandNbmRtZ2ZZSFVKekVaakZfUFVjZzFaamF1R3pBaDN3VDZiaXhvdGVBekRVVjgxejd0M0hfWmZ3LTJ3dXNocHRIdlBzcjMwbGJhNmdLTjJqcUdibWpiSzFIYTEtNnFCeXdTclVObWUwNEVlREdTb3RYbVpQ?oc=5",
+          "region": "Europe"
         }
       ]
     }
   ],
   "scorecard": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "calls": [
       {
         "rank": 1,
-        "headline": "Trump says he’s open to AI guardrail talks but rejects establishing broad global regulation",
+        "headline": "Google to Let Schools Opt Out of AI in Search Under FTC Deal",
         "probability": 0.92,
-        "hit": true,
-        "matched": "Trump says US attitude to AI guardrails depends on China as he meets Xi at close of G20"
+        "hit": false,
+        "matched": null
       },
       {
         "rank": 2,
-        "headline": "Nvidia halts China shipment of export-compliant AI chips",
-        "probability": 0.87,
-        "hit": true,
-        "matched": "Anthropic in talks for $17 billion financing to buy Nvidia chips, source says"
+        "headline": "Trump says US attitude to AI guardrails depends on China as he meets Xi at close of G20",
+        "probability": 0.89,
+        "hit": false,
+        "matched": null
       },
       {
         "rank": 3,
-        "headline": "Anthropic Leads AI Stock Rebound as Chip Demand Fears Ease",
-        "probability": 0.73,
-        "hit": false,
-        "matched": null
+        "headline": "Anthropic in talks for $17 billion financing to buy Nvidia chips, source says",
+        "probability": 0.88,
+        "hit": true,
+        "matched": "Commerce Secretary Lutnick shifts blame over Nvidia AI chip sales in combative Senate hearing"
       }
     ],
-    "hits": 2
+    "hits": 1
   },
   "track": {
-    "days": 45,
-    "calls": 135,
-    "hits": 109,
+    "days": 46,
+    "calls": 138,
+    "hits": 110,
     "log": [
-      {
-        "date": "2026-11-16",
-        "hits": 3,
-        "calls": 3
-      },
       {
         "date": "2026-11-17",
         "hits": 3,
@@ -416,9 +411,14 @@
         "date": "2026-12-17",
         "hits": 2,
         "calls": 3
+      },
+      {
+        "date": "2026-12-18",
+        "hits": 1,
+        "calls": 3
       }
     ],
-    "hitRate": 0.81
+    "hitRate": 0.8
   },
   "method": "AIShorts Top AI Prediction v1 — storyline clustering + reach, breadth, momentum, authority, community, next-step, arc and calendar signals."
 }
