@@ -52,6 +52,12 @@ def status(at):
             bits.append(m.group(1) if m.groups() else m.group(0))
             if "Signals" in pat:
                 bits[-1] = f"{bits[-1]} signals"
+    # the learning loop catches its own errors and shows them only as a caption; surface it so a stalled loop
+    # (health check: "Learning loop · last pass for …") shows its cause in the run log
+    for c in getattr(at, "caption", []):
+        v = str(getattr(c, "value", "") or "")
+        if v.startswith("Learning loop skipped"):
+            bits.append(v[:300])
     return " · ".join(b.strip() for b in bits) or "ran (no status line)"
 
 
