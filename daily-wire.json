@@ -3,6 +3,31 @@
   "note": "Newest strip first is fine but not required. Put images in daily-wire/ and set \"image\" to e.g. \"daily-wire/2026-11-06.png\". Leave \"image\" empty to show the text edition.",
   "strips": [
     {
+      "date": "2026-12-18",
+      "title": "The Launch to End All Launches",
+      "headline": "Ukraine war briefing: Russia to roll out more AI on battlefield, Putin says",
+      "source": "The Guardian",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQSXhscHoyV2kxNXVNSzFWN25zc1VMeFpVVHZWMGFBQmxBLVBUb1Q4WHB6aTFuZWxDbTBYUm5ZbGlUUEhuRWU2NFpYVzc5cXhkRkZ6RGItclpNd3lMeHFQN2xmQmJBZE1paWdPQlJ4ZEY3amQyUllTcWVfUzBMcUEzVTFpcTM3VWMtd2hhZjlIaEV0b2Q3UXQ3dkFsZGt1Z29zMEJWcnVwdUxqR2V0YVpVcA?oc=5",
+      "image": "",
+      "alt": "",
+      "theme": "launch",
+      "auto": true,
+      "panels": [
+        {
+          "speaker": "Pinocchio",
+          "line": "Every app now has AI inside!"
+        },
+        {
+          "speaker": "Pinocchio",
+          "line": "Even my toaster. It writes poems about bread."
+        },
+        {
+          "speaker": "Gandalf",
+          "line": "You shall not pass that feature without a use case."
+        }
+      ]
+    },
+    {
       "date": "2026-12-17",
       "title": "100x Before Breakfast",
       "headline": "Artificial Intelligence data centres are getting digital twins before they are built",
