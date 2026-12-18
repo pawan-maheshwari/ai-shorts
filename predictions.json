@@ -1,57 +1,55 @@
 {
-  "generated": "2026-12-17T21:43:47.667Z",
-  "forDate": "2026-12-19",
+  "generated": "2026-12-18T21:31:06.494Z",
+  "forDate": "2026-12-20",
   "window": {
-    "from": "2026-12-16T21:43:47.667Z",
-    "to": "2026-12-17T21:43:47.667Z"
+    "from": "2026-12-17T21:31:06.494Z",
+    "to": "2026-12-18T21:31:06.494Z"
   },
   "scanned": {
-    "stories": 1105,
-    "outlets": 549,
+    "stories": 843,
+    "outlets": 420,
     "regions": [
       "Global desks",
-      "North America",
       "Community",
-      "Asia-Pacific",
-      "Africa",
+      "North America",
       "Europe",
-      "South Asia",
-      "Middle East"
+      "Africa",
+      "Asia-Pacific",
+      "South Asia"
     ],
-    "storylines": 764
+    "storylines": 636
   },
   "definition": "Probability that the storyline is among the ten most-covered AI stories on the forecast date.",
   "predictions": [
     {
       "rank": 1,
-      "score": 0.8833,
+      "score": 0.7516,
       "probability": 0.92,
       "confidence": "High",
       "entity": "Nvidia",
       "theme": "Chips & compute",
-      "headline": "Commerce Secretary Lutnick shifts blame over Nvidia AI chip sales in combative Senate hearing",
+      "headline": "Senators Skewer Howard Lutnick on Nvidia, Chips and China",
       "outlook": "Supply, pricing and export angles on Nvidia should keep this in the headlines.",
       "signals": {
-        "outlets": 67,
+        "outlets": 50,
         "regions": [
+          "Global desks",
           "North America",
-          "Asia-Pacific",
-          "Europe",
-          "Global desks"
+          "Asia-Pacific"
         ],
-        "stories": 87,
-        "momentum": 7.5,
-        "recent6h": 64,
-        "authority": 25.5,
+        "stories": 53,
+        "momentum": 0.8,
+        "recent6h": 11,
+        "authority": 17.3,
         "hnPoints": 0,
-        "nextStepCues": 17,
+        "nextStepCues": 11,
         "arcDays": 3,
         "calendar": null
       },
       "factors": {
         "reach": 1,
-        "breadth": 0.67,
-        "momentum": 1,
+        "breadth": 0.5,
+        "momentum": 0.23,
         "authority": 1,
         "community": 0,
         "nextStep": 1,
@@ -63,11 +61,17 @@
         "lutnick",
         "china",
         "senate",
+        "blame",
         "commerce",
-        "secretary",
-        "hearing"
+        "secretary"
       ],
       "evidence": [
+        {
+          "title": "Lutnick Points Fingers, Intensifies Pressure on Nvidia Over Chip Smuggling",
+          "source": "Bloomberg.com",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQcEpxTWVfMTFfUFpmY2tKeDZxcjFNeHRtU08wT0FXSkZaQ3VJVWppdF9oWmJSZEdaSEo0bzBBZjEwUU9raW9wN3Q5blQ5RVZ2a3QxUHZfYnNGbENQRzJET3VtMjRTNmVZRHJIME0xMU5VY1FGMFE3aXhmbmp3SVNqVkZCaVpncFFYdjlxMTJrNy1waWtVX3ltOVpBcG5fX2tl?oc=5",
+          "region": "North America"
+        },
         {
           "title": "Commerce Secretary Lutnick, facing bipartisan anger, deflects blame for Nvidia scandal",
           "source": "Reuters",
@@ -75,203 +79,178 @@
           "region": "North America"
         },
         {
-          "title": "Commerce Secretary Lutnick shifts blame over Nvidia AI chip sales in combative Senate hearing",
-          "source": "AP News",
-          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNWWwyYkNQZ1lTNmN0cENRQ0RyWXJ2dnZLdVl1SG45U29XMWloMDNZNjJycWlqbnhpY0c4c0F5elBjb09LT2FDNFRSZ3VtOEctZU1feWZPUlhQYVBBOGJqWGhscEN3UEFxdXgwSkVuaFBjakNZZWhXdGZ3dDJwRmlpNmp4cWFDSVA1TEpoRWlqcU1SR2N5clM3cXFiaVhKaW1NS2lSck1hZw?oc=5",
+          "title": "Lutnick lays blame over Nvidia scandal elsewhere as senators demand answers",
+          "source": "The Washington Post",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPNFFPZk4teFFWejZrSUE2YjM5N3lHbmdhWFpMazM4VGQwbjFFcWZOLTJMcFJpUVJzekdwZWNlaHJOQk0zMGlkUnRhQnYzaUtDTl83eVJTYlZpMHFHbTNmYkN5WGJnVHFMWkdMUXRGZmxFaFdNUEhFTWZKdWhScFpDdVhoMGZMdEpudmdpVjc1bw?oc=5",
           "region": "North America"
         },
         {
-          "title": "Lutnick faces calls to quit as he rejects blame for Nvidia chip smuggling in fiery hearing",
-          "source": "BBC",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1nTVpKRUJybjFvbXZGQS1hbWlQRTZuYVVTajFyMDluajd2OGRQc1pRcUxnalViZ3Bkck0xMWVERWUybE5kS011b2hXY2dMMFNQZzdtN2ttN1dDaVU?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Takeaways From Lutnick’s Senate Testimony on Nvidia and Megaspeed",
-          "source": "The New York Times",
-          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPeGZnY2d6YUVnNk4xZE5YOGNXTXRPN0ZOZzVScTdiUVc2VmUzbFQ0N3ZyS1hHRDVGRUZnajktbXVBcDZULUNaeVBac0RNSVJJX0ZwQVJ3LS1qTzg3VDFvWWZ1aWkxUUE5UjRzQno5Vkd6emZfXzE2NUM3T1JPRGhxVzlzRC13bFgzQ0hDS3NrOFBNVENYeTNwSUV3c0xuVlJaZjYyNA?oc=5",
+          "title": "Six takeaways from Howard Lutnick’s Senate hearing on Nvidia AI chips",
+          "source": "The Guardian",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOQWFjb3ZWTjFMbm9CeVoxSmVTUnFPTFRqUnN1aFJ0WXhBS1hJU0RRTmFnY0xoTEtpNTdnUDBYWjBvelRIaDRveGwwVmVOdmg1TzdLd19JSmxud2o2WV9TdE9HeXpCdUczTmo5dmFrMi1USmpGaWFEY1hJTWM5eVJCMFl0dV8zWExWcVpKOA?oc=5",
           "region": "North America"
         }
       ]
     },
     {
       "rank": 2,
-      "score": 0.6983,
-      "probability": 0.89,
+      "score": 0.5961,
+      "probability": 0.8,
       "confidence": "High",
-      "entity": "US Government",
+      "entity": "Google",
       "theme": "Model launch",
-      "headline": "House Democrats unveil an ‘AI Bill of Rights’",
-      "outlook": "Hands-on reviews, benchmark claims and rival responses to US Government are likely to lead tomorrow.",
+      "headline": "Google launches Gemini Helium AI model that can cut coding costs",
+      "outlook": "Hands-on reviews, benchmark claims and rival responses to Google are likely to lead tomorrow.",
       "signals": {
-        "outlets": 27,
+        "outlets": 10,
         "regions": [
           "North America"
         ],
-        "stories": 27,
-        "momentum": 2.17,
-        "recent6h": 12,
-        "authority": 8.6,
+        "stories": 10,
+        "momentum": 7.5,
+        "recent6h": 9,
+        "authority": 3.6,
         "hnPoints": 0,
-        "nextStepCues": 4,
-        "arcDays": 1,
+        "nextStepCues": 1,
+        "arcDays": 3,
         "calendar": null
       },
       "factors": {
-        "reach": 0.97,
+        "reach": 0.7,
         "breadth": 0.17,
-        "momentum": 0.71,
-        "authority": 1,
+        "momentum": 1,
+        "authority": 0.72,
         "community": 0,
-        "nextStep": 1,
-        "arc": 0.33
+        "nextStep": 0.33,
+        "arc": 1
       },
       "sig": [
-        "democrat",
-        "bill",
-        "right",
-        "house",
+        "google",
+        "gemini",
+        "helium",
+        "model",
+        "coding",
+        "cost",
         "unveil",
-        "release",
-        "congress",
-        "trump"
+        "launche"
       ],
       "evidence": [
         {
-          "title": "House Democrats unveil an ‘AI Bill of Rights’",
-          "source": "The Washington Post",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQelZ5cXNFbDlCRWFVbXBOY3hFSzdDMm5WTDRvUkswSGwxdUVRa2JpdFl0ZWh1ZkpBNVh6OEM2YlhSSk9HeTBVaC1IMnE1WXJKYXQ5ZWs2LWN0RlF1bWltc2xnUzN3MC1JVXFIT0lhSVZDZkxRVTBXTzJiT3hIRlVKOFZEV0wzMzNIOG1vME5PRDUtbEV3cDBB?oc=5",
+          "title": "Google launches Gemini Helium AI model that can cut coding costs",
+          "source": "CNBC",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFA3WklGRE1VQUFuRFMxLS12WW93MUFVTGZjaFlkOENiRVlQZFNqQW9NbjV6Tm9QTlNWc3RwcU1idnI4Vkt5eDZKSmtic0hmcHUzWElvRkRvcmhUN0VXWjZRSXE4NDlHekhrVW9QRUp3WTlMRFN20gF6QVVfeXFMTjlUUjFKb1h5dkFsLXZxZC15X1hlYjR1SGVldFJEeHZrTDk4aVgwa1JEZmZzMkhyUG1ISTNicDVKX1c5MmxIdjhxWnZGNDN1RTdURFA2azkzRWZ5RW5pUkpIWm1rMXJ2VW5YTjN2S25XTEF3R0h5cDU0MVE?oc=5",
           "region": "North America"
         },
         {
-          "title": "House Democrats Release AI Bill of Rights",
-          "source": "The Information",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNczFUYThyd1ljbTBoeXlUeFY3QnZZNXExdGdJaFNJZmZDSGtwWUhSZ05nYjhYVHJ1Yjd0aUNPbjh5ZmF5aDZ6Yy0zbzRPWWtFaVJKenpPRXZjY1ByeHRjeEVXdjBFTXAxUXRGVTFneUZTeUNJbEFGZXZSLWZMY2dJYjl0S20tZw?oc=5",
+          "title": "Google launches new, faster, more capable low-end AI model Gemini Helium at $1.50/$7.50 and 251 tokens per second",
+          "source": "VentureBeat",
+          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQYl9SRVprNkJNNFBObDd3cnF4T3dMZHlJUENrNUlRQUNfZFV3Z0VrSk5teE81YmdMRVoyTUZSTWRJR054M3hFenVKb0ZKMDlhWlBqMk9qUHdLSExXQmJmQ0p4ZkZlb2pUM2NVQkxZS1k3RTZLd21id2lzaVJIdW1vZDk2UkxFd2lFNVl6OTB0VE9BZmc2MU1HeTRYOEp1RXBuMW9JRk5ZUllxUkY4cTRNUlVwSWF1OG5BUXNocXZwV0tkNl9NM1FSODk0NXVGZFBZOGp6V3E5c3VLNE5k?oc=5",
           "region": "North America"
         },
         {
-          "title": "Democrats Unveil AI Bill Of Rights Challenging Trump",
-          "source": "Forbes Middle East",
-          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPTGJtSllGY2JqTC1PckxKVDJWQlZNc3AyNXBnVHZBaEI0cTQ4SkVXcE5jR09CRnFxSDNUd0R0VjVjNjFPNjQyX3JMYlhWRXkyWG5yd09mSUpYQzBCM09USll0cDNfRXdIY3B6TXRxLWo1ZGNEbkkwa1Q0TG1VZDlBcXpVRWxSa3lkaEh2T1B0WFltcmViSkxUTnlnR1g1RFE1SVFVUTREVnpNRGNyOG8tWmowZXZRbnRlYzhCcFF5VzNjcFVjNC1mcmNsSEZ4RG14eWZsVGh4Qm0zZ1NWQThNUVJpYnpJWTg?oc=5",
+          "title": "Google's Gemini Helium Cuts AI Coding Costs by 30%",
+          "source": "The Tech Buzz",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNSWgxY3RZRHM3NHJFR2ZOajBKNFlieE90dE9ISnAyS01IWEN2cW9mRmFYRlBBclRQclNaZXNBUVJUUjZSTGEwVTBROE1aX2NWbmZEVHM4QmRqekhrQmcyLWtNS1dsaTVPeDJaMXc2M1NzRWNpMHAxT295SDRqVlloNWlTYVAzemZVbHc?oc=5",
           "region": "North America"
         },
         {
-          "title": "House Democrats Release 10-Part AI Bill of Rights",
-          "source": "MeriTalk",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOYnI0ZjlJR1puYWJjc1U0WG8tdlZWNzZ1RW1jd2pDWUtlb3BEOHJ2STJpcWJUN2hoT2I5RW41RGUzd1RjdHNYLW9vaTNxbml0NVQydU1DanN2SVdlZDBlc1UwX3VxN3RtZFpGWmNRbzh6aG04Q0YzMEFNM2RJMGNqQmh0N0hGOHM2TTN2bQ?oc=5",
+          "title": "Google Unveils Gemini Helium AI Model for High-Volume Workflows",
+          "source": "Blockchain News",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBMT2xHTGxYSy1VTkdqU0RvSE9leXpKZzg5UEdYZjlhLWVqeVFvTzF2QURmSzZVbkRtWEFGWnE3Y29FUXZHb3RwSjJsQWxCdS1JZU4xUm9keVhkVDdadllXcEN4elVaY0tvVWc?oc=5",
           "region": "North America"
         }
       ]
     },
     {
       "rank": 3,
-      "score": 0.57,
-      "probability": 0.76,
-      "confidence": "High",
-      "entity": "Google",
-      "theme": "Model launch",
-      "headline": "Google launches Titanium, its first dedicated frontier cyber model",
-      "outlook": "Hands-on reviews, benchmark claims and rival responses to Google are likely to lead tomorrow.",
+      "score": 0.4061,
+      "probability": 0.49,
+      "confidence": "Medium",
+      "entity": "Anthropic",
+      "theme": "Funding & markets",
+      "headline": "Top 5 Artificial Intelligence Shares in the Spotlight: Nvidia (NASDAQ:NVDA), Agility Robotics (NASDAQ:AGLT), Arm Holdings (NASDAQ:ARM), CoreWeave (NASDAQ:CRWV), Anthropic (NASDAQ:ANT), Who Faces the Toughest Test Next?",
+      "outlook": "Market reaction, analyst notes and deal details around Anthropic are the likely next chapter.",
       "signals": {
-        "outlets": 32,
+        "outlets": 2,
         "regions": [
-          "North America",
-          "South Asia",
-          "Europe"
+          "North America"
         ],
-        "stories": 33,
-        "momentum": 0.08,
-        "recent6h": 0,
-        "authority": 8.3,
+        "stories": 3,
+        "momentum": 4,
+        "recent6h": 3,
+        "authority": 0.5,
         "hnPoints": 0,
-        "nextStepCues": 0,
+        "nextStepCues": 1,
         "arcDays": 3,
         "calendar": null
       },
       "factors": {
-        "reach": 1,
-        "breadth": 0.5,
-        "momentum": 0,
-        "authority": 1,
+        "reach": 0.32,
+        "breadth": 0.17,
+        "momentum": 1,
+        "authority": 0.1,
         "community": 0,
-        "nextStep": 0,
+        "nextStep": 0.33,
         "arc": 1
       },
       "sig": [
-        "google",
-        "gemini",
-        "titanium",
-        "model",
-        "unveil",
-        "cybersecurity",
-        "cyber",
-        "security"
+        "nvidia",
+        "nasdaq",
+        "nvda",
+        "coreweave",
+        "crwv",
+        "anthropic",
+        "ant",
+        "test"
       ],
       "evidence": [
         {
-          "title": "Google launches Titanium, its first dedicated frontier cyber model",
-          "source": "TechCrunch",
-          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQTFNSalBoSUc3Nl9xSjF0UzVCT1BNWHVsN3E2Y213Q0tDam0yTExoaXVtSEhrX3UtM2gxbUxKcmhPcGFiWHZqREt4TUdYSDVsZ044VnMySjdDb0hqZGNNdTlrUkhvX3VaeTAzdkp3Y0dYc1NFc1h5eXR0V0FicnEtdlJFdEJySGRHZXp6Q1N1RURVanpyaC1SZ2VtRlE4YzR1WkE?oc=5",
+          "title": "Are AI Leaders Set to Extend the Rotation? Nvidia (NASDAQ:NVDA), Anthropic (NASDAQ:ANT), CoreWeave (NASDAQ:CRWV), Oracle (NYSE:ORCL) and Dell (NYSE:DELL) Face the Test?",
+          "source": "kalkine.ca",
+          "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxONU1kZWtSTThHbE9XN2trMXdUMy01Q3lFeVF4aUxGbTRvd3Zna2JmU1FvaExwSXBsMlF0cWtOcnlTWFlIcGwtVE1RbkRjYk1hWVpGZGYxT0Z1V0dQYXh1TVVRVXUtaXBSci02ZHlUM0l4UnpHRDhWYXU1cURXbFh3dFR0bnl1UjZ2ZUthQy1pYVM1Q3duSmxabnFtSUFRZkhtRDZWd2FINE1obFFscnRfbGNfMElaZ3hjUHZNVlh0M3lReDhQZnpUOURCRzRFUm5uSnJQSHBxSjRBXzZGc1FNZzVLNFczZzFYZWNqZ0dCVkZYYlEyWGlZQnhxNGdxaF8xSl8wdHIxUXFlaEhWWW9YU21HRTI4SjJDaENyUXBRd3o1QQ?oc=5",
           "region": "North America"
         },
         {
-          "title": "U.S. Stock Market Update | Google (GOOGL.US) Surges Over 3% with Launch of Cybersecurity AI Model Gemini Titanium",
-          "source": "Moomoo",
-          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOdUNFOXVYWFMxa1R3OVZqY2otMFBmc0tOY3RNRnJMU0dVWHg0WHlQY0lkLW5lUVlHdGhYUTNRemtQMXFoOW5DcWpYUFpld0l0UURhVEhfRWdsMk1EV3lWNnVtQkFSTFlWVDA3REl0a3VxaDl2UnVpSkkxeFhsNDdZc1dCVkJBQUJYcEFmVTBtSF9icEdWUG5KbnZ4b1VNbl81YXc?oc=5",
+          "title": "Top 5 Artificial Intelligence Shares in the Spotlight: Nvidia (NASDAQ:NVDA), Agility Robotics (NASDAQ:AGLT), Arm Holdings (NASDAQ:ARM), CoreWeave (NASDAQ:CRWV), Anthropic (NASDAQ:ANT), Who Faces the Toughest Test Next?",
+          "source": "Kalkine",
+          "url": "https://news.google.com/rss/articles/CBMi5wJBVV95cUxNMWRlRWE4dnRjWVlSeTlJYVZaeTFTRzdmQUlYWk55RFRJT21acUZQSGhzR3IxMFFHZGZCeE5mRjRzTS1EUmJjQnNLN0ZBRkJscU00YkZiRXlRdDVqdmp6TktWZ0FFZUN3aXZnaEo5TGJCOE1odC1kUHMyLWFPdXNBM1VaNnh1c3N1Wm1PLW9kRFRSQW9VOW1NY3RFVFYwLTE2bXRSUzF2TjZCOVV3eTFoV25pcmVTSjMwQXhsOW9ZUWUxQVhMa3RBbG56ZUJTeHIwc0E4SFlIVENScDVMeGQ4VVUybVRRX0Q5Z1AzNXNpaXY2U2VtTGNoWmpBUGRJNmpnNjBvcF9MN3c2a0VaZWljWlR1TlN1eFZrVmVlRWhFOUlCOEtUSlpRM2JJM2NOODdwa3VIT3d3TG9lUEJTeXM2Y2RYbDFyWmVtWV9wNU1CaTVBYnRhM1hQZ1Q1OVg1TVpVRVdKYktmRQ?oc=5",
           "region": "North America"
-        },
-        {
-          "title": "Google Gemini Notebook Claims 93% Fewer AI Hallucinations",
-          "source": "AI Magazine",
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQcU1zOXg5Tlc3MHNJMFB2QnpoUDFldmpVTVU4UmJEM2NBdFFkTjRFLUhVeE5yUnlSSkxmZ0s0R0FKMGt2MHpPYzlMMndRcEhRWER1dkg5YUMwbllLc1cwTE44M3VHY3RtZUVvWUpsU3JsRVR3RHNPM0tNazBJUTZyQUJiT1BqWXdrNDMtV1FWQzN1d0JOSzAzd0tpT0ZhUXdVRHV6WnBkS0tUYzR3ZTVTcWdjdU9Zdw?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Google launches Gemini Titanium, putting enterprise patching under more pressure",
-          "source": "CSO Online",
-          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOWWdsTkJ6WW4zd0JLSktreDdUS2ZHUC11dGlYaXJ2a2h1R3prcVVfdXZkRjRmalJWMlkyMmo5QXFfTk0tTFhyR1VaVVhMMm5UandNbmRtZ2ZZSFVKekVaakZfUFVjZzFaamF1R3pBaDN3VDZiaXhvdGVBekRVVjgxejd0M0hfWmZ3LTJ3dXNocHRIdlBzcjMwbGJhNmdLTjJqcUdibWpiSzFIYTEtNnFCeXdTclVObWUwNEVlREdTb3RYbVpQ?oc=5",
-          "region": "Europe"
         }
       ]
     }
   ],
   "scorecard": {
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "calls": [
       {
         "rank": 1,
-        "headline": "Google to Let Schools Opt Out of AI in Search Under FTC Deal",
+        "headline": "Commerce Secretary Lutnick shifts blame over Nvidia AI chip sales in combative Senate hearing",
         "probability": 0.92,
-        "hit": false,
-        "matched": null
+        "hit": true,
+        "matched": "Senators Skewer Howard Lutnick on Nvidia, Chips and China"
       },
       {
         "rank": 2,
-        "headline": "Trump says US attitude to AI guardrails depends on China as he meets Xi at close of G20",
+        "headline": "House Democrats unveil an ‘AI Bill of Rights’",
         "probability": 0.89,
-        "hit": false,
-        "matched": null
+        "hit": true,
+        "matched": "House Democrats Unveil AI Bill Of Rights"
       },
       {
         "rank": 3,
-        "headline": "Anthropic in talks for $17 billion financing to buy Nvidia chips, source says",
-        "probability": 0.88,
+        "headline": "Google launches Titanium, its first dedicated frontier cyber model",
+        "probability": 0.76,
         "hit": true,
-        "matched": "Commerce Secretary Lutnick shifts blame over Nvidia AI chip sales in combative Senate hearing"
+        "matched": "Google launches Gemini Helium AI model that can cut coding costs"
       }
     ],
-    "hits": 1
+    "hits": 3
   },
   "track": {
-    "days": 46,
-    "calls": 138,
-    "hits": 110,
+    "days": 47,
+    "calls": 141,
+    "hits": 113,
     "log": [
-      {
-        "date": "2026-11-17",
-        "hits": 3,
-        "calls": 3
-      },
       {
         "date": "2026-11-18",
         "hits": 3,
@@ -415,6 +394,11 @@
       {
         "date": "2026-12-18",
         "hits": 1,
+        "calls": 3
+      },
+      {
+        "date": "2026-12-19",
+        "hits": 3,
         "calls": 3
       }
     ],
