@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T11:55:29.039Z",
+ "updated": "2026-12-18T05:54:06.955Z",
  "checked": "2026-11-14",
  "sources": [
   "Organisers’ own pages",
@@ -16,19 +16,6 @@
    "url": "https://aiconference.dev",
    "source": "confs.tech",
    "online": true
-  },
-  {
-   "title": "Global AI Nights: Kochi",
-   "type": "Meetup",
-   "start": "2026-12-17",
-   "end": "2026-12-17",
-   "url": "https://globalai.community/e/r2l6mh6q",
-   "source": "Global AI Community",
-   "city": "Kochi",
-   "country": "India",
-   "cc": "IN",
-   "lat": 9.93,
-   "lon": 76.27
   },
   {
    "title": "Global AI Nights: Kuala Lumpur",
