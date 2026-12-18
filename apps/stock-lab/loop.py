@@ -62,8 +62,10 @@ def versus(champ, chall, days=None):
     a = champ.reindex(idx).fillna(0.0)
     b = chall.reindex(idx).fillna(0.0)
     d = b - a
-    return dict(days=len(idx), champ=float(a.mean()) if len(idx) else np.nan,
-                chall=float(b.mean()) if len(idx) else np.nan, diff=float(d.mean()) if len(idx) else np.nan,
+    # no shared sessions yet (a shadow trial on the day it starts) -> 0.0, never NaN: NaN is not valid JSON, so the
+    # state could not be saved and the loop re-ran the same pass forever (stalled from 4 Dec 2026)
+    return dict(days=len(idx), champ=float(a.mean()) if len(idx) else 0.0,
+                chall=float(b.mean()) if len(idx) else 0.0, diff=float(d.mean()) if len(idx) else 0.0,
                 z=_paired_z(d), champ_total=float(a.sum()), chall_total=float(b.sum()))
 
 

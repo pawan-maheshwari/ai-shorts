@@ -21,6 +21,7 @@ MIGRATION_SQL (the learning-memory table).
 import base64
 import collections
 import json
+import math
 import os
 import sqlite3
 import threading
@@ -126,8 +127,19 @@ def _clean(v):
     return v
 
 
+def _finite(v):
+    if isinstance(v, float):
+        return v if math.isfinite(v) else None
+    if isinstance(v, dict):
+        return {k: _finite(x) for k, x in v.items()}
+    if isinstance(v, list):
+        return [_finite(x) for x in v]
+    return v
+
+
 def _jsonable(v):
-    return json.loads(json.dumps(v, default=str))
+    """Plain JSON. NaN / inf become null: Python writes them as bare NaN, which Supabase rejects, and the write fails."""
+    return _finite(json.loads(json.dumps(v, default=str)))
 
 
 def key_kind(key):

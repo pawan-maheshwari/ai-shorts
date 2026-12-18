@@ -11,7 +11,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `AI_Odyssey_BookSigning_AnimatedCover.html` | 4.4 MB | 48 | 3 |
 | `ai-odyssey.html` | 4.0 MB | 929 | 7 |
 | `index.html` | 375 KB | 5457 | 1 |
-| `apps/stock-lab/app.py` | 267 KB | 3967 |  |
+| `apps/stock-lab/app.py` | 267 KB | 3968 |  |
 | `vitalmetrics.html` | 190 KB | 3487 |  |
 | `ai-library.html` | 142 KB | 1307 | 2 |
 | `apps/stock-lab/agents.py` | 125 KB | 2175 |  |
@@ -22,31 +22,71 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `tools/weekly-brief.mjs` | 42 KB | 601 |  |
 | `ai-anchor.html` | 41 KB | 926 |  |
 | `festive.js` | 36 KB | 344 |  |
-| `apps/stock-lab/store.py` | 33 KB | 700 |  |
+| `apps/stock-lab/store.py` | 34 KB | 712 |  |
+| `briefs/2026-W51.html` | 29 KB | 218 |  |
 | `briefs/2026-W48.html` | 28 KB | 218 | 1 |
 | `briefs/2026-W49.html` | 28 KB | 218 | 1 |
 | `briefs/2026-W50.html` | 28 KB | 218 | 1 |
 | `briefs/2026-W47.html` | 28 KB | 218 |  |
 | `briefs/2026-W46.html` | 27 KB | 218 |  |
+| `editions/2026-12-09.html` | 26 KB | 157 | 1 |
 | `tools/build-edition.mjs` | 26 KB | 593 |  |
+| `editions/2026-11-24.html` | 25 KB | 160 | 1 |
+| `editions/2026-11-20.html` | 25 KB | 156 | 1 |
+| `editions/2026-11-14.html` | 24 KB | 165 | 1 |
+| `editions/2026-12-07.html` | 24 KB | 167 | 1 |
+| `editions/2026-12-08.html` | 24 KB | 158 | 1 |
+| `editions/2026-11-28.html` | 24 KB | 157 | 1 |
+| `editions/2026-11-18.html` | 24 KB | 157 | 1 |
+| `editions/2026-11-25.html` | 24 KB | 164 | 1 |
+| `editions/2026-11-29.html` | 24 KB | 166 | 1 |
+| `editions/2026-12-02.html` | 24 KB | 161 | 1 |
+| `editions/2026-12-18.html` | 24 KB | 163 | 1 |
+| `editions/2026-12-04.html` | 24 KB | 150 | 1 |
+| `editions/2026-12-17.html` | 24 KB | 151 | 1 |
+| `editions/2026-12-06.html` | 24 KB | 157 | 1 |
+| `editions/2026-11-12.html` | 23 KB | 164 | 1 |
+| `editions/2026-11-17.html` | 23 KB | 167 | 1 |
 | `apps/stock-lab/nse_mcp.py` | 23 KB | 472 |  |
-| `apps/stock-lab/tests/test_regressions.py` | 22 KB | 466 |  |
+| `apps/stock-lab/tests/test_regressions.py` | 23 KB | 486 |  |
+| `editions/2026-11-19.html` | 23 KB | 160 | 1 |
+| `editions/2026-11-26.html` | 23 KB | 160 | 1 |
+| `editions/2026-11-16.html` | 23 KB | 161 | 1 |
+| `editions/2026-11-13.html` | 23 KB | 154 | 1 |
+| `editions/2026-12-10.html` | 22 KB | 146 | 1 |
+| `editions/2026-11-22.html` | 22 KB | 158 | 1 |
+| `editions/2026-12-14.html` | 22 KB | 152 | 1 |
+| `editions/2026-11-11.html` | 22 KB | 158 | 1 |
+| `editions/2026-12-19.html` | 22 KB | 156 | 1 |
+| `editions/2026-11-21.html` | 22 KB | 159 | 1 |
+| `editions/2026-11-27.html` | 22 KB | 158 | 1 |
+| `editions/2026-12-15.html` | 22 KB | 146 | 1 |
+| `editions/2026-11-23.html` | 22 KB | 131 | 1 |
+| `editions/2026-12-05.html` | 22 KB | 146 | 1 |
+| `editions/2026-12-01.html` | 22 KB | 142 | 1 |
 | `tools/predict.mjs` | 22 KB | 389 |  |
+| `editions/2026-12-11.html` | 21 KB | 143 | 1 |
 | `apps/stock-lab/desk.py` | 21 KB | 384 |  |
+| `editions/2026-11-15.html` | 21 KB | 149 | 1 |
+| `editions/2026-12-13.html` | 21 KB | 149 | 1 |
 | `apps/stock-lab/premarket.py` | 20 KB | 442 |  |
+| `editions/2026-12-16.html` | 20 KB | 125 | 1 |
 | `apps/stock-lab/swing.py` | 20 KB | 407 |  |
+| `editions/2026-12-12.html` | 20 KB | 142 | 1 |
 | `policy-guide.html` | 19 KB | 198 |  |
+| `tools/agent-files.mjs` | 19 KB | 246 |  |
 | `apps/stock-lab/learning.py` | 18 KB | 372 |  |
 | `apps/stock-lab/postmarket.py` | 16 KB | 299 |  |
 | `africa-radar.html` | 15 KB | 193 |  |
 | `stock-lab.html` | 14 KB | 264 |  |
 | `tools/daily-wire.mjs` | 14 KB | 260 |  |
 | `apps/stock-lab/carbon.py` | 14 KB | 353 |  |
+| `apps/stock-lab/loop.py` | 11 KB | 229 |  |
 | `apps/stock-lab/indstocks.py` | 11 KB | 261 |  |
-| `apps/stock-lab/loop.py` | 11 KB | 227 |  |
 | `tools/policy-watch.mjs` | 11 KB | 230 |  |
 | `standards.html` | 11 KB | 222 |  |
 | `tools/local-desk.mjs` | 10 KB | 201 |  |
+| `editions/index.html` | 8 KB | 53 | 1 |
 | `apps/stock-lab/models.py` | 7 KB | 163 |  |
 | `privacy.html` | 7 KB | 74 |  |
 | `.github/workflows/daily-news.yaml` | 7 KB | 142 |  |
@@ -301,9 +341,13 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L260 data `CAP`
 - functions (14): ymd@61, addDays@62, parse@63, nthWeekday@64, dateFor@69, active@75, byId@85, pick@87, rnd@121, fx@122, decorate@142, isGrad@265, plate@267, apply@296
 ### `apps/stock-lab/store.py`
-- L101 class `StoreError`
-- L150 class `Store`
-- functions (5): _now@105, _iso@109, _clean@121, _jsonable@129, key_kind@133
+- L102 class `StoreError`
+- L162 class `Store`
+- functions (6): _now@106, _iso@110, _clean@122, _finite@130, _jsonable@140, key_kind@145
+### `briefs/2026-W51.html`
+- L8 script
+- L9 style
+- L206 script
 ### `briefs/2026-W48.html`
 - L8 script
 - L9 style
@@ -334,6 +378,18 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L154 h2 `Introducing Claude Fable 5.2 and Claude Mythos 5.2`
 - L196 h2 `EU leaders seek to tackle challenges at first ever AI summit`
 - L206 script
+### `editions/2026-12-09.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 9 December 2026`
+- L22 h2 `What happened in AI on 9 December 2026?`
+- L25 h2 `Business: 9 stories`
+- L65 h2 `Infrastructure: 3 stories`
+- L80 h2 `Models: 3 stories`
+- L95 h2 `Policy: 3 stories`
+- L110 h2 `Research: 3 stories`
+- L126 h2 `Robotics: 3 stories`
+- L140 h2 `Safety: 3 stories`
 ### `tools/build-edition.mjs`
 - L34 data `SITE`
 - L35 data `DOMAIN`
@@ -351,11 +407,382 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L323 data `BRIEF_GAP_MS`
 - L325 data `BRIEF_SYSTEM`
 - functions (31): gnews@44, get@69, getOnce@88, decode@112, strip@117, tag@119, dedupeSummary@128, flat@131, guessCat@147, clipWords@158, parseItems@163, iso@184, idFor@185, toEdition@189, sleep@221, fetchText@223, decodeGoogleNews@234, metaTag@265, extractArticle@273, pool@290, gather@299, words@338, numbersIn@339, checkBrief@343, clean@345, writeBriefs@359, reuseBriefs@427, xesc@440, atom@444, main@481, short@504
+### `editions/2026-11-24.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 24 November 2026`
+- L22 h2 `What happened in AI on 24 November 2026?`
+- L25 h2 `Business: 9 stories`
+- L68 h2 `Infrastructure: 3 stories`
+- L84 h2 `Models: 3 stories`
+- L98 h2 `Policy: 3 stories`
+- L112 h2 `Research: 3 stories`
+- L128 h2 `Robotics: 3 stories`
+- L143 h2 `Safety: 3 stories`
+### `editions/2026-11-20.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 20 November 2026`
+- L22 h2 `What happened in AI on 20 November 2026?`
+- L25 h2 `Business: 8 stories`
+- L62 h2 `Infrastructure: 3 stories`
+- L78 h2 `Models: 3 stories`
+- L93 h2 `Policy: 3 stories`
+- L109 h2 `Research: 3 stories`
+- L125 h2 `Robotics: 3 stories`
+- L141 h2 `Safety: 3 stories`
+### `editions/2026-11-14.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 14 November 2026`
+- L22 h2 `What happened in AI on 14 November 2026?`
+- L25 h2 `Business: 9 stories`
+- L70 h2 `Infrastructure: 3 stories`
+- L86 h2 `Models: 3 stories`
+- L102 h2 `Policy: 3 stories`
+- L117 h2 `Research: 3 stories`
+- L133 h2 `Robotics: 3 stories`
+- L148 h2 `Safety: 3 stories`
+### `editions/2026-12-07.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 7 December 2026`
+- L22 h2 `What happened in AI on 7 December 2026?`
+- L25 h2 `Business: 11 stories`
+- L77 h2 `Infrastructure: 3 stories`
+- L91 h2 `Models: 3 stories`
+- L106 h2 `Policy: 3 stories`
+- L121 h2 `Research: 3 stories`
+- L136 h2 `Robotics: 3 stories`
+- L149 h2 `Safety: 3 stories`
+### `editions/2026-12-08.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 8 December 2026`
+- L22 h2 `What happened in AI on 8 December 2026?`
+- L25 h2 `Business: 9 stories`
+- L66 h2 `Infrastructure: 3 stories`
+- L81 h2 `Models: 3 stories`
+- L97 h2 `Policy: 3 stories`
+- L112 h2 `Research: 3 stories`
+- L128 h2 `Robotics: 3 stories`
+- L142 h2 `Safety: 3 stories`
+### `editions/2026-11-28.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 28 November 2026`
+- L22 h2 `What happened in AI on 28 November 2026?`
+- L25 h2 `Business: 8 stories`
+- L64 h2 `Infrastructure: 3 stories`
+- L80 h2 `Models: 3 stories`
+- L94 h2 `Policy: 3 stories`
+- L109 h2 `Research: 3 stories`
+- L125 h2 `Robotics: 3 stories`
+- L140 h2 `Safety: 3 stories`
+### `editions/2026-11-18.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 18 November 2026`
+- L22 h2 `What happened in AI on 18 November 2026?`
+- L25 h2 `Business: 9 stories`
+- L67 h2 `Infrastructure: 3 stories`
+- L81 h2 `Models: 3 stories`
+- L95 h2 `Policy: 3 stories`
+- L109 h2 `Research: 3 stories`
+- L124 h2 `Robotics: 3 stories`
+- L139 h2 `Safety: 3 stories`
+### `editions/2026-11-25.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 25 November 2026`
+- L22 h2 `What happened in AI on 25 November 2026?`
+- L25 h2 `Business: 10 stories`
+- L71 h2 `Infrastructure: 3 stories`
+- L86 h2 `Models: 3 stories`
+- L101 h2 `Policy: 3 stories`
+- L117 h2 `Research: 3 stories`
+- L132 h2 `Robotics: 3 stories`
+- L148 h2 `Safety: 3 stories`
+### `editions/2026-11-29.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 29 November 2026`
+- L22 h2 `What happened in AI on 29 November 2026?`
+- L25 h2 `Business: 10 stories`
+- L74 h2 `Infrastructure: 3 stories`
+- L89 h2 `Models: 3 stories`
+- L102 h2 `Policy: 3 stories`
+- L117 h2 `Research: 3 stories`
+- L133 h2 `Robotics: 3 stories`
+- L148 h2 `Safety: 3 stories`
+### `editions/2026-12-02.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 2 December 2026`
+- L22 h2 `What happened in AI on 2 December 2026?`
+- L25 h2 `Business: 9 stories`
+- L70 h2 `Infrastructure: 3 stories`
+- L84 h2 `Models: 3 stories`
+- L100 h2 `Policy: 3 stories`
+- L115 h2 `Research: 3 stories`
+- L130 h2 `Robotics: 3 stories`
+- L144 h2 `Safety: 3 stories`
+### `editions/2026-12-18.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 18 December 2026`
+- L22 h2 `What happened in AI on 18 December 2026?`
+- L25 h2 `Business: 10 stories`
+- L71 h2 `Infrastructure: 3 stories`
+- L86 h2 `Models: 3 stories`
+- L101 h2 `Policy: 3 stories`
+- L115 h2 `Research: 3 stories`
+- L131 h2 `Robotics: 3 stories`
+- L146 h2 `Safety: 3 stories`
+### `editions/2026-12-04.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 4 December 2026`
+- L22 h2 `What happened in AI on 4 December 2026?`
+- L25 h2 `Business: 7 stories`
+- L59 h2 `Infrastructure: 3 stories`
+- L73 h2 `Models: 3 stories`
+- L88 h2 `Policy: 3 stories`
+- L103 h2 `Research: 3 stories`
+- L119 h2 `Robotics: 3 stories`
+- L133 h2 `Safety: 3 stories`
+### `editions/2026-12-17.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 17 December 2026`
+- L22 h2 `What happened in AI on 17 December 2026?`
+- L25 h2 `Business: 8 stories`
+- L61 h2 `Infrastructure: 3 stories`
+- L76 h2 `Models: 3 stories`
+- L92 h2 `Policy: 3 stories`
+- L106 h2 `Research: 3 stories`
+- L119 h2 `Robotics: 3 stories`
+- L134 h2 `Safety: 3 stories`
+### `editions/2026-12-06.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 6 December 2026`
+- L22 h2 `What happened in AI on 6 December 2026?`
+- L25 h2 `Business: 9 stories`
+- L67 h2 `Infrastructure: 3 stories`
+- L81 h2 `Models: 3 stories`
+- L95 h2 `Policy: 3 stories`
+- L110 h2 `Research: 3 stories`
+- L125 h2 `Robotics: 3 stories`
+- L139 h2 `Safety: 3 stories`
+### `editions/2026-11-12.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 12 November 2026`
+- L22 h2 `What happened in AI on 12 November 2026?`
+- L25 h2 `Business: 10 stories`
+- L72 h2 `Infrastructure: 3 stories`
+- L86 h2 `Models: 3 stories`
+- L101 h2 `Policy: 3 stories`
+- L116 h2 `Research: 3 stories`
+- L132 h2 `Robotics: 3 stories`
+- L147 h2 `Safety: 3 stories`
+### `editions/2026-11-17.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 17 November 2026`
+- L22 h2 `What happened in AI on 17 November 2026?`
+- L25 h2 `Business: 10 stories`
+- L74 h2 `Infrastructure: 3 stories`
+- L88 h2 `Models: 3 stories`
+- L104 h2 `Policy: 3 stories`
+- L119 h2 `Research: 3 stories`
+- L135 h2 `Robotics: 3 stories`
+- L150 h2 `Safety: 3 stories`
 ### `apps/stock-lab/nse_mcp.py`
 - L52 class `Client`
 - functions (18): configure@36, server_for@47, client@166, call@173, reset@178, check@184, _num@195, _parallel@202, stock_facts@209, live_quotes@257, stock_lines@277, market_facts@294, market_lines@321, desk_context@337, research_tools@380, _clip@393, research@398, research_fallback@468
 ### `apps/stock-lab/tests/test_regressions.py`
-- functions (34): _idx@22, test_pulse_down_day_bouncing_is_not_called_flat@39, test_pulse_up_day_fading_is_not_called_flat@47, test_pulse_flat_day_still_flat@52, test_pulse_regimes_unchanged@57, test_cycle_status_reads_signal_count@65, test_cycle_regex_matches_app_kpi_markup@85, _raw@93, test_panel_never_arms_vwap_or_revert@111, test_panel_family_and_side_filters@121, test_arming_bar_is_a_setting@130, test_variant_must_beat_live_in_both_halves@147, test_variant_proposals_are_loop_trials@157, test_merged_keeps_panel_variant_keys@175, test_live_overlay_feeds_race_to_scoring@183, test_desk_record_gate@194, test_desk_day_verdict@208, test_desk_never_favours_tight_stop_families@217, test_swing_vs_intraday_comparison@223, test_indstocks_totp_rfc6238@236, test_indstocks_token_expiry_and_source@244, test_indstocks_candles_on_ist_index@265, test_indstocks_nse_codes_prefer_eq@279, test_shadow_trade_carries_rupee_pnl@287, test_panel_unready_stands_aside_not_classic@301, test_risk_counts_trades_logged_by_other_engines@313, _gap_fade_session@340, test_live_scan_sees_early_signals_without_waiting_for_15_bars@349, test_panel_targets_stay_within_reach@368, test_carbon_index_follows_green_llm_bands@377, test_carbon_llm_estimate_uses_tokens_and_model_class@387, test_carbon_nested_runs_and_llm_calls_are_counted_once@399, test_carbon_flush_adds_to_daily_log@413, test_carbon_measures_locally_or_says_it_did_not@442
+- functions (35): _idx@22, test_pulse_down_day_bouncing_is_not_called_flat@39, test_pulse_up_day_fading_is_not_called_flat@47, test_pulse_flat_day_still_flat@52, test_pulse_regimes_unchanged@57, test_cycle_status_reads_signal_count@65, test_cycle_regex_matches_app_kpi_markup@85, _raw@93, test_panel_never_arms_vwap_or_revert@111, test_panel_family_and_side_filters@121, test_arming_bar_is_a_setting@130, test_variant_must_beat_live_in_both_halves@147, test_variant_proposals_are_loop_trials@157, test_merged_keeps_panel_variant_keys@175, test_live_overlay_feeds_race_to_scoring@183, test_desk_record_gate@194, test_desk_day_verdict@208, test_desk_never_favours_tight_stop_families@217, test_swing_vs_intraday_comparison@223, test_indstocks_totp_rfc6238@236, test_indstocks_token_expiry_and_source@244, test_indstocks_candles_on_ist_index@265, test_indstocks_nse_codes_prefer_eq@279, test_shadow_trade_carries_rupee_pnl@287, test_panel_unready_stands_aside_not_classic@301, test_risk_counts_trades_logged_by_other_engines@313, _gap_fade_session@340, test_live_scan_sees_early_signals_without_waiting_for_15_bars@349, test_panel_targets_stay_within_reach@368, test_carbon_index_follows_green_llm_bands@377, test_carbon_llm_estimate_uses_tokens_and_model_class@387, test_carbon_nested_runs_and_llm_calls_are_counted_once@399, test_carbon_flush_adds_to_daily_log@413, test_carbon_measures_locally_or_says_it_did_not@442, test_learning_loop_state_saves_on_the_day_a_shadow_trial_starts@455
+### `editions/2026-11-19.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 19 November 2026`
+- L22 h2 `What happened in AI on 19 November 2026?`
+- L25 h2 `Business: 9 stories`
+- L68 h2 `Infrastructure: 3 stories`
+- L84 h2 `Models: 3 stories`
+- L98 h2 `Policy: 3 stories`
+- L112 h2 `Research: 3 stories`
+- L127 h2 `Robotics: 3 stories`
+- L143 h2 `Safety: 3 stories`
+### `editions/2026-11-26.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 26 November 2026`
+- L22 h2 `What happened in AI on 26 November 2026?`
+- L25 h2 `Business: 9 stories`
+- L68 h2 `Infrastructure: 3 stories`
+- L84 h2 `Models: 3 stories`
+- L98 h2 `Policy: 3 stories`
+- L112 h2 `Research: 3 stories`
+- L127 h2 `Robotics: 3 stories`
+- L143 h2 `Safety: 3 stories`
+### `editions/2026-11-16.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 16 November 2026`
+- L22 h2 `What happened in AI on 16 November 2026?`
+- L25 h2 `Business: 9 stories`
+- L69 h2 `Infrastructure: 3 stories`
+- L84 h2 `Models: 3 stories`
+- L98 h2 `Policy: 3 stories`
+- L113 h2 `Research: 3 stories`
+- L129 h2 `Robotics: 3 stories`
+- L144 h2 `Safety: 3 stories`
+### `editions/2026-11-13.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 13 November 2026`
+- L22 h2 `What happened in AI on 13 November 2026?`
+- L25 h2 `Business: 8 stories`
+- L64 h2 `Infrastructure: 3 stories`
+- L77 h2 `Models: 3 stories`
+- L92 h2 `Policy: 3 stories`
+- L106 h2 `Research: 3 stories`
+- L122 h2 `Robotics: 3 stories`
+- L137 h2 `Safety: 3 stories`
+### `editions/2026-12-10.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 10 December 2026`
+- L22 h2 `What happened in AI on 10 December 2026?`
+- L25 h2 `Business: 6 stories`
+- L53 h2 `Infrastructure: 3 stories`
+- L68 h2 `Models: 3 stories`
+- L84 h2 `Policy: 3 stories`
+- L98 h2 `Research: 3 stories`
+- L114 h2 `Robotics: 3 stories`
+- L129 h2 `Safety: 3 stories`
+### `editions/2026-11-22.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 22 November 2026`
+- L22 h2 `What happened in AI on 22 November 2026?`
+- L25 h2 `Business: 9 stories`
+- L69 h2 `Infrastructure: 3 stories`
+- L82 h2 `Models: 3 stories`
+- L98 h2 `Policy: 3 stories`
+- L112 h2 `Research: 3 stories`
+- L127 h2 `Robotics: 3 stories`
+- L142 h2 `Safety: 3 stories`
+### `editions/2026-12-14.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 14 December 2026`
+- L22 h2 `What happened in AI on 14 December 2026?`
+- L25 h2 `Business: 8 stories`
+- L64 h2 `Infrastructure: 3 stories`
+- L77 h2 `Models: 3 stories`
+- L92 h2 `Policy: 3 stories`
+- L108 h2 `Research: 3 stories`
+- L122 h2 `Robotics: 3 stories`
+- L137 h2 `Safety: 3 stories`
+### `editions/2026-11-11.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 11 November 2026`
+- L22 h2 `What happened in AI on 11 November 2026?`
+- L25 h2 `Business: 9 stories`
+- L68 h2 `Infrastructure: 3 stories`
+- L82 h2 `Models: 3 stories`
+- L97 h2 `Policy: 3 stories`
+- L111 h2 `Research: 3 stories`
+- L127 h2 `Robotics: 3 stories`
+- L141 h2 `Safety: 3 stories`
+### `editions/2026-12-19.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 19 December 2026`
+- L22 h2 `What happened in AI on 19 December 2026?`
+- L25 h2 `Business: 8 stories`
+- L63 h2 `Infrastructure: 3 stories`
+- L79 h2 `Models: 3 stories`
+- L93 h2 `Policy: 3 stories`
+- L108 h2 `Research: 3 stories`
+- L123 h2 `Robotics: 3 stories`
+- L138 h2 `Safety: 3 stories`
+### `editions/2026-11-21.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 21 November 2026`
+- L22 h2 `What happened in AI on 21 November 2026?`
+- L25 h2 `Business: 9 stories`
+- L68 h2 `Infrastructure: 3 stories`
+- L83 h2 `Models: 3 stories`
+- L98 h2 `Policy: 3 stories`
+- L112 h2 `Research: 3 stories`
+- L127 h2 `Robotics: 3 stories`
+- L142 h2 `Safety: 3 stories`
+### `editions/2026-11-27.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 27 November 2026`
+- L22 h2 `What happened in AI on 27 November 2026?`
+- L25 h2 `Business: 9 stories`
+- L68 h2 `Infrastructure: 3 stories`
+- L82 h2 `Models: 3 stories`
+- L95 h2 `Policy: 3 stories`
+- L111 h2 `Research: 3 stories`
+- L127 h2 `Robotics: 3 stories`
+- L142 h2 `Safety: 3 stories`
+### `editions/2026-12-15.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 15 December 2026`
+- L22 h2 `What happened in AI on 15 December 2026?`
+- L25 h2 `Business: 7 stories`
+- L57 h2 `Infrastructure: 3 stories`
+- L71 h2 `Models: 3 stories`
+- L86 h2 `Policy: 3 stories`
+- L101 h2 `Research: 3 stories`
+- L116 h2 `Robotics: 3 stories`
+- L130 h2 `Safety: 3 stories`
+### `editions/2026-11-23.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 23 November 2026`
+- L22 h2 `What happened in AI on 23 November 2026?`
+- L25 h2 `Business: 8 stories`
+- L60 h2 `Infrastructure: 3 stories`
+- L73 h2 `Policy: 3 stories`
+- L87 h2 `Research: 3 stories`
+- L102 h2 `Robotics: 3 stories`
+- L116 h2 `Safety: 3 stories`
+### `editions/2026-12-05.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 5 December 2026`
+- L22 h2 `What happened in AI on 5 December 2026?`
+- L25 h2 `Business: 6 stories`
+- L53 h2 `Infrastructure: 3 stories`
+- L69 h2 `Models: 3 stories`
+- L84 h2 `Policy: 3 stories`
+- L99 h2 `Research: 3 stories`
+- L114 h2 `Robotics: 3 stories`
+- L128 h2 `Safety: 3 stories`
+### `editions/2026-12-01.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 1 December 2026`
+- L22 h2 `What happened in AI on 1 December 2026?`
+- L25 h2 `Business: 6 stories`
+- L53 h2 `Infrastructure: 3 stories`
+- L67 h2 `Models: 3 stories`
+- L82 h2 `Policy: 3 stories`
+- L97 h2 `Research: 3 stories`
+- L112 h2 `Robotics: 3 stories`
+- L127 h2 `Safety: 3 stories`
 ### `tools/predict.mjs`
 - L36 data `ROOT`
 - L37 data `OUT`
@@ -377,12 +804,72 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L199 data `AUTH1`
 - L200 data `AUTH2`
 - functions (20): arg@42, istDate@47, gn@55, get@85, decode@100, tag@106, parseFeed@108, gather@124, tokens@150, tier@201, jac@203, clamp@204, enrich@209, cluster@229, topTokens@247, mode@252, loadJSON@257, score@259, outlookFn@303, grade@323
+### `editions/2026-12-11.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 11 December 2026`
+- L22 h2 `What happened in AI on 11 December 2026?`
+- L25 h2 `Business: 6 stories`
+- L53 h2 `Infrastructure: 3 stories`
+- L66 h2 `Models: 3 stories`
+- L82 h2 `Policy: 3 stories`
+- L97 h2 `Research: 3 stories`
+- L113 h2 `Robotics: 3 stories`
+- L127 h2 `Safety: 3 stories`
 ### `apps/stock-lab/desk.py`
 - functions (18): prep@39, brief@59, macro@81, rule_view@107, rule_pm@133, _call@167, _json@172, _fmt@182, llm_views@186, llm_pm@239, score@276, summary@289, record_text@299, trusted@311, day_verdict@329, lessons@342, as_filter@351, rule_history@369
+### `editions/2026-11-15.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 15 November 2026`
+- L22 h2 `What happened in AI on 15 November 2026?`
+- L25 h2 `Business: 7 stories`
+- L57 h2 `Infrastructure: 3 stories`
+- L70 h2 `Models: 3 stories`
+- L86 h2 `Policy: 3 stories`
+- L101 h2 `Research: 3 stories`
+- L117 h2 `Robotics: 3 stories`
+- L132 h2 `Safety: 3 stories`
+### `editions/2026-12-13.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 13 December 2026`
+- L22 h2 `What happened in AI on 13 December 2026?`
+- L25 h2 `Business: 7 stories`
+- L58 h2 `Infrastructure: 3 stories`
+- L72 h2 `Models: 3 stories`
+- L88 h2 `Policy: 3 stories`
+- L103 h2 `Research: 3 stories`
+- L117 h2 `Robotics: 3 stories`
+- L132 h2 `Safety: 3 stories`
 ### `apps/stock-lab/premarket.py`
 - functions (26): fetch_cues@60, _at@80, moves@85, scales@101, _z@112, _mean@116, _nz@121, tilts@125, sector_of@148, implied_gap@156, parity@164, _plan@172, rule_brief@184, _json@221, cue_lines@229, llm_brief@239, open_outcomes@297, check@320, check_ok@341, market_check@346, calls_from@356, revision@374, rule_history@397, prior_text@411, build@422, history_moves@440
+### `editions/2026-12-16.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 16 December 2026`
+- L22 h2 `What happened in AI on 16 December 2026?`
+- L25 h2 `Business: 3 stories`
+- L39 h2 `Infrastructure: 3 stories`
+- L52 h2 `Models: 3 stories`
+- L66 h2 `Policy: 3 stories`
+- L80 h2 `Research: 3 stories`
+- L96 h2 `Robotics: 3 stories`
+- L110 h2 `Safety: 3 stories`
 ### `apps/stock-lab/swing.py`
 - functions (18): yahoo_ohlcv@44, demo_ohlcv@63, _rsi@81, features@88, _setup_cols@107, market_state@111, simulate@119, replay@146, _t@187, stats@194, verdict@214, _half@243, compare@248, clean@306, describe@314, run@322, agent_card@372, vs_intraday@391
+### `editions/2026-12-12.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 12 December 2026`
+- L22 h2 `What happened in AI on 12 December 2026?`
+- L25 h2 `Business: 6 stories`
+- L53 h2 `Infrastructure: 3 stories`
+- L67 h2 `Models: 3 stories`
+- L82 h2 `Policy: 3 stories`
+- L97 h2 `Research: 3 stories`
+- L112 h2 `Robotics: 3 stories`
+- L126 h2 `Safety: 3 stories`
 ### `policy-guide.html`
 - L9 style
 - L89 h2 `How to use AI Policy Watch`
@@ -393,6 +880,12 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L131 h2 `Reading the data correctly`
 - L140 h2 `FAQ`
 - L152 script
+### `tools/agent-files.mjs`
+- L14 data `SITE`
+- L19 data `ENT`
+- L31 data `PAGES`
+- L48 data `PUBLISHER`
+- functions (21): esc@15, safeUrl@16, readJson@17, decode1@20, decode@22, md@23, realSummary@25, DAY@26, longDate@27, writeIfChanged@28, digest@50, count@52, answer@58, editionHtml@70, story@90, editionMd@128, archiveHtml@142, llmsTxt@167, llmsFull@190, sitemap@216, run@225
 ### `apps/stock-lab/learning.py`
 - functions (20): eng_id@28, _feats@32, _as_date@36, archive_rows@43, restore_rows@50, merge_history@65, remember_replay@78, remember_corr@93, remember_day_stats@103, tag_engine@124, backfill_news@131, distill_events@163, audit_trends@190, reviewed@228, hitl_scores@235, tag_table@264, reviewer_notes@279, reviewer_proposals@291, rejection_window_days@364, record_rejection@369
 ### `apps/stock-lab/postmarket.py`
@@ -424,12 +917,12 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - functions (13): sleep@77, get@80, localItems@102, loadItems@117, unesc@128, parseItems@133, norm@150, dayNum@151, themeOf@153, pick@157, fromTemplate@168, fromClaude@175, words@206
 ### `apps/stock-lab/carbon.py`
 - functions (21): configure@58, _codecarbon@72, codecarbon_status@90, _start_tracker@101, _stop_tracker@119, model_class@135, llm_wh@140, usage_tokens@146, add_llm@158, run@179, track@205, _finish@216, carbon_index@241, grade@254, summarize@263, snapshot@278, _rollup@293, flush@304, daily@332, fmt_g@338, setup_from_env@350
+### `apps/stock-lab/loop.py`
+- functions (10): daily_r@39, _paired_z@50, versus@57, gate@72, empty_state@93, _log@97, _days_after@101, step@108, mark@206, maturity@218
 ### `apps/stock-lab/indstocks.py`
 - L42 class `IndError`
 - L105 class `Client`
 - functions (10): totp@47, token_exp@56, token_valid@66, generate_token@72, token_from@88, parse_instruments@183, nse_codes@190, candles_frame@210, intraday@234, merge@254
-### `apps/stock-lab/loop.py`
-- functions (10): daily_r@39, _paired_z@50, versus@57, gate@70, empty_state@91, _log@95, _days_after@99, step@106, mark@204, maturity@216
 ### `tools/policy-watch.mjs`
 - L42 data `ROOT`
 - L43 data `OUT`
@@ -463,6 +956,10 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L64 data `COUNTRY`
 - L163 data `PRIOR_REVIEWS`
 - functions (16): P@34, arg@36, readJSON@43, writeJSON@44, isDate@45, safeUrl@46, getJSON@48, locate@72, norm@88, host@89, cleanCurated@91, confsTech@104, buildEvents@134, keys@139, score@164, buildCourses@172
+### `editions/index.html`
+- L7 script
+- L8 style
+- L11 h2 `Daily AI news archive`
 ### `apps/stock-lab/models.py`
 - L68 class `Brain`
 - functions (4): matrix@37, _members@53, walk_forward@123, auc@150
