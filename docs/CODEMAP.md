@@ -11,7 +11,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `AI_Odyssey_BookSigning_AnimatedCover.html` | 4.4 MB | 48 | 3 |
 | `ai-odyssey.html` | 4.0 MB | 929 | 7 |
 | `index.html` | 374 KB | 5437 | 1 |
-| `apps/stock-lab/app.py` | 267 KB | 3967 |  |
+| `apps/stock-lab/app.py` | 267 KB | 3968 |  |
 | `vitalmetrics.html` | 190 KB | 3487 |  |
 | `ai-library.html` | 142 KB | 1307 | 2 |
 | `apps/stock-lab/agents.py` | 125 KB | 2175 |  |
@@ -22,7 +22,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `ai-anchor.html` | 41 KB | 926 |  |
 | `tools/weekly-brief.mjs` | 41 KB | 581 |  |
 | `festive.js` | 36 KB | 344 |  |
-| `apps/stock-lab/store.py` | 33 KB | 700 |  |
+| `apps/stock-lab/store.py` | 34 KB | 712 |  |
 | `briefs/2026-W48.html` | 26 KB | 217 |  |
 | `tools/build-edition.mjs` | 26 KB | 593 |  |
 | `briefs/2026-W47.html` | 26 KB | 217 |  |
@@ -30,7 +30,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `briefs/2026-W50.html` | 26 KB | 217 |  |
 | `briefs/2026-W46.html` | 25 KB | 217 |  |
 | `apps/stock-lab/nse_mcp.py` | 23 KB | 472 |  |
-| `apps/stock-lab/tests/test_regressions.py` | 22 KB | 466 |  |
+| `apps/stock-lab/tests/test_regressions.py` | 23 KB | 486 |  |
 | `tools/predict.mjs` | 22 KB | 389 |  |
 | `apps/stock-lab/desk.py` | 21 KB | 384 |  |
 | `apps/stock-lab/premarket.py` | 20 KB | 442 |  |
@@ -41,8 +41,9 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `africa-radar.html` | 15 KB | 193 |  |
 | `stock-lab.html` | 14 KB | 264 |  |
 | `tools/daily-wire.mjs` | 14 KB | 260 |  |
+| `apps/stock-lab/carbon.py` | 14 KB | 353 |  |
+| `apps/stock-lab/loop.py` | 11 KB | 229 |  |
 | `apps/stock-lab/indstocks.py` | 11 KB | 261 |  |
-| `apps/stock-lab/loop.py` | 11 KB | 227 |  |
 | `tools/policy-watch.mjs` | 11 KB | 230 |  |
 | `standards.html` | 11 KB | 222 |  |
 | `tools/local-desk.mjs` | 10 KB | 201 |  |
@@ -56,9 +57,9 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `tools/stocklab_postmarket.py` | 5 KB | 112 |  |
 | `tools/stocklab_health.py` | 5 KB | 116 |  |
 | `apps/stock-lab/morning.py` | 4 KB | 88 |  |
+| `tools/stocklab_cycle.py` | 4 KB | 106 |  |
 | `news_anchor.html` | 4 KB | 84 |  |
 | `tools/stocklab_watch.py` | 4 KB | 129 |  |
-| `tools/stocklab_cycle.py` | 4 KB | 100 |  |
 | `ops/policy-changelog.html` | 4 KB | 69 |  |
 | `about.html` | 4 KB | 54 |  |
 | `.github/workflows/stocklab-market-hours.yml` | 3 KB | 84 |  |
@@ -300,9 +301,9 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L260 data `CAP`
 - functions (14): ymd@61, addDays@62, parse@63, nthWeekday@64, dateFor@69, active@75, byId@85, pick@87, rnd@121, fx@122, decorate@142, isGrad@265, plate@267, apply@296
 ### `apps/stock-lab/store.py`
-- L101 class `StoreError`
-- L150 class `Store`
-- functions (5): _now@105, _iso@109, _clean@121, _jsonable@129, key_kind@133
+- L102 class `StoreError`
+- L162 class `Store`
+- functions (6): _now@106, _iso@110, _clean@122, _finite@130, _jsonable@140, key_kind@145
 ### `briefs/2026-W48.html`
 - L8 style
 - L167 h2 `Democrats must unite on AI regulation. Here’s our`
@@ -349,7 +350,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L52 class `Client`
 - functions (18): configure@36, server_for@47, client@166, call@173, reset@178, check@184, _num@195, _parallel@202, stock_facts@209, live_quotes@257, stock_lines@277, market_facts@294, market_lines@321, desk_context@337, research_tools@380, _clip@393, research@398, research_fallback@468
 ### `apps/stock-lab/tests/test_regressions.py`
-- functions (34): _idx@22, test_pulse_down_day_bouncing_is_not_called_flat@39, test_pulse_up_day_fading_is_not_called_flat@47, test_pulse_flat_day_still_flat@52, test_pulse_regimes_unchanged@57, test_cycle_status_reads_signal_count@65, test_cycle_regex_matches_app_kpi_markup@85, _raw@93, test_panel_never_arms_vwap_or_revert@111, test_panel_family_and_side_filters@121, test_arming_bar_is_a_setting@130, test_variant_must_beat_live_in_both_halves@147, test_variant_proposals_are_loop_trials@157, test_merged_keeps_panel_variant_keys@175, test_live_overlay_feeds_race_to_scoring@183, test_desk_record_gate@194, test_desk_day_verdict@208, test_desk_never_favours_tight_stop_families@217, test_swing_vs_intraday_comparison@223, test_indstocks_totp_rfc6238@236, test_indstocks_token_expiry_and_source@244, test_indstocks_candles_on_ist_index@265, test_indstocks_nse_codes_prefer_eq@279, test_shadow_trade_carries_rupee_pnl@287, test_panel_unready_stands_aside_not_classic@301, test_risk_counts_trades_logged_by_other_engines@313, _gap_fade_session@340, test_live_scan_sees_early_signals_without_waiting_for_15_bars@349, test_panel_targets_stay_within_reach@368, test_carbon_index_follows_green_llm_bands@377, test_carbon_llm_estimate_uses_tokens_and_model_class@387, test_carbon_nested_runs_and_llm_calls_are_counted_once@399, test_carbon_flush_adds_to_daily_log@413, test_carbon_measures_locally_or_says_it_did_not@442
+- functions (35): _idx@22, test_pulse_down_day_bouncing_is_not_called_flat@39, test_pulse_up_day_fading_is_not_called_flat@47, test_pulse_flat_day_still_flat@52, test_pulse_regimes_unchanged@57, test_cycle_status_reads_signal_count@65, test_cycle_regex_matches_app_kpi_markup@85, _raw@93, test_panel_never_arms_vwap_or_revert@111, test_panel_family_and_side_filters@121, test_arming_bar_is_a_setting@130, test_variant_must_beat_live_in_both_halves@147, test_variant_proposals_are_loop_trials@157, test_merged_keeps_panel_variant_keys@175, test_live_overlay_feeds_race_to_scoring@183, test_desk_record_gate@194, test_desk_day_verdict@208, test_desk_never_favours_tight_stop_families@217, test_swing_vs_intraday_comparison@223, test_indstocks_totp_rfc6238@236, test_indstocks_token_expiry_and_source@244, test_indstocks_candles_on_ist_index@265, test_indstocks_nse_codes_prefer_eq@279, test_shadow_trade_carries_rupee_pnl@287, test_panel_unready_stands_aside_not_classic@301, test_risk_counts_trades_logged_by_other_engines@313, _gap_fade_session@340, test_live_scan_sees_early_signals_without_waiting_for_15_bars@349, test_panel_targets_stay_within_reach@368, test_carbon_index_follows_green_llm_bands@377, test_carbon_llm_estimate_uses_tokens_and_model_class@387, test_carbon_nested_runs_and_llm_calls_are_counted_once@399, test_carbon_flush_adds_to_daily_log@413, test_carbon_measures_locally_or_says_it_did_not@442, test_learning_loop_state_saves_on_the_day_a_shadow_trial_starts@455
 ### `tools/predict.mjs`
 - L36 data `ROOT`
 - L37 data `OUT`
@@ -416,12 +417,14 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L33 data `THEMES`
 - L71 data `GENERIC`
 - functions (13): sleep@77, get@80, localItems@102, loadItems@117, unesc@128, parseItems@133, norm@150, dayNum@151, themeOf@153, pick@157, fromTemplate@168, fromClaude@175, words@206
+### `apps/stock-lab/carbon.py`
+- functions (21): configure@58, _codecarbon@72, codecarbon_status@90, _start_tracker@101, _stop_tracker@119, model_class@135, llm_wh@140, usage_tokens@146, add_llm@158, run@179, track@205, _finish@216, carbon_index@241, grade@254, summarize@263, snapshot@278, _rollup@293, flush@304, daily@332, fmt_g@338, setup_from_env@350
+### `apps/stock-lab/loop.py`
+- functions (10): daily_r@39, _paired_z@50, versus@57, gate@72, empty_state@93, _log@97, _days_after@101, step@108, mark@206, maturity@218
 ### `apps/stock-lab/indstocks.py`
 - L42 class `IndError`
 - L105 class `Client`
 - functions (10): totp@47, token_exp@56, token_valid@66, generate_token@72, token_from@88, parse_instruments@183, nse_codes@190, candles_frame@210, intraday@234, merge@254
-### `apps/stock-lab/loop.py`
-- functions (10): daily_r@39, _paired_z@50, versus@57, gate@70, empty_state@91, _log@95, _days_after@99, step@106, mark@204, maturity@216
 ### `tools/policy-watch.mjs`
 - L42 data `ROOT`
 - L43 data `OUT`
@@ -490,14 +493,14 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - functions (4): env@22, market_open_today@27, check@37, main@77
 ### `apps/stock-lab/morning.py`
 - functions (2): table@14, render@63
+### `tools/stocklab_cycle.py`
+- functions (4): now_ist@33, deadline@37, status@42, main@64
 ### `news_anchor.html`
 - L7 style
 - L40 script
 - functions (2): esc@44, setTicker@52
 ### `tools/stocklab_watch.py`
 - functions (7): now_ist@30, deadline@34, app_frame@39, wake_if_asleep@49, open_app@63, status@74, main@94
-### `tools/stocklab_cycle.py`
-- functions (4): now_ist@33, deadline@37, status@42, main@58
 ### `ops/policy-changelog.html`
 - L8 style
 - L34 h2 `Policy Desk changelog`

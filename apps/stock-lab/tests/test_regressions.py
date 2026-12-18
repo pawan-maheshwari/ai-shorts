@@ -452,6 +452,26 @@ def test_carbon_measures_locally_or_says_it_did_not():
         assert r["g_local"] == 0
 
 
+def test_learning_loop_state_saves_on_the_day_a_shadow_trial_starts():
+    # From 4 Dec 2026 the health check showed "Learning loop · last pass for 2026-12-04": a trial that passed the
+    # gate started shadow trading with stats of NaN (no sessions yet), NaN is not valid JSON, Supabase refused the
+    # save, and the next run repeated the same pass. The state must now be plain JSON.
+    import json
+    import loop as lp
+    from store import _jsonable
+    days = pd.bdate_range("2026-11-01", periods=24)
+
+    def sc(per):
+        return {"curves": pd.DataFrame({"ts": days, lp.CURVE: np.cumsum([per] * len(days))})}
+
+    S, changed = lp.step(None, [dict(id="p1", title="t", change={"x": 1})], sc(0.0),
+                         lambda prm: sc(0.1 if prm.get("x") else 0.0),
+                         dict(version=3, active={}, history=[]), "2026-12-04", str(days[-1].date()))
+    assert changed and S["trials"]["p1"]["status"] == "shadow"
+    json.dumps(S, default=str, allow_nan=False)
+    assert _jsonable({"a": float("nan"), "b": [float("inf"), 1.5]}) == {"a": None, "b": [None, 1.5]}
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):

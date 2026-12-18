@@ -3493,7 +3493,8 @@ with tab_g:
                     LOOP, _chg = lp.step(LOOP, props, SC, lambda prm: score_for(with_panel(prm, demo), demo, ss.get("tok", 0) // 10),
                                          CFG_STATE, _today, _done)
                 if _chg:
-                    STORE.kv_set("learning_loop", LOOP)
+                    if not STORE.kv_set("learning_loop", LOOP):     # don't fail silently: the pass would just repeat
+                        raise RuntimeError(f"could not save the loop state — {STORE.last_error or 'storage error'}")
                     STORE.log("Reviewer", "loop", f"Learning loop pass for {_done}: "
                               + ("; ".join(m["msg"] for m in LOOP["log"] if m["day"] == _today)[:400] or "no change"),
                               dkey=f"loop|{_done}")
