@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T05:54:06.955Z",
+ "updated": "2026-12-19T05:42:54.257Z",
  "checked": "2026-11-14",
  "sources": [
   "Organisers’ own pages",
@@ -8,28 +8,6 @@
   "confs.tech open conference list"
  ],
  "events": [
-  {
-   "title": "AI for Developers",
-   "type": "Conference",
-   "start": "2026-12-17",
-   "end": "2026-12-18",
-   "url": "https://aiconference.dev",
-   "source": "confs.tech",
-   "online": true
-  },
-  {
-   "title": "Global AI Nights: Kuala Lumpur",
-   "type": "Meetup",
-   "start": "2026-12-18",
-   "end": "2026-12-18",
-   "url": "https://globalai.community/e/grbru7ml",
-   "source": "Global AI Community",
-   "city": "Kuala Lumpur",
-   "country": "Malaysia",
-   "cc": "MY",
-   "lat": 3.14,
-   "lon": 101.69
-  },
   {
    "title": "Global AI Conference: Milwaukee",
    "type": "Conference",
