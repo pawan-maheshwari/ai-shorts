@@ -1,0 +1,312 @@
+{
+ "week": "2026-W51",
+ "number": 51,
+ "year": 2026,
+ "title": "AI Briefs — Week 51, 14–18 December 2026",
+ "range": "14–18 December 2026",
+ "start": "2026-12-14",
+ "end": "2026-12-18",
+ "generated": "2026-12-19T12:22:57.344Z",
+ "pages": 6,
+ "stories": [
+  {
+   "dayName": "Monday",
+   "date": "2026-12-14",
+   "dateLabel": "14 December 2026",
+   "moved": false,
+   "category": "Infrastructure",
+   "headline": "Omantel-led consortium to build $1.5 billion AI data center designed for Nvidia chips",
+   "summary": "",
+   "why": "",
+   "watch": "",
+   "briefBy": "publisher",
+   "source": "Reuters",
+   "url": "https://www.reuters.com/business/energy/omantel-led-consortium-build-15-billion-ai-data-center-designed-nvidia-chips-2026-12-14/",
+   "stats": {
+    "count": 23,
+    "sources": 22,
+    "cats": [
+     [
+      "Business",
+      7
+     ],
+     [
+      "Research",
+      3
+     ],
+     [
+      "Policy",
+      3
+     ],
+     [
+      "Safety",
+      3
+     ]
+    ]
+   },
+   "also": [
+    {
+     "headline": "Anthropic CEO Says None of Its Models Are Too Risky to Release",
+     "source": "Bloomberg",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-14/anthropic-ceo-says-none-of-its-models-too-dangerous-to-release"
+    },
+    {
+     "headline": "Microsoft president calls for regulation regarding artificial intelligence - 13WHAM-TV",
+     "source": "13WHAM-TV",
+     "url": "https://13wham.com/news/nation-world/microsoft-president-calls-for-regulation-regarding-artificial-intelligence-wal-mart-brad-smith-congress-donald-trump-china-rrrt?teaserSource=databricks"
+    },
+    {
+     "headline": "Microsoft president calls for regulation regarding artificial intelligence",
+     "source": "WJAR",
+     "url": "https://turnto10.com/news/nation-world/microsoft-president-calls-for-regulation-regarding-artificial-intelligence-wal-mart-brad-smith-congress-donald-trump-china-rrrt"
+    },
+    {
+     "headline": "Anthropic's Amodei tells 60 Minutes rival tech chiefs misread AI safety",
+     "source": "Quartz",
+     "url": "https://qz.com/anthropic-amodei-60-minutes-tech-chiefs-ai-safety-121426"
+    }
+   ]
+  },
+  {
+   "dayName": "Tuesday",
+   "date": "2026-12-15",
+   "dateLabel": "15 December 2026",
+   "moved": false,
+   "category": "Policy",
+   "headline": "OpenAI's Altman, Brockman try to shape DC's AI regulation push",
+   "summary": "OpenAI CEO Sam Altman and President Greg Brockman will share their vision for safety standards and float a potential new federal agency focused on AI.",
+   "why": "",
+   "watch": "",
+   "briefBy": "publisher",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/15/open-ai-altman-brockman-ai-regulation.html",
+   "stats": {
+    "count": 28,
+    "sources": 28,
+    "cats": [
+     [
+      "Business",
+      7
+     ],
+     [
+      "Robotics",
+      4
+     ],
+     [
+      "Policy",
+      4
+     ],
+     [
+      "Research",
+      4
+     ]
+    ]
+   },
+   "also": [
+    {
+     "headline": "Artificial intelligence for peer review",
+     "source": "Nature",
+     "url": "https://www.nature.com/articles/s43588-026-01085-8"
+    },
+    {
+     "headline": "Galin Jones appointed vice provost for artificial intelligence",
+     "source": "UMN News",
+     "url": "https://brief.umn.edu/awards-recognition/galin-jones-appointed-vice-provost-artificial-intelligence"
+    },
+    {
+     "headline": "Altman wants safety rules to follow AI models from the start",
+     "source": "Politico",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQb3J2ZEItdVFyODlwNDl3SVdJWFk5bHVvTWFxc1FTSTZJeFJFOVJXNkF1VjkyM0c0Vi03NFJrd2pSMU9LQUMwSURBVG11M0R2WFYwZEpKLUxPd2hUNHlWTi1ZQ2F2RW5YZ0lMMEdQekFwb08tdXA2WnU0NjFrelZyOEM5WUJnbkRTd0wxZ0tSUEZZOVBrMk1WVG1EMTlZeDlOUFduZm5MbzRTWEdyVW5DWU1SN3dTT212eUJJXw?oc=5"
+    },
+    {
+     "headline": "A new map of EU research separates AI specialization from publication volume",
+     "source": "Phys.org",
+     "url": "https://phys.org/news/2026-12-eu-ai-specialization-volume.html"
+    }
+   ]
+  },
+  {
+   "dayName": "Wednesday",
+   "date": "2026-12-16",
+   "dateLabel": "16 December 2026",
+   "moved": false,
+   "category": "Models",
+   "headline": "Google launches its most powerful cyber AI model as rival labs weigh hacking risks",
+   "summary": "Google will limit access to Titanium to a small group of partners and will offer its capabilities to customers through the cybersecurity firm it acquired.",
+   "why": "",
+   "watch": "",
+   "briefBy": "publisher",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/16/google-gemini-titanium-cybersecurity-ai-wiz.html",
+   "stats": {
+    "count": 28,
+    "sources": 27,
+    "cats": [
+     [
+      "Business",
+      8
+     ],
+     [
+      "Models",
+      4
+     ],
+     [
+      "Research",
+      4
+     ],
+     [
+      "Robotics",
+      3
+     ]
+    ]
+   },
+   "also": [
+    {
+     "headline": "Five US states sue American, Chinese AI giants, demand independent safety oversight",
+     "source": "Reuters",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQQkZnZHJZUnFxT1hHbVRoQ3NDQTEwUlRpakhackRZM3lOcXdCYkZrOXJHMEduX1JLM2Q1dlJkLUJfcC12cjFDNUZqRFFfVXFUWlJoM1FIcmxudXBQeXlhWENHb2NJRHFVZWhWRlVDdHYyRnZab0drMTJKRTBrXzRITzl3UGphRmU3ZnZjY19Hb1FZNGZfTmxVVGIzYnctaWgwQXZ1azY3ZnBGcXltTFpGajdvWWlLQll0ZHBfclFSWnd6dw?oc=5"
+    },
+    {
+     "headline": "4 states sue AI companies to require safety measures before release of ‘high-risk’ models",
+     "source": "AP News",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQam04emFTQWljRFZ3MUg1dkVlWlVoX0poVzk2OVBhUmJJM2dEb0Rla0QwUGhrSlJ6Q3l3OUItbXFYYktOQm1lV1RORU81eU9mbmJ3TU53YXVjczF2bFJINmhCZ0xad2kwa1FPRnVkS2xaUHQ4Z09BMHpCdHd3ODcyQVA1WjFCRkQ4V3h3Wm1SU196Nm1tWUJkbURIaTc3OUxPWWpaS3V5cHlmZjg?oc=5"
+    },
+    {
+     "headline": "Physical Intelligence unveils a new robot brain as OpenAI’s Skydive fuels talk of a ‘ChatGPT moment’ for robotics",
+     "source": "Fortune",
+     "url": "https://fortune.com/2026/12/16/physical-intelligence-unveils-a-new-robot-brain-as-openais-skydive-fuels-talk-of-a-chatgpt-moment-for-robotics/"
+    },
+    {
+     "headline": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+     "source": "blog.google",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+    }
+   ]
+  },
+  {
+   "dayName": "Thursday",
+   "date": "2026-12-17",
+   "dateLabel": "17 December 2026",
+   "moved": false,
+   "category": "Safety",
+   "headline": "Microsoft and Amazon join Trump's voluntary AI safety pact",
+   "summary": "Amazon and Microsoft joined six other tech companies in a White House pact that calls for internal AI safety teams, independent audits and board oversight.",
+   "why": "",
+   "watch": "",
+   "briefBy": "publisher",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+   "stats": {
+    "count": 24,
+    "sources": 23,
+    "cats": [
+     [
+      "Business",
+      6
+     ],
+     [
+      "Policy",
+      5
+     ],
+     [
+      "Safety",
+      3
+     ],
+     [
+      "Robotics",
+      3
+     ]
+    ]
+   },
+   "also": [
+    {
+     "headline": "House Democrats unveil an ‘AI Bill of Rights’",
+     "source": "The Washington Post",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQelZ5cXNFbDlCRWFVbXBOY3hFSzdDMm5WTDRvUkswSGwxdUVRa2JpdFl0ZWh1ZkpBNVh6OEM2YlhSSk9HeTBVaC1IMnE1WXJKYXQ5ZWs2LWN0RlF1bWltc2xnUzN3MC1JVXFIT0lhSVZDZkxRVTBXTzJiT3hIRlVKOFZEV0wzMzNIOG1vME5PRDUtbEV3cDBB?oc=5"
+    },
+    {
+     "headline": "OpenAI Releases New GPT-6.3 Astra AI Model Amid Year-End Revenue Push",
+     "source": "WSJ",
+     "url": "https://www.wsj.com/tech/ai/openai-releases-new-gpt-6-3-astra-ai-model-amid-year-end-revenue-push-02b055e9"
+    },
+    {
+     "headline": "Mistral 5. Nano and Flash",
+     "source": "Mistral AI",
+     "url": "https://mistral.ai/news/mistral-5/"
+    },
+    {
+     "headline": "Artificial intelligence takes center stage at G20 Summit",
+     "source": "NBC 6 South Florida",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOb0NsSGhkSDBHa3oxSjhaV1p5eEk3Q28yRmNUQkxmUEdtT1VJVE9kYlBJVTA0NzVGa3NuZThtQm4xUWpVVTltSFYyUzRHeTBsVWZfdnh4YzBaTEFnbmJjdW5pU0U1T2xtRlI4dC1VV3IzNS1udkROMDVET2dZVENPYjJ0bDFWZFVWeXROYjlORG9ZeURlYVFybXA5dXMyWmRlMUpGQ2tadU9TVVXSAbMBQVVfeXFMTkd2S3lXUHlYMFdReUpaNlYzQy1jbDdxeGVmTmFIX01rRmt2ZUJqcGtJR0FxanJ2S0NhRy1BTzNUOUhEMFpGVjNncjFXVi1LSE4zUTNTeFp6ekpVWjQ5WTBlUTluQ1FPeWQ5d3NLZHBlbDJZOGM2ZDNjVVFWZkNsZGw5c2NwTnlrQkhyalUxdF9iZGt4V0JqSkV2NWc1dEctaEF6cEZSaXhOM3hDVkFUZnZTWGs?oc=5"
+    }
+   ]
+  },
+  {
+   "dayName": "Friday",
+   "date": "2026-12-18",
+   "dateLabel": "18 December 2026",
+   "moved": false,
+   "category": "Infrastructure",
+   "headline": "Meta’s massive AI data center is putting Congress’ new permitting law to the test",
+   "summary": "A plan to build seven gas plants for the data center is unlawful, advocates contend.",
+   "why": "",
+   "watch": "",
+   "briefBy": "publisher",
+   "source": "The Verge",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law",
+   "stats": {
+    "count": 25,
+    "sources": 24,
+    "cats": [
+     [
+      "Business",
+      10
+     ],
+     [
+      "Infrastructure",
+      4
+     ],
+     [
+      "Research",
+      3
+     ],
+     [
+      "Safety",
+      3
+     ]
+    ]
+   },
+   "also": [
+    {
+     "headline": "Google launches Gemini Helium AI model that can cut coding costs",
+     "source": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/18/google-gemini-helium-ai-model.html"
+    },
+    {
+     "headline": "Introducing GLM 5.4 on Amazon Bedrock | Amazon Web Services",
+     "source": "Amazon Web Services",
+     "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/"
+    },
+    {
+     "headline": "This Year’s Biggest News Stories, From Artificial Intelligence to the Iran War to America’s 250th, as Told by WSJ",
+     "source": "WSJ",
+     "url": "https://www.wsj.com/business/biggest-news-stories-2026-artificial-intelligence-iran-war-ee625352"
+    },
+    {
+     "headline": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+     "source": "OpenAI",
+     "url": "https://openai.com/index/human-oversight-of-ai-research/"
+    }
+   ]
+  }
+ ],
+ "method": "One lead per weekday, chosen from the AIShorts daily editions by publisher standing, the kind of event and how prominently the story ran. Each story links to the publisher's own report.",
+ "bytes": 320671,
+ "pdf": "briefs/2026-W51.pdf",
+ "html": "briefs/2026-W51.html",
+ "cover": "briefs/2026-W51.png",
+ "mirror": {
+  "pdf": "https://cfesklvtzwcmknjrmdzl.supabase.co/storage/v1/object/public/weekly-briefs/2026-W51.pdf",
+  "cover": "https://cfesklvtzwcmknjrmdzl.supabase.co/storage/v1/object/public/weekly-briefs/2026-W51.png"
+ }
+}

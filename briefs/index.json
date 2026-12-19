@@ -1,6 +1,57 @@
 {
- "updated": "2026-12-12T22:20:56.092Z",
+ "updated": "2026-12-19T12:22:57.344Z",
  "issues": [
+  {
+   "week": "2026-W51",
+   "number": 51,
+   "title": "AI Briefs — Week 51, 14–18 December 2026",
+   "range": "14–18 December 2026",
+   "start": "2026-12-14",
+   "end": "2026-12-18",
+   "pages": 6,
+   "bytes": 320671,
+   "pdf": "briefs/2026-W51.pdf",
+   "html": "briefs/2026-W51.html",
+   "cover": "briefs/2026-W51.png",
+   "mirror": "https://cfesklvtzwcmknjrmdzl.supabase.co/storage/v1/object/public/weekly-briefs/2026-W51.pdf",
+   "stories": [
+    {
+     "day": "Monday",
+     "date": "2026-12-14",
+     "category": "Infrastructure",
+     "headline": "Omantel-led consortium to build $1.5 billion AI data center designed for Nvidia chips",
+     "source": "Reuters"
+    },
+    {
+     "day": "Tuesday",
+     "date": "2026-12-15",
+     "category": "Policy",
+     "headline": "OpenAI's Altman, Brockman try to shape DC's AI regulation push",
+     "source": "CNBC"
+    },
+    {
+     "day": "Wednesday",
+     "date": "2026-12-16",
+     "category": "Models",
+     "headline": "Google launches its most powerful cyber AI model as rival labs weigh hacking risks",
+     "source": "CNBC"
+    },
+    {
+     "day": "Thursday",
+     "date": "2026-12-17",
+     "category": "Safety",
+     "headline": "Microsoft and Amazon join Trump's voluntary AI safety pact",
+     "source": "CNBC"
+    },
+    {
+     "day": "Friday",
+     "date": "2026-12-18",
+     "category": "Infrastructure",
+     "headline": "Meta’s massive AI data center is putting Congress’ new permitting law to the test",
+     "source": "The Verge"
+    }
+   ]
+  },
   {
    "week": "2026-W50",
    "number": 50,
