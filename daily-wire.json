@@ -3,6 +3,31 @@
   "note": "Newest strip first is fine but not required. Put images in daily-wire/ and set \"image\" to e.g. \"daily-wire/2026-11-06.png\". Leave \"image\" empty to show the text edition.",
   "strips": [
     {
+      "date": "2026-12-19",
+      "title": "The Job Forecast",
+      "headline": "Google's Sergey Brin Takes AI Control, Employees Bypass Sundar Pichai For Chips: Report",
+      "source": "NDTV",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNUFpYNF9EMl9VX2Vvci0tN3hPbjJzVjJtV2ZhNENyMFd6N2xJMG5JNDJkZDdEWkFOS2s1cUotZlVydDRhbUNkMFpqc3hlTXNoazcyNkdmSzA3ZDhDRkdDVm5yZWpubWRjTUlIanhXV1c2MjRLZ3prdUNwOWVNWk5xUHpsVWxnVUNreGtpRUlncjV6NS1FcmlGU2pSWG9PNWllbVdfWk5MZ0pURUJHS05ISzQ2cUgwQlBCSllBX1VLLUVtU2hQS21MZWhrT3FnWHNKNmhuaNIB3AFBVV95cUxQMk03TU1EVFd2QWtqVjY5dVFXWnBBZGRKU0w0Zm5qZU1LWTdQVXBERXBfdGVXTmVIWW9FTlZETHBsSFRnQnJuUVJyNFkxVy1kenA5SXc5UEhLNHJEZl82U0M0VVJacExFQTktVW56cWQwSHRpc3htdHUzTXZ2UjNEZ2x2VDhwOERjTFhwZWJkOWlLczNwS3N5THhDbjVEQW54cTJ0YmhDd3h6Z2dva2oxLW90WnkwNUJQQTEwZEVpMTRXeGJ5LWtOdkdyQWNOTlRBV1hxRThJb2pWMjJf?oc=5",
+      "image": "",
+      "alt": "",
+      "theme": "jobs",
+      "auto": true,
+      "panels": [
+        {
+          "speaker": "Pinocchio",
+          "line": "This AI will replace all jobs next year!"
+        },
+        {
+          "speaker": "Pinocchio",
+          "line": "Including mine. I already quit."
+        },
+        {
+          "speaker": "Gandalf",
+          "line": "You shall not pass that prediction."
+        }
+      ]
+    },
+    {
       "date": "2026-12-18",
       "title": "The Launch to End All Launches",
       "headline": "Ukraine war briefing: Russia to roll out more AI on battlefield, Putin says",
