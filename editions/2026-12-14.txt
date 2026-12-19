@@ -1,0 +1,53 @@
+# AI news on 14 December 2026 — AIShorts daily edition
+
+> On 14 December 2026, AIShorts tracked 26 artificial-intelligence news stories from 25 publishers. The lead story was “How artificial intelligence reveals distinct narrative patterns in protest-related debates” (Phys.org). The biggest topics were business (8), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-12-14.html  
+Updated: 2026-12-14T16:38:49.301Z
+
+## Business
+
+- [How artificial intelligence reveals distinct narrative patterns in protest-related debates](https://phys.org/news/2026-12-artificial-intelligence-reveals-distinct-narrative.html) — Phys.org: In recent months, France, Germany and Albania have all witnessed protests over a range of issues: for better conditions in education and against conscription, against corruption and for stronger climate action. A targeted search of social media reveals surprisingly different answers to…
+- [Artificial intelligence in male reproductive medicine: applications in semen analysis, sperm selection, and sperm retrieval—a structured narrative review](https://www.nature.com/articles/s41443-026-01395-5) — Nature
+- [VIDA and Felida Villarreal Gain National Exposure for Bringing Artificial Intelligence to the Rio Grande Valley](https://texasborderbusiness.com/vida-and-felida-villarreal-gain-national-exposure-for-bringing-artificial-intelligence-to-the-rio-grande-valley/) — Texas Border Business: The Valley Initiative for Development and Advancement (VIDA) and its President and CEO, Felida Villarreal, are featured in Mission Driven AI, a national editorial series launched by Hispanic Executive in partnership with VIDA.
+- [How artificial intelligence is shaping UMass](https://dailycollegian.com/2026/12/how-artificial-intelligence-is-shaping-umass/) — Massachusetts Daily Collegian: A look at generative AI’s impact at UMass and its future in America.
+- [DOJ Sets AI Compliance Expectations for Companies](https://www.consumerfinancemonitor.com/2026/12/14/doj-sets-ai-compliance-expectations-for-companies/) — Consumer Finance Monitor: Summary The Department of Justice (DOJ), working with its new Super Intelligence (SI) Task Force, issued guidance last week on how federal prosecutors
+- [Geneva Dialogues on Artificial Intelligence and the Environment](https://www.genevaenvironmentnetwork.org/resources/updates/geneva-dialogues-on-artificial-intelligence-and-the-environment/) — Geneva Environment Network: The Geneva Dialogues on Artificial Intelligence and the Environment are a series of multi-stakeholder events aimed at fostering informed discussion on the environmental dimensions of AI and identifying pathways toward sustainable, inclusive and responsible Artificial intelligence (AI) governance. The series...
+- [Meet the Artificial Intelligence (AI) Stock That Could Soar 64% in 2027](https://www.fool.com/investing/2026/12/14/meet-the-artificial-intelligence-ai-stock-that-could-soar-64-in-2027/) — The Motley Fool: Ciena is benefiting from the phenomenal demand for optical networking components, which is why its latest pullback is a buying opportunity.
+- [Opinion | Can Artificial Intelligence Write Good Novels?](https://www.wsj.com/opinion/can-artificial-intelligence-write-good-novels-86d5d4ce) — WSJ
+
+## Infrastructure
+
+- [The Deepening Challenges Facing A.I. Data Center Companies](https://www.nytimes.com/2026/12/14/technology/ai-data-center-companies-financing.html) — The New York Times
+- [Omantel-led consortium to build $1.5 billion AI data center designed for Nvidia chips](https://www.reuters.com/business/energy/omantel-led-consortium-build-15-billion-ai-data-center-designed-nvidia-chips-2026-12-14/) — Reuters
+- [A ‘Wave’ of Costly AI Data-Center Financing Needs Could Test the Market in 2027](https://www.barrons.com/articles/ai-data-center-financing-anthropic-nvidia-920761cd) — Barron's
+
+## Models
+
+- [Anthropic CEO Says None of Its Models Are Too Risky to Release](https://www.bloomberg.com/news/articles/2026-12-14/anthropic-ceo-says-none-of-its-models-too-dangerous-to-release) — Bloomberg
+- [Anthropic has no AI model too dangerous to release, Amodei says](https://pressinsider.com/technology/anthropic-has-no-ai-model-too-dangerous-to-release-amodei-says/) — PRESS Insider: Dario Amodei told CBS 60 Minutes Anthropic has built no model too dangerous to release, as its Model 7 report rated automated AI research risk as uncertain.
+- [Updating the alignment and AI R&D risk assessments from our August Risk Report](https://www.anthropic.com/news/risk-report-updates) — Anthropic: We’re publishing two updates to our August 2026 Risk Report, on catastrophic risk from misalignment and from automated AI research and development.
+
+## Policy
+
+- [Microsoft president calls for regulation regarding artificial intelligence - 13WHAM-TV](https://13wham.com/news/nation-world/microsoft-president-calls-for-regulation-regarding-artificial-intelligence-wal-mart-brad-smith-congress-donald-trump-china-rrrt?teaserSource=databricks) — 13WHAM-TV: Microsoft president calls for regulation regarding artificial intelligence 13WHAM-TV
+- [Microsoft president calls for regulation regarding artificial intelligence](https://turnto10.com/news/nation-world/microsoft-president-calls-for-regulation-regarding-artificial-intelligence-wal-mart-brad-smith-congress-donald-trump-china-rrrt) — WJAR: Recently, President Donald Trump rejected calls for AI safety laws and said that companies would be able to self-regulate.
+- [Is EU Privacy Law Ready for Physical AI?](https://www.techpolicy.press/is-eu-privacy-law-ready-for-physical-ai/) — Tech Policy Press: The key question is whether the EU needs additional technology-specific laws or more effective enforcement of existing rules, writes Bianca-Ioana Marcu.
+
+## Research
+
+- [From research to action: Education unions strengthen their response to Artificial Intelligence](https://news.google.com/rss/articles/CBMiyAFBVV95cUxQaXRPblVXLUtTZHdFdkhKVnNsV3N3VjBZUWhvRUlfMl9tU2JlcUR5LURVYXRNc0E2b2k3Nk41a2VvSUsydHBWLWZ3dmFXNWZ6VUR6WTBmSVMtdDR6cGRveUxXMkQzT0oxSmxZZWdmQkViNjIxZng5RDJUTWFLMGJzSjdfZ2hrcWJDZXpZbTRpVUdnWUVwOGRQZldMbGhraE5TeElueGJnUmh4bG5GaUVrZFhxYkUydlZuNktmcUx1NjlnY0dOaVJqUw?oc=5) — Education International
+- [Science is pushing artificial intelligence while journals still use typewriters](https://www.researchinformation.info/analysis-opinion/science-is-pushing-artificial-intelligence-while-its-journals-still-use-typewriters/) — Research Information
+- [AI Study Reveals Five Dog Personality Types That Go Beyond Breed](https://www.myvetcandy.com/news/2026/12/9/ai-study-five-dog-personality-types-beyond-breed) — Vet Candy: An AI study involving 7,807 dogs identifies five canine personality types and reveals why behavior may be more informative than breed when understanding individual dogs. Dog personality types, canine behavior, artificial intellige
+
+## Robotics
+
+- [The Next Humanoid Robot Winners May Not Build Robots at All](https://news.google.com/rss/articles/CBMipgFBVV95cUxNZzNYZHVFckhMNjlNUnBMUG44QlRZRHZ5T2ZHdFo3eHlWU19JZDJfM0FqQnNhNXZiXzBuamZaTEdlT05zaGdMT3VRUlB5WVNMRlFWWDlySnRSQXhiWjh3Z2NwSDJkd21PTVBLbkpQVjFDRUZCRXRja1pmREVSWHM4WThGcUx5aDdERE1qNE9WUDVhSlpzYzBXUFZCLWZjZF9UQ2thOFhB?oc=5) — InvestorPlace
+- [DNP and ATOM Sign MOU for Japanese Humanoid Robot Development](https://www.unite.ai/dnp-and-atom-sign-mou-for-japanese-humanoid-robot-development/) — Unite.AI: Dai Nippon Printing (DNP) and humanoid startup ATOM have signed an agreement to jointly develop Japanese humanoid robots for manufacturing, logistics, retail and commercial facilities. The December 14, 2026 memorandum co...
+- [AI robot brain can handle more than 40 household tasks](https://www.foxnews.com/tech/ai-robot-brain-handle-40-household-tasks) — Fox News: Embo's Cortex AI robot brain lets humanoids load dishwashers and dust shelves, recovering from mistakes mid-task, but some chores still fail often.
+
+## Safety
+
+- [Opinion | The Big A.I. Safety Risk We’re Ignoring](https://www.nytimes.com/2026/12/14/opinion/ai-technology-china.html) — The New York Times
+- [Anthropic's Amodei tells 60 Minutes rival tech chiefs misread AI safety](https://qz.com/anthropic-amodei-60-minutes-tech-chiefs-ai-safety-121426) — Quartz
+- [What is Anthropic’s Model 7? Alignment Risks and AI Safety](https://aimagazine.com/artificial-intelligence-ai/articles/what-is-anthropics-model-7-alignment-risks-and-ai-safety) — AI Magazine

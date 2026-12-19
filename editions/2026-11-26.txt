@@ -1,0 +1,54 @@
+# AI news on 26 November 2026 — AIShorts daily edition
+
+> On 26 November 2026, AIShorts tracked 27 artificial-intelligence news stories from 25 publishers. The lead story was “Artificial Intelligence and Human Rights: Protecting Human Dignity in the Age of AI” (UNESCO). The biggest topics were business (9), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-11-26.html  
+Updated: 2026-11-26T10:14:24.611Z
+
+## Business
+
+- [Artificial Intelligence and Human Rights: Protecting Human Dignity in the Age of AI](https://www.unesco.org/en/articles/artificial-intelligence-and-human-rights-protecting-human-dignity-age-ai) — UNESCO: UNESCO, the European Union and the Hashemite Kingdom of Jordan will mark Human Rights Day 2026 with a high-level event exploring the opportunities and challenges that artificial intelligence presents
+- [Algorithmic Constitutionalism: Reimagining Constitutional Authority in the Age of Artificial Intelligence](https://www.iconnectblog.com/algorithmic-constitutionalism-reimagining-constitutional-authority-in-the-age-of-artificial-intelligence/) — www.iconnectblog.com: --Forhad Hossain, Lecturer, University of Asia Pacific, Bangladesh Public authorities increasingly use automation software in governance. Welfare agencie
+- [Widespread Use, Minimal Training: Generative Artificial Intelligence Among Undergraduate and Postgraduate Medical Students](https://www.cureus.com/articles/537500-widespread-use-minimal-training-generative-artificial-intelligence-among-undergraduate-and-postgraduate-medical-students) — Cureus
+- [What is Super Intelligence?](https://www.nasa.gov/what-is-super-intelligence/) — NASA (.gov): Per the Sept. 29, 2026, Executive Order 14434: Inaugurating the Era of Super Intelligence, NASA is working to update its communications to incorporate the
+- [Editorial reviews artificial intelligence reliability gaps across smart grids and cities](https://bioengineer.org/editorial-reviews-artificial-intelligence-reliability-gaps-across-smart-grids-and-cities/) — Bioengineer.org: An editorial reviewing twelve contributions in Frontiers in Artificial Intelligence highlights the gap between laboratory benchmark performance and real-world operational reliability for artificial
+- [FedEx Preps 'Smart' Peak Season With AI and New Tracking Tools](https://www.ccjdigital.com/technology/artificial-intelligence/article/16424915/fedex-preps-smart-peak-season-with-ai-and-new-tracking-tools) — Commercial Carrier Journal
+- [Not Micron. Not Broadcom. This Is My Top Oversold Artificial Intelligence (AI) Stock to Buy in December](https://www.fool.com/investing/2026/11/25/not-micron-not-broadcom-this-is-my-top-oversold-artificial-intelligence-ai-stock-to-buy-in-december/) — The Motley Fool: Marvell's earnings growth is poised to accelerate sharply, making the stock a no-brainer buy ahead of its quarterly report.
+- [2026 International Human Rights Day Conference: Human Rights & AI](https://www.eeas.europa.eu/delegations/south-korea/2026-international-human-rights-day-conference-human-rights-ai_en) — European External Action Service (EEAS)
+- [Artificial intelligence in air defense: Optimizing resources and costs](https://defence24.com/industry/artificial-intelligence-in-air-defense-optimizing-resources-and-costs) — Defence24.com: **Ongoing operations in Ukraine and in the Middle East are reshaping air defense doctrines. In an era of saturation and multi-threat attacks, the challenge is to efficiently plan and continuously adapt the use of limited air defense resources – prioritizing threats, matching…
+
+## Infrastructure
+
+- [Billions in Data Center Deals Grind to Halt After AI Chip Curbs](https://www.bloomberg.com/news/articles/2026-11-25/billions-in-data-center-deals-grind-to-halt-after-ai-chip-curbs) — Bloomberg.com: Lenders have hit the brakes on billions of dollars in loans tied to Chinese firms ByteDance, Alibaba and Tencent, as new US curbs on chip access threaten to upend Asia’s burgeoning AI debt financing market.
+- [The hidden environmental cost of AI data centers](https://www.dw.com/en/the-hidden-environmental-cost-of-ai-data-centers/a-78789889) — DW.com: As data centers multiply to meet AI demand, they're straining power grids, draining water supplies and reshaping the land and air around them.
+- [AI's next data center boom is moving into cities, and into people's homes](https://www.calcalistech.com/ctechnews/article/5tenusdv9) — www.calcalistech.com: As demand for computing power grows, developers are finding ways to install servers in office towers, industrial buildings and even private residences. The shift promises faster connections and new revenue streams, but also raises questions about electricity, noise, water consumption and regulation.
+
+## Models
+
+- [Scoop: Anthropic and OpenAI employees fear unreleased AI models are too unsafe to release](https://www.axios.com/2026/11/24/anthropic-openai-unreleased-ai-safety-risks) — Axios
+- [AI company employees warn internal models are too powerful to safely release: report](https://local12.com/news/nation-world/ai-company-employees-warn-internal-models-are-too-powerful-to-safely-release-report-anthropic-openai-rrt) — WKRC: Anthropic and OpenAI employees are warning that internal models are too powerful to safely release, according to a report.
+- [BREAKING: Employees at OpenAI and Anthropic are panicking](https://garymarcus.substack.com/p/breaking-employees-at-openai-and) — Marcus on AI | Substack
+
+## Policy
+
+- [Democrats must unite on AI regulation. Here’s our three-point plan | Nathan E Sanders and Bruce Schneier](https://www.theguardian.com/commentisfree/2026/nov/25/democrats-ai-regulation-plan) — The Guardian: Voters are demanding action on the issue. We need to make AI work for the American public, not the tech oligarchs
+- [Why practicing U.S. lawyers are returning to law school in the Age of AI](https://nationaljurist.com/why-practicing-u-s-lawyers-are-returning-to-law-school-in-the-age-of-ai/) — National Jurist
+- [Bipartisan Desire to Regulate A.I. Faces Obstacles in Congress](https://www.nytimes.com/2026/11/26/us/politics/ai-regulation-congress-nvidia.html) — The New York Times
+
+## Research
+
+- [EXCLUSIVE: Data from Chinese AI firm MiniMax accessed by unidentified parties, researcher says](https://www.reuters.com/world/data-chinese-ai-firm-minimax-accessed-by-unidentified-parties-researcher-says-2026-11-26/) — Reuters
+- [A research agenda for integrating artificial intelligence in mitigation scenario workflows](https://www.nature.com/articles/s41558-026-02801-y) — Nature: The integration of artificial intelligence into mitigation scenarios development could reduce the current bottlenecks. This Perspective proposes a research agenda to address these challenges at each phase, highlighting the importance of both agentic architecture and expert oversight.
+- [Cary teen uses AI to study kidney cancer, presents research at national conference](https://www.wral.com/news/local/cary-teen-ai-study-kidney-cancer-national-conference-november-2026/) — WRAL: A 15-year-old Green Level High School sophomore presented his research at a national conference, exploring how artificial intelligence could help doctors determine whether a patient's kidney cancer has already spread.
+
+## Robotics
+
+- [Robots could be doing household chores in just 1-2 years, Chinese EV firm says](https://www.cnbc.com/2026/11/26/china-ev-xpeng-humanoid-robots-household-chores.html) — CNBC: Xpeng Co-President Brian Gu shared his humanoid robot predictions with CNBC in an interview Thursday.
+- [Xpeng Says Its Humanoid Robot Will Cost the Same as an EV](https://www.bloomberg.com/news/articles/2026-11-26/xpeng-says-its-humanoid-robot-will-cost-the-same-as-an-ev) — Bloomberg.com: Xpeng Inc.’s humanoid robots will cost roughly the same as an electric vehicle when they go on sale to the public in the second quarter.
+- [XPENG unveils humanoid robot with 1,500 tactile sensors in China](https://interestingengineering.com/ai-robotics/xpeng-iron-humanoid-robot-1500-tactile-sensors) — Interesting Engineering: XPENG unveils its IRON humanoid robot with 76 degrees of freedom and 1,500 tactile sensors, targeting store deployment in 2027.
+
+## Safety
+
+- [Apple pulls MiniMax AI chatbot from App Store over child safety concerns](https://www.reuters.com/business/retail-consumer/apple-pulls-minimax-ai-chatbot-app-store-over-child-safety-concerns-2026-11-26/) — Reuters
+- [NY AG Letitia James Creates ASSET Unit to Enforce RAISE Act and AI Safety Laws Against Developers and Deployers](https://www.crowell.com/en/insights/client-alerts/new-york-attorney-general-establishes-first-of-its-kind-ai-enforcement-unit) — Crowell & Moring LLP: On November 17, 2026, New York Attorney General Letitia James announced the creation of the AI Safety, Standards, Enforcement, and Transparency (ASSET) Unit within the Office of the Attorney General, tasked with leading enforcement of the RAISE Act — which takes effect…
+- [Taking AI Safety Seriously](https://prospect.org/2026/11/25/taking-ai-safety-seriously/) — The American Prospect: If you are truly concerned with artificial intelligence tearing down humanity, lots of policy positions come into focus.

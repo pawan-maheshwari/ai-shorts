@@ -1,0 +1,54 @@
+# AI news on 11 November 2026 — AIShorts daily edition
+
+> On 11 November 2026, AIShorts tracked 27 artificial-intelligence news stories from 25 publishers. The lead story was “Saint Vincent College approves new artificial intelligence minor” (Saint Vincent College). The biggest topics were business (9), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-11-11.html  
+Updated: 2026-11-11T22:21:53.495Z
+
+## Business
+
+- [Saint Vincent College approves new artificial intelligence minor](https://www.stvincent.edu/news/2026/11/saint-vincent-college-approves-new-artificial-intelligence-minor.html) — Saint Vincent College: Saint Vincent College approves new 18-credit AI minor combining computer science, data science, math and ethics to prepare students for AI-driven careers.
+- [Exploring How Autistic Individuals Interact With Artificial Intelligence](https://news.stonybrook.edu/university/researchers-explore-how-autistic-individuals-interact-with-artificial-intelligence/) — SBU News
+- [Accelerating generative AI delivery with reusable assets](https://aws.amazon.com/blogs/machine-learning/accelerating-generative-ai-delivery-with-reusable-assets/) — Amazon Web Services (AWS): Every generative AI team keeps rebuilding the same components: RAG pipelines, document processors, and agent scaffolding. This post shows how to access a curated catalog of 23 production-ready, open source reusable assets from the AWS Generative AI Innovation Center, with real delivery…
+- [Webinar to share how to build an effective AI training program](https://www.aha.org/news/headline/2026-11-11-webinar-share-how-build-effective-ai-training-program) — American Hospital Association: The AHA will host a webinar Dec. 1 at 1 p.m. ET on how to create and build an effective artificial intelligence training program.
+- [Artificial Intelligence And Benefits Administration](https://www.jdsupra.com/legalnews/artificial-intelligence-and-benefits-4756764/) — JD Supra
+- [Can A.I. Help Us Engage More Closely with Art? Some Museums Think So.](https://observer.com/2026/11/remuseum-ai-report-art-artificial-intelligence-in-museums-report/) — Observer: Administrators argue that artificial intelligence can replace one-size-fits-all wall text with experiences tailored to an individual’s background and interests. But while the technology promises de…
+- [Democrats Have Big Plans for Artificial Intelligence](https://reason.com/2026/11/11/democrats-have-big-plans-for-artificial-intelligence/) — Reason Magazine: Democrats plan to waste no time using their forthcoming majority to start giving the government much more control over the AI industry.
+- [3 Artificial Intelligence (AI) Stocks to Buy on the Post-Election Dip and Hold for 5 Years](https://www.fool.com/investing/2026/11/11/3-artificial-intelligence-ai-stocks-to-buy-on-the-post-election-dip-and-hold-for-5-years/) — The Motley Fool: Equity markets are experiencing significant volatility following the midterm elections, but investors should look beyond that.
+- [COMMENTARY: How clinical integration is impacting deal terms for AI-enabled medical devices](https://www.reuters.com/legal/transactional/how-clinical-integration-is-impacting-deal-terms-ai-enabled-medical-devices--pracin-2026-11-11/) — Reuters
+
+## Infrastructure
+
+- [Could the Voter Backlash Against A.I. Actually Help the Economy?](https://www.nytimes.com/2026/11/09/business/economy/ai-bubble-democrats-midterms-economy.html) — The New York Times
+- [Microsoft data center in Washington state brings "a kind of boom" despite growing AI pushback](https://www.cbsnews.com/news/microsoft-data-center-quincy-ai-pushback/) — CBS News: Microsoft outlines the pledges it makes to data center communities as industry tries to sway public opinion on AI.
+- [Data center poster child strikes back](https://www.washingtonpost.com/wp-intelligence/ai-tech-brief/2026/11/11/data-center-poster-child-strikes-back/) — The Washington Post
+
+## Models
+
+- [Google is letting staff test a 'fast' new Gemini AI model named Hydrogen](https://www.businessinsider.com/google-hydrogen-test-new-gemini-4-flash-model-ai-2026-11) — Business Insider: Google's streak of new models may be set to continue, as the company has been testing what it calls a fast and efficient offering named "Hydrogen."
+- [Anthropic releases first frontier models since Amodei's call for slowdown as IPO buzz builds](https://www.cnbc.com/2026/11/09/anthropic-claude-fable-5-2-mythos-5-2.html) — CNBC: The launch comes as Anthropic is gearing up for what is widely expected to be a blockbuster IPO
+- [Anthropic unveils new Fable, Mythos models as competition heats up ahead of IPO](https://www.reuters.com/technology/anthropic-unveils-new-fable-mythos-models-competition-heats-up-ahead-ipo-2026-11-09/) — Reuters
+
+## Policy
+
+- [Gilbert + Tobin rethinks the business of law with AI](https://openai.com/index/gilbert-tobin-sam-nickless/) — OpenAI
+- [Inside Greece's new AI Act framework](https://iapp.org/news/a/inside-greece-s-new-ai-act-framework) — IAPP: Greece's new AI Act framework distributes regulatory oversight, supports innovation and strengthens enforcement and transparency requirements.
+- [Meta, TikTok join Google to push back on Indonesia's planned AI copyright law revisions](https://www.reuters.com/legal/litigation/meta-tiktok-join-google-push-back-indonesias-planned-ai-copyright-law-revisions-2026-11-11/) — Reuters
+
+## Research
+
+- [UT San Antonio researchers discuss AI’s promise, challenges at brain health conferences](https://news.uthscsa.edu/ut-san-antonio-researchers-discuss-ais-promise-challenges-at-brain-health-conferences/) — UT Health San Antonio: Artificial intelligence (AI) is opening new possibilities for biomedical research, particularly in the field of brain health. AI shows promise for expanding what’s possible, from analyzing brain scans to expanding participation in studies of cognitive decline. At the same time, ensuring these…
+- [Dr. Or Cohen-Sasson’s AI and access-to-justice study accepted for presentation at AI4Law](https://news.miami.edu/law/stories/2026/11/dr-or-cohen-sassons-ai-and-access-to-justice-study-accepted-for-presentation-at-ai4law.html) — University of Miami News: Dr. Cohen-Sasson connects computer science and legal access through a study accepted for presentation at AI4Law, a workshop held in conjunction with a leading international artificial intelligence conference.
+- [Drug ads can influence AI treatment recommendations, study finds](https://medicalxpress.com/news/2026-11-drug-ads-ai-treatment.html) — Medical Xpress: As people increasingly turn to artificial intelligence (AI) for health information, a new study by researchers at the Icahn School of Medicine at Mount Sinai raises questions about what happens when commercial advertising appears alongside a clinical question. The findings were reported…
+
+## Robotics
+
+- [Embodied AI Unveils AIR Humanoid Robots for Factories](https://www.thomasnet.com/insights/embodied-ai-air-humanoid-robots/) — Thomasnet
+- [Serve Robotics opens robot delivery network for others to build on](https://www.therobotreport.com/serve-robotics-opens-robot-delivery-network-for-others-to-build-on/) — The Robot Report: Serve Robotics says its on-demand delivery API allows third parties to develop new delivery services on its fleet of more than 2,000 robots.
+- [Beijing Issues Three-Year Action Plan Focusing on Embodied AI Robotics Development](https://autonews.gasgoo.com/articles/news/beijing-issues-three-year-action-plan-focusing-on-embodied-ai-robotics-development-2120491298112577536) — Gasgoo
+
+## Safety
+
+- [Greg Morrisett to co-lead new NYS AI safety research center](https://news.cornell.edu/stories/2026/11/greg-morrisett-co-lead-new-nys-ai-safety-research-center) — Cornell Chronicle: The center is a new statewide initiative launched by Gov. Kathy Hochul to advance artificial intelligence science and safety.
+- [Anthropic says a key AI safety alarm has been triggered, days before its IPO](https://finance.yahoo.com/markets/article/anthropic-says-a-key-ai-safety-alarm-has-been-triggered-days-before-its-ipo-171519615.html) — Yahoo Finance
+- [New York Launches AI Safety Center Ahead of RAISE Act Deadline](https://www.pymnts.com/news/artificial-intelligence/2026/new-york-launches-ai-safety-center-ahead-of-raise-act-deadline/) — PYMNTS.com: New York Gov. Kathy Hochul launched a statewide artificial intelligence (AI) research and safety testing initiative on Tuesday (Nov. 10), building

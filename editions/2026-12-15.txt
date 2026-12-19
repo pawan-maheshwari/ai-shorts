@@ -1,0 +1,52 @@
+# AI news on 15 December 2026 — AIShorts daily edition
+
+> On 15 December 2026, AIShorts tracked 25 artificial-intelligence news stories from 24 publishers. The lead story was “On Record: Artificial Intelligence in Scientific Presentations” (TCTMD.com). The biggest topics were business (7), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-12-15.html  
+Updated: 2026-12-15T21:00:07.702Z
+
+## Business
+
+- [On Record: Artificial Intelligence in Scientific Presentations](https://www.tctmd.com/videos/on-record-artificial-intelligence-in-scientific-presentations.6409529276112) — TCTMD.com
+- [Artificial intelligence for peer review](https://www.nature.com/articles/s43588-026-01085-8) — Nature
+- [Galin Jones appointed vice provost for artificial intelligence](https://brief.umn.edu/awards-recognition/galin-jones-appointed-vice-provost-artificial-intelligence) — UMN News: Galin Jones has been named vice provost for artificial intelligence through an extensive internal search.As interim vice provost, Jones helped launch the University of Minnesota’s AI Hub. He also worked with colleagues across the University to develop guiding principles for responsible AI…
+- [Can Artificial Intelligence Make Education More Human?](https://www.forbes.com/sites/monicasanders/2026/12/15/can-artificial-intelligence-make-education-more-human/) — Forbes
+- [Artificial Intelligence entering worker compensation claims](https://canada.constructconnect.com/joc/news/technology/2026/12/artificial-intelligence-entering-worker-compensation-claims) — constructconnect.com: Artificial intelligence (AI) is creeping into worker compensation claims throughout Western Canada and the reaction from labour and industry is mixed. Several compensation boards indicate they are finalizing policies on how AI will be used as it is seen
+- [4 Artificial Intelligence (AI) Stocks Billionaires Are Buying Heading Into 2027](https://www.fool.com/investing/2026/12/15/artificial-intelligence-ai-stocks-billionaires-buying-2027/) — The Motley Fool: Four billionaire-backed funds bought these AI stocks last quarter, and the filings show both what they might like and what could go wrong.
+- [Carbon Intelligence: The Next Revolution in Climate Action](https://news.google.com/rss/articles/CBMipAFBVV95cUxPbHo2VHBSa0RMdlZLeGxDOWp4RU9kQWFuUnpVX0YtX2hKUUwxX2o5S25vWDlRcXVxTkgtc2ZfTWt4WjFwU0lnckpTUjVkWWw1U3BSTFltS09ldWliNnpuZFBYYXJfa29nU0lDMjdDQkxnRWNrODNBR0QtNFRjbmx2b1R2cEcwNl92UGV2YVNQR0ZfbE9XUVVuVTFZOHBrRTdLbTBLVQ?oc=5) — World Economic Forum
+
+## Infrastructure
+
+- [Satellites Can Detect AI Data Center Pollution From Space](https://www.universetoday.com/articles/satellites-can-detect-ai-data-center-pollution-from-space) — Universe Today: Satellite monitoring shows that SpaceX's Colossus 2 AI data center and its natural gas powerplants emitted damaging levels of nitrogen oxides (NOx). These atmospheric pollutants create acid rain and smog, and are recognized causes of respiratory illness. SpaceX is in the process…
+- [The Deepening Challenges Facing A.I. Data Center Companies](https://www.nytimes.com/2026/12/14/technology/ai-data-center-companies-financing.html) — The New York Times
+- [AI Data Center Tax Pushed by Progressive, Moderate Democrats](https://www.bloomberg.com/news/articles/2026-12-15/ai-data-center-tax-pushed-by-progressive-moderate-democrats) — Bloomberg.com
+
+## Models
+
+- [UK Seeks Sovereign Defense Artificial Intelligence Model](https://aviationweek.com/defense/budget-policy-operations/uk-seeks-sovereign-defense-artificial-intelligence-model) — Aviation Week: The UK Defense Ministry is reaching out to industry to find potential large language models that are UK-controlled and usable to support use of AI for national security purposes.
+- [Why OpenAI's GPT-6.3 Astra, Skydive releases make me more bullish on the future of voice AI](https://fortune.com/2026/12/15/why-openais-gpt-6-3-astra-skydive-releases-make-me-more-bullish-on-the-future-of-voice-ai/) — Fortune: OpenAI's new products could accelerate the adoption of agents by helping us order them around. But the tech is still pricey for now, and relatively niche.
+- [Anthropic CEO Says None of Its Models Are Too Risky to Release](https://www.bloomberg.com/news/articles/2026-12-14/anthropic-ceo-says-none-of-its-models-too-dangerous-to-release) — Bloomberg.com
+
+## Policy
+
+- [Artificial Intelligence Is More Than Policy for Lame-Duck Trump](https://sfreporter.com/columns/letters-to-the-editor/artificial-intelligence-is-more-than-policy-for-lame-duck-tr/) — Santa Fe Reporter: Despite public fears, president shoos away guard rails for tech bros
+- [Exclusive: OpenAI pitches new federal, global AI agencies](https://www.axios.com/2026/12/15/exclusive-openai-pitches-new-federal-global-ai-agencies) — Axios
+- [OpenAI's Altman, Brockman try to shape DC's AI regulation push](https://www.cnbc.com/2026/12/15/open-ai-altman-brockman-ai-regulation.html) — CNBC: OpenAI CEO Sam Altman and President Greg Brockman will share their vision for safety standards and float a potential new federal agency focused on AI.
+
+## Research
+
+- [Why AI Still Struggles in the OR - The University of Chicago Booth School of Business](https://www.chicagobooth.edu/review/2026/december/why-ai-still-struggles-or) — The University of Chicago Booth School of Business: Why AI Still Struggles in the OR The University of Chicago Booth School of Business
+- [Washington Study Finds Artificial Intelligence Could Affect One in Four Jobs](https://news.google.com/rss/articles/CBMiswFBVV95cUxQTzNRY2ZrbkVfazBET1ZjUFc5cnhqTWlSTUcxNFNQNmZtS2RPSkhMZXNseVhOVGRxbG15UHFhRGM2d1h0OHk5eDh0bFM4OHRaVkYzR3Vad3VZbDhQQ014dTVUQjlSbU9LYmpyQnlHNllZZFZ1MHVRSUlNcUZOdkt0RHZNekFTeHByTnNNam4tYW9ZZVFYMERiZFpRMlFTUmw2NUZsTjljT1NfM2tRNkRIcFkyRQ?oc=5) — Dailyfly News
+- [A new map of EU research separates AI specialization from publication volume](https://phys.org/news/2026-12-eu-ai-specialization-volume.html) — Phys.org: Paris, Warsaw and Madrid lead Europe in the number of published articles on artificial intelligence. However, they are not the regions that devote the largest share of their research effort to this field. A University of Granada study examined 781 regions across…
+
+## Robotics
+
+- [Embodied AI as the Next Major Evolution of Artificial Intelligence](https://news.google.com/rss/articles/CBMivgFBVV95cUxQVllYV0ozQzRRdlFXdjdWYmJIX2xfWjZZbmNXR3dTQU9FWHQ3TndzRHBxUEhIMFR0TTR4R0NwVUxKX2phWFFxZUU1YWY5dk1SU01DUWNmN3NtNFZ5ZmV3ckRsQ3NsLWI0aWwtTkdzUkNHekJycWFFb0gwU2tNdlBKcGo1ZXZpWWRJeTJKM1VTVERBZnpSQUhVeWRSTURzOFFaVEplRHU3NEh3TDF1TnpWcW9DM2tMbDRyRXhibWhR?oc=5) — Robotics Tomorrow
+- [ABB wants AI developers to put its robots to work](https://news.google.com/rss/articles/CBMiiAFBVV95cUxNVklkWkItNlBvMkgyWVpiMm5vZkxMdTNjR3RlTHZUWXRuLURQOW94eEpRY19oZk5ONk5jQ1FqMkxsODlod2FqVDR5WmVKR1ZETEhUaHdXU1lma1FUMVFISjl2Sy1lNk1YN3lDVU5YT3VKMm5sT2NmTGlYYk1KdnRrb3RSZFM3QWwx?oc=5) — The Robot Report
+- [ALLEX-02: Mobile humanoid robot that can lift 66 pounds to debut at CES 2027](https://interestingengineering.com/ai-robotics/humanoid-can-sense-forces-across-its-body) — Interesting Engineering: WIRobotics upgrades its ALLEX humanoid with omnidirectional mobility, enhanced force sensing and mechanical gravity compensation.
+
+## Safety
+
+- [Altman wants safety rules to follow AI models from the start](https://news.google.com/rss/articles/CBMivAFBVV95cUxQb3J2ZEItdVFyODlwNDl3SVdJWFk5bHVvTWFxc1FTSTZJeFJFOVJXNkF1VjkyM0c0Vi03NFJrd2pSMU9LQUMwSURBVG11M0R2WFYwZEpKLUxPd2hUNHlWTi1ZQ2F2RW5YZ0lMMEdQekFwb08tdXA2WnU0NjFrelZyOEM5WUJnbkRTd0wxZ0tSUEZZOVBrMk1WVG1EMTlZeDlOUFduZm5MbzRTWEdyVW5DWU1SN3dTT212eUJJXw?oc=5) — Politico
+- [Article | Sam Altman says federal AI safety plan should target model development](https://subscriber.politicopro.com/article/2026/12/sam-altman-says-federal-ai-safety-plan-should-target-model-development-01211674) — POLITICO Pro: OpenAI CEO Sam Altman and President Greg Brockman are pitching Congress and the Trump administration Tuesday on a plan to regulate artificial intelligence.
+- [Applying enterprise AI safety policies with Oracle Select AI guardrails](https://blogs.oracle.com/machinelearning+selectai/applying-enterprise-ai-safety-policies-with-oracle-select-ai-guardrails) — Oracle Blogs

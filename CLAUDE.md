@@ -22,7 +22,8 @@ Owner: Pawan Maheshwari (planetAI LLP).
 | Workflow (cron UTC) | Script | Writes |
 |---|---|---|
 | `daily-news.yaml` 02:00 | `tools/build-edition.mjs` | `editions/*.json`, `feed.xml`, `headlines.json`, `bulletin.json/.mp3` |
-| `daily-news.yaml` (same job) | `tools/static-front.mjs`, `tools/digest.mjs` | static top 5 + lead in `index.html`; Loops campaign "AIShorts Daily · DATE" to userGroup AIShorts (secret `LOOPS_API_KEY`, var `DIGEST_AUTOSEND=1` to send) |
+| `daily-news.yaml` (same job) | `tools/agent-files.mjs` | agent-readable layer: `editions/YYYY-MM-DD.html` + `.txt` (static page / Markdown per edition, answer-first summary, JSON-LD), `editions/index.html`, `llms.txt`, `llms-full.txt`, `sitemap.xml` (page list = `PAGES` in the script; add new public pages there, not in sitemap.xml) |
+| `daily-news.yaml` (same job) | `tools/static-front.mjs`, `tools/digest.mjs` | static top 5 + lead + answer-first `TODAY` line in `index.html`; Loops campaign "AIShorts Daily · DATE" to userGroup AIShorts (secret `LOOPS_API_KEY`, var `DIGEST_AUTOSEND=1` to send) |
 | `daily-wire.yml` 02:30 | `tools/daily-wire.mjs` | `daily-wire.json` (strip art in `daily-wire/`) |
 | `local-desk.yml` 00:40 | `tools/local-desk.mjs` | `events.json`, `courses.json`, `tools/geo-cities.json` |
 | `ai-prediction.yml` 18:00 | `tools/predict.mjs` | `predictions.json`, `predictions-history.json` |

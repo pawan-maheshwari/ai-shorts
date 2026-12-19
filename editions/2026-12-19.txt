@@ -1,0 +1,53 @@
+# AI news on 19 December 2026 — AIShorts daily edition
+
+> On 19 December 2026, AIShorts tracked 26 artificial-intelligence news stories from 25 publishers. The lead story was “Image processing and machine learning-based artificial intelligence models for leaf area prediction across eight peach genotypes” (Nature). The biggest topics were business (8), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-12-19.html  
+Updated: 2026-12-19T07:16:36.502Z
+
+## Business
+
+- [York Students Explore Readiness for Artificial Intelligence](https://www.york.cuny.edu/news/york-students-explore-readiness-for-artificial-intelligence) — York College: York College’s Cybersecurity & Artificial Intelligence Club (CYAI) hosted “Ready or Not? A Conversation on AI.” Fifty-seven participants filled the UCRC lab last month to discuss a timely question: Are we ready for AI?
+- [This Year’s Biggest News Stories, From Artificial Intelligence to the Iran War to America’s 250th, as Told by WSJ](https://www.wsj.com/business/biggest-news-stories-2026-artificial-intelligence-iran-war-ee625352) — WSJ
+- [15 Artificial Intelligence Companies in Barcelona](https://builtin.com/articles/artificial-intelligence-companies-barcelona-spain) — Built In: These Barcelona-based artificial intelligence companies are building AI agents, automation platforms and machine learning tools for business.
+- [Green Bay Public Arts Commission opens survey on artificial intelligence in public art](https://www.wbay.com/2026/12/18/green-bay-public-arts-commission-opens-survey-artificial-intelligence-public-art/) — WBAY: Community input will help shape a policy for city-funded art
+- [Introducing GLM 5.4 on Amazon Bedrock | Amazon Web Services](https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/) — Amazon Web Services: GLM 5.4, the latest flagship model from Z.ai, is now available on Amazon Bedrock. In this post, we show you how to try it on the Amazon Bedrock console, call it through APIs from Python, and connect it to OpenCode for AI-assisted…
+- [House Judiciary Panel Weighs Federal Artificial Intelligence Rules](https://legis1.com/news/house-ai-hearing-artificial-intelligence-ends) — Legis1: A House Judiciary subcommittee held an AI policy hearing on Dec. 10 with no bill, as four witnesses split over liability and federal preemption.
+- [Genre Keyword: Artificial Intelligence (Germany)](https://www.boxofficemojo.com/genre/sg2401444275/?area=DE&ref_=bo_gs_table_105) — Box Office Mojo
+- [Is artificial intelligence TRACKING you at work? And what makes someone a better boss?](https://www.modernghana.com/videonews/nbc/1/774719) — Modern Ghana
+
+## Infrastructure
+
+- [Securing AI Data Center Network Infrastructure](https://www.paloaltonetworks.com/blog/network-security/securing-ai-data-center-network-infrastructure/) — Palo Alto Networks: The Unprecedented Rise of AI Infrastructure We are witnessing the largest economic and technological investment in modern history. Organizations around Data centers are the critical infrastructure underpinning AI transformation, and demand robust, zero-trust security from top to bottom.
+- [The hidden environmental cost of AI data centers](https://www.dw.com/en/the-hidden-environmental-cost-of-ai-data-centers/a-78789889) — DW.com: As data centers multiply to meet AI demand, they're straining power grids, draining water supplies and reshaping the land and air around them.
+- [Data Center Moratoriums (2026) — Which States Are Restricting Data Centers?](https://www.electricchoice.com/datacenters/moratoriums/) — Electric Choice: 1329 active data center restrictions across 49 states. The Ratepayer Protection Act passed the U.S. House 417–3.
+
+## Models
+
+- [Image processing and machine learning-based artificial intelligence models for leaf area prediction across eight peach genotypes](https://www.nature.com/articles/s41598-026-84798-0) — Nature
+- [Foundation Friday: Google, OpenAI and Meta release new AI models](https://siliconangle.com/2026/12/18/foundation-friday-google-openai-and-meta-release-new-ai-models/) — SiliconANGLE
+- [Google launches Gemini Helium AI model that can cut coding costs](https://www.cnbc.com/2026/12/18/google-gemini-helium-ai-model.html) — CNBC: Google's Gemini Helium can cut the cost of some coding tasks by up to 30%, the company said.
+
+## Policy
+
+- [Georgetown Alumna, AI Policy Researcher Sophia Lu Named 2027 Marshall Scholar](https://www.georgetown.edu/news/2027-marshall-scholarship-sophia-lu/) — Georgetown University: As a Marshall Scholar, Sophia Lu (SFS'26) will pursue a graduate education in the United Kingdom to study philosophy, political thought and intellectual history.
+- [Rethinking Device Regulation for the AI Era: Key Takeaways from the FDA–MDIC Regulatory Science Public Meeting](https://www.fdli.org/2026/12/rethinking-device-regulation-for-the-ai-era-key-takeaways-from-the-fda-mdic-regulatory-science-public-meeting/) — Food and Drug Law Institute (FDLI)
+- [Pennsylvania’s AI advertising disclosure law: What advertisers need to know](https://www.mcdermottlaw.com/insights/pennsylvanias-ai-advertising-disclosure-law-what-advertisers-need-to-know/) — McDermott Will & Schulte: Pennsylvania’s new AI advertising law requires disclosures when AI-generated or significantly modified content misleads consumers about advertised goods or services.
+
+## Research
+
+- [Georgetown Releases New Principles Inspired by Jesuit Values To Help Navigate Artificial Intelligence](https://www.georgetown.edu/news/georgetown-releases-new-principles-inspired-by-jesuit-values-to-help-navigate-artificial-intelligence/) — Georgetown University: Georgetown University has released a set of guiding principles designed to help navigate its long-term approach to AI in teaching, research and other activities.
+- [WCET 2026: Evaluating the Quality and Readability of Patient Information for Cystoscopy: Human versus Generative Artificial Intelligence – A Benchmarking Study from EAU Endourology](https://www.urotoday.com/conference-highlights/wcet-2026/174035-wcet-2026-evaluating-the-quality-and-readability-of-patient-information-for-cystoscopy-human-versus-generative-artificial-intelligence-a-benchmarking-study-from-eau-endourology.html) — UroToday
+- [Staying in the loop: Measuring human oversight of agent-mediated AI research](https://openai.com/index/human-oversight-of-ai-research/) — OpenAI: OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.
+
+## Robotics
+
+- [Doozy Robotics to scale physical AI workforce worldwide](https://www.therobotreport.com/doozy-robotics-scales-physical-ai-workforce-worldwide/) — The Robot Report
+- [China unveils standards roadmap for humanoid robot industry](https://www.globaltimes.cn/page/202612/1376531.shtml) — Global Times: China unveiled guidelines on developing a national standards system for the humanoid robot industry on Friday, setting a target to formulate at least 100 key standards by 2028 to support the industry
+- [X-Humanoid Unveils Wheeled Humanoid Robot for Industrial Work and Three Core Embodied AI Models](https://pandaily.com/x-humanoid-unveils-wheeled-humanoid-robot-embodied-ai-stack) — Pandaily: X-Humanoid unveiled its third-generation mass-production wheeled humanoid robot for industrial work alongside Pelican-VL 3.0, TG-WGI, and Pelican-Unify 2.0 in Beijing.
+
+## Safety
+
+- [New Jersey governor proposes artificial intelligence safety framework](https://www.scworld.com/brief/new-jersey-governor-proposes-artificial-intelligence-safety-framework) — SC Media: New Jersey Gov. Mikie Sherrill is calling for stronger oversight of advanced artificial intelligence systems by unveiling a five-part safety framework designed to grant the state greater authority to intervene when technology threatens public safety, with further coverage provided by Statescoop.
+- [Leading Google AI researcher resigns, warning of ‘AI Chernobyl’ and calling for slowdown](https://www.theguardian.com/technology/2026/dec/18/google-ai-researcher-resigns-slowdown) — The Guardian: Exclusive: Neel Nanda believes industry is advancing too fast and risks losing ability to monitor how AI models operate
+- [New Jersey governor unveils AI safety framework with focus on emergency shutdowns, accountability](https://statescoop.com/new-jersey-governor-unveils-ai-safety-framework-with-focus-on-emergency-shutdowns-accountability/) — StateScoop: Gov. Mikie Sherrill's five-part safety framework gives New Jersey greater authority to intervene when AI technology threatens public safety.

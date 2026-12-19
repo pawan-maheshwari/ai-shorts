@@ -1,0 +1,55 @@
+# AI news on 12 November 2026 — AIShorts daily edition
+
+> On 12 November 2026, AIShorts tracked 28 artificial-intelligence news stories from 25 publishers. The lead story was “Jensen Huang Said to Have Had Relationship With Nvidia Executive Who Reports to Him” (The New York Times). The biggest topics were business (10), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-11-12.html  
+Updated: 2026-11-12T09:00:09.208Z
+
+## Business
+
+- [Artificial Intelligence and the Future of K-12 Education: What Do Parents Want?](https://ifstudies.org/report-brief/artificial-intelligence-and-the-future-of-k-12-education-what-do-parents-want) — Institute for Family Studies: This IFS report details findings from the "AI and Education Survey," conducted by YouGov from July 27 to August 13, 2026.
+- [UA faculty clash over postponed artificial intelligence guidelines](https://www.adn.com/alaska-news/education/2026/11/11/ua-faculty-clash-over-postponed-artificial-intelligence-guidelines/) — Anchorage Daily News: The university system’s chief information technology officer created the initial draft guidelines by prompting Claude with human ideas about appropriate AI use.
+- [Public funds ploughing cash into AI will 'own' megatrends shaping economy](https://www.reuters.com/business/finance/public-funds-ploughing-cash-into-ai-will-own-megatrends-shaping-economy-2026-11-12/) — Reuters
+- [Exploring How Autistic Individuals Interact With Artificial Intelligence](https://news.stonybrook.edu/university/researchers-explore-how-autistic-individuals-interact-with-artificial-intelligence/) — SBU News
+- [Saint Vincent College approves new artificial intelligence minor](https://www.stvincent.edu/news/2026/11/saint-vincent-college-approves-new-artificial-intelligence-minor.html) — Saint Vincent College: Saint Vincent College approves new 18-credit AI minor combining computer science, data science, math and ethics to prepare students for AI-driven careers.
+- [Advanced Micro Devices vs. Marvell Technology: Which Artificial Intelligence Stock Is a Better Buy Going into 2027?](https://www.fool.com/coverage/better-buy/2026/11/11/advanced-micro-devices-vs-marvell-technology-which-artificial-intelligence-stock-is-a-better-buy-going-into-2027/) — The Motley Fool: Marvell's forward P/E sits well below AMD's, but its revenue jump and rising margins raise a tougher question about which chip stock can hold up through 2027.
+- [6 UCLA Samueli doctoral students win Qualcomm fellowship to push AI forward](https://dailybruin.com/2026/11/11/6-ucla-samueli-doctoral-students-win-qualcomm-fellowship-to-push-ai-forward) — Daily Bruin: After winning $100,000 in funding per team in June, six UCLA students are creating new technology for self-driving vehicles, artificial intelligence and microchip design. Qualcomm, a communications and computing company, gives the award through a fellowship to 16 two-person teams annually based…
+- [AI Attitudes: Senior Service College Student Reflections on AI Use](https://smallwarsjournal.com/2026/11/12/ai-attitudes-senior-service-college-student-reflections-on-ai-use/) — Small Wars Journal: Students using AI in military school are helping shape the very first steps to building a well-supported AI for military use.
+- [Artificial Intelligence And Benefits Administration](https://www.jdsupra.com/legalnews/artificial-intelligence-and-benefits-4756764/) — JD Supra
+- [Financial Times Names Cristina Criddle Chief Artificial Intelligence Correspondent](https://www.citybiz.co/article/932412/financial-times-names-cristina-criddle-chief-artificial-intelligence-correspondent/) — citybiz
+
+## Infrastructure
+
+- [Jensen Huang Said to Have Had Relationship With Nvidia Executive Who Reports to Him](https://www.nytimes.com/2026/11/11/technology/jensen-huang-nvidia-affair.html) — The New York Times
+- [Microsoft data center in Washington state brings "a kind of boom" despite growing AI pushback](https://www.cbsnews.com/news/microsoft-data-center-quincy-ai-pushback/) — CBS News: Microsoft outlines the pledges it makes to data center communities as industry tries to sway public opinion on AI.
+- [Could the Voter Backlash Against A.I. Actually Help the Economy?](https://www.nytimes.com/2026/11/09/business/economy/ai-bubble-democrats-midterms-economy.html) — The New York Times
+
+## Models
+
+- [Google is letting staff test a 'fast' new Gemini AI model named Hydrogen](https://www.businessinsider.com/google-hydrogen-test-new-gemini-4-flash-model-ai-2026-11) — Business Insider: Google's streak of new models may be set to continue, as the company has been testing what it calls a fast and efficient offering named "Hydrogen."
+- [Anthropic releases first frontier models since Amodei's call for slowdown as IPO buzz builds](https://www.cnbc.com/2026/11/09/anthropic-claude-fable-5-2-mythos-5-2.html) — CNBC: The launch comes as Anthropic is gearing up for what is widely expected to be a blockbuster IPO
+- [Anthropic unveils new Fable, Mythos models as competition heats up ahead of IPO](https://www.reuters.com/technology/anthropic-unveils-new-fable-mythos-models-competition-heats-up-ahead-ipo-2026-11-09/) — Reuters
+
+## Policy
+
+- [Inside Greece's new AI Act framework](https://iapp.org/news/a/inside-greece-s-new-ai-act-framework) — IAPP: Greece's new AI Act framework distributes regulatory oversight, supports innovation and strengthens enforcement and transparency requirements.
+- [Students, faculty express confusion over new Barnard AI policy](https://www.columbiaspectator.com/news/2026/11/11/students-faculty-express-confusion-over-new-barnard-ai-policy/) — Columbia Daily Spectator: Earlier this fall, Barnard introduced a new scale to standardize how faculty members communicate AI policies in their classrooms.
+- [Law firm Latham earmarks cash for associates' AI contributions](https://www.reuters.com/legal/litigation/law-firm-latham-earmarks-cash-associates-ai-contributions-2026-11-11/) — Reuters
+
+## Research
+
+- [What happens when AI gets medical research wrong? - Duke Kunshan University](https://news.dukekunshan.edu.cn/research-news/what-happens-when-ai-gets-medical-research-wrong/) — Duke Kunshan University - DKU: What happens when AI gets medical research wrong? Duke Kunshan University - DKU
+- [Drug ads can influence AI treatment recommendations, study finds](https://medicalxpress.com/news/2026-11-drug-ads-ai-treatment.html) — Medical Xpress: As people increasingly turn to artificial intelligence (AI) for health information, a new study by researchers at the Icahn School of Medicine at Mount Sinai raises questions about what happens when commercial advertising appears alongside a clinical question. The findings were reported…
+- [The Secret to Better AI Training? Knowing When to Stop](https://blog.workday.com/en-us/the-secret-to-better-ai-training-knowing-when-to-stop.html) — Workday Blog: Better AI doesn’t always mean more training. New Workday research found a simple way to know when to stop, cutting wasted GPU time by 22% in a simulation. We asked one of the lead researchers about the results and what business leaders…
+
+## Robotics
+
+- [Build autonomous AI agents with Amazon Bedrock and Spring AI](https://aws.amazon.com/blogs/machine-learning/build-autonomous-ai-agents-with-amazon-bedrock-and-spring-ai/) — Amazon Web Services (AWS): Learn how Java developers can build production-ready autonomous AI agents using Amazon Bedrock and Spring AI. This post walks through tool calling, conversation memory, resilience patterns, and multi-agent orchestration, then deploys the agent to AWS with Amazon Bedrock AgentCore.
+- [SoftBank Backs Agile Robots in $500 Million Humanoid Push](https://www.bloomberg.com/news/articles/2026-11-12/softbank-backs-agile-robots-in-500-million-humanoid-push) — Bloomberg.com: Agile Robots SE raised funds valuing the German robotics maker at $8.5 billion in a round led by SoftBank Group Corp., giving the startup fresh capital to expand production of its artificial intelligence-powered machines.
+- [Embodied AI Unveils AIR Humanoid Robots for Factories](https://www.thomasnet.com/insights/embodied-ai-air-humanoid-robots/) — Thomasnet
+
+## Safety
+
+- [Columbia’s Jeannette Wing to Co-Lead New York’s AI Safety Research Center](https://news.columbia.edu/news/columbias-jeannette-wing-co-lead-new-yorks-ai-safety-research-center) — Columbia University
+- [Greg Morrisett to co-lead new NYS AI safety research center](https://news.cornell.edu/stories/2026/11/greg-morrisett-co-lead-new-nys-ai-safety-research-center) — Cornell Chronicle: The center is a new statewide initiative launched by Gov. Kathy Hochul to advance artificial intelligence science and safety.
+- [Governor Hochul Declares NY Will Lead the Nation in AI Science and Safety; Launches New Research Institute](https://www.governor.ny.gov/news/governor-hochul-declares-ny-will-lead-nation-ai-science-and-safety-launches-new-research) — Governor Kathy Hochul (.gov): Governor Hochul launched a first-of-its-kind statewide effort to advance artificial intelligence science and safety – the New York Center for AI Responsibility and Research based at State University of New York’s (SUNY) Binghamton University.

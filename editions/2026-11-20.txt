@@ -1,0 +1,53 @@
+# AI news on 20 November 2026 — AIShorts daily edition
+
+> On 20 November 2026, AIShorts tracked 26 artificial-intelligence news stories from 26 publishers. The lead story was “Journal editor discusses artificial intelligence in academic publishing” (Yale Daily News). The biggest topics were business (8), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-11-20.html  
+Updated: 2026-11-20T09:28:49.343Z
+
+## Business
+
+- [Journal editor discusses artificial intelligence in academic publishing](https://yaledailynews.com/articles/journal-editor-discusses-artificial-intelligence-in-academic-publishing) — Yale Daily News
+- [Governor Hochul Breaks Ground on Permanent Empire AI Supercomputing Center, Marking Major Milestone in New York’s National Leadership in Using Artificial Intelligence for the Public Good](https://www.governor.ny.gov/news/governor-hochul-breaks-ground-permanent-empire-ai-supercomputing-center-marking-major) — Governor Kathy Hochul (.gov): Governor Hochul officially broke ground on the permanent home of Empire AI at the University at Buffalo, marking a major milestone in New York’s historic effort to lead artificial intelligence research for the public good.
+- [Exclusive | Nestle Teams Up With Microsoft, Boston Dynamics on AI in Factories and Products](https://www.wsj.com/tech/ai/nestle-teams-up-with-microsoft-boston-dynamics-on-ai-in-factories-and-products-05bfb028) — WSJ
+- [Artificial Intelligence for Cardiovascular Disease Prevention in Resource-Limited Settings: A Review of the Literature](https://www.cureus.com/articles/550144-artificial-intelligence-for-cardiovascular-disease-prevention-in-resource-limited-settings-a-review-of-the-literature) — Cureus
+- [Plasma etching demystified with explainable artificial intelligence](https://www.aip.org/scilights/plasma-etching-demystified-with-explainable-artificial-intelligence) — AIP.ORG: The framework could help improve precision etching in semiconductor manufacturing.
+- [SFMTA approves $55 million contract with Hayden AI to use artificial intelligence to help ID parking, transit lane violations](https://news.google.com/rss/articles/CBMi4gFBVV95cUxQM084U21SbTNOMDgtTk1LWTZDbFM5TTlpTU92aDBLNFhVUmFfVXVvQTlKSWVpOW51S1VDYW5zeU5yX25TTjVyZURCQnE0OEpKRU1OUFIybk5rOWFVT1djY25oWkh5a1liSjNlMEZ1QlNVRTV4ZkJGZUVPa3pYWUY3eUJWTXlwOU82bWlBVUpLV2ViaTViZ0lqY0xjOHAzMzhnblRmRV9IRUQ1bTA4cWhuazlQcXJsZDVVNjlEZVBhLVBoejBNVWtESnJPU1dROVRja1FBcU01SmpxdlNRc2t6Znln0gHnAUFVX3lxTE90U01DeU80MGVJc1pIeF8wMG1DYlhXVEJHNHFMUkdDcmhSRl9ySDdXWDJxUXdqY1dEWHhSck9pSWlMbHhuRTZZY1VYSmpHVGJqQndRTUthb0xPVm9Bbkp1allBRTdxSjJ0U1ppeGMtQTFNYTRSSWFnNEREeGo3NHR0ME1aTTdpYV96Y215TGVCdUVKd3c3X0tIcl80cWVKWUxKOVlOcTRlWTJhUUpyaWJOSWZJaHAyb1Y3a05oR2lidkJWckNZbURiN2dFZTlaVmZhVWtwMEpreGxEaTNhZHR3N2VsVE9SWQ?oc=5) — ABC7 Bay Area
+- [Rep. George Whitesides leads new bipartisan House artificial intelligence caucus](https://www.dailynews.com/2026/11/19/rep-george-whitesides-leads-new-bipartisan-house-artificial-intelligence-caucus/) — Los Angeles Daily News: Congress can pursue “smart” policies that “protect the public while allowing American innovation to thrive,” the LA County lawmaker says.
+- [A cyberattack using artificial intelligence targeted the EU in October, official says - ABC News](https://abcnews.com/International/wireStory/cyberattack-artificial-intelligence-targeted-eu-october-official-138284407) — ABC News - Breaking News, Latest News and Videos: A cyberattack using artificial intelligence targeted the EU in October, official says ABC News - Breaking News, Latest News and Videos
+
+## Infrastructure
+
+- [Orangeburg forum explores artificial intelligence, data centers](https://www.wistv.com/2026/11/20/orangeburg-forum-explores-artificial-intelligence-data-centers/) — WIS News 10: State Rep. Gilda Cobb-Hunter hosted a public education forum on artificial intelligence and data centers at Orangeburg-Calhoun Technical College.
+- [The hidden environmental cost of AI data centers](https://www.dw.com/en/the-hidden-environmental-cost-of-ai-data-centers/a-78789889) — DW.com: As data centers multiply to meet AI demand, they're straining power grids, draining water supplies and reshaping the land and air around them.
+- [All the latest updates on AI data centers](https://www.theverge.com/ai-artificial-intelligence/902546/data-centers-ai-energy-power-grids-controversy) — The Verge: The biggest news and controversies surrounding data centers.
+
+## Models
+
+- [Amazon SageMaker Inference: 2026 launches in review, part 2](https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-inference-2026-launches-in-review-part-2/) — Amazon Web Services (AWS): This second installment reviews 13 more Amazon SageMaker AI inference launches from 2026, spanning configuration recommendations, fitting more models onto each GPU, serving models too large for one instance, cross-Region routing, and post-launch tuning, bringing the year
+- [The New York Times. . Anthropic will become the most valuable company by far on the stock market with the legal designation of a public benefit corporation. Our technology reporter Cory Weinberg explains how Anthropic’s stock market debut could affect its a](https://www.facebook.com/nytimes/videos/what-to-know-about-anthropics-public-debut/1458202665691994/) — Facebook: Anthropic will become the most valuable company by far on the stock market with the legal designation of a public benefit corporation. Our technology reporter Cory Weinberg explains how Anthropic’s...
+- [OpenAI Unveils New Astra AI Model After Scrapping Prior Release](https://www.bloomberg.com/news/articles/2026-11-17/openai-unveils-new-astra-ai-model-after-scrapping-prior-release) — Bloomberg.com
+
+## Policy
+
+- [Artificial Intelligence: Covert Testing Used Common Platforms to Create Viable Attack Plans - U.S. Government Accountability Office (.gov)](https://www.gao.gov/products/gao-27-108814) — U.S. Government Accountability Office (.gov): Artificial Intelligence: Covert Testing Used Common Platforms to Create Viable Attack Plans U.S. Government Accountability Office (.gov)
+- [AI is man-made and should be subject to human regulation | D+C - Development + Cooperation](https://www.dandc.eu/en/article/ai-regulation-human-rights-bonn-symposium) — dandc.eu: Amid tech fetishism and AI fearmongering, it is crucial to avoid personifying technology and hold the people behind it accountable. AI is a geopolitical reality that can and must be democratically constructed and regulated.
+- [Van Hollen Puts AI at Center of His Challenge to Schumer](https://time.com/article/2026/11/19/chris-van-hollen-ai-schumer-challenge-senate-democratic-leader/) — Time Magazine: The Maryland Senator is making the regulation of artificial intelligence a key part of his campaign to lead Senate Democrats.
+
+## Research
+
+- [In Print: ‘Korean Studies in the Artificial Intelligence Era’](https://www.purdue.edu/newsroom/purduetoday/2026/Q4/in-print-korean-studies-in-the-artificial-intelligence-era) — Purdue University: Korean Studies in the Artificial Intelligence Era, Volume 1: Innovations in Science, Engineering, Health, Business, Industry, and Ethics Korean Studies in the Artificial Intelligence Era, Volume 2…
+- [AI helps researchers investigate how thousands of medical studies share code](https://news.mit.edu/2026/ai-helps-researchers-investigate-how-medical-studies-share-code-1119) — MIT News: Researchers using AI to examine nearly 4,000 studies and hundreds of code repositories found gaps in the information needed to scrutinize and reuse published studies, reducing the effectiveness of sharing prediction research.
+- [Study Finds Medical AI Research Focuses on Capabilities Rather Than Governance](https://bioengineer.org/study-finds-medical-ai-research-focuses-on-capabilities-rather-than-governance/) — Bioengineer.org: A bibliometric analysis reveals research on artificial intelligence in medical education surged after 2023 but remains heavily focused on capability benchmarks rather than governance frameworks.
+
+## Robotics
+
+- [XPENG to Showcase Its Physical AI Push at Annual AI Day, Featuring Its Latest Humanoid Robot in Action](https://finance.yahoo.com/technology/ai/articles/xpeng-showcase-physical-ai-push-160300510.html) — Yahoo Finance: XPENG will hold its annual AI Day on November 25 in Guangzhou, under the theme “ORIGIN”.The company will showcase its general-purpose advanced humanoid robot at the AI Day, and offer hands-on experiences with its latest Physical AI technologies, including NGP intelligent driving…
+- [Mitsubishi Electric CNC work cell uses AI and humanoid robots](https://www.engineering.com/mitsubishi-electric-cnc-work-cell-uses-ai-and-humanoid-robots/) — Engineering.com: Demonstrated at the Japan International Machine Tool Fair in Tokyo, the system combines AI, a CNC machine equipped with physical AI and a general-purpose humanoid robot.
+- [Pan-International targets 2027 optical connector and humanoid robot motor launches](https://www.digitimes.com/news/a20261120PD238/2027-robot-shipments-automotive-mmc.html) — digitimes: Pan-International Industrial Corp. is targeting initial shipments of high-density MMC optical-fiber connectors in the first quarter of 2027 and plans to launch motors for humanoid robots in the third quarter of 2027. The Taiwan-based manufacturer is expanding into AI infrastructure, optical communications…
+
+## Safety
+
+- [Governor Newsom’s nation-leading AI safety framework is getting even stronger as California releases next steps on mandatory safety standards and oversight](https://www.gov.ca.gov/2026/11/18/governor-newsoms-nation-leading-ai-safety-framework-is-getting-even-stronger-as-california-releases-next-steps-on-mandatory-safety-standards-and-oversight/) — California State Portal | CA.gov
+- [Lawmakers form bipartisan caucus to create meaningful AI safety legislation](https://siliconangle.com/2026/11/19/lawmakers-form-bipartisan-caucus-to-create-meaningful-ai-safety-legislation/) — SiliconANGLE
+- [Lawmakers launch new AI safety caucus amid rising security concerns](https://therecord.media/lawmakers-launch-new-ai-safety-caucus) — The Record from Recorded Future News

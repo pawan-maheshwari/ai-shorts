@@ -1,0 +1,54 @@
+# AI news on 19 November 2026 — AIShorts daily edition
+
+> On 19 November 2026, AIShorts tracked 27 artificial-intelligence news stories from 27 publishers. The lead story was “AI is changing the world. College of Computing and Artificial Intelligence wants to help decide how” (The Daily Cardinal). The biggest topics were business (9), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-11-19.html  
+Updated: 2026-11-19T09:41:30.756Z
+
+## Business
+
+- [AI is changing the world. College of Computing and Artificial Intelligence wants to help decide how](https://www.dailycardinal.com/article/2026/11/ai-is-changing-the-world-college-of-computing-and-artificial-intelligence-wants-to-help-decide-how) — The Daily Cardinal: Remzi Arpaci-Dusseau, founding dean of the College of Computing and Artificial Intelligence, hoped to prepare students to shape AI’s future.
+- [Artificial intelligence: loss scenarios and claims developments](https://commercial.allianz.com/news-and-insights/reports/artificial-intelligence.html) — Allianz Commercial
+- [CMS Unveils Clinical Artificial Intelligence Roadmap](https://www.executivegov.com/articles/cms-clinical-artificial-intelligence-roadmap) — ExecutiveGov: CMS has unveiled a roadmap to advance clinical AI, strengthen healthcare data infrastructure and expand AI-enabled care.
+- [Artificial Intelligence Outperforms Doctors In Drafting Hospital Discharge Notes](https://www.distilledpost.com/post/artificial-intelligence-outperforms-doctors-in-drafting-hospital-discharge-notes) — Distilled Post: Research by Imperial College London and NHS partners reveals automated summaries are more accurate and contain fewer errors than those written under ward pressures
+- [Tech experts say recent outages could be tied to artificial intelligence updates](https://www.wlwt.com/article/tech-outages-artificial-intelligence-updates/74470273) — WLWT: A series of high-profile outages, including disruptions to Microsoft Outlook, airport ground stops, and Chase Bank systems, have been linked to proactive upgrades addressing flaws and vulnerabilities exposed by advanced AI tools.
+- [A New Classroom Use for Artificial Intelligence: Grade the Chat, Not Just the Answer](https://www.edsurge.com/news/a-new-classroom-use-for-artificial-intelligence-grade-the-chat-not-just-the-answer) — EdSurge: Two guests on “This Week with EdSurge” explain how AI can be used to assess when students think through their answers and when they talk with chatbots.
+- [The world embraced the AI boom. Now many are having regrets.](https://www.washingtonpost.com/technology/2026/11/18/anthropic-blockbuster-ipo-could-test-fears-about-an-ai-bubble/) — The Washington Post
+- [Safeguarding artificial intelligence](https://spectrumnews1.com/ca/la/technology/2026/11/18/safeguarding-artificial-intelligence) — NY State of Politics: Gov. Gavin Newsom hosted a roundtable on AI safety in Washington, D.C.
+- [FDA clears GE HealthCare's imaging-AI feeding tube detection software](https://radiologybusiness.com/topics/healthcare-management/healthcare-policy/fda-clears-ge-healthcares-imaging-ai-feeding-tube-detection-software) — Radiology Business
+
+## Infrastructure
+
+- [All the latest updates on AI data centers](https://www.theverge.com/ai-artificial-intelligence/902546/data-centers-ai-energy-power-grids-controversy) — The Verge: The biggest news and controversies surrounding data centers.
+- [Residents push back against massive AI data center in New Jersey](https://abc7ny.com/post/residents-push-back-massive-ai-data-center-new-jersey/20048666/) — ABC7 New York: A proposed AI data center in Kenilworth is fueling a broader debate across New Jersey. Supporters cite jobs and investment. Critics worry about energy demand, pollution and how quickly the projects are being approved.
+- [Rethinking High-Voltage Commissioning for AI Data Centers](https://www.datacenterknowledge.com/energy-power-supply/rethinking-high-voltage-commissioning-for-ai-data-centers) — Data Center Knowledge: As AI data centers demand more power, high-voltage commissioning is becoming critical to safe, reliable delivery.
+
+## Models
+
+- [Full Fine-Tuning (FFT) on SageMaker AI Serverless Model Customization | Amazon Web Services](https://aws.amazon.com/blogs/machine-learning/full-fine-tuning-fft-on-sagemaker-ai-serverless-model-customization/) — Amazon Web Services (AWS): Amazon SageMaker AI Serverless Model Customization now supports Full Fine-Tuning (FFT). This post explores when FFT outperforms LoRA across key benchmarks, examines the spectral properties of model weight matrices behind the quality gap, shares practical hyperparameter tuning guidelines, and shows how to…
+- [Introducing Gemini 4 Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/) — blog.google
+- [Anthropic Could Be the Real Winner in OpenAI’s Latest Model Release](https://gizmodo.com/anthropic-could-be-the-real-winner-in-openais-latest-model-release-2000841822) — Gizmodo
+
+## Policy
+
+- [AI in African education: Benefits, risks & policy solutions](https://www.weforum.org/stories/artificial-intelligence/ai-african-education-benefits-risks-policy) — World Economic Forum
+- [Governor Newsom’s nation-leading AI safety framework is getting even stronger as California releases next steps on mandatory safety standards and oversight](https://www.gov.ca.gov/2026/11/18/governor-newsoms-nation-leading-ai-safety-framework-is-getting-even-stronger-as-california-releases-next-steps-on-mandatory-safety-standards-and-oversight/) — California State Portal | CA.gov
+- [AI to Help Students Learn and Teachers Teach](https://www.vitalcitynyc.org/nyc-public-school-classroom-ai-policy/) — Vital City: New York City’s new rules provide too little room for rigorous experimentation by teachers and students.
+
+## Research
+
+- [New Finance Professor Joins FAU to Strengthen AI, Real Estate Focus](https://www.fau.edu/news/2026/cayman-seagraves-joins-college-business-real-estate-artificial-intelligence-fau/) — Florida Atlantic University: Florida Atlantic has announced that Cayman Seagraves, Ph.D., assistant professor of real estate and finance, has joined the College of Business as part of its strategic plan to emphasize the convergence of real estate and artificial intelligence in South Florida.
+- [Apple launches an AI health tool as part of a research study - ABC News](https://abcnews.com/US/apple-launches-ai-health-chatbot-part-research-study/story?id=138164909) — ABC News - Breaking News, Latest News and Videos: Apple launches an AI health tool as part of a research study ABC News - Breaking News, Latest News and Videos
+- [AI Health Advice Can Be Influenced By Drug Advertising, Study Warns](https://www.usnews.com/news/health-news/articles/2026-11-18/ai-health-advice-can-be-influenced-by-drug-advertising-study-warns) — U.S. News & World Report
+
+## Robotics
+
+- [151 humanoid robots dance in sync to break Guinness World Record](https://interestingengineering.com/ai-robotics/guinness-record-151-humanoid-robots-dance) — Interesting Engineering: Shenzhen sets a Guinness World Record as 151 humanoid robots from perform a synchronized dance ahead of the APEC summit.
+- [WATCH: Humanoid robots serve coffee, ice cream, and drinks at the 33rd #APEC Media Center in Shenzhen, China. AI, technology, and trade are expected to dominate discussions as Asia-Pacific leaders meet for the annual summit. | Darryl John Esguerra](https://www.facebook.com/pnagovph/videos/watch-humanoid-robots-serve-coffee-ice-cream-and-drinks-at-the-33rd-apec-media-c/1631387805334041/) — Facebook: WATCH: Humanoid robots serve coffee, ice cream, and drinks at the 33rd #APEC Media Center in Shenzhen, China. AI, technology, and trade are expected to dominate discussions as Asia-Pacific leaders...
+- [Xpeng to hold 2026 AI Day on November 25 with focus on physical AI and robotics](https://cnevpost.com/2026/11/19/xpeng-to-hold-2026-ai-day-nov-25/) — CnEVPost: Xpeng's humanoid robot Iron will interact live with the audience at the event, and the company will also showcase how Turing AI transforms vehicle experience.
+
+## Safety
+
+- [AI Safety Rules Your Company Never Signed May Be Used Against It](https://news.bloomberglaw.com/legal-exchange-insights-and-commentary/ai-safety-rules-your-company-never-signed-may-be-used-against-it) — Bloomberg Law News: Opinion: The safety rules AI developers write for their models don't stop with the developer's customers. They travel down a supply chain many companies never see, and after an accident, they could be used against a business that never read them.
+- [AI conference gathers experts to sharpen focus for new research center](https://www.binghamton.edu/news/story/6616/ai-conference-research-center) — Binghamton University: New co-director for New York Center for AI Responsibility and Research says Binghamton University is primed to lead innovation.
+- [OpenAI Executives Say They Have to Strike a Balance Between A.I. Safety and Progress](https://www.nytimes.com/2026/11/18/business/dealbook/openai-sam-altman-greg-brockman.html) — The New York Times

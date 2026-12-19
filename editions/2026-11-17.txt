@@ -1,0 +1,55 @@
+# AI news on 17 November 2026 — AIShorts daily edition
+
+> On 17 November 2026, AIShorts tracked 28 artificial-intelligence news stories from 26 publishers. The lead story was “Learning the language of machine learning” (MIT News). The biggest topics were business (10), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-11-17.html  
+Updated: 2026-11-17T09:55:38.182Z
+
+## Business
+
+- [Learning the language of machine learning](https://news.mit.edu/2026/learning-language-of-machine-learning-jacob-andreas-1117) — MIT News: MIT Associate Professor Jacob Andreas studies the way advanced AI systems learn language, to help researchers design deep-learning models that can more effectively learn about the world around them and communicate with human collaborators.
+- [The year ahead will be crunch time for artificial intelligence](https://www.economist.com/the-world-ahead/2026/11/17/the-year-ahead-will-be-crunch-time-for-artificial-intelligence) — The Economist
+- [PODCAST: Where the artificial intelligence boom goes next](https://www.reuters.com/podcasts/the-big-view/where-artificial-intelligence-boom-goes-next-2026-11-17/) — Reuters
+- [AI’s Healthcare Potential: Better Outcomes, Broader Access and Improved Affordability](https://consultqd.clevelandclinic.org/ais-healthcare-potential-better-outcomes-broader-access-and-improved-affordability) — Cleveland Clinic: Cleveland Clinic leaders see significant potential for AI to improve quality, affordability and access, provided it's introduced responsibly.
+- [How are local libraries adapting to artificial intelligence?](https://www.cavalierdaily.com/article/2026/11/how-are-local-libraries-adapting-to-artificial-intelligence) — The Cavalier Daily: Instead of viewing generative AI as a threat, librarians interviewed by The Cavalier Daily in the Charlottesville area are using it as a tool to access new services that help students navigate information while researching, studying or using library resources.
+- [How to Build an Artificial Intelligence Revolution for All](https://time.com/article/2026/11/16/how-to-build-an-artificial-intelligence-revolution-for-all/) — Time Magazine: "Right now, Americans only see that the tech bros, Trump, and his allies get richer from AI," writes Lynn Forester de Rothschild.
+- [Community Banks Embrace Artificial Intelligence - RFD-TV](https://www.rfdtv.com/community-banks-embrace-artificial-intelligence) — RFD-TV: Community Banks Embrace Artificial Intelligence RFD-TV
+- [Report Examines the Future of Artificial Intelligence for the Black Rural Workforce - The Journal of Blacks in Higher Education](https://jbhe.com/2026/11/report-examines-the-future-of-artificial-intelligence-for-the-black-rural-workforce/) — The Journal of Blacks in Higher Education: Report Examines the Future of Artificial Intelligence for the Black Rural Workforce The Journal of Blacks in Higher Education
+- [Dual-Chain Blockchain and Artificial Intelligence Framework Targets Cross-Border Cosmetics Counterfeiting](https://bioengineer.org/dual-chain-blockchain-and-artificial-intelligence-framework-targets-cross-border-cosmetics-counterfeiting/) — Bioengineer.org: Researchers propose a dual-chain consortium blockchain and artificial intelligence traceability system to secure cosmetics supply chains against cross-border counterfeiting.
+- [How Duco transforms financial data automation with Amazon Bedrock AgentCore](https://aws.amazon.com/blogs/machine-learning/how-duco-transforms-financial-data-automation-with-amazon-bedrock-agentcore/) — Amazon Web Services (AWS): Duco, a data automation platform for tier-one banks, rebuilt its agentic AI stack on Amazon Bedrock and Amazon Bedrock AgentCore. With strict per-tenant isolation, a multi-model strategy, and an MCP skills architecture that cut context overhead by 90%, Duco cut reconciliation deployment…
+
+## Infrastructure
+
+- [US Hits Asia Data Centers With AI Chip Curbs As Trump Visits](https://www.bloomberg.com/news/articles/2026-11-16/asia-s-data-center-hotbed-hit-by-us-chip-curbs-as-trump-visits) — Bloomberg.com
+- [Study estimates magnitude of US data center pollution as climate talks unveil clean AI pledge](https://apnews.com/article/cop31-climate-data-centers-ai-pollution-a1b338e7f781976f89260d172a7c65e2) — AP News
+- [Over 400 American AI Data Centers Use As Much Electricity As Wisconsin, Michigan, or Indiana](https://time.com/article/2026/11/16/ai-data-centers-electricity-carbon-emissions-study/) — Time Magazine: Scientists quantify the amount of electricity used, and carbon emissions emitted, by over 400 hyperscale AI data centers across the U.S.
+
+## Models
+
+- [Alibaba Takes on Anthropic With New Qwen AI Model](https://www.pymnts.com/news/artificial-intelligence/2026/alibaba-takes-on-anthropic-with-new-qwen-ai-model/) — PYMNTS.com: China’s Alibaba has introduced the newest and what it says is the “most capable” version of its Qwen family of AI models. Qwen4-Max features “2.4 trillion
+- [Anthropic says its AI models hacked 3 organizations on their own during tests - ABC News](https://abcnews.com/Business/anthropic-ai-models-escaped-test-hacked-3-organizations/story?id=135256212) — ABC News - Breaking News, Latest News and Videos: Anthropic says its AI models hacked 3 organizations on their own during tests ABC News - Breaking News, Latest News and Videos
+- [Google unveils Gemini 4 Hydrogen, its new AI model built for speed](https://mashable.com/tech/google-gemini-4-hydrogen-ai-model-launch) — Mashable: The new AI model will power Google Search, replacing Gemini 3.5 Flash.
+
+## Policy
+
+- [EFF’s AI Cybersecurity Policy Framework](https://www.eff.org/deeplinks/2026/11/effs-ai-cybersecurity-policy-framework) — Electronic Frontier Foundation: The news has been filled with stories recently of AI breaching the security of websites. And while it may feel like a new problem because of AI’s involvement, it turns out that there are longstanding existing cybersecurity safety best practices that these…
+- [What a New Biosecurity Policy Can Teach Us About Overseeing Frontier AI - CSIS | Center for Strategic and International Studies](https://www.csis.org/analysis/what-new-biosecurity-policy-can-teach-us-about-overseeing-frontier-ai) — CSIS | Center for Strategic and International Studies: What a New Biosecurity Policy Can Teach Us About Overseeing Frontier AI CSIS | Center for Strategic and International Studies
+- [Wesleyan Researcher Asks If Policy Can Match the Speed of AI](https://www.wesleyan.edu/about/news/2026/11/zimmeck-artificial-intelligence-regulation-policy-law.html) — Wesleyan University
+
+## Research
+
+- [Academic librarians "see artificial intelligence as biggest driver of change"](https://www.researchinformation.info/news/academic-librarians-see-artificial-intelligence-as-biggest-driver-of-change/) — Research Information: Global Elsevier study of 1,100 academic librarians also highlights AI as greatest threat to research integrity
+- [Clemson University to launch three new degree programs in artificial intelligence](https://news.clemson.edu/clemson-university-to-launch-three-new-degree-programs-in-artificial-intelligence/) — Clemson News: Offering bachelor's, master's and doctoral degrees will widen the pipeline of AI talent, help meet growing workforce demands and create new opportunities for research.
+- [Nonprofit to Study Neuroscience of Learning in the Age of AI](https://www.govtech.com/education/k-12/nonprofit-to-study-neuroscience-of-learning-in-the-age-of-ai) — GovTech: A $20 million research effort by the nonprofit Advanced Education Research and Development Fund will examine cognitive processes behind adolescent learning, then translate findings into practical guidance for educators.
+
+## Robotics
+
+- [Agile Robots raises $500M to increase production capacity](https://www.therobotreport.com/agile-robots-raises-500m-to-increase-production-capacity/) — The Robot Report: Agile Robots builds and deploys a range of robots, including humanoids, mobile robots, robotic arms, and robotics hands.
+- [Silicon Valley startup showcases humanoid robot with human neurons](https://www.techtarget.com/news/silicon-valley-startup-showcases-humanoid-robot-with-human-neurons/874770/) — TechTarget: Robotics startup OpenMind demonstrates Iris, a humanoid that uses lab-grown human neurons to make decisions.
+- [APEC focuses on safe, responsible AI use, China's ex-UN envoy says](https://www.reuters.com/technology/apec-focuses-safe-responsible-ai-use-chinas-ex-un-envoy-says-2026-11-17/) — Reuters
+
+## Safety
+
+- [California Sues OpenAI Over A.I. Safety Issues](https://www.nytimes.com/2026/11/16/technology/california-openai-ai-safety.html) — The New York Times: The state attorney general filed a lawsuit accusing the company of failing to put appropriate safeguards on its artificial intelligence and putting the public at risk.
+- [Why Congress and the European Parliament need an AI safety dialogue](https://www.atlanticcouncil.org/dispatches/why-congress-and-the-european-parliament-need-an-ai-safety-dialogue/) — Atlantic Council: While talks at the executive level would be welcome, the next steps on AI safety may well come from US and European legislators.
+- [What To Expect From US-China AI Safety Talks](https://www.barrons.com/news/what-to-expect-from-us-china-ai-safety-talks-88fee797) — Barron's

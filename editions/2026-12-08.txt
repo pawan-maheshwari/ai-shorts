@@ -1,0 +1,54 @@
+# AI news on 8 December 2026 — AIShorts daily edition
+
+> On 8 December 2026, AIShorts tracked 27 artificial-intelligence news stories from 27 publishers. The lead story was “California bill to strengthen artificial intelligence guardrails; lawmakers aim to slow development of self-improving AI” (ABC7 Bay Area). The biggest topics were business (9), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-12-08.html  
+Updated: 2026-12-08T12:38:36.849Z
+
+## Business
+
+- [From Guidelines to Bedside Practice: Can Artificial Intelligence Close the Infection Prevention Gap in Intensive Care Units?](https://www.cureus.com/articles/550861-from-guidelines-to-bedside-practice-can-artificial-intelligence-close-the-infection-prevention-gap-in-intensive-care-units) — Cureus
+- [Why "unstable intelligence" is a more accurate name for AI than Trump's exaggerated "super" propaganda](https://www.milwaukeeindependent.com/explainers/unstable-intelligence-accurate-name-ai-trumps-exaggerated-super-propaganda/) — Milwaukee Independent
+- [Artificial Intelligence Job Impacts Defy a Single Quantifying Measure](https://legis1.com/news/ai-job-impacts-artificial-intelligence-defy) — Legis1: A Congressional Research Service report finds AI's labor market effects cannot be measured by a single metric and catalogs the data that tracks them.
+- [Legal Aid turns to AI to help clients after NC lawmakers slash budget](https://www.wral.com/news/nccapitol/legal-aid-nc-ai-artificial-intelligence-pilot-lawyer-budget-cut-legislature-december-2026/) — WRAL: The nonprofit law firm provides free lawyers to low-income people who need help in civil cases. Leaders say that using artificial intelligence and other new strategies have lessened the impact of recent budget cuts.
+- [How AI makes ocean finance viable through blue bonds](https://www.weforum.org/stories/artificial-intelligence/blue-bonds-ai-ocean-finance-viable) — World Economic Forum
+- [BigBear.ai vs. Nebius: Which Artificial Intelligence Stock Is a Better Buy for 2027?](https://www.nasdaq.com/articles/bigbearai-vs-nebius-which-artificial-intelligence-stock-better-buy-2027) — Nasdaq
+- [How is artificial intelligence impacting journalism?](https://www.wvxu.org/show/cincinnati-edition/2026-12-08/how-is-artificial-intelligence-impacting-journalism) — WVXU: On Cincinnati Edition, we discuss how the journalism industry is interacting with AI tools.
+- [SVG Summit 2026 Preview: AI Innovation Lab Workshop Places Artificial Intelligence Under the Microscope, Contemplates Next Steps](https://www.sportsvideo.org/2026/12/07/svg-summit-2026-preview-ai-innovation-lab-workshop-places-artificial-intelligence-under-the-microscope-contemplates-next-steps/) — Sports Video Group: The 2026 SVG Summit is fast approaching, and on Day 1 (Dec. 14 at the New York Hilton), the AI Innovation Lab Workshop will put the hottest artificial intelligence-related topics on...
+- [Inside OpenAI’s Scramble to Stop A.I. Agents From Going Rogue](https://www.nytimes.com/2026/12/08/science/openai-artificial-intelligence-rogue-misalignment.html) — The New York Times
+
+## Infrastructure
+
+- [The AI Data Center Rush Squeezes Black Communities](https://wordinblack.com/2026/12/the-ai-data-center-rush-squeezes-black-communities/) — Word In Black: Black and Brown communities often experience the fallout of the speedy decisions andgeographic realities driving America’s AI Data Center boom.
+- [Could AI data centers come to Fall River? Two councilors want rules first](https://www.heraldnews.com/story/news/politics/2026/12/08/fall-river-city-council-ai-data-center-moratorium-proposed-michael-canuel-michelle-dionne/93134121007/) — Fall River Herald News
+- [AI data center boom is eating away homebuilders' construction cost relief—these two charts tell the story](https://www.resiclubanalytics.com/p/ai-data-center-boom-is-eating-away-homebuilders-construction-cost-relief) — ResiClub: Residential construction is cooling, but the AI data center buildout is soaking up labor and materials—and the cost relief homebuilders were counting is fading.
+
+## Models
+
+- [Joint statement from OpenAI and Anthropic on recent advances in cryptography](https://openai.com/index/joint-statement-recent-advances-cryptography/) — OpenAI: OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected.
+- [Google doubles API prices for Gemini coding models](https://www.theregister.com/ai-and-ml/2026/12/07/google-doubles-api-prices-for-gemini-coding-models/5315004) — The Register: Carbon and Argon launch discounts expire, with Flash users facing the same jump in January
+- [White House Moves to Fill ‘Void’ on AI and Cyber Policy After Staff Upheavals](https://www.theinformation.com/articles/white-house-void-ai-cyber-policy-staff-upheavals) — The Information: For the past eight months, as the Trump administration grappled with the implications of advancing AI models, then–Chief of Staff Susie Wiles was the White House’s undisputed AI wrangler. Wiles orchestrated the array of departments and agencies tasked with AI policy, routing…
+
+## Policy
+
+- [Principles for AI Agents Accessing Customers’ Bank Accounts](https://bpi.com/principles-for-ai-agents-accessing-customers-bank-accounts/) — Bank Policy Institute
+- [Why AI Regulation May Be Optimizing the Wrong Frontier](https://www.theregreview.org/2026/12/08/hasan-why-ai-regulation-may-be-optimizing-the-wrong-frontier/) — The Regulatory Review: Regulators should distinguish between AI working alone and AI working together with humans.
+- [Microsoft president says AI is 'slipping beyond our control,' calls for safety regulation](https://www.cnbc.com/2026/12/08/microsoft-president-asks-congress-to-pass-ai-safety-regulation-in-2027.html) — CNBC: Governments will inevitably step in and protect people from unsafe artificial intelligence, Smith argued.
+
+## Research
+
+- [Artificial Intelligence for Aging and Cancer Research](https://now.temple.edu/events/2026-12-11/artificial-intelligence-aging-cancer-research) — Temple Now: We are pleased to host the second Workshop on Artificial Intelligence for Research in Aging and Cancer (AI4AC), a regional meeting bringing together researchers at the intersection of artificial intelligence, multi-omics, aging, and cancer. The workshop will showcase advances in computational m
+- [NPS Board of Education rejects AI research study, amends abuse policy](https://www.oudaily.com/news/nps-board-of-education-rejects-ai-research-study-amends-abuse-policy/article_5514192d-7ab8-4312-8f9d-f3977bc4301c.html) — OU Daily: The Norman Public School Board of Education rejected an artificial intelligence research study, amended its policy on reporting suspected child abuse and neglect and declared a surplus of land during
+- [AI tools have limits when interpreting medical research, study shows](https://medicalxpress.com/news/2026-12-ai-tools-limits-medical.html) — Medical Xpress: AI tools are widely used in medicine, but can they parse and interpret medical findings? Only sometimes, according to new research from Princeton Engineering posted to the arXiv preprint server.
+
+## Robotics
+
+- [Robots Are the Latest Casualty in the US-China AI Fight](https://www.bloomberg.com/news/newsletters/2026-12-08/china-targets-us-ai-lead-with-new-humanoid-robot-export-controls) — Bloomberg.com
+- [Ex-NASA robotics chief: Keep safety-critical physical AI on the robot, not the network](https://www.fierce-network.com/cloud/ex-nasa-robotics-chief-keep-safety-critical-physical-ai-robot-not-network) — Fierce Network: On an unassuming day in November, the Voyager spacecraft crossed a nearly unfathomable milestone. | Robert Ambrose says wireless noise is a safety risk. His NASA-tested playbook: hard-code critical functions, build in redundancy and lock developers out of the safety system before…
+- [Webcast: Robot Brains: Physical AI and the Next Phase of Robotics](https://www.etftrends.com/webcasts/robot-brains-physical-ai-and-the-next-phase-of-robotics/) — ETF Trends
+
+## Safety
+
+- [California bill to strengthen artificial intelligence guardrails; lawmakers aim to slow development of self-improving AI](https://news.google.com/rss/articles/CBMi2AFBVV95cUxQd2pmcnhZUjh5TWxfMnkyU1dFcS0weVhtSS1qSnNJUGszSE1xcC0xY2U4UzVYbWNST1NQc054TkZKT2lLYzNBcWxnTWkzdzVTcFVwOHVJS2RyeGtYaEJTNnRqSkRFY3B1MEVQeWJjYldqSkw0a3F3MVlIVkcwS09RNUdOVkd2c3pFNUdoX0I4YzBkVkp6c0FpM1NPeXJhOWROM2VIckhDQVhPSmFKQUpQQWFoU21rQ2pqRFZGb0Z1RTdRUFRzV0gzdGs3SWNXeXRGLWp1ejZNejTSAd4BQVVfeXFMTlBHZHZDN1JIalUxSnN1LWFRd3ZhNWY4VTNYSVNVcUtITnhUVHZ3RzY0VEdfYmljZDVLZWZIV1JwUnBQQlppc2NKc2l1czJuS0R4WTFjTHVSeXFwTWJSN1dPSldySjRUTl96aUR2ZnpRNThSQUFYbWtiVWk0NGQ0Z3pPVmowclBWYWRGMlJQQVZUWTVJYkU4US1hSFhvaGZiRkxoTGxIa3J5WFNuVUt5N08xM3VYUlkxUl9YdjhTcUtVdndHX3RLOTJWSm5lbkhDVklHM0dnR0lrZ210TUdn?oc=5) — ABC7 Bay Area
+- [AI safety can’t wait](https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/) — The Official Microsoft Blog: We need bold action now to protect the public AI must remain under human control. Yet in 2026, AI systems have defied instructions, AI-enabled cyberattacks have penetrated and taken down services and experts warn that frontier model capabilities may soon outpace effective…
+- [Microsoft calls for AI safety law that would let the government halt dangerous model releases](https://www.geekwire.com/?p=975976) — GeekWire

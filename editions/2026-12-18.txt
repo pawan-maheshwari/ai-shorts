@@ -1,0 +1,55 @@
+# AI news on 18 December 2026 — AIShorts daily edition
+
+> On 18 December 2026, AIShorts tracked 28 artificial-intelligence news stories from 27 publishers. The lead story was “Artificial intelligence as assistive infrastructure for urban resilience” (Nature). The biggest topics were business (10), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-12-18.html  
+Updated: 2026-12-18T07:34:09.741Z
+
+## Business
+
+- [Artificial intelligence as assistive infrastructure for urban resilience](https://www.nature.com/articles/s42949-026-00516-9) — Nature
+- [North Texas Democrat would create the Texas Department of Artificial Intelligence; files nearly a dozen AI-related bills](https://www.wfaa.com/article/news/politics/inside-politics/texas-politics/north-texas-democrat-texas-department-of-artificial-intelligence-ai/287-3e44911b-764f-42ca-94df-9c079304ee0f) — WFAA
+- [Early Feasibility Results of Artificial Intelligence Tumor Detection in Blue Light Cystoscopy - Roger Li](https://www.urotoday.com/video-lectures/suo-2026/video/6116-early-feasibility-results-of-artificial-intelligence-tumor-detection-in-blue-light-cystoscopy-roger-li.html) — UroToday
+- [What Pilots Learned from Autopilot Could Change How Doctors Use Artificial Intelligence](https://hms.harvard.edu/news/what-pilots-learned-autopilot-could-change-how-doctors-use-artificial-intelligence) — Harvard Medical School: Lessons from aviation could help gastroenterologists avoid deskilling
+- [Super Intelligence](https://www.nasa.gov/super-intelligence/) — NASA (.gov): Per the Sept. 29, 2026, Executive Order 14434: Inaugurating the Era of Super Intelligence, NASA is working to update its communications to incorporate the
+- [Colorado AI Rules Take Effect January 14, 2027, Amid AG Concerns](https://ogletree.com/insights-resources/blog-posts/colorado-ai-rules-take-effect-january-14-2027-amid-ag-concerns/) — Ogletree: Colorado published final rules implementing the state’s new law governing employers’ use of artificial intelligence (AI)- powered tools, but the Colorado Attorney General’s Office said it will delay enforcement for three months following the January 2027 effective date, citing the “complexity” of…
+- [ASU grad puts artificial intelligence in motion](https://news.asu.edu/20261216-sun-devil-community-asu-grad-puts-artificial-intelligence-motion) — ASU News: Watching the science fiction film “I, Robot” when she was younger sparked Jiqing Wen’s interest in artificial intelligence. Years later, after earning degrees in intelligent science and technology and computer engineering, Wen wanted to explore what else was possible if she combined…
+- [This Artificial Intelligence (AI) Stock Just Surged 20% in a Day. Buy It Before It Doubles in 3 Years](https://news.google.com/rss/articles/CBMi1wFBVV95cUxQOGt5V0RndzE5QVdGelJWRVJNTlJHalV2YkxQVDJQQ2JGTVhuSVFMMzY3SFJDN3plMmpYMkV0aGdMLWxkQU5jMElmRDFjalU0SkVFTWlxT0QtNW52aUFQbnZmZXdxeThCdHN1RWRNYWp0S3BkaWJqVU1lOWFjVjlpQmFKLThrcDlkV3RabnpXOVpfLW5rOEh3WUVrMUxaSkJMX3lDRzJOMVpycWpiSzhNelNOVVBhU05FSDFRek9BeTJnZVBJanVWUWdxWE9uT0pGOE1LUzBGUQ?oc=5) — The Motley Fool
+- [15 Top Artificial Intelligence Companies in Berlin](https://builtin.com/articles/top-ai-companies-berlin) — Built In: These Berlin-based AI companies are building generative models, voice assistants, translation tools and enterprise automation platforms.
+- [The Joys of Artificial Intelligence](https://lp.org/the-joys-of-artificial-intelligence/) — Libertarian Party
+
+## Infrastructure
+
+- [The AI data center rush squeezes Black communities](https://baystatebanner.com/2026/12/17/the-ai-data-center-rush-squeezes-black-communities/) — The Bay State Banner
+- [Built as One: The 2027 Data Center Blueprint](https://www.datacenterknowledge.com/ai-data-centers/built-as-one-the-2027-data-center-blueprint) — Data Center Knowledge: Discover why 2027 data center design must start with AI workloads, integrating power, cooling and infrastructure for efficiency and adaptability.
+- [Meta’s massive AI data center is putting Congress’ new permitting law to the test](https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law) — The Verge: A plan to build seven gas plants for the data center is unlawful, advocates contend.
+
+## Models
+
+- [The rise of open-weight artificial intelligence models](https://www.scworld.com/brief/the-rise-of-open-weight-artificial-intelligence-models) — SC Media: As reported by IT Pro, open-weight artificial intelligence models are emerging as a significant alternative to proprietary systems offered by major technology companies.
+- [OpenAI Releases New GPT-6.3 Astra AI Model Amid Year-End Revenue Push](https://www.wsj.com/tech/ai/openai-releases-new-gpt-6-3-astra-ai-model-amid-year-end-revenue-push-02b055e9) — WSJ
+- [Mistral 5. Nano and Flash](https://mistral.ai/news/mistral-5/) — Mistral AI: The most powerful AI platform for enterprises. Customize, fine-tune, and deploy AI assistants, autonomous agents, and multimodal AI with open models.
+
+## Policy
+
+- [Exclusive | Behind Xi’s Purge of Shanghai Boss: Clashes Over AI Policy](https://www.wsj.com/world/china/behind-xis-purge-of-shanghai-boss-clashes-over-ai-policy-91450d8a) — WSJ
+- [Edgartown considers AI policy](https://www.mvtimes.com/2026/12/17/edgartown-considers-ai-policy/) — MV Times: Edgartown Town Administrator James Hagerty presented a new artificial intelligence (AI) governance draft policy to the Edgartown Select Board on Monday, Dec. 7, saying the town needs clear standards as AI tools become a part of the town’s municipal work. “AI is…
+- [From Pilot to Practice: Health AI Policy Grows Up in 2026](https://www.manatt.com/insights/newsletters/health-highlights/from-pilot-to-practice-health-ai-policy-grows-up-in-2026) — Manatt, Phelps & Phillips, LLP
+
+## Research
+
+- [Google It: Study Shows Search Engines Support Independent Learning Better Than Chatbots](https://news.research.gatech.edu/2026/12/17/google-it-study-shows-search-engines-support-independent-learning-better-chatbots) — Georgia Institute of Technology: In an age of generative AI, Google Search and other traditional search engines may still be the most effective learning tools for finding information.A recent Microsoft Research study, led by a Georgia Tech student, supports concerns that AI chatbots like ChatGPT and…
+- [UNH Student Earns National Recognition for Research on AI and Wages](https://www.unh.edu/news/unh-student-earns-national-recognition-research-ai-wages) — University of New Hampshire: How does AI exposure relate to wages? UNH economics student Jesse Harriott ’26 earns a national research award for exploring the wage advantage of economics graduates.
+- [Finding a Cure for HIV with the Help of AI](https://www.amfar.org/news/finding-a-cure-for-hiv-with-the-help-of-ai/) — amfAR: An amfAR-supported study using artificial intelligence is defining how immune cells and HIV interact and what that means for curing HIV.
+
+## Robotics
+
+- [Embodied AI as the Next Major Evolution of Artificial Intelligence](https://www.roboticstomorrow.com/article/2026/11/embodied-ai-as-the-next-major-evolution-of-artificial-intelligence/27424) — Robotics Tomorrow: Screen-based AI is powerful for information retrieval, but it remains transactional and impersonal. Physical AI can occupy the same spaces as people, perceive the environment visually, use facial expressions and body language, and build trust.
+- [Ambi Robotics and Pickle Robot integrate automated palletizing, truck unloading](https://www.therobotreport.com/ambi-robotics-pickle-robot-integrate-automated-palletizing-truck-unloading/) — The Robot Report
+- [To adapt an AI model to a small device, keep its training notes concise](https://news.mit.edu/2026/to-adapt-ai-model-to-small-device-keep-training-notes-concise-1217) — MIT News: AI models tend to write out all their calculations during training, making it difficult to run them on resource-constrained devices. The “LARS” method developed by MIT CSAIL researchers pools those details into something more concise, reducing LLMs’ memory footprint on GPUs and…
+
+## Safety
+
+- [Sherrill proposes AI safety regulations as other states move to rein in tech companies](https://jerseyvindicator.org/2026/12/17/sherrill-proposes-ai-safety-regulations-as-other-states-move-to-rein-in-tech-companies/) — The Jersey Vindicator: Three states have already enacted laws governing advanced artificial intelligence, and four attorneys general sued major AI developers Wednesday over public safety risks.
+- [Attorney General Phil Weiser secures major privacy and AI safety protections in Character.AI bankruptcy sale](https://coag.gov/press-releases/weiser-secures-major-privacy-and-ai-safety-protections-in-character-ai-bankruptcy-sale/) — Colorado Attorney General (.gov): Dec. 17, 2026 (DENVER) – Attorney General Phil Weiser led a coalition of 48 attorneys general in securing significant consumer privacy and artificial intelligence safety protections as part of the bankruptcy sale of AI chatbot platform Character.AI. The agreement protects \[…\]
+- [Attorney General Ellison secures major privacy and AI safety protections in Character.AI bankruptcy sale](https://news.google.com/rss/articles/CBMigAFBVV95cUxNMU5ibWxhVDZobldiejVTcGZoUUZBbmlNMkZQdkhBMXhraHk1a2RUN0VXTUE0bWJFZGhhSGlBMUZJeFhmV1BpUVhScXBlX3pZZnBreDFnMUhGMTctSUpoZ1FqQjdNc256M3UyazUtdC0wbVNLVFVINjZEZnNnUURiWg?oc=5) — Minnesota Attorney General's Office
