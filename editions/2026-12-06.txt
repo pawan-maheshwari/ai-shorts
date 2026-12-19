@@ -1,0 +1,54 @@
+# AI news on 6 December 2026 — AIShorts daily edition
+
+> On 6 December 2026, AIShorts tracked 27 artificial-intelligence news stories from 27 publishers. The lead story was “2 Artificial Intelligence (AI) Chip Stocks That Could Help Set You Up for Life” (Nasdaq). The biggest topics were business (9), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-12-06.html  
+Updated: 2026-12-06T09:41:49.769Z
+
+## Business
+
+- [Artificial Intelligence Companions, Loneliness, and Digital Overreliance Among Adolescents and Young Adults: A Narrative Review](https://www.cureus.com/articles/546237-artificial-intelligence-companions-loneliness-and-digital-overreliance-among-adolescents-and-young-adults-a-narrative-review) — Cureus
+- [Why Israel Matters in America’s Artificial Intelligence Competition with China](https://www.meforum.org/mef-observer/why-israel-matters-in-americas-artificial-intelligence-competition-with-china) — Middle East Forum
+- [Artificial intelligence fears cannot be ignored](https://www.taipeitimes.com/News/editorials/archives/2026/12/06/2003868953) — Taipei Times: Voters’ apparent rejection of data-center construction in the US midterm elections and the ongoing saga over Jensen Huang’s (黃仁勳) on-and-off-and-on-again leadership of Nvidia might well be clouding Americans’ views on artificial intelligence (AI). That prospect bodes ill for the industry and, more…
+- [The world needs an international agency to oversee artificial intelligence. Right now!](https://bullyingsinfronteras.blogspot.com/2026/12/the-world-needs-international-agency-to.html) — Bullying Sin Fronteras
+- [AI and the Promise of Organized Knowledge](https://issues.org/artificial-intelligence-organized-knowledge-funtowicz/) — Issues in Science and Technology
+- [Olive Free Library adapts to artificial intelligence](https://www.dailyfreeman.com/2026/12/05/olive-free-library-adapts-to-artificial-intelligence/) — Daily Freeman: The Olive Free Library’s mission is to provide information and services that educate and connect the some 4,000 residents of the town.
+- [Artificial intelligence for clinically significant prostate cancer detection: a modality-specific meta-analysis of MRI reader workflows and emerging ultrasound applications](https://www.springermedicine.com/artificial-intelligence-for-clinically-significant-prostate-canc/54063536) — springermedicine.com: Prostate MRI is central to the guideline-recommended prebiopsy assessment of men with suspected prostate cancer. This pathway aims to detect clinically significant prostate cancer (csPCa), generally defined as International Society of Urological …
+- [Is Artificial Intelligence Behind the Latest Cryptocurrency Market Crash?](https://southfloridareporter.com/is-artificial-intelligence-behind-the-latest-cryptocurrency-market-crash/) — South Florida Reporter: Fears that artificial intelligence could crack digital encryption just sent Bitcoin plunging to its lowest point since 2024.
+- [The Intelligent Economy: China's New Growth Engine Driven by Artificial Intelligence](https://www.alwihdainfo.com/the-intelligent-economy-chinas-new-growth-engine-driven-by-artificial-intelligence/) — Alwihda Info: Driven by rapid advancements in artificial intelligence and robust infrastructure, China's intelligent economy is rapidly expanding, transforming traditional industries and emerging as a powerful national growth engine.
+
+## Infrastructure
+
+- [2 Artificial Intelligence (AI) Chip Stocks That Could Help Set You Up for Life](https://www.nasdaq.com/articles/2-artificial-intelligence-ai-chip-stocks-could-help-set-you-life) — Nasdaq
+- [Industrials Sector Observer: How to Play the AI Data-Center Buildout Theme](https://www.morningstar.com/business/insights/research/ai-data-center-infrastructure-investing) — Morningstar
+- [In Case You Missed It: A.I./Data Center Articles - NewClips From Last Week - December 7](http://paenvironmentdaily.blogspot.com/2026/12/in-case-you-missed-it-aidata-center.html) — PA Environment Digest Blog: Here are Articles and NewsClips on A.I. and data center issues from the last two weeks you may have missed-- -- In Case You Missed It: A.I./...
+
+## Models
+
+- [Mistral Crash Dynamics (Crashtral): physics foundation model](https://mistral.ai/news/mistral-crash-dynamics/) — mistral.ai: Mistral Crash Dynamics, aka Crashtral, predicts full-vehicle crash trajectories in seconds with millimeter-scale accuracy.
+- [Mistral Targets Automotive Sector With New AI Crash-Prediction Model](https://www.wsj.com/tech/ai/mistral-targets-automotive-sector-with-new-ai-crash-prediction-model-aebf3d84) — WSJ
+- [Anthropic to launch applied frontier AI lab in India in early 2027](https://www.reuters.com/world/india/anthropic-launch-applied-frontier-ai-lab-india-early-2027-2026-12-03/) — Reuters
+
+## Policy
+
+- [‘Unified across the political spectrum’: protesters march in London to demand AI regulation | AI (artificial intelligence)](https://www.theguardian.com/technology/2026/dec/05/protesters-march-london-demand-ai-regulation) — The Guardian: Campaign group Pull the Plug calls for ‘people-led’ legislation as others seek moratorium on new datacentres
+- [What Is an Insurance AI Policy and Why Does Your Carrier Need One?](https://www.carriermanagement.com/features/2026/12/05/294579.htm) — Carrier Management: An insurance AI policy goes further than a quick note about what not to share with public chatbots. That note is a common and fine start. It matters
+- [New California law targets AI chatbots in customer service, requires access to humans](https://news.google.com/rss/articles/CBMiugFBVV95cUxOMVdMd3JPNEtSSzhOVHZvS29xXzlZd25HOXBISWlkcHhMVTZzdTlyRkw5bGRlQjE4TXk1ZXdPZjJLVHVsNVM4LWxOR3pIMS1fRDZqdFhWcEpXdURKdWFlZWNJMlpQNjhlcGFyZVFwd3ZJSHFxbTdYUU5yRG5XS2x2MVBmTXpuaWo0MlJwUnNNQU4yaGgydWhQMGk5dE9IdUl2bWNqRmQxOVRLa05Bd05zbWFfNENtN2h0aWfSAb8BQVVfeXFMT3E1WjJpY0ctMmQtb1VHOTF0WjZaX1pFcE5LdE5sYUsycEF5bTF1UFo5SGVNLWVJT2hFODBwNFNTcXVaYU9USTN5dnR5Wmp0R2tJc3V1cE5WaWpsZTNlNmwzMzBiemQ2SDFGOTBwd3RBSS0yV21tMno0akxoZldGLVVHUUFJM1RuOFhCNVZ2WXhka0xRWE9UOG9JeTR5aEtwQUhNbkxYZmYwOG9qbnBGaGlKb1pEVGFtTGVKc3RNY2M?oc=5) — KTLA
+
+## Research
+
+- [Associate professor: Artificial intelligence agents opening the door to self-improving systems](https://eng.auburn.edu/news/2026/12/associate-professor-ai-agents-opening-the-door-to-self-improving-systems.html) — Auburn University
+- [From the Lab to the Wild: Researchers Use AI to Study Monkey Behavior](https://news.research.gatech.edu/2026/12/03/lab-wild-researchers-use-ai-study-monkey-behavior) — Georgia Institute of Technology: Researchers from Georgia Tech and Emory University have developed a facial recognition model that can successfully identify individual capuchin monkeys. The model is part of a touchscreen system that integrates artificial intelligence (AI) and primatology to study cognition in wild capuchin monkeys,…
+- [Wellbeing and AI use: a study of 2,000 Claude users](https://www.anthropic.com/research/wellbeing-ai-use) — Anthropic: We studied how about 2,000 Claude users’ wellbeing relates to their AI use. How they approached AI tended to be more closely linked to wellbeing than how much they used Claude.
+
+## Robotics
+
+- [Humanoid AI Robot Seeks To Win Over Skeptical New Yorkers](https://www.barrons.com/news/humanoid-ai-robot-seeks-to-win-over-skeptical-new-yorkers-80efd631) — Barron's
+- [Agility’s Digit Humanoid Robot Joins US Air Force To Inspect Aircraft](https://www.forbes.com/sites/johnkoetsier/2026/12/03/agilitys-digit-humanoid-robot-joins-the-air-force-to-inspect-aircraft/) — Forbes
+- [XPeng IRON humanoid robot: price and profit forecast](https://karlobag.eu/en/technology/xpeng-iron-humanoid-robot-45-000-price-ambition-and-plan-to-out-earn-its-car-bus-qrfmb/) — KarloBag.eu: XPeng puts the prospective IRON price above 300,000 yuan and estimates a 50% margin, while targeting robot profits that could surpass its car business.
+
+## Safety
+
+- [Artificial Intelligence, Emerging Technologies, and the Women, Peace and Security Agenda: Mapping Risks, Harms, and Benefits](https://giwps.georgetown.edu/resource/artificial-intelligence-emerging-technologies-and-the-women-peace-and-security-agenda-mapping-risks-harms-and-benefits/) — Georgetown University: This framing note examines the gendered implications of AI for peace and security. It provides a snapshot of risks, harms, and benefits at the intersection of the Women, Peace and Security (WPS) Agenda and AI, bringing together relevant resources while identifying issues…
+- [White House Sets Dec. 31 AI Safety Deadline for 6 Firms](https://shattered.io/white-house-ai-safety-pledges-dec-31-auditor-six-firms-dec-6/) — shattered.io: White House AI safety pledges give 6 firms until Dec. 31, 2026 to form a team and hire an auditor. What is confirmed and what is not.
+- [Network-Induced Bottlenecks in Distributed AI Safety Oversight](https://www.alphaxiv.org/abs/2612.distributed-ai-safety-oversight-bottlenecks) — alphaXiv: The ability of a network of AI safety evaluation institutions to process its workload depends not merely on the amount of evaluation capacity available to it, but also on the distribution of work...

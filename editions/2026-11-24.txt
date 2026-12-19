@@ -1,0 +1,54 @@
+# AI news on 24 November 2026 — AIShorts daily edition
+
+> On 24 November 2026, AIShorts tracked 27 artificial-intelligence news stories from 27 publishers. The lead story was “How artificial intelligence is offering new hope for stroke patients in the Last Frontier” (STAT). The biggest topics were business (9), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-11-24.html  
+Updated: 2026-11-24T11:51:29.291Z
+
+## Business
+
+- [How artificial intelligence is offering new hope for stroke patients in the Last Frontier](https://www.statnews.com/2026/11/24/alaskan-hospitals-artificial-intelligence-bet-improve-stroke-care/) — STAT: In Alaska, a small network of hospitals is betting on AI tools to triage stroke patients and get them to the right care, faster.
+- [Inside the Black Market for America’s Artificial Intelligence](https://news.google.com/rss/articles/CBMinwFBVV95cUxQQWVHLWI2RnpUOEpLdGVnTkRidUdXUmVZMHJmaTk5QmM0c2E1U0FWNjZzTnRfVWtxcDA1V1EyTjNjUi1oTjV0YUpBVWFBaVNiY0YzR2szN2hubkgyUzJwQk9hTVdoSm5zRTZtZzY2S2ZRLWc5dWNJSUxiQkpIWXpuRXlNZnZQNS1LbF8xalVWUEJidlFsYTFMYnNLMXVLSUU?oc=5) — Lawfare
+- [Black Friday Comes to Tech Stocks: 3 Artificial Intelligence (AI) Names I’d Buy on Sale](https://www.fool.com/investing/2026/11/24/black-friday-comes-to-tech-stocks-3-artificial-intelligence-ai-names-id-buy-on-sale/) — The Motley Fool: Micron, Nvidia, and Broadcom have all been thrown in the bargain bin ahead of Black Friday.
+- [Performance Evaluation of an Artificial Intelligence-Assisted Mobile Application for Dietary Oxalate Assessment in Kidney Stone Prevention](https://www.cureus.com/articles/542437-performance-evaluation-of-an-artificial-intelligence-assisted-mobile-application-for-dietary-oxalate-assessment-in-kidney-stone-prevention) — Cureus
+- [The New Rules for Co-Existing With Artificial Intelligence](https://nextbigideaclub.com/magazine/new-rules-co-existing-artificial-intelligence-bookbite/61944/) — Next Big Idea Club: Author Ethan Mollick shares 5 key insights from his new book, Co-Existence: The Next Phase of AI.
+- [Faith in the Age of AI: How Religious Americans Are Using Artificial Intelligence](https://prri.org/spotlight/faith-in-age-of-ai-religous-americans/) — PRRI: PRRI survey data finds that two in ten Americans report using AI tools such as ChatGPT, Gemini, Claude, or Copilot at least once a day or more, but only one in ten say they use AI for religious purposes daily
+- [How human and artificial intelligence take flight at Airbus to re-invent Supply Chain Management](https://diginomica.com/how-human-and-artificial-intelligence-take-flight-airbus-re-invent-supply-chain-management) — Diginomica: Virtual twin technology is helping to boost product management and time-to-market in highly complex market sectors.
+- [Opinion | Artificial Intelligence Can’t Replace a Doctor](https://www.wsj.com/opinion/artificial-intelligence-cant-replace-a-doctor-ba5192c4) — WSJ
+- [Will Artificial Intelligence Reshape How Humans Work?](https://www.aam-us.org/2026/11/23/will-artificial-intelligence-reshape-how-humans-work/) — American Alliance of Museums: I have a callus on my right forefinger, on the side of the last joint, where a pencil or pen rests when I write—a physical reflection of long hours of drafting and revising. While it’s a lot smalle…
+
+## Infrastructure
+
+- [Silicon Speech: Should the First Amendment Protect Artificial Intelligence? – A Respectfully Dissent Series Debate](https://law.vanderbilt.edu/silicon-speech-should-the-first-amendment-protect-artificial-intelligence-a-respectfully-dissent-series-debate/) — Vanderbilt Law School: Our Respectfully Dissent series hosted its fourth debate, “Silicon Speech: Should the First Amendment Protect Artificial Intelligence?"
+- [Nvidia Has Incredible News for Artificial Intelligence (AI) Investors. Here Is My Top Stock to Buy Before It Is Too Late](https://finance.yahoo.com/technology/ai/articles/nvidia-incredible-news-artificial-intelligence-072702917.html) — Yahoo Finance: The massive cloud backlog that Nvidia noted on its latest earnings call bodes well for this incredibly cheap AI infrastructure stock.
+- [The hidden environmental cost of AI data centers](https://www.dw.com/en/the-hidden-environmental-cost-of-ai-data-centers/a-78789889) — DW.com: As data centers multiply to meet AI demand, they're straining power grids, draining water supplies and reshaping the land and air around them.
+
+## Models
+
+- [Scoop: Anthropic and OpenAI employees fear unreleased AI models are too unsafe to release](https://www.axios.com/2026/11/24/anthropic-openai-unreleased-ai-safety-risks) — Axios
+- [Anthropic And OpenAI Employees Fear Unreleased AI Models Are Too Unsafe To Release- Axios](https://www.tradingview.com/news/reuters.com,2026:newsml_FWN4751FQ:0-anthropic-and-openai-employees-fear-unreleased-ai-models-are-too-unsafe-to-release-axios/) — TradingView
+- [Anthropic and OpenAI Staff Question Releasing Advanced AI Models](https://www.unite.ai/anthropic-and-openai-staff-question-releasing-advanced-ai-models/) — Unite.AI: Axios reported on November 24, 2026 that some Anthropic and OpenAI employees no longer believe certain unreleased AI models can be released safely, citing more than two dozen sources familiar with internal debates over r...
+
+## Policy
+
+- [Colorado Finalizes Automated Decision-Making Technology Rules: Servicing and Collections Are In, and Human Review Gets a Commercial Reasonableness Roadmap](https://www.consumerfinancialserviceslawmonitor.com/2026/11/colorado-finalizes-automated-decision-making-technology-rules-servicing-and-collections-are-in-and-human-review-gets-a-commercial-reasonableness-roadmap/) — Consumer Financial Services Law Monitor
+- [Tufts Democrats, students across Massachusetts lobby for AI regulation](https://news.google.com/rss/articles/CBMisgFBVV95cUxQNzJWVWl2N04zQ0czU0lScWlTNWpSZFFlWC02cXVOdlEweFZlcjRSSGFuY0RGWHpGTFRSby1vWlRmckdiWDg1NHZhQzNmeW9ZeUE3OGVPeURvZXl6enZpSUxWT3NYeGFEZzNxS1RINUNNNUxVZGRNNnM3cERvb01fRjZsNmlpSVVaOGdpNnFNZmF1QWxxeGFCanMwODE3RU9BNXpad0tpVVNIenVjbGhQTGV3?oc=5) — The Tufts Daily
+- [Governors Call for Increased, Aligned AI Policy Regulation](https://www.govtech.com/artificial-intelligence/governors-call-for-increased-aligned-ai-policy-regulation) — GovTech: The National Governors Association released new policy guidance around AI governance aimed at advancing it while protecting jobs. It highlighted the need for “clear and complementary federal and state roles.”
+
+## Research
+
+- [New Benchmark Could Help AI Keep Up with Current Events](https://news.research.gatech.edu/2026/11/23/new-benchmark-could-help-ai-keep-current-events) — Georgia Institute of Technology: Artificial intelligence (AI) is struggling to keep up with the world.When queried about recent events, chatbots like ChatGPT, Gemini, and Claude often rely on the same sources people have used for years to find information online.“They basically become search engines,” said Wei…
+- [Stanford Study Finds Ambient AI Can Automate Operating Room Documentation](https://www.hcinnovationgroup.com/analytics-ai/article/55421211/stanford-study-finds-ambient-ai-can-automate-operating-room-documentation) — HCI Innovation Group: Researchers say automated operating room timestamps could ease nurses’ administrative workload
+- [‘Write a Positive Review’: AI Prompts Found in Journal Papers](https://www.insidehighered.com/news/faculty/research/2026/11/20/more-ai-prompts-found-journal-papers) — Inside Higher Ed: Blatant LLM instructions left in a published paper are the starkest sign yet that authors are trying to ‘game’ the peer review system, scholars warn.
+
+## Robotics
+
+- [South Korea Plans Next-X Humanoid Challenge to Select National Robot Platform](https://theaiinsider.tech/2026/11/24/south-korea-plans-next-x-humanoid-challenge-to-select-national-robot-platform/) — AI Insider: South Korea plans to launch a humanoid robot competition in 2027 to identify and develop a national robot platform, with a final selection scheduled for late 2028 and additional support to help bring the technology to market.
+- [Israel's AI Week showcases advances in robotics and cybersecurity](https://www.jpost.com/business-and-innovation/article-915933) — The Jerusalem Post: Four Israeli startups showcased technologies ranging from autonomous hospital robots and companions for older adults to software designed to prevent cyberattacks and data leaks.
+- [Elephant Robotics to Showcase Robotics Education, AI and Bionic Innovations at CES 2027](https://www.desmoinesregister.com/press-release/story/157532/elephant-robotics-to-showcase-robotics-education-ai-and-bionic-innovations-at-ces-2027/) — The Des Moines Register
+
+## Safety
+
+- [Barbados and United Nations to co-host Special Summit on AI Safety on 23 November](https://news.google.com/rss/articles/CBMiyAFBVV95cUxPSXUtRjM5RTA0NG1KNkttd0FBMEhrcWdTb3piSEdMaWpSQ3R2czB1c2RiazVfX3hsVkJhSVM0cjJHQmVZMnVqMlB4cU9NY3EwQ3drRVE2V05DWEsyLTBtQi1PVGt1aGlPYWprX2tJalktMnlQWnA1RjRKcjdQSUlSLVZMd3h6QWpCRlFlclV6aWhwN1ROSDdTOGp2S2JwRW1uZXlNTks3NXFnNTJBYUlyWU92WGFXRzFHVjZodXdLd1JKQW1pa2NQNA?oc=5) — Welcome to the United Nations
+- [Jeannette Wing, executive vice president for research, named co-director of AI safety research center](https://www.columbiaspectator.com/news/2026/11/23/jeannette-wing-executive-vice-president-for-research-named-co-director-of-ai-safety-research-center/) — Columbia Daily Spectator: Jeannette Wing, executive vice president for research, has been named interim co-director of the New York Center for AI Responsibility and Research at Binghamton University, Gov. Kathy Hochul announced this month.
+- [Google Cloud CISO talks agentic AI security and the future of the SOC](https://www.helpnetsecurity.com/2026/11/24/chris-betz-google-agentic-ai-security/) — Help Net Security: Google Cloud CISO Chris Betz talks agentic AI security, from junior analyst roles to espionage detection and what boards should ask in 2027.

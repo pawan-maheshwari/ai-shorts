@@ -1,0 +1,52 @@
+# AI news on 13 December 2026 — AIShorts daily edition
+
+> On 13 December 2026, AIShorts tracked 25 artificial-intelligence news stories from 24 publishers. The lead story was “SpaceX, Anthropic, or Nvidia: Which Is the Best Artificial Intelligence (AI) Stock to Buy for 2027?” (Yahoo Finance). The biggest topics were business (7), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-12-13.html  
+Updated: 2026-12-13T15:17:00.365Z
+
+## Business
+
+- [Teens’ Retort to All Things Untrue or Uncool: ‘That’s A.I.’](https://www.nytimes.com/2026/12/13/business/thats-ai-teens.html) — The New York Times
+- [Can Artificial Intelligence Teach Reading? At Alpha School, Answer Could Be Yes](https://www.the74million.org/article/can-artificial-intelligence-teach-reading-at-alpha-school-answer-could-be-yes/) — The 74 Million: Aldeman: During a visit, I saw computers guiding young students in the same class through lessons at different levels in a way no teacher can.
+- [Artificial intelligence talks a good game, but it has nothing to lose](https://vtdigger.org/2026/12/11/artificial-intelligence-talks-a-good-game-but-it-has-nothing-to-lose/) — VTDigger: Chatbots can make a convincing case for any position, much as the Sophists did in ancient Athens. But a machine never has to live with the consequences of what it says.
+- [Europe is building artificial intelligence centres, and America will decide who may use them](https://tomorrowsaffairs.com/europe-is-building-artificial-intelligence-centres-and-america-will-decide-who-may-use-them) — Tomorrow's Affairs: American rules apply to American processors wherever they are and whoever has bought them, and the European contract itself obliges the operator to comply with them
+- [Crypto’s next reckoning: artificial intelligence, quantum computing, and Washington](https://fortune.com/2026/12/12/crypto-reckoning-ai-quantum-computing-washington-bitcoin/) — Fortune
+- [What Pilots Learned from Autopilot Could Change How Doctors Use Artificial Intelligence](https://bidmc.org/news-stories/all-news-stories/news/2026/12/doctors-ai-endoscopy-lessons-from-autopilot) — Beth Israel Deaconess Medical Center
+- [Bill Gates warns cyberattacks will be weekly as AI threats grow](https://clb.org.hk/en/artificial-intelligence/Bill-Gates-warns-cyberattacks-will-be-weekly-as-AI-threats-g-12834d) — China Labour Bulletin: Bill Gates has warned that cyberattacks will occur weekly over the next year as hackers use advanced AI models. He told US Congress that digital systems must…
+
+## Infrastructure
+
+- [SpaceX, Anthropic, or Nvidia: Which Is the Best Artificial Intelligence (AI) Stock to Buy for 2027?](https://finance.yahoo.com/technology/ai/articles/spacex-anthropic-nvidia-best-artificial-074701272.html) — Yahoo Finance
+- [NVIDIA vs. Taiwan Semiconductor Manufacturing: Which Artificial Intelligence Stock Is a Better Buy for 2027?](https://www.nasdaq.com/articles/nvidia-vs-taiwan-semiconductor-manufacturing-which-artificial-intelligence-stock-better) — Nasdaq
+- [Aurora Data Center Slows AI to Keep the Power Grid Stable](https://spectrum.ieee.org/aurora-energy-flexible-data-center) — IEEE Spectrum: Nvidia and Emerald AI’s facility lowers power use when the grid is strained
+
+## Models
+
+- [OpenAI announces GPT-6.3 Astra after lukewarm reception to its previous model](https://www.cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html) — CNBC: OpenAI's latest release lands roughly a month after the launch of GPT-6.2 Astra, which disappointed users.
+- [OpenAI launches GPT-6.3 Astra following criticisms of prior AI model](https://finance.yahoo.com/technology/article/openai-launches-gpt-63-astra-following-criticisms-of-prior-ai-model-212237182.html) — Yahoo Finance: OpenAI has launched its newest frontier model, GPT-6.3 Astra.
+- [Mistral and Morocco Release Open-Source AI Model That Transcribes Darija in Real Time](https://iafrica.com/mistral-and-morocco-release-open-source-ai-model-that-transcribes-darija-in-real-time/) — iAfrica.com: French AI company Mistral and Morocco's government have released an open-source AI model that transcribes Moroccan Darija and other Arabic dialects as people
+
+## Policy
+
+- [Agents of Change: The Current State of Artificial Intelligence Policy - House Judiciary Committee Republicans | (.gov)](https://judiciary.house.gov/committee-activity/hearings/agents-change-current-state-artificial-intelligence-policy) — House Judiciary Committee Republicans | (.gov): Agents of Change: The Current State of Artificial Intelligence Policy House Judiciary Committee Republicans | (.gov)
+- [Exclusive | Behind Xi’s Purge of Shanghai Boss: Clashes Over AI Policy](https://www.wsj.com/world/china/behind-xis-purge-of-shanghai-boss-clashes-over-ai-policy-91450d8a) — WSJ
+- [Careless AI regulation could hurt California and the nation](https://www.ocregister.com/2026/12/13/careless-ai-regulation-could-hurt-california-and-the-nation/) — Orange County Register: Rather than pause AI development, perhaps we should pause SB 11 and the rest of the regulatory onslaught Sacramento is unleashing.
+
+## Research
+
+- [Artificial Intelligence and the Ethics of Self-Study](https://www.cpajournal.com/2026/12/11/artificial-intelligence-and-the-ethics-of-self-study-2/) — The CPA Journal
+- [Understanding the acceleration in AI capabilities](https://www.anthropic.com/research/acceleration-in-ai-capabilities) — Anthropic: Under what circumstances should we expect the acceleration in AI progress to continue, and where might it take the world if it does?
+- [10 years: From a landmark paper to one million AI eye screenings](https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings/) — Google Research
+
+## Robotics
+
+- [Chinese robotics firms to showcase advances at CES 2027 as physical AI takes center stage](https://www.globaltimes.cn/page/202612/1376164.shtml) — Global Times: Physical artificial intelligence (AI) is set to take center stage at CES 2027 in Las Vegas, with an expanded robotics exhibition and Chinese robotics companies including Unitree Robotics, AgiBot, Galbot and Simplexity Robotics showcasing their latest technological and commercial advances, according to…
+- [Humanoid robot soldier wows China air show, but combat use may be years away](https://www.reuters.com/world/china/humanoid-robot-soldier-wows-china-air-show-combat-use-may-be-years-away-2026-12-10/) — Reuters
+- [The Robot Wars fans building a new generation of competitors](https://www.bbc.com/news/videos/cmd61e6x8n7do) — BBC: Combat Robotics NI brings together beginners and experienced competitors
+
+## Safety
+
+- [Trump signs memorandum to bolster cybersecurity with artificial intelligence](https://www.scworld.com/brief/trump-signs-memorandum-to-bolster-cybersecurity-with-artificial-intelligence) — SC Media: A new national security presidential memorandum aims to strengthen American cybersecurity by integrating artificial intelligence to counter emerging digital threats, with further coverage provided by Fedscoop.
+- [There is a path forward to AI safety — if we’re willing to take it](https://www.inquirer.com/opinion/commentary/ai-humanity-extinction-predictions-charge-reckless-endangerment-20261213.html) — Inquirer.com: AI CEOs who have publicly confessed to developing products that could kill eight billion people have violated the reckless endangerment statutes in 23 states and should be charged.
+- [Burnham Takes Frontier AI Safety Push to Miami G20 Summit – QNC News](https://t.co/ammMOnz844) — Howl.Link

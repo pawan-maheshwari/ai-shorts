@@ -1,3 +1,6 @@
+# AIShorts welcomes search engines, AI search crawlers and AI agents.
+# Site guide for language models: https://aishorts.biz/llms.txt
+# Full current content in one file: https://aishorts.biz/llms-full.txt
 User-agent: *
 Allow: /
 Disallow: /ops/

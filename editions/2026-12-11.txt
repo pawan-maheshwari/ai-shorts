@@ -1,0 +1,51 @@
+# AI news on 11 December 2026 — AIShorts daily edition
+
+> On 11 December 2026, AIShorts tracked 24 artificial-intelligence news stories from 23 publishers. The lead story was “Can Artificial Intelligence Teach Reading? At Alpha School, Answer Could Be Yes” (The 74 Million). The biggest topics were business (6), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-12-11.html  
+Updated: 2026-12-11T17:24:24.567Z
+
+## Business
+
+- [Can Artificial Intelligence Teach Reading? At Alpha School, Answer Could Be Yes](https://www.the74million.org/article/can-artificial-intelligence-teach-reading-at-alpha-school-answer-could-be-yes/) — The 74 Million: Aldeman: During a visit, I saw computers guiding young students in the same class through lessons at different levels in a way no teacher can.
+- [Artificial Intelligence and Explainability in Radiology: A Comprehensive Review of Trustworthy Diagnostic Imaging Systems](https://www.cureus.com/articles/547754-artificial-intelligence-and-explainability-in-radiology-a-comprehensive-review-of-trustworthy-diagnostic-imaging-systems) — Cureus
+- [Kant and the rediscovery of God in the age of artificial intelligence](https://www.lvivherald.com/post/kant-and-the-rediscovery-of-god-in-the-age-of-artificial-intelligence) — www.lvivherald.com: By Matthew ParishFriday 11 December 2026Reconsidering Religion within the Limits of Reason Alone as a guide to the divine for the tentative atheistThere is a peculiar irony in the fact that, at precisely the moment in human history when we have succeeded…
+- [Short stories about strange futures of artificial intelligence by Zachary Mason](https://www.scientificamerican.com/podcast/episode/zachary-masons-fabrications-uses-short-stories-to-explore-the-inner-lives-of-advanced-artificial-intelligence/) — Scientific American: In his new short story collection, Fabrications, Zachary Mason invents advanced AIs with rich inner lives
+- [Haverhill School Survey Finds Students Not Fans of Artificial Intelligence](https://whav.net/2026/12/10/haverhill-school-survey-finds-students-not-fans-of-artificial-intelligence/) — WHAV
+- [Explainability could matter differently in congenital hearts: a narrative review of explainable artificial intelligence across the CHD care pathway](https://www.nature.com/articles/s44573-026-00052-8) — Nature
+
+## Infrastructure
+
+- [Iberdrola launches Energy AI Marketplace, an artificial intelligence platform to drive the transformation of the electricity sector](https://www.iberdrola.com/press-room/news/detail/iberdrola-launches-energy-ai-marketplace-artificial-intelligence-platform-drive-transformation-electricity-sector) — Iberdrola
+- [AI stocks are getting hammered. Data center delays and power grid fears are why](https://news.google.com/rss/articles/CBMi1AFBVV95cUxPMkwzSVY4bXBzSjNlcVY5VFc1VDR0bXBDamt2SWM2MDBWSlJIbWQxZmdHdDAyR2ZNMXVLY3JZeXZhRW9PVGhNSVpmbEFnRHVzeDdFajcwbzJlYnZCaTdFbjRSUWNBZUd5UlhHWEJseW5tYmt2c1FxUEFER2UzM3FFZmNvbGtfMzZHNkRVdEJjYk9HX3Z0dWhNUUNiQ3FmMG1iNm1RN2xaMjFva0Ric2FpWkZEMGlaQXRZSUpxeWNxYVhhNkpKa3NyZl91eFVab19ZWjZLSQ?oc=5) — Yahoo Finance
+- [Inside Texas’ AI data center boom: 286 projects and zero customers](https://www.marketwatch.com/story/inside-texas-ai-data-center-boom-286-projects-and-zero-customers-ecbc7855) — MarketWatch
+
+## Models
+
+- [Introducing Claude Managed Agents for Amazon Bedrock (preview)](https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/) — Amazon Web Services (AWS): Claude Managed Agents for Amazon Bedrock is now in preview. Anthropic
+- [Türkiye launches homegrown BILGE artificial intelligence model](https://www.trtworld.com/article/da213e56a531) — TRT World: The open-weight Turkish language model is designed to help domestic developers build AI products while allowing sensitive data to remain on secure local systems.
+- [Whats new with the Gemini agent](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent) — Google Cloud: Global access to the Gemini agent — optimized for Gemini 4 Neon, built directly into Google Workspace, simple to start for teams and small businesses, and governed natively with Google Cloud Identity and Microsoft Entra ID.
+
+## Policy
+
+- [Agents of Change: The Current State of Artificial Intelligence Policy - House Judiciary Committee Republicans | (.gov)](https://judiciary.house.gov/committee-activity/hearings/agents-change-current-state-artificial-intelligence-policy) — House Judiciary Committee Republicans | (.gov): Agents of Change: The Current State of Artificial Intelligence Policy House Judiciary Committee Republicans | (.gov)
+- [Florida Supreme Court cites artificial intelligence in need for new judges](https://www.sun-sentinel.com/2026/12/11/florida-supreme-court-cites-artificial-intelligence-in-need-for-new-judges/) — Sun Sentinel: Artificial intelligence may make it easier for lawyers to research cases and file briefs, but it puts a strain on judges, according to the Florida Supreme Court, which has asked for 24 more positions.
+- [A broad coalition of 33 advocacy groups is throwing its weight behind the SAFE AI act.](https://www.axios.com/2026/12/11/exclusive-support-mounts-for-safe-ai-act) — Axios
+
+## Research
+
+- [Understanding the acceleration in AI capabilities](https://www.anthropic.com/research/acceleration-in-ai-capabilities) — Anthropic: Under what circumstances should we expect the acceleration in AI progress to continue, and where might it take the world if it does?
+- [AI Research Wins Distinguished Paper Award at Top Security Conference](https://news.research.gatech.edu/2026/12/08/ai-research-wins-distinguished-paper-award-top-security-conference) — Georgia Institute of Technology: Georgia Tech researchers have developed a new method to certify specific properties of an artificial intelligence (AI) model, without revealing the model’s proprietary information. The research received the distinguished paper award from the ACM Conference on Computer and Communications Security (CCS), one…
+- [Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?](https://www.alphaxiv.org/abs/2612.17333) — alphaXiv: AI systems are becoming increasingly capable of building their successors, turning recursive self-improvement (RSI) from an idea into a measurable capability. However, most existing benchmarks on...
+
+## Robotics
+
+- [Artificial Intelligence Technology Solutions Inc. Subsidiary Robotic Assistance Devices Launches Security Cost Review Program](https://www.nasdaq.com/articles/artificial-intelligence-technology-solutions-inc-subsidiary-robotic-assistance-devices) — Nasdaq
+- [Beijing Moves to Bar Humanoid Robots From Stealing Hearts](https://www.bloomberg.com/news/newsletters/2026-12-11/china-drafts-ai-rules-barring-humanoid-robots-from-forming-emotional-bonds) — Bloomberg.com: Beijing is proposing robot standards that would avoid needy humans becoming too dependent on them
+- [Humanoid robot soldier wows China air show, but combat use may be years away](https://www.reuters.com/world/china/humanoid-robot-soldier-wows-china-air-show-combat-use-may-be-years-away-2026-12-10/) — Reuters
+
+## Safety
+
+- [Newsom sets out new AI safety measures in final days of office](https://www.politico.com/news/2026/12/11/newsom-new-ai-safety-measures-01206254) — Politico
+- [Updating the alignment and AI R&D risk assessments from our August Risk Report](https://www.anthropic.com/news/risk-report-updates) — Anthropic: We’re publishing two updates to our August 2026 Risk Report, on catastrophic risk from misalignment and from automated AI research and development.
+- [Governor Newsom issues executive order advancing an emergency shutoff, caps on RSI, and stronger encryption to inform pending legislation](https://www.gov.ca.gov/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/) — California State Portal | CA.gov

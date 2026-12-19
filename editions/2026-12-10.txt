@@ -1,0 +1,51 @@
+# AI news on 10 December 2026 — AIShorts daily edition
+
+> On 10 December 2026, AIShorts tracked 24 artificial-intelligence news stories from 23 publishers. The lead story was “New Graduate Class on Artificial Intelligence to Culminate in Students Offering Policy Recommendations to State Legislators” (UConn Today). The biggest topics were business (6), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-12-10.html  
+Updated: 2026-12-10T16:11:14.892Z
+
+## Business
+
+- [Testimony on Artificial Intelligence (AI) in K-12 Education](https://www.nyclu.org/resources/policy/testimonies/testimony-on-artificial-intelligence-ai-in-k-12-education) — NYCLU
+- [Can cryptography help us trust artificial intelligence?](https://techxplore.com/news/2026-12-cryptography-artificial-intelligence.html) — Tech Xplore: When you ask an AI chatbot a question, how do you know the answer really comes from the model you think you are using? Could a company substitute a cheaper, less capable model, or could someone have hacked or manipulated the system…
+- [Prediction: The Fed's Latest Rate Hike Will Be Huge for Artificial Intelligence (AI) Stocks. Here's the One I'd Buy.](https://www.nasdaq.com/articles/prediction-feds-latest-rate-hike-will-be-huge-artificial-intelligence-ai-stocks-heres-one) — Nasdaq
+- [Can Artificial Intelligence be Governed Globally?](https://www.nextcenturyfoundation.org/can-artificial-intelligence-be-governed-globally/) — Next Century Foundation: Artificial intelligence may soon be able to improve itself faster than governments can respond. With the USA and China locked in an intense technology race
+- [Five Key Points for Using Artificial Intelligence on Dairy Farms](https://www.morningagclips.com/five-key-points-for-using-artificial-intelligence-on-dairy-farms/) — Morning Ag Clips: Explore how AI is transforming the dairy industry with decision support tools and educational resources for dairy professionals.
+- [Role of Artificial Intelligence in Dental Patient Education and Its Influence on Trust, Accuracy, and Misinformation](https://www.cureus.com/articles/546485-role-of-artificial-intelligence-in-dental-patient-education-and-its-influence-on-trust-accuracy-and-misinformation?score_article=true) — Cureus
+
+## Infrastructure
+
+- [AI-powered shopping could change how businesses win and keep customers](https://stories.tamu.edu/news/2026/12/10/ai-powered-shopping-could-change-how-businesses-win-and-keep-customers/) — Texas A&M Stories: Researchers propose a new framework to help businesses navigate a marketplace where artificial intelligence agents make purchasing decisions on consumers’ behalf.
+- [Hawley introduces bill proposing nationwide AI data center moratorium](https://thehill.com/homenews/senate/6269815-hawley-proposes-ai-data-center-moratorium/) — The Hill
+- [Hawley Introduces AI Data Center Moratorium Bill to Protect American Families](https://www.hawley.senate.gov/hawley-introduces-ai-data-center-moratorium-bill-to-protect-american-families/) — U.S. Senate (.gov): WASHINGTON — Today, U.S. Senator Josh Hawley (R-Mo.) introduced new legislation to impose a one-year moratorium on AI data centers unless they meet five stringent conditions. As the first Senate Republican to call for an AI data center moratorium, Hawley believes Congress…
+
+## Models
+
+- [Whats new with the Gemini agent](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent) — Google Cloud: Global access to the Gemini agent — optimized for Gemini 4 Neon, built directly into Google Workspace, simple to start for teams and small businesses, and governed natively with Google Cloud Identity and Microsoft Entra ID.
+- [Chinese AI Model Matches Anthropic's Restricted Mythos in Tests](https://gizmodo.com/remember-that-anthropic-ai-thats-too-dangerous-to-release-china-has-an-open-weight-rival-anyone-can-download-2000850813) — Gizmodo: China's open-weight Kimi AI model matched Anthropic's restricted Claude Mythos on cybersecurity tests, raising concerns about hacking risks.
+- [Anthropic Released Fable 5.2 and Mythos 5.2 \[2026\]](https://shattered.io/anthropic-two-new-claude-models-rumor-2026/) — shattered.io: Anthropic released two Claude models, Fable 5.2 and Mythos 5.2, on November 9, 2026, echoing a double release pattern seen 5+ times since 2025.
+
+## Policy
+
+- [New Graduate Class on Artificial Intelligence to Culminate in Students Offering Policy Recommendations to State Legislators](https://today.uconn.edu/2026/12/new-graduate-class-on-artificial-intelligence-to-culminate-in-students-offering-policy-recommendations-to-state-legislators/) — UConn Today
+- [Rules for Artificial Intelligence-Assisted Police Reports Go Before Oversight Commission Thursday Pasadena police officers who use artificial intelligence to help write reports would have to label each such report as AI-assisted and sign it as their own statement under a draft department policy the Community Police Oversight Commission is scheduled to review Thursday, Dec. 10. ---> https://pasadenanow.com/main/pasadena-police-draft-rules-for-artificial-intelligence-assisted-reports-go-to-oversight-commission-thursday](https://www.facebook.com/pasadena.now/photos/rules-for-artificial-intelligence-assisted-police-reports-go-before-oversight-co/1824905422338214/) — Facebook: Log into Facebook to start sharing and connecting with your friends, family, and people you know.
+- [Using Artificial Intelligence in the Practice of Law](https://www.law.com/thelegalintelligencer/2026/12/10/using-artificial-intelligence-in-the-practice-of-law/) — Law.com
+
+## Research
+
+- [Study: Artificial Intelligence Can Connect People to Much-Needed HIV Healthcare](https://seas.harvard.edu/news/study-artificial-intelligence-can-connect-people-much-needed-hiv-healthcare) — Harvard University: Preliminary results show effectiveness of AI for targeted incentivization
+- [Study shows AI is making a spot for itself in local government; Northwest Arkansas no exception - Northwest Arkansas Democrat-Gazette](https://www.nwaonline.com/news/2026/dec/10/study-shows-ai-is-making-a-spot-for-itself-in/) — Northwest Arkansas Democrat-Gazette: Study shows AI is making a spot for itself in local government; Northwest Arkansas no exception Northwest Arkansas Democrat-Gazette
+- [AI Research Wins Distinguished Paper Award at Top Security Conference](https://news.research.gatech.edu/2026/12/08/ai-research-wins-distinguished-paper-award-top-security-conference) — Georgia Institute of Technology: Georgia Tech researchers have developed a new method to certify specific properties of an artificial intelligence (AI) model, without revealing the model’s proprietary information. The research received the distinguished paper award from the ACM Conference on Computer and Communications Security (CCS), one…
+
+## Robotics
+
+- [Humanoid robot soldier wows China air show, but combat use may be years away](https://www.reuters.com/world/china/humanoid-robot-soldier-wows-china-air-show-combat-use-may-be-years-away-2026-12-10/) — Reuters
+- [Noble Machines Introduces Latest Moby Humanoid Robot, Secures New Investment](https://theaiinsider.tech/2026/12/10/noble-machines-introduces-latest-moby-humanoid-robot-secures-new-investment/) — AI Insider: Noble Machines has introduced a new version of its Moby general-purpose industrial humanoid robot and secured additional investment to increase production and expand deployments in the United States and internationally.
+- [Video: Six Galbot humanoids dance in sync on stage with robot DJ at an event in China](https://interestingengineering.com/ai-robotics/galbot-humanoids-dance-with-robot-dj) — Interesting Engineering: Six Chinese Galbot ET1 humanoid robots perform a synchronized dance routine alongside a robot DJ at a Beijing tech conference.
+
+## Safety
+
+- [Cybersecurity Executives Testify on U.S. Readiness for Artificial Intelligence-based Attacks - C-SPAN](https://www.c-span.org/event/house-committee/cybersecurity-executives-testify-on-us-readiness-for-artificial-intelligence-based-attacks/450296) — C-SPAN: Cybersecurity Executives Testify on U.S. Readiness for Artificial Intelligence-based Attacks C-SPAN
+- [Britain publishes draft AI safety standards before G20 talks](https://www.reuters.com/world/britain-publishes-draft-ai-safety-standards-before-g20-talks-2026-12-10/) — Reuters
+- [AI safety can't wait—We need bold action now to protect the public](https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/) — The Official Microsoft Blog: AI must remain under human control. Yet in 2026, AI systems have defied instructions, AI-enabled cyberattacks have penetrated and taken down services and experts warn that frontier model capabilities may soon outpace effective human oversight. Put simply, technology is moving faster than…

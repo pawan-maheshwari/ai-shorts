@@ -31,6 +31,10 @@ jobs:
           BRIEF_MODEL: ${{ vars.BRIEF_MODEL }}
         run: node tools/build-edition.mjs
 
+      - name: Write agent-readable files (edition pages, llms.txt, llms-full.txt, sitemap)
+        continue-on-error: true
+        run: node tools/agent-files.mjs
+
       - name: Write today's headlines into the front page HTML
         run: node tools/static-front.mjs
 
@@ -132,6 +136,7 @@ jobs:
           if [ -f feed.xml ]; then git add feed.xml; fi
           if [ -d editions ]; then git add editions; fi
           git add index.html
+          git add llms.txt llms-full.txt sitemap.xml 2>/dev/null || true
           git diff --cached --quiet || git commit -m "Daily edition: dispatches, Atom feed, headlines and neural voice"
           git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
           git push

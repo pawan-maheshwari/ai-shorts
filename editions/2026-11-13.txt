@@ -1,0 +1,53 @@
+# AI news on 13 November 2026 — AIShorts daily edition
+
+> On 13 November 2026, AIShorts tracked 26 artificial-intelligence news stories from 24 publishers. The lead story was “STALLARD: Artificial intelligence can't replace the real kind” (The Lufkin Daily News). The biggest topics were business (8), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-11-13.html  
+Updated: 2026-11-13T08:55:48.411Z
+
+## Business
+
+- [STALLARD: Artificial intelligence can't replace the real kind](https://lufkindailynews.com/opinion/columns/stallard-artificial-intelligence-cant-replace-the-real-kind/article_7d3e0c73-d7b4-55dc-8140-30b962d06f50.html) — The Lufkin Daily News: The ongoing discussions regarding artificial intelligence are real, even if some of the stuff AI is producing is not.
+- [EU leaders seek to tackle challenges at first ever AI summit](https://www.reuters.com/world/china/eu-leaders-seek-tackle-challenges-first-ever-ai-summit-2026-11-13/) — Reuters
+- [New private school in downtown Chicago using artificial intelligence to teach students](https://www.cbsnews.com/chicago/news/alpha-school-chicago-artificial-intelligence/) — CBS News: A new school in Chicago is taking a different approach to education, using what they call AI-powered software to teach core subjects like math, science, and reading.
+- [How Public Health Agencies Can Use Artificial Intelligence Effectively and Responsibly](https://www.pew.org/en/research-and-analysis/articles/2026/11/12/how-public-health-agencies-can-use-artificial-intelligence-effectively-and-responsibly) — The Pew Charitable Trusts
+- [Fastly vs. UiPath: Which Artificial Intelligence Stock Is a Better Buy Going into 2027?](https://www.fool.com/coverage/better-buy/2026/11/12/fastly-vs-uipath-which-artificial-intelligence-stock-is-a-better-buy-going-into-2027/) — The Motley Fool: Fastly grew revenue 14.8% but still lost money, while UiPath swung to a $282 million profit and trades at a lower forward P/E.
+- [Warnings About Artificial Intelligence: Distinguishing Fact from Speculation](https://www.lvivherald.com/post/warnings-about-artificial-intelligence-distinguishing-fact-from-speculation) — www.lvivherald.com: By Matthew ParishFriday 13 November 2026Humanity has developed an extraordinary habit of predicting its own extinction. Every generation seems to require a new instrument of apocalypse, whether it is nuclear weapons, environmental collapse, genetically engineered pandemics or the arrival of extraterrestrial civilisations…
+- [National Animal Nutrition Program Leads the Way: Putting Artificial Intelligence to Work in Feed Management - Tri-State Livestock News](https://www.tsln.com/news/national-animal-nutrition-program-leads-the-way-putting-artificial-intelligence-to-work-in-feed-management/) — Tri-State Livestock News: National Animal Nutrition Program Leads the Way: Putting Artificial Intelligence to Work in Feed Management Tri-State Livestock News
+- [Can Artificial Intelligence help with mental health issues?](https://health.yahoo.com/treatments/mental-health-therapy/articles/artificial-intelligence-help-mental-health-050336898.html) — Yahoo Health: You may be struggling to find the right therapist, or need help faster than you can set up a counselling appointment. Many of us - especially the young - are turning to chatbots such as Gemini, Claude or ChatGPT who seem like…
+
+## Infrastructure
+
+- [Jensen Huang, a global salesman for artificial intelligence, resigns from Nvidia after affair](https://www.courthousenews.com/jensen-huang-a-global-salesman-for-artificial-intelligence-resigns-from-nvidia-after-affair) — Courthouse News
+- [SpaceX Plans $74 Billion Investment to Build Data Centers in Texas and Arizona](https://www.nytimes.com/2026/11/12/business/spacex-data-center.html) — The New York Times
+- [While many Americans resist, China embraces AI data center boom](https://www.cbsnews.com/news/china-ai-data-center-boom-as-us-tech-firms-face-resistance/) — CBS News
+
+## Models
+
+- [Deploy frontier AI models on AWS Trainium with SGLang-Neuron](https://aws.amazon.com/blogs/machine-learning/deploy-frontier-ai-models-on-aws-trainium-with-sglang-neuron/) — Amazon Web Services (AWS): SGLang-Neuron is now publicly available through an AWS Deep Learning Container. With SGLang-Neuron, you can serve models and generate reinforcement learning rollouts with SGLang on AWS Trainium using the same SGLang interface you already know, all running on native PyTorch.
+- [Introducing Gemini 4 Hydrogen for Agentic Workflows](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/) — blog.google: Today, we’re introducing Gemini 4 Hydrogen, our daily driver for agentic workflows
+- [Introducing GPT-6 Sol and Luna](https://openai.com/index/introducing-gpt-6-sol-and-luna/) — OpenAI
+
+## Policy
+
+- [Register Now for Unauthorized Practice of Law Seminar](https://www.courtnewsohio.gov/happening/2026/UPLRegistration_111226.asp) — Ohio Court News (.gov)
+- [SPUSD Nov. 10 Board Meeting | AI Policy Adopted, Strategic Plan Approved & $46 Million Bond Authorized](https://southpasadenan.com/spusd-nov-10-board-meeting-ai-policy-adopted-strategic-plan-approved-46-million-bond-authorized/) — South Pasadena News
+- [AI Policy, Cloud Shifts, Nearshoring: The Week in Tech](https://mexicobusiness.news/tech/news/ai-policy-cloud-shifts-nearshoring-week-tech) — Mexico Business News: Nearshoring accelerates ICT spending, Jalisco updates its tech innovation policy for AI, and corporate budgets pivot toward cloud, data, and robotics.
+
+## Research
+
+- [Associate professor finds agricultural relevance in artificial intelligence — and a rare sense of place](https://wire.auburn.edu/content/ocm/2026/11/121004-chris-clemons-ai-in-agriculture.php?property=education&utm_source=education&utm_medium=web) — Auburn University: From growing up on an Illinois farm to developing artificial intelligence technologies at Auburn, College of Education associate professor Chris Clemons has followed his curiosity wherever it leads. Now, he
+- [Study Models How Artificial Intelligence Triggers Irreversible Breakdown in Institutional Fact Checking](https://bioengineer.org/study-models-how-artificial-intelligence-triggers-irreversible-breakdown-in-institutional-fact-checking/) — Bioengineer.org: A theoretical framework published in Discover Artificial Intelligence models how overwhelming volumes of machine-generated text cause human fact verification to rationally collapse, permanently
+- [A breakthrough in magnetism could make AI chips use dramatically less energy](https://www.sciencedaily.com/releases/2026/11/261111005853.htm) — Science Daily: Researchers at Brown University have overcome a major obstacle to creating ultra-low-power computer chips that could help slash the energy demands of AI. Their breakthrough eliminates a long-standing "dead layer" problem that causes promising materials to stop working when made extremely thin.…
+
+## Robotics
+
+- [US humanoid robot production could hit 400,000 by 2030 as deployment ramps, J.P. Morgan says](https://www.reuters.com/business/us-humanoid-robot-production-could-hit-400000-by-2030-deployment-ramps-jp-morgan-2026-11-12/) — Reuters
+- [Gallop: ASUS’s new humanoid robot learns to pack tiny motherboard parts in factory](https://interestingengineering.com/ai-robotics/asus-gallop-humanoid-robot-unveiled) — Interesting Engineering: ASUS is testing its Gallop humanoid robot in a factory, targeting 99.5 percent task success in 20 seconds.
+- [US humanoid robot production could hit 400,000 units by 2030, JPMorgan says](https://www.livenowfox.com/news/us-humanoid-robot-production-could-hit-400000-units-2030-jpmorgan-says) — LiveNOW from FOX: Humanoid robot production in the United States is expected to reach between 300,000 and 400,000 units by 2030 and could grow to 1.5 million by 2035, according to a report released by JPMorgan.
+
+## Safety
+
+- [Complaint: Investigators link AI deepfake nudes to victim's ex](https://www.wisn.com/article/investigators-link-ai-deepfake-nudes-to-victims-ex/74418203) — WISN: According to a criminal complaint, Tristan Preuss ripped existing images from the woman's social media accounts and used artificial intelligence to manipulate the photos into pornographic images and videos.
+- [Anthropic IPO: Time Is Now for AI Safety, Competition and Fairness Rule](https://news.darden.virginia.edu/articles/anthropics-ipo-makes-a-solution-for-safety-competition-and-fairness-more-urgent) — Darden Report: Explore a third way to govern AI: A "commons in, commons out" proposal balancing safety, fairness and competition through annual model releases.
+- [The AI Safety Debate: Alignment, Loss of Control, and Oversight](https://www.orfonline.org/expert-speak/the-ai-safety-debate-alignment-loss-of-control-and-oversight) — orfonline.org

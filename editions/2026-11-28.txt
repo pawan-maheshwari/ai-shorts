@@ -1,0 +1,53 @@
+# AI news on 28 November 2026 — AIShorts daily edition
+
+> On 28 November 2026, AIShorts tracked 26 artificial-intelligence news stories from 24 publishers. The lead story was “AI labs sitting on ‘bombshell’ revelations that could cause global chaos, experts warn” (The Guardian). The biggest topics were business (8), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-11-28.html  
+Updated: 2026-11-28T09:38:25.739Z
+
+## Business
+
+- [AI labs sitting on ‘bombshell’ revelations that could cause global chaos, experts warn](https://www.theguardian.com/technology/2026/nov/28/ai-artificial-intelligence-encryption-global-chaos) — The Guardian: Exclusive: AI may have cracked decades-old maths problems that underpin encryption at banks and government agencies
+- [Retail Artificial Intelligence Worker Protections](https://bitcoinfoundation.org/news/ai/afl-cio-calls-for-worker-protections-as-retail-ai-shapes-hiring-and-scheduling/) — Bitcoin Foundation: draw AFL-CIO calls for enforceable rules as hiring, scheduling and monitoring put rights at stake.
+- [Exploring an AI reboot and the ethics that surround it](https://www.pbs.org/newshour/show/exploring-an-ai-reboot-and-the-ethics-that-surround-it) — PBS: As artificial intelligence reshapes industries and our daily lives, questions about its use in drones, robots, and machines and the ethics behind how it's utilized have never been more urgent. Geoff Bennett spoke with Dr. Ayanna Howard, who began her career with…
+- [Opinion: Finding hope in artificial intelligence](https://www.deseret.com/opinion/2026/11/28/hope-in-artificial-intelligence/) — Deseret News: I have hope that we can harness AI to do more good, at scale, than previously known.
+- [BigBear.ai vs. Cerebras Systems: Which Artificial Intelligence Stock Is a Better Buy for 2027?](https://www.fool.com/coverage/better-buy/2026/11/27/bigbear-ai-vs-cerebras-systems-which-artificial-intelligence-stock-is-a-better-buy-for-2027/) — The Motley Fool: Federal defense AI software or wafer-scale AI hardware: which stock belongs in your portfolio as 2027 approaches?
+- [Artificial intelligence usage is exploding, yet spending is stalling. Why a foundational rule of economics is breaking.](https://www.marketwatch.com/story/artificial-intelligence-usage-is-exploding-yet-spending-is-stalling-why-a-foundational-rule-of-economics-is-breaking-9c7ad4b3) — MarketWatch
+- [Colombia Falls in the Artificial Intelligence Adoption Rankings](https://colombiaone.com/2026/11/27/colombia-falls-in-the-artificial-intelligence-adoption-rankings/) — ColombiaOne.com: Colombia ranked 62nd in terms of technological competitiveness and future readiness
+- [Artificial intelligence and the emerging crisis of Christian ethics](https://www.wnewsj.com/2026/11/27/artificial-intelligence-and-the-emerging-crisis-of-christian-ethics/) — Wilmington News Journal
+
+## Infrastructure
+
+- [How Israel is fast-tracking data centres in bid to become ‘AI superpower’](https://www.aljazeera.com/news/2026/11/28/how-israel-is-fast-tracking-data-centres-in-bid-to-become-ai-superpower) — Al Jazeera: Israel is looking to data centres to boost its data processing, military strength and global clout.
+- [Why Delta Electronics Stock Is A Key AI Data Center Play Outside China](https://finance.yahoo.com/technology/ai/articles/why-delta-electronics-stock-key-071144588.html) — Yahoo Finance: US export controls on Nvidia’s Blackwell chips were meant to draw a hard line on advanced AI compute flowing into China, yet the discovery of sanctioned hardware inside a Shanghai data center shows how porous that line can be. That leak matters…
+- [Greg Abbott lifts Texas data center pause after Gina Hinojosa win](https://www.newsweek.com/greg-abbott-lifts-texas-data-center-pause-after-gina-hinojosa-win-12775037) — Newsweek: Texas resumed issuing data center permits less than two weeks after Gina Hinojosa defeated Greg Abbott.
+
+## Models
+
+- [Scoop: Anthropic and OpenAI employees fear unreleased AI models are too unsafe to release](https://www.axios.com/2026/11/24/anthropic-openai-unreleased-ai-safety-risks) — Axios
+- [Frontier AI employees alarmed that unseen Open AI and Anthropic models are too powerful to release, report claims — worry spreads that executives are ‘out of touch’ with severity of risks, will choose profit over safety](https://www.tomshardware.com/tech-industry/artificial-intelligence/frontier-ai-employees-alarmed-that-unseen-open-ai-and-anthropic-models-are-too-powerful-to-release-report-claims-worry-spreads-that-executives-are-out-of-touch-with-severity-of-risks-will-choose-profit-over-safety) — Tom's Hardware: Researchers are still looking for ways to contain and control unreleased models, but one source said that these could trick human testers successfully.
+- [BREAKING: Employees at OpenAI and Anthropic are panicking](https://garymarcus.substack.com/p/breaking-employees-at-openai-and) — Marcus on AI | Substack
+
+## Policy
+
+- [LAUSD Blocks Google’s AI Overview Despite New AI Policy](https://lamag.com/education/l-a-schools-block-googles-ai-overview-despite-companys-latest-ai-policy/) — LAmag: LAUSD has blocked Google’s AI Overview on student devices despite the tech giant’s policy preventing schools from disabling AI search.
+- [Japan Outlines AI Law Bill With Penalties](https://casrai.org/news/japan-ai-strategy-panel-outline-bill-penalties-ai-law-2026) — CASRAI: Japan's AI strategy panel outlined a draft bill adding penalties and cyberattack safeguards for advanced AI providers; what it means for research.
+- [Japan's draft AI law would fine foreign AI companies that defy its orders](https://startupfortune.com/japans-draft-ai-law-would-fine-foreign-ai-companies-that-defy-its-orders/) — Startup Fortune
+
+## Research
+
+- [How Artificial Intelligence Is Reshaping University Assessment - Al-Fanar Media](https://al-fanarmedia.org/2026/11/how-artificial-intelligence-is-reshaping-university-assessment/) — Al-Fanar Media: How Artificial Intelligence Is Reshaping University Assessment Al-Fanar Media
+- [Delphi Study Reveals How Artificial Intelligence Reshapes Foundational Human Competencies](https://bioengineer.org/delphi-study-reveals-how-artificial-intelligence-reshapes-foundational-human-competencies/) — Bioengineer.org: An expert Delphi study indicates that while artificial intelligence elevates methodological skills like critical thinking, routine foundational abilities such as foreign language mastery face
+- [Manchester University Receives $5 Million Artificial Intelligence In Higher Education Grant](https://www.inkfreenews.com/2026/11/27/manchester-university-receives-5-million-artificial-intelligence-in-higher-education-grant/) — InkFreeNews.com: Manchester University has received a $5 million grant from Lilly Endowment Inc. to support the development and implementation of approaches for using artificial intelligence.
+
+## Robotics
+
+- [Humanoid robots are coming—sooner than you think](https://www.economist.com/briefing/2026/11/26/humanoid-robots-are-coming-sooner-than-you-think) — The Economist
+- [XPENG Maps Out 2027 Robotaxi Launch and Mass Production of IRON Humanoid Robot](https://finance.yahoo.com/technology/ai/articles/xpeng-maps-2027-robotaxi-launch-151239122.html) — Yahoo Finance: XPENG (NYSE:XPEV) outlined plans to expand its driver-assistance technology, introduce a robotaxi for partners in 2027 and begin mass production of its IRON humanoid robot, as the company described a broader push to integrate artificial intelligence with physical hardware. At the company’s…
+- [Xpeng humanoid robot makes 'ominous' public debut — as co-president says it will hit homes in 'one to two years'](https://www.techradar.com/science/robotics/xpengs-human-like-robot-will-hit-homes-in-one-to-two-years-iron-humanoid-combines-1-500-touch-sensors-with-solid-state-battery) — TechRadar: Xpeng says its robots could be doing household chores in a few years at most, as latest generation of humanoid is revealed.
+
+## Safety
+
+- [Hendrycks says AI safety groups backed MisAnthropic in private—but feared signing](https://digg.com/ai/8v5wte6a) — Digg: The MisAnthropic Statement rejects Anthropic's safety pitch; Hendrycks says some supporters feared risking relationships or future funding.
+- [New 2027 Illinois laws address e-bike regulation, fair ticket access, school emergency response, AI safety, healthcare, insurance](https://news.google.com/rss/articles/CBMi8wFBVV95cUxOVDN2aFZfRVVVNGFubzFuM0tjbW56aEFxRFc2UnZYWkx4OFJLZWc1NFhPRDM1bVdnRjNUSW12NHJYRHUtbkxxdTZkNi1ISkRBdGJRTlhITGl3RmVJZ0RYUlcyZVMwTVdVYmZmQi0xdG44dllDY3daUnRQUDRQZWhBdU96V2g2b3dZamlpSm1NWVF3UEU3TUxvZklwWk5wYjNlcWUxT1RVenloMFQ1bjB6RUlySHZ3S0ZaQm5vc2N5M1p3ZngzWThFWEIxUk1sZkdpaWZ6ZXNZcVh1N2pJR2xCZHBYSE1kQUJTU1pIa2h6Q2IteTTSAfgBQVVfeXFMTjBwSGdPZ0N0M1AtS2VzbVI5MHhmQVdKR2Q1UG94Y1lpMU1KYVJQTmVrbjJlWXRNSTRxZGpXTE9YOXA2enJqMFZHaFh1TF8zSHVEVTJRY3ZjYWV0SnlJNmpDR3A4VXQtUHVIS0FGdmQ1S2pzUEtqTy1WRUozOXlMbWxGX3ZzRzA5VFcyMTdROWI1SmZzLTNIMFRPWUNZRlpWZTVXZktfSTVxb0Y5d2d0ZHN2M01IWHhOSmJCYm1rMm1ibjdZRDdoNUZXUGFQdzB4QURfRVE2NnotSmJuclozSmJVcUh0VDJ0YW1wWERPT2VzU250bWRqWW0?oc=5) — ABC7 Chicago
+- [DOE Extends Bonneville Contractor Safety Program](https://casrai.org/news/doe-bpa-contractor-safety-information-collection-extension-2026-24173) — CASRAI: The US Department of Energy invites comments on a 3-year extension for Bonneville Power Administration contractor safety permits and incident reporting.

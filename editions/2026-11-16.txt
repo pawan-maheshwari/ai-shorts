@@ -1,0 +1,54 @@
+# AI news on 16 November 2026 — AIShorts daily edition
+
+> On 16 November 2026, AIShorts tracked 27 artificial-intelligence news stories from 25 publishers. The lead story was “APA offers new guidance as artificial intelligence use at work expands” (American Psychological Association (APA)). The biggest topics were business (9), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-11-16.html  
+Updated: 2026-11-16T08:48:40.554Z
+
+## Business
+
+- [APA offers new guidance as artificial intelligence use at work expands](https://www.apa.org/news/press/releases/2026/11/artificial-intelligence-work-guidance) — American Psychological Association (APA)
+- [No matter how you ask, more Americans are negative than positive about AI](https://ourworldindata.org/no-matter-how-you-ask-more-americans-are-negative-than-positive-about-ai) — Our World in Data: Five high-quality surveys ask about AI in different ways. Their wording matters, but the overall picture is consistent.
+- [UT San Antonio AI learning network earns recognition](https://news.utsa.edu/2026/11/ut-san-antonio-ai-learning-network-earns-recognition/) — UT San Antonio Today: Initiative receives award for its innovative approach to integrating artificial intelligence into teaching and learning.
+- [Consumers Pay Double for Human Made Products Compared to Artificial Intelligence](https://bioengineer.org/consumers-pay-double-for-human-made-products-compared-to-artificial-intelligence/) — Bioengineer.org: Experiments reveal that consumers will pay roughly double for human-made products over artificial intelligence, while leading language models exhibit mixed success in contextual noticing tasks.
+- [From pilots to scale: Navigating five stages of AI maturity in procurement](https://www.imd.org/ibyimd/artificial-intelligence/from-pilots-to-scale-navigating-five-stages-of-ai-maturity-in-procurement/) — www.imd.org: Adopt agentic sourcing and autonomous buying, with foundations across data and risk management, decision guardrails, ERP integration and operational platforms.
+- [Perfume industry gets whiff of artificial intelligence | Daily Sabah](https://www.dailysabah.com/life/perfume-industry-gets-whiff-of-artificial-intelligence/news) — Daily Sabah: There may be a hint of bergamot in the top notes and sweet iris as a follow-up, but there is a noticeable dose of artificial intelligence emerging in new...
+- [Questions swirl around FAA's new SMART AI system, though officials say no link to ground stop - ABC News](https://abcnews.com/US/wireStory/questions-swirl-faas-new-smart-ai-system-officials-138170875) — ABC News - Breaking News, Latest News and Videos: Questions swirl around FAA's new SMART AI system, though officials say no link to ground stop ABC News - Breaking News, Latest News and Videos
+- [FDA clears new AI software for brain aneurysm detection](https://radiologybusiness.com/topics/artificial-intelligence/fda-clears-new-ai-software-brain-aneurysm-detection) — Radiology Business
+- [Rising anti-AI movement forgets all the wonders, life-changing improvements technology has brought us](https://nypost.com/2026/11/15/opinion/dont-be-so-fast-to-dump-on-ai/) — New York Post: A neo-Luddite movement is on the rise, and it’s now chic to denigrate modern technology and long for the “good old days” of the preindustrial past.
+
+## Infrastructure
+
+- [Young adults concerned about artificial intelligence, data centers](https://www.publicnewsservice.org/story/young-adults-concerned-about-artificial-intelligence-data-centers-1/1d0f4526-243e-446d-91ad-47b5a2ea6050) — Public News Service: Public News Service (PNS) is a member-supported news service that advocates journalism in the public interest. PNS
+- [Norway Halts Data Center Projects as AI Booms](https://www.industrialinfo.com/news/article/norway-halts-data-center-projects-as-ai-booms--364814) — Industrial Info Resources
+- [Not seeing slowdown in AI data center buildout: Skanska CEO](https://www.cnbc.com/video/2026/11/16/not-seeing-slowdown-in-ai-data-center-buildout-skanska-ceo.html) — CNBC: Anders Danielsson, CEO of Skanska, discusses the company's data center business and the obstacles for the AI buildout.
+
+## Models
+
+- [China’s Moonshot AI puts Kimi models into race for science discoveries](https://www.scmp.com/tech/article/3374568/chinas-moonshot-ai-puts-kimi-models-race-science-discoveries) — South China Morning Post
+- [Introducing GPT-6 Sol and Luna](https://openai.com/index/introducing-gpt-6-sol-and-luna/) — OpenAI
+- [Google unveils Gemini 4 Hydrogen, its new AI model built for speed](https://mashable.com/tech/google-gemini-4-hydrogen-ai-model-launch) — Mashable: The new AI model will power Google Search, replacing Gemini 3.5 Flash.
+
+## Policy
+
+- [CSU faculty members discuss role of AI policy across departments, impacts on student learning](https://collegian.com/articles/featured/2026/11/category-news-csu-faculty-members-discuss-role-of-ai-policy-across-departments-impacts-on-student-learning/) — The Rocky Mountain Collegian
+- [Regulating AI in the Employment Relationship in the European Union](https://onlabor.org/regulating-ai-in-the-employment-relationship-in-the-european-union/) — OnLabor: In the European Union (EU), managerial decision-making with AI and automation is governed by existing data protection law, and by new rules that are being rolled out to deal with the issue head-on. Together, these rules have the potential to profoundly affect…
+- [Could Trump turn against the AI barons?](https://thehill.com/opinion/technology/6220328-trump-ai-policy-shift/) — The Hill: Following recent election losses, Donald Trump signaled potential shifts in AI policy, including increased regulation of tech leaders and cooperation with Democrats on safety measures.
+
+## Research
+
+- [Apple launches an AI health tool as part of a research study - ABC News](https://abcnews.com/US/apple-launches-ai-health-chatbot-part-research-study/story?id=138164909) — ABC News - Breaking News, Latest News and Videos: Apple launches an AI health tool as part of a research study ABC News - Breaking News, Latest News and Videos
+- [HLTH26: Apple launches 200K-person study to examine how consumers use health AI](https://www.fiercehealthcare.com/ai-and-machine-learning/hlth26-apple-kicks-new-study-examine-use-ai-chatbots-health) — Fierce Healthcare: LAS VEGAS—Consumers are rapidly adopting consumer health AI. Roughly 1 in 3 U.S. | Apple launched the Apple Health AI Usage Study today with plans to recruit 200,000 participants in the U.S. to gain a better understanding of how people interact with…
+- [Apple launches research study to explore the use of AI for health](https://www.apple.com/newsroom/2026/11/apple-launches-research-study-to-explore-the-use-of-ai-for-health/) — Apple: Apple today announced the launch of the Apple Health AI Usage Study in the United States, which includes a virtual research study and associated app.
+
+## Robotics
+
+- [AI and robotics transforming daily life and society](https://tickernews.co/ai-and-robotics-transforming-daily-life-and-society/) — Ticker News: AI and robotics rapidly integrate into daily life, prompting societal impact discussion with guest Larry Levene
+- [Exclusive: OpenAI disbands its stand-alone robotics team as its general models start running robots](https://fortune.com/2026/11/13/openai-disbands-robotics-team-as-its-general-models-start-running-robots/) — Fortune: OpenAI moved its robotics researchers onto other teams representing new thinking about the best way to build general-purpose robots.
+- [US humanoid robot production could hit 400,000 by 2030 as deployment ramps, J.P. Morgan says](https://www.reuters.com/business/us-humanoid-robot-production-could-hit-400000-by-2030-deployment-ramps-jp-morgan-2026-11-12/) — Reuters
+
+## Safety
+
+- [Digital Security: How to Protect Trust in the Face of Fraud and Artificial Intelligence](https://www.telefonica.com/en/communication-room/blog/digital-security-protect-trust-face-fraud-artificial-intelligence/) — www.telefonica.com: What is digital security, how does AI fuel fraud, and what can organizations do to protect identity, privacy, and trust?
+- [Alibaba unveils new flagship AI model with safety upgrades](https://www.reuters.com/business/retail-consumer/alibaba-unveils-new-flagship-ai-model-with-safety-upgrades-2026-11-16/) — Reuters
+- [The Body as Capital: AI Deepfake Pornography and Digital Extraction](https://www.diggitmagazine.com/body-capital-ai-deepfake-pornography-and-digital-extraction) — Diggit Magazine: In January 2024, sexually explicit AI-generated images of Taylor Swift went viral on X (formerly Twitter), which were viewed tens of millions of times before the platform reacted (Craig & Hii, 2024). Unfortunately, she is not the only example of this happening;…

@@ -1,0 +1,54 @@
+# AI news on 27 November 2026 — AIShorts daily edition
+
+> On 27 November 2026, AIShorts tracked 27 artificial-intelligence news stories from 26 publishers. The lead story was “Artificial Intelligence - ABC News” (ABC News - Breaking News, Latest News and Videos). The biggest topics were business (9), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-11-27.html  
+Updated: 2026-11-27T10:21:18.591Z
+
+## Business
+
+- [Artificial Intelligence - ABC News](https://abcnews.com/alerts/ArtificialIntelligence) — ABC News - Breaking News, Latest News and Videos: Artificial Intelligence ABC News - Breaking News, Latest News and Videos
+- [Artificial Intelligence and Human Rights: Protecting Human Dignity in the Age of AI](https://www.unesco.org/en/articles/artificial-intelligence-and-human-rights-protecting-human-dignity-age-ai) — UNESCO: UNESCO, the European Union and the Hashemite Kingdom of Jordan will mark Human Rights Day 2026 with a high-level event exploring the opportunities and challenges that artificial intelligence presents
+- [As Google threatens to cut schools’ search access, Los Angeles blocks AI features](https://apnews.com/article/google-artificial-intelligence-schools-search-engine-lausd-762a613b11bd316384430112cc223ed1) — AP News
+- [Pentagon Hand Caroline Zier Now Leads OpenAI's Limits on Military Artificial Intelligence](https://broadbandbreakfast.com/pentagon-hand-caroline-zier-now-leads-openais-limits-on-military-artificial-intelligence/) — Broadband Breakfast: OpenAI, the maker of ChatGPT, has written bans on autonomous weapons and mass domestic surveillance into its Pentagon work
+- [In Praise of My Typewriter](https://www.nytimes.com/2026/11/26/world/ai-typewriter-russia-brazil-mirumi.html) — The New York Times
+- [Healthcare Professionals Report Favourable Artificial Intelligence Attitudes Despite Specific Anxiety Patterns](https://bioengineer.org/healthcare-professionals-report-favourable-artificial-intelligence-attitudes-despite-specific-anxiety-patterns/) — Bioengineer.org: A systematic review of 44 studies reveals generally favourable attitudes toward artificial intelligence among healthcare professionals and students alongside identifiable anxiety patterns in specific
+- [1 Incredibly Cheap Artificial Intelligence (AI) Stock to Buy Before It Doubles in 2027](https://www.fool.com/investing/2026/11/26/1-incredibly-cheap-artificial-intelligence-ai-stock-to-buy-before-it-doubles-in-2027/) — The Motley Fool: The booming demand for AI servers is translating into phenomenal growth for Dell Technologies.
+- [Billionaire David Tepper of Appaloosa Management Has 65% of His Portfolio Invested in These 7 Artificial Intelligence (AI) Stocks. Here Are the 3 I’d Buy Hand Over Fist Right Now](https://finance.yahoo.com/news/billionaire-david-tepper-appaloosa-management-082002567.html) — Yahoo Finance: David Tepper is going all in on AI. Some of his picks look like long-term winners.
+- [The U.S.-China Endgame on AI](https://www.foreignaffairs.com/china/ai-us-china-endgame-tech-catastrophe-sheehan-singer) — Foreign Affairs
+
+## Infrastructure
+
+- [Nvidia Turmoil Tests AI’s Circular Funding Loop](https://global.morningstar.com/en-eu/stocks/nvidia-turmoil-tests-ais-circular-funding-loop) — Morningstar
+- [AI Data Center Opposition: 120 Projects, $198B Delayed](https://shattered.io/ai-data-centers-120-projects-198-billion-blocked-delayed-opposition-nov-27/) — shattered.io: AI data center opposition blocked or delayed 120+ projects worth $198B in H1 2026, Reuters says. What regulators and funders want next.
+- [How Akashi Data Center is preparing for the AI era](https://www.datacenterdynamics.com/en/product-news/how-akashi-data-center-is-preparing-for-the-ai-era/) — Data Center Dynamics
+
+## Models
+
+- [Indigenous Data Sovereignty Meets Artificial Intelligence: Building Resilient Tech Stacks and Threat-Modeled AI Pipelines + Video](https://t.co/49RH0WUl4Z) — Howl.Link
+- [Scoop: Anthropic and OpenAI employees fear unreleased AI models are too unsafe to release](https://www.axios.com/2026/11/24/anthropic-openai-unreleased-ai-safety-risks) — Axios
+- [BREAKING: Employees at OpenAI and Anthropic are panicking](https://garymarcus.substack.com/p/breaking-employees-at-openai-and) — Marcus on AI | Substack
+
+## Policy
+
+- [California’s New AI Law: What Legal Departments And Outside Counsel Need To Know](https://www.legal500.com/intelligence/united-states/corporate-commercial-law/californias-new-ai-law-what-legal-departments-and-outside-counsel-need-to-know) — Legal 500: California Senate Bill 574 establishes groundbreaking regulations for attorneys using generative AI in legal practice, requiring disclosure of AI use in court…
+- [Democrats must unite on AI regulation. Here’s our three-point plan | Nathan E Sanders and Bruce Schneier](https://www.theguardian.com/commentisfree/2026/nov/25/democrats-ai-regulation-plan) — The Guardian: Voters are demanding action on the issue. We need to make AI work for the American public, not the tech oligarchs
+- [Who Gets a Voice in Global AI Governance?](https://www.globalpolicyjournal.com/blog/27/11/2026/who-gets-voice-global-ai-governance) — Global Policy Journal: Ali Sadegh-Zadeh argues that every government now has a seat in UN talks on AI, but that less well-resourced delegations may lack the technical staff to use it, and that a pilot of shared, independent technical advisers, modelled on the Advisory Centre…
+
+## Research
+
+- [Use of AI for research about study abroad is increasing but so is demand for the advice of peers](https://monitor.icef.com/2026/11/use-of-ai-for-research-about-study-abroad-is-increasing-but-so-is-demand-for-the-advice-of-peers/) — ICEF Monitor: The power of peer-to-peer marketing – regardless of sector – has never been a question. For as long as people have bought products and services, the opinion of trusted peers has been a key driver
+- [Cary teen uses AI to study kidney cancer, presents research at national conference](https://www.wral.com/news/local/cary-teen-ai-study-kidney-cancer-national-conference-november-2026/) — WRAL: A 15-year-old Green Level High School sophomore presented his research at a national conference, exploring how artificial intelligence could help doctors determine whether a patient's kidney cancer has already spread.
+- [Working with AI](https://www.anthropic.com/research/working-with-ai) — Anthropic: We interviewed people at 58 companies that use Claude about how AI is changing their work. They described few layoffs but reduced hiring, and said the most valuable uses of AI often involved reorganizing roles and workplaces around it.
+
+## Robotics
+
+- [Humanoid robots are coming—sooner than you think](https://www.economist.com/briefing/2026/11/26/humanoid-robots-are-coming-sooner-than-you-think) — The Economist
+- [XPENG Accelerates Global Physical AI Expansion at the 2026 Guangzhou International Automobile Exhibition](https://markets.businessinsider.com/news/stocks/xpeng-accelerates-global-physical-ai-expansion-at-the-2026-guangzhou-international-automobile-exhibition-1036804638) — markets.businessinsider.com: In a world-first, XPENG’s humanoid robot IRON hosted an automotive press conference, announcing the establishment of XPENG’s Hong Kong R&D Cen...
+- [Morgan Stanley Updates China Humanoid Robot Value Chain Map: 48 Companies Included, Only 3 in the "Brain" Tier](https://finance.biggo.com/news/b2450b62-d593-4ee7-862c-2dc1330830e6) — BigGo Finance: Morgan Stanley released a humanoid robot industry report on November 24, updating its China humanoid robot value chain list to 48 companies, divided…
+
+## Safety
+
+- [US banks tighten AI agent security amid cybersecurity concerns](https://www.artificialintelligence-news.com/news/us-banks-ai-agent-security-controls/) — AI News
+- [California Governor Seeks Action on AI Safety Bills Within 30 Days](https://broadbandbreakfast.com/california-governor-seeks-action-on-ai-safety-bills-within-30-days/) — Broadband Breakfast: The proposals would require outside oversight of large AI developers and give the state emergency shutdown authority
+- [How Jensen Huang sees AI safety, innovation](https://www.newsnationnow.com/business/tech/ai/jensen-huang-ai-safety-innovation/) — NewsNation

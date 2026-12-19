@@ -401,6 +401,25 @@ function storyPage(issue, s, i){
 </section>`;
 }
 
+// Structured data so AI search and agents can read the brief as an article that lists
+// the week's top stories (each linked to its original publisher).
+function briefLd(issue){
+  const stories = (issue.stories || []).filter(s => s && s.headline);
+  const ld = {
+    "@context": "https://schema.org", "@type": "Article",
+    "@id": `${SITE}/briefs/${issue.week}.html`, url: `${SITE}/briefs/${issue.week}.html`,
+    headline: issue.title, description: `AI Briefs from AIShorts: the top AI story for each day, ${issue.range}.`,
+    image: `${SITE}/briefs/${issue.week}.png`, inLanguage: "en",
+    datePublished: issue.generated || `${issue.end}T00:00:00Z`, dateModified: issue.generated || `${issue.end}T00:00:00Z`,
+    author: {"@type": "Organization", name: "AIShorts", url: `${SITE}/`},
+    publisher: {"@type": "Organization", "@id": `${SITE}/#publisher`, name: "planetAI LLP", url: "https://world-of-ai.co.in"},
+    isPartOf: {"@type": "WebSite", "@id": `${SITE}/#website`, name: "AIShorts", url: `${SITE}/`},
+    mainEntity: {"@type": "ItemList", numberOfItems: stories.length, itemListElement: stories.map((s, i) => ({
+      "@type": "ListItem", position: i + 1, name: s.headline, ...(/^https?:\/\//.test(s.url || "") ? {url: s.url} : {})}))},
+  };
+  return JSON.stringify(ld).replace(/</g, "\\u003c");
+}
+
 export function buildHtml(issue){
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -409,6 +428,7 @@ export function buildHtml(issue){
 <meta name="description" content="${esc(`AI Briefs from AIShorts: the top AI story for each day, ${issue.range}.`)}">
 <link rel="canonical" href="${SITE}/briefs/${issue.week}.html">
 <meta property="og:title" content="${esc(issue.title)}"><meta property="og:image" content="${SITE}/briefs/${issue.week}.png">
+<script type="application/ld+json">${briefLd(issue)}</script>
 <style>${CSS}</style></head>
 <body>
 <div class="bar"><span>AIShorts &middot; AI Briefs &middot; Week ${issue.number}</span><a class="dl" href="${issue.week}.pdf" download="AIShorts-AI-Briefs-${issue.week}.pdf">Download PDF</a></div>

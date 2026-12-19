@@ -1,0 +1,51 @@
+# AI news on 12 December 2026 — AIShorts daily edition
+
+> On 12 December 2026, AIShorts tracked 24 artificial-intelligence news stories from 23 publishers. The lead story was “Crypto’s next reckoning: artificial intelligence, quantum computing, and Washington” (Fortune). The biggest topics were business (6), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-12-12.html  
+Updated: 2026-12-12T16:17:35.344Z
+
+## Business
+
+- [Crypto’s next reckoning: artificial intelligence, quantum computing, and Washington](https://fortune.com/2026/12/12/crypto-reckoning-ai-quantum-computing-washington-bitcoin/) — Fortune
+- [What Pilots Learned from Autopilot Could Change How Doctors Use Artificial Intelligence](https://bidmc.org/news-stories/all-news-stories/news/2026/12/doctors-ai-endoscopy-lessons-from-autopilot) — Beth Israel Deaconess Medical Center
+- [Artificial intelligence talks a good game, but it has nothing to lose](https://vtdigger.org/2026/12/11/artificial-intelligence-talks-a-good-game-but-it-has-nothing-to-lose/) — VTDigger: Chatbots can make a convincing case for any position, much as the Sophists did in ancient Athens. But a machine never has to live with the consequences of what it says.
+- [How is Westborough Public Schools using – and teaching about – artificial intelligence?](https://www.communityadvocate.com/education/how-is-westborough-public-schools-using-and-teaching-about-artificial-intelligence/article_4f1dac10-ee14-45ae-b4e1-065ed3f7d983.html) — Community Advocate: Westborough Public Schools is building a phased, privacy-focused approach to artificial intelligence, officials told the School Committee on December 2.
+- [Can Artificial Intelligence Teach Reading? At Alpha School, Answer Could Be Yes](https://www.the74million.org/article/can-artificial-intelligence-teach-reading-at-alpha-school-answer-could-be-yes/) — The 74 Million: Aldeman: During a visit, I saw computers guiding young students in the same class through lessons at different levels in a way no teacher can.
+- [So I Hired an AI Wife](https://www.theatlantic.com/technology/2026/12/i-hired-an-ai-wife/689706/) — The Atlantic
+
+## Infrastructure
+
+- [Prediction: This Artificial Intelligence (AI) Stock Will Beat Nvidia and AMD in 2027](https://www.nasdaq.com/articles/prediction-artificial-intelligence-ai-stock-will-beat-nvidia-and-amd-2027) — Nasdaq
+- [My Top Artificial Intelligence (AI) Stock to Buy in December Is This Incredibly Cheap Infrastructure Provider (Hint: It Isn’t Micron or Nvidia)](https://finance.yahoo.com/technology/ai/articles/top-artificial-intelligence-ai-stock-115602132.html) — Yahoo Finance
+- [You Can See Elon Musk's AI Data Center Pollution From Space](https://time.com/article/2026/12/11/spacex-ai-data-center-pollution-study/) — Time Magazine: A new study from MIT takes aim at a SpaceXSI data center behemoth
+
+## Models
+
+- [OpenAI announces GPT-6.3 Astra after lukewarm reception to its previous model](https://www.cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html) — CNBC: OpenAI's latest release lands roughly a month after the launch of GPT-6.2 Astra, which disappointed users.
+- [OpenAI unveils GPT-6.3 Astra as it seeks to keep pace with Anthropic](https://www.reuters.com/business/openai-unveils-gpt-63-astra-it-seeks-keep-pace-with-anthropic-2026-12-11/) — Reuters
+- [GPT-6.3 Astra System Card](https://deploymentsafety.openai.com/gpt-6-3-astra) — OpenAI: Explore OpenAI safety evaluations and system cards for deployed AI systems.
+
+## Policy
+
+- [Agents of Change: The Current State of Artificial Intelligence Policy - House Judiciary Committee Republicans | (.gov)](https://judiciary.house.gov/committee-activity/hearings/agents-change-current-state-artificial-intelligence-policy) — House Judiciary Committee Republicans | (.gov): Agents of Change: The Current State of Artificial Intelligence Policy House Judiciary Committee Republicans | (.gov)
+- [Florida Supreme Court cites artificial intelligence in need for new judges](https://www.tampabay.com/news/florida-politics/2026/12/12/supreme-court-new-judges-ai-workload-cases/) — Tampa Bay Times: AI tools have made it easier and faster for people to produce lengthy legal filings.
+- [AI Policy Agenda for the 120th Congress: Affordability and Accountability](https://ash.harvard.edu/articles/ai-policy-agenda-for-the-120th-congress-affordability-and-accountability/) — Ash Center
+
+## Research
+
+- [Artificial Intelligence and the Ethics of Self-Study](https://www.cpajournal.com/2026/12/11/artificial-intelligence-and-the-ethics-of-self-study-2/) — The CPA Journal
+- [What Can You Do with an Artificial Intelligence Degree? Career Opportunities Beyond the Hype](https://www.keiseruniversity.edu/articles/what-can-you-do-with-an-artificial-intelligence-degree/) — Keiser University: What can you do with an artificial intelligence degree? See common AI jobs, career paths, pay data, and the skills that outlast today’s tools.
+- [Understanding the acceleration in AI capabilities](https://www.anthropic.com/research/acceleration-in-ai-capabilities) — Anthropic: Under what circumstances should we expect the acceleration in AI progress to continue, and where might it take the world if it does?
+
+## Robotics
+
+- [Beijing Moves to Bar Humanoid Robots From Stealing Hearts](https://www.bloomberg.com/news/newsletters/2026-12-11/china-drafts-ai-rules-barring-humanoid-robots-from-forming-emotional-bonds) — Bloomberg.com
+- [Humanoid robot soldier wows China air show, but combat use may be years away](https://www.reuters.com/world/china/humanoid-robot-soldier-wows-china-air-show-combat-use-may-be-years-away-2026-12-10/) — Reuters
+- [From robo-hands to AI drones: 2026 was the year of the future](https://www.dw.com/en/from-robo-hands-to-ai-drones-2026-was-the-year-of-the-future/g-80203019) — DW.com: Sprinting humanoids, robotic hands and autonomous drones: AI and robotics are advancing at a remarkable pace worldwide. That has caused great concern.
+
+## Safety
+
+- [White House weighs new industry-backed AI safety group](https://www.politico.com/news/2026/12/11/white-house-weighs-ai-safety-01207240) — Politico
+- [AI safety can't wait—We need bold action now to protect the public](https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/) — The Official Microsoft Blog: AI must remain under human control. Yet in 2026, AI systems have defied instructions, AI-enabled cyberattacks have penetrated and taken down services and experts warn that frontier model capabilities may soon outpace effective human oversight. Put simply, technology is moving faster than…
+- [Governor Newsom issues executive order advancing an emergency shutoff, caps on RSI, and stronger encryption to inform pending legislation](https://www.gov.ca.gov/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/) — California State Portal | CA.gov

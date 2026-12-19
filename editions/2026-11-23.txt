@@ -1,0 +1,47 @@
+# AI news on 23 November 2026 — AIShorts daily edition
+
+> On 23 November 2026, AIShorts tracked 23 artificial-intelligence news stories from 23 publishers. The lead story was “The Double Alignment Problem: Civil-Military Relations in the Age of Artificial Intelligence” (War on the Rocks). The biggest topics were business (8), infrastructure (3), policy (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-11-23.html  
+Updated: 2026-11-23T10:01:39.347Z
+
+## Business
+
+- [How Artificial Intelligence Is Making It Harder To Stop Cyberattacks](https://www.forbes.com/sites/zitaballingerfletcher/2026/11/22/how-artificial-intelligence-is-making-it-harder-to-stop-cyberattacks/) — Forbes
+- [This Unstoppable Artificial Intelligence (AI) Stock Is Bucking the Tech Sell-Off, but Is It a Buy Right Now?](https://news.google.com/rss/articles/CBMixwFBVV95cUxNelNaSU9xTndGSTUyb2FvbDIxTEh4OTZEUDRKSVlMY3Vrczg3S2ZDM2U4aktsc290SDYzRzFKNXY3N1ZIbmpQOHV0UTc1Q1U5RUxMSlBYSk5Tdm1DdnV3dGIwbnhZZl9WZTNUSWJfZ3lJWjExXy1vRDIxT2VVcWJRaU9TeE9ySHphdWVDVDRnYnNPMlItUFQ2TlM1bjlMdElLVWFZRWgzODM2clJUaENrMi1fNGNBemphXzJDeHVNOXRtTlJaVWdR?oc=5) — The Motley Fool
+- [A December to remember for artificial intelligence](https://news.google.com/rss/articles/CBMibEFVX3lxTE5QT0FJUWtmVjhmcE55U2Fhd2g1QjJrTnN2bE9MeGdrT1dST1IzaFFBLUxRT2hWTmdoRXdYYWtkUVFpUFhHX3NnODVuUVpsMzRhNkhIZ1ZxeGpWYlpMelBRMERic2UwLTJWVlNEMQ?oc=5) — Punchbowl News
+- [If the AI bubble bursts, it could create a serious problem for health care](https://www.statnews.com/2026/11/23/ai-bubble-medical-artificial-intelligence-health/) — STAT: “A health AI company's market value and the medical value of its technology are two different things,” writes David Adler.
+- [PODCAST | The Real-World Application of Artificial Intelligence in Manufacturing](https://www.assemblymag.com/articles/100622-podcast-the-real-world-application-of-artificial-intelligence-in-manufacturing) — Assembly Magazine: Dr. Linir Zamir explains how AI agents, digital twins and connected factory systems can help manufacturers reduce downtime, support workers and improve productivity.
+- [How much more air can come out of the AI trade?](https://www.economist.com/finance-and-economics/2026/11/22/how-much-more-air-can-come-out-of-the-ai-trade) — The Economist
+- [Hyring Insight Reports 10x Revenue Growth in 3 months](https://news.google.com/rss/articles/CBMimgFBVV95cUxNV2RvbTdwQjctNlNVQVdhV3V0bzNUd1ZQYVBaZkZWRlh1NTJzV3gxT3BaRW5KOC04bVhkNVUyWWRJOU9talF2NVdLX1kxQlJrXzBfTXhKYzVSMGFyY3dVX0RXMHRuU2pjMDl2T2JEX3FSQ0Jab2t1WVUxQTRLelZaN3lYNFR2TWpQMFVQQnUyWUY0OGxzLXU2RmFn?oc=5) — CIO
+- [What AI scribes mean for Cleveland patients](https://news.google.com/rss/articles/CBMifEFVX3lxTE1QbTB2MTk2bUNCOEl6VjlkTlR2VWdRUjVRTGU3M0stQ2o2Y3VCc08xQUpWdTJMNGVlQjZ0YkxibC1aODBVTlhwbzNBYlAya0Z6alNIZVhRVzRORDZXUkhBMXprU3Bic3BHUk9TZEVfSm5ZTnEtblRhM3UxY1k?oc=5) — Signal Cleveland
+
+## Infrastructure
+
+- [Worried About Nvidia? Buy This Fantastic Artificial Intelligence (AI) Stock Instead](https://finance.yahoo.com/technology/ai/articles/worried-nvidia-buy-fantastic-artificial-032002826.html) — Yahoo Finance
+- [Artificial Intelligence Framework Integrates Urban Building Energy Modeling Across Life Cycles](https://news.google.com/rss/articles/CBMiuwFBVV95cUxOeWpybmFmbHRmSnhocDFSWkRVcHZKQmx0LVM3V1lZamVoU0Q3dFZEbjlkZ3J0UWkzaEJ6NWQxa1RJN3lsbXk4a3NuM1BpVmxQc0lSd0VBV21QTENULWl2bmZqQ2U1bHRlM1o1NWoya2JIRm5HTVY1cmJOMDZjd0oyMTRvSnd3WnJxYzRwVDhyVFRIb1J5MHhTb21ZeHlnbjBTdGdOUVVXTHM1cE9hSlR5dnU1SGtXbGlCY3M4?oc=5) — Bioengineer.org
+- [AI Data Centers Drive Up Demand at Britain’s Factories, PMI Says](https://news.google.com/rss/articles/CBMitAFBVV95cUxNaWl1THBoZUwzSFdZVE1GUk9qTm8xNjhCd3Z3OTU3NnBFdVRXSE4zX3JjaWQ4SDBGY3YwLTlSRkh0d3d4WnVXa1lEd3A5TTZzbUdmeTZscm5tTnlqdFZOQ240Z0dJRWZUbU9hdC1BalhpSTQ0aHgtM3BsaW5VckJ6NG9BZ2lrVV9qN2ZBWHJHVE9VUjVuNUVUMUIyY0syQXROR0d0S1pqN3BGTFluUFF4MFhDVzQ?oc=5) — Bloomberg.com
+
+## Policy
+
+- [A New Framework for AI Governance by Organizations](https://news.google.com/rss/articles/CBMiogFBVV95cUxOR1NFV0Ntczk5N2t4LTB6SXFGb1BrWEZURTh2MDN2QWM5SlRxZGplVU84eHBZdFRMdWJCb183Tkd2WVZSSk0tUFlycjNPR2tiZEFNaWQ5MHlRLTh1bjBBNW54TVZVOF95dHRzZmlVbDJIZVhBaHJuaFRaY3daeWdkQXptT1NZN2xyclZMalJHQldJd2FpdmFNZmZBYkZic3FVRGc?oc=5) — The Regulatory Review
+- [Preparing the U.S. economy for the age of AI - Stanford Institute for Economic Policy Research (SIEPR)](https://news.google.com/rss/articles/CBMidEFVX3lxTE5taUVDNC1TaGpzRVQwbGxZX1hqVVk5VDFxVDBuNjBmUHBZZXJ2Q2dZZFQwNF9mTkItTDdjWVdDRS1CR25seUw4VG5VbjVqRk9PZFhVMXl2d3duYXM5cklmLVJCMno1dnFoT1RoX252TnpOSFh5?oc=5) — Stanford Institute for Economic Policy Research (SIEPR): Preparing the U.S. economy for the age of AI Stanford Institute for Economic Policy Research (SIEPR)
+- [American bishops plan for ‘groundswell’ of political action for AI regulation](https://news.google.com/rss/articles/CBMikgFBVV95cUxPM0daNjJ4MTZuYzRVRVdvbjBCeThWSkJ5VlotenFObGMxU0RzUlZFeDMzNHVRWGRRVUw1YW1JZW1FcUlkVFhERHNKSWtTcUQxZk1lbkllMjJzSFJzeWVFamlSQWc5MG9nMjhsVnQySDB0WE1jOHhfZDZYVndkYjk0cmR5dGctVjJZdVN6aUxzcTJZQQ?oc=5) — Politico
+
+## Research
+
+- [Brown researchers shed light on ecosystem fueling AI deepfake abuse](https://www.browndailyherald.com/article/brown-researchers-shed-light-on-ecosystem-fueling-ai-deepfake-abuse-20261123) — Brown Daily Herald
+- [New study finds Google car searches losing ground as social media, AI vehicle recommendations surge](https://news.dealershipguy.com/p/new-study-finds-google-car-searches-losing-ground-as-social-media-ai-vehicle-recommendations-surge) — Car Dealership Guy News: Online automotive conversation volume increased 91% year over year. (3 min. read)
+- [‘Write a Positive Review’: AI Prompts Found in Journal Papers](https://www.insidehighered.com/news/faculty/research/2026/11/20/more-ai-prompts-found-journal-papers) — Inside Higher Ed: Blatant LLM instructions left in a published paper are the starkest sign yet that authors are trying to ‘game’ the peer review system, scholars warn.
+
+## Robotics
+
+- [Exclusive | Genesis AI, a Robotics Startup, Raises $500 Million](https://www.wsj.com/cio-journal/genesis-ai-a-robotics-startup-raises-500-million-35198457) — WSJ
+- [Visions of Japan overrun by humanoid robot imports inspire startups](https://www.japantimes.co.jp/business/2026/11/23/tech/humanoid-japan-startups/) — The Japan Times: The country is lagging in development of bipedal machines that can perform useful tasks.
+- [AI tennis-robot maker Enhanced Robotics raises $15M Series B](https://news.google.com/rss/articles/CBMimAFBVV95cUxPNndFVWZHMF9yY2VKZDV4VkVoU2M5NFQ4Y1FKcldBa1VkQWpLWW9lMDdpaHEzNy12dHNNWGhVNXJuMW1oa2dIWDRveTlRdnpTUWpGM0tXU3VMSnE3UDhqN29ob1o2cWUxMjlHTXZadmVuVFRaMlZfNTBJRlI4dXFsWU0weUVDdlllT1R2N1JndzY1UFhKMHBKeg?oc=5) — Dealroom
+
+## Safety
+
+- [The Double Alignment Problem: Civil-Military Relations in the Age of Artificial Intelligence](https://news.google.com/rss/articles/CBMiugFBVV95cUxOa0Y5bFdTbGFaaDhyeWdsVGdxWnZlUTNzSTFMYzd2NWgxXy1neWpFSU1BdWdkSzhwbkFtdGRGR09VR3hPWk5QcGpLYUVwcHlyV1ZLQXF0Y0Y5MGxYejYzS1FTdXlTaVF1VUJHbTZ0UjZZaUJLakpyZGpQZ1lNSEpzTjVlUUZJS1lMZzNyVEhMNGVDNnpPaDAyU0dpaVlhcEVJME04VUxfMV8zMjBDTWhEQS1ZbUlleTBlalE?oc=5) — War on the Rocks
+- [Looking for the Formula to Stop an Apocalypse](https://www.nytimes.com/2026/11/22/magazine/looking-for-the-formula-to-stop-an-apocalypse.html) — The New York Times
+- [We need international AI safety cooperation to drive national action](https://news.google.com/rss/articles/CBMiowFBVV95cUxPUl9VbWNaNHQtNTVjaDdyRThHVURmeFFiVG9CNWhrNGRieERxUms0Z3U4R0RiQk0tNU1jQ0NPbWJwVGFibW5vMkc0NG9GMkxpYU9zVzlIQlVHa21talJ4NFZXdFljNXQyUEY5ZlRHRjFRRUZ2dDdtMnQzRkNrckpMeG85WWd1Sk9RUWc0NVJjUlVMTkQ0RFNrRDJtVjBaRklGckZR?oc=5) — Bulletin of the Atomic Scientists

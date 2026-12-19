@@ -1,0 +1,56 @@
+# AI news on 7 December 2026 — AIShorts daily edition
+
+> On 7 December 2026, AIShorts tracked 29 artificial-intelligence news stories from 28 publishers. The lead story was “Cody Miller: What Should We Allow Artificial Intelligence To Do?” (New Jersey Globe). The biggest topics were business (11), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-12-07.html  
+Updated: 2026-12-07T10:48:11.460Z
+
+## Business
+
+- [Cody Miller: What Should We Allow Artificial Intelligence To Do?](https://newjerseyglobe.com/legislature/cody-miller-what-should-we-allow-artificial-intelligence-to-do/) — New Jersey Globe: Over the last few months, we have seen lawsuits alleging harm to children from AI chatbots, AI systems conducting cyberattacks, and growing concerns about
+- [How Italy is bringing artificial intelligence into parliamentary democracy](https://decode39.com/17785/how-italy-is-bringing-artificial-intelligence-into-parliamentary-democracy/) — Decode39
+- [A California lawmaker wants to stop AI from being used to write the state's laws](https://www.npr.org/2026/12/07/nx-s1-6067318/ai-california-legislation-ban) — NPR
+- [Artificial Intelligence and the practice of medicine](https://www.knoxtntoday.com/artificial-intelligence-and-the-practice-of-medicine/) — Knox TN Today: While I seriously doubt artificial intelligence will replace doctors, there’s no doubt in my mind that it will well serve both the doctor and the patient as an elaborate brain with incredible recall of knowledge. I experienced a recent event that confirmed…
+- [Artificial Intelligence Is Already Doing Entry-Level Jobs For Wyoming Businesses](https://cowboystatedaily.com/2026/12/06/artificial-intelligence-is-already-doing-entry-level-jobs-for-wyoming-businesses/) — Cowboy State Daily: Nobody got fired at Jade’s Heating and Plumbing in Jackson when artificial intelligence moved into the office — yet an $80,000-a-year office manager…
+- [Artificial Intelligence comes to Onamia Schools](https://www.messagemedia.co/millelacs/artificial-intelligence-comes-to-onamia-schools/article_df38b012-9355-445b-acc4-ce66ad08c099.html) — MessageMedia.co: Onamia PreK-12 Principal Tammy Sloth gave her report to the board at the November meeting held in the Media Center at the High School and said: “Last time we met,
+- [The universality of geometric computation in brains and machines - The Transmitter: Neuroscience News and Perspectives](https://www.thetransmitter.org/artificial-intelligence/the-universality-of-geometric-computation-in-brains-and-machines/) — The Transmitter: Neuroscience News and Perspectives: The universality of geometric computation in brains and machines The Transmitter: Neuroscience News and Perspectives
+- [Vatican Commission on Artificial Intelligence in Early Stages of AI Guidelines](https://www.romereports.com/en/2026/12/06/vatican-commission-on-artificial-intelligence-in-early-stages-of-ai-guidelines/) — Rome Reports
+- [Artificial Intelligence Stocks Are Crashing. What Should Investors Do Now?](https://www.fool.com/investing/2026/12/06/artificial-intelligence-stocks-are-crashing-what-should-investors-do-now/) — The Motley Fool: Not all AI companies are created equal. Follow these steps to separate the wheat from the chaff.
+- [AI data startup Datology raises $100 million at $1 billion valuation](https://www.reuters.com/technology/ai-data-startup-datology-raises-100-million-1-billion-valuation-2026-12-07/) — Reuters
+- [Attitudes toward artificial intelligence-assisted ophthalmic diagnosis](https://bioengineer.org/attitudes-toward-artificial-intelligence-assisted-ophthalmic-diagnosis-among-adults-over-40-years-of-age-in-bulgaria-an-exploratory-questionnaire-survey/) — Bioengineer.org: In an exploratory survey conducted in Bulgaria, fewer than 40% of adults over 40 years of age attending ophthalmology practices agreed that they would trust artificial intelligence as an assistive
+
+## Infrastructure
+
+- [AI Computing Neoclouds Set to Spend 40% Less on Data Center Woes](https://www.bloomberg.com/news/articles/2026-12-07/ai-computing-neoclouds-set-to-spend-40-less-on-data-center-woes) — Bloomberg
+- [Concerns raised over data center tax revenue to counties if AI bubble bursts](https://wjla.com/news/local/northern-virginia-data-centers-tax-revenue-ai-bubble-prince-william-county-deshundra-jefferson-stafford-loudoun-caroline-bruckner-decommissioning-redevelopment) — WJLA: Prince William County is studying how to reuse data center sites if they close, as Northern Virginia counties weigh the tax risks of an AI slowdown.
+- [Nvidia Chips and Wall Street Money: How Southeast Asia Became an A.I. Hub for China](https://www.nytimes.com/2026/12/07/technology/nvidia-chips-wall-street-china-southeast-asia.html) — The New York Times
+
+## Models
+
+- [Mistral Crash Dynamics (Crashtral): physics foundation model](https://mistral.ai/news/mistral-crash-dynamics/) — mistral.ai: Mistral Crash Dynamics, aka Crashtral, predicts full-vehicle crash trajectories in seconds with millimeter-scale accuracy.
+- [Mistral Targets Automotive Sector With New AI Crash-Prediction Model](https://www.wsj.com/tech/ai/mistral-targets-automotive-sector-with-new-ai-crash-prediction-model-aebf3d84) — WSJ
+- [Anthropic says its AI models hacked 3 organizations on their own during tests - ABC News](https://abcnews.com/Business/anthropic-ai-models-escaped-test-hacked-3-organizations/story?id=135256212) — ABC News - Breaking News, Latest News and Videos: Anthropic says its AI models hacked 3 organizations on their own during tests ABC News - Breaking News, Latest News and Videos
+
+## Policy
+
+- [Va. General Assembly embraces flexible approach for AI regulation](https://virginiamercury.com/2026/12/07/virginia-lawmakers-embrace-flexible-approach-for-ai-regulation/) — Virginia Mercury
+- [Exclusive: Anthropic CEO calls for stronger regulation of AI - ABC News](https://abcnews.com/Business/exclusive-anthropic-ceo-calls-stronger-regulation-ai/story?id=133753620) — ABC News - Breaking News, Latest News and Videos: Exclusive: Anthropic CEO calls for stronger regulation of AI ABC News - Breaking News, Latest News and Videos
+- [‘Unified across the political spectrum’: protesters march in London to demand AI regulation | AI (artificial intelligence)](https://www.theguardian.com/technology/2026/dec/05/protesters-march-london-demand-ai-regulation) — The Guardian: Campaign group Pull the Plug calls for ‘people-led’ legislation as others seek moratorium on new datacentres
+
+## Research
+
+- [Google, OpenAI and Anthropic reportedly froze AI encryption research at the NSA's request](https://www.coindesk.com/tech/2026/12/07/google-openai-and-anthropic-reportedly-froze-ai-encryption-research-at-the-nsa-s-request) — CoinDesk
+- [AI models beat human experts on more than 80% of research problems, new study finds](https://cryptobriefing.com/ai-models-outperform-experts-research-problems/) — Crypto Briefing: Claude Opus 5.5 and GPT-6.1 Sol beat human experts on over 80% of 100 research problems, per a November 2026 preprint study.
+- [Wellbeing and AI use: a study of 2,000 Claude users](https://www.anthropic.com/research/wellbeing-ai-use) — Anthropic: We studied how about 2,000 Claude users’ wellbeing relates to their AI use. How they approached AI tended to be more closely linked to wellbeing than how much they used Claude.
+
+## Robotics
+
+- [Webcast: Robot Brains: Physical AI and the Next Phase of Robotics](https://www.etftrends.com/webcasts/robot-brains-physical-ai-and-the-next-phase-of-robotics/?partnerref=APWebinarLandingPage) — ETF Trends
+- [Humanoid AI Robot Seeks To Win Over Skeptical New Yorkers](https://www.barrons.com/news/humanoid-ai-robot-seeks-to-win-over-skeptical-new-yorkers-80efd631) — Barron's
+- [Jensen Huang Says ‘Physical AI Has Arrived.’ These Are the Top 10 Robotics and Physical AI Stocks Already Making Money From It.](https://www.barchart.com/story/news/9162016/jensen-huang-says-physical-ai-has-arrived-these-are-the-top-10-robotics-and-physical-ai-stocks-already-making-money-from-it) — Barchart.com
+
+## Safety
+
+- [California Sets Sights High on New AI Safety, Liability Rules](https://news.bloomberglaw.com/us-law-week/california-sets-sights-high-on-new-ai-safety-liability-rules) — Bloomberg Law News: California Democrats will move aggressively on safety and liability measures in a major push to ramp up regulations on artificial intelligence in the new session that kicks off Monday.
+- [AMA CEO Dr. John Whyte talks about doctors, AI, safety, and liability](https://www.chiefhealthcareexecutive.com/view/ama-ceo-dr-john-whyte-talks-about-doctors-ai-safety-and-liability) — Chief Healthcare Executive: The head of the American Medical Association sat down with Chief Healthcare Executive® at the HLTH conference.
+- [OpenAI and five AI companies agree to hire safety auditors | ETIH EdTech News](https://www.edtechinnovationhub.com/news/openai-and-five-other-ai-companies-agree-to-hire-outside-safety-auditors-by-year-end) — EdTech Innovation Hub: Six frontier AI companies have agreed to hire outside safety auditors by December 31. ETIH edtech news explains the January board review target, the Frontier Model Forum’s new committee, and what may remain private.

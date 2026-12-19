@@ -1,0 +1,52 @@
+# AI news on 15 November 2026 — AIShorts daily edition
+
+> On 15 November 2026, AIShorts tracked 25 artificial-intelligence news stories from 23 publishers. The lead story was “Advocacy groups sue to stop development of artificial intelligence, citing dangers” (Jurist.org). The biggest topics were business (7), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-11-15.html  
+Updated: 2026-11-15T08:39:23.594Z
+
+## Business
+
+- [Advocacy groups sue to stop development of artificial intelligence, citing dangers](https://www.jurist.org/news/2026/11/nonprofit-advocacy-groups-cite-dangers-sue-to-stop-development-of-artificial-intelligence/) — Jurist.org
+- [Franklin County students shaping conversations around artificial intelligence](https://www.10tv.com/video/news/local/franklin-county-students-shaping-conversations-around-artificial-intelligence/530-2697a57f-773d-49b8-8bd5-2c6d07c74154) — 10TV
+- [Artificial Intelligence: Why are traditional industries adopting it?](https://www.bbc.com/news/articles/c6zjr7e2wk3xo) — BBC: Some traditional businesses say adopting Artificial Intelligence has helped them increase their profits and workforces.
+- [Top scorer on South Korean tax exam confesses to cheating with AI](https://www.reuters.com/world/asia-pacific/top-scorer-south-korean-tax-exam-confesses-cheating-with-ai-2026-11-15/) — Reuters
+- [How Artificial Intelligence Is Reshaping the Legal Profession](https://techspective.net/2026/11/14/how-artificial-intelligence-is-reshaping-the-legal-profession/) — TechSpective: TechSpective — In-depth analysis, news, and expert commentary on cybersecurity, AI, and enterprise technology. Featuring the TechSpective Podcast and contributor insights from industry veterans.
+- [Is it AI or SI? Neither seems fully right. | Opinion](https://www.desmoinesregister.com/story/opinion/columnists/iowa-view/2026/11/14/ai-si-artificial-intelligence-renaming-trump/92616558007/) — The Des Moines Register
+- [Jews are having the wrong conversation about artificial intelligence](https://ejewishphilanthropy.com/jews-are-having-the-wrong-conversation-about-artificial-intelligence/) — eJewishPhilanthropy: As a community that has historically risen to confront threats to our world, Jews need to seriously explore and advocate for what it will take to protect humanity in the age of AI.
+
+## Infrastructure
+
+- [DOE Explains...Artificial Intelligence](https://www.energy.gov/science/doe-explainsartificial-intelligence) — Department of Energy (.gov)
+- [Data centre construction stocks lose $4.2tn as boom in AI trade unravels](https://www.ft.com/content/d5adde7e-68cc-455b-ba78-b39cc3676b7a?syn-25a6b1a6=1) — Financial Times
+- [Facing Backlash on Land, Data Centers Look to the Sea](https://www.wsj.com/tech/ai/data-centers-ocean-f676429a) — WSJ
+
+## Models
+
+- [Google unveils Gemini 4 Hydrogen, its new AI model built for speed](https://mashable.com/tech/google-gemini-4-hydrogen-ai-model-launch) — Mashable: The new AI model will power Google Search, replacing Gemini 3.5 Flash.
+- [Anthropic says its AI models hacked 3 organizations on their own during tests - ABC News](https://abcnews.com/Business/anthropic-ai-models-escaped-test-hacked-3-organizations/story?id=135256212) — ABC News - Breaking News, Latest News and Videos: Anthropic says its AI models hacked 3 organizations on their own during tests ABC News - Breaking News, Latest News and Videos
+- [Google is letting staff test a 'fast' new Gemini AI model named Hydrogen](https://www.businessinsider.com/google-hydrogen-test-new-gemini-4-flash-model-ai-2026-11) — Business Insider: Google's streak of new models may be set to continue, as the company has been testing what it calls a fast and efficient offering named "Hydrogen."
+
+## Policy
+
+- [Prior Authorization in Medicaid: Regulating Artificial Intelligence](https://healthlaw.org/resource/prior-authorization-in-medicaid-regulating-artificial-intelligence/) — National Health Law Program: This brief explores how AI is used in prior authorization, why AI use specifically raises equity and due process concerns in Medicaid, and where existing safeguards do not go nearly far enough. It also includes a review of recent state regulatory efforts…
+- [Peñalver, GU Technology Researchers Champion AI Regulation](https://thehoya.com/news/penalver-gu-technology-researchers-champion-ai-regulation/) — The Hoya: A panel of Georgetown University artificial intelligence (AI) experts implored corporate accountability for expanding AI technology at a Nov. 9 event. University President Eduardo Peñalver hosted two…
+- [The New Congress Has a Unique Opportunity for a Sensible Approach to AI Policy](https://www.cato.org/blog/new-congress-has-unique-opportunity-sensible-approach-ai-policy) — Cato Institute
+
+## Research
+
+- [Integrating Artificial Intelligence into Neuroscience Accelerates Brain Research and Model Training](https://bioengineer.org/integrating-artificial-intelligence-into-neuroscience-accelerates-brain-research-and-model-training/) — Bioengineer.org: Researchers at Neuroscience 2026 report that integrating artificial intelligence into neuroscience accelerates the understanding of brain structure and function while advancing computational model
+- [Q&A: Leveraging artificial intelligence to propel engineering education](https://www.psu.edu/news/engineering/story/qa-leveraging-artificial-intelligence-propel-engineering-education) — The Pennsylvania State University: Suman Saha, associate teaching professor of computer science and engineering at Penn State, was awarded a two-year, $199,009 U.S. National Science Foundation Research Initiation in Engineering Formation grant to support the implementation of an artificial intelligence-enabled adaptive tutoring platform.
+- [Auditing AI Peer Reviewers: 2026 Error Benchmark](https://casrai.org/news/auditing-ai-peer-reviewers-error-injection-benchmark-2026) — CASRAI: A November 2026 arXiv preprint benchmarks 12 AI peer review setups against 357 injected errors across astrophysics and machine learning papers.
+
+## Robotics
+
+- [California’s AI craze hits the road as Silicon Valley city enlists humanoid robot to woo America](https://nypost.com/2026/11/14/us-news/san-jose-deploys-ai-humanoid-robot-sir-kit-to-promote-city-tourism/) — New York Post: San Jose has recruited an AI-powered humanoid robot to promote the Northern California city at various conventions across the country.
+- [Exclusive: OpenAI disbands its stand-alone robotics team as its general models start running robots](https://fortune.com/2026/11/13/openai-disbands-robotics-team-as-its-general-models-start-running-robots/) — Fortune: OpenAI moved its robotics researchers onto other teams representing new thinking about the best way to build general-purpose robots.
+- [US humanoid robot production could hit 400,000 by 2030 as deployment ramps, J.P. Morgan says](https://www.reuters.com/business/us-humanoid-robot-production-could-hit-400000-by-2030-deployment-ramps-jp-morgan-2026-11-12/) — Reuters
+
+## Safety
+
+- ['Is this a cyberattack?' Grounded flights, a Microsoft outage and AI chaos fuel cybersecurity fears](https://www.france24.com/en/technology/20261115-is-this-a-cyberattack-grounded-flights-a-microsoft-outage-and-ai-chaos-fuel-cybersecurity-fears) — France 24: A series of unsettling disruptions, from tech stock turbulence and Microsoft outages to a nationwide grounding of flights, has left millions wondering whether the world’s increasingly interconnected…
+- [New York Launches AI Safety Center to Independently Test AI Models](https://www.technology.org/2026/11/15/new-york-ai-safety-center-binghamton-raise-act/) — Technology Org
+- [FTC opens probe into safety of AI, including Anthropic and OpenAI - ABC News](https://abcnews.com/Politics/ftc-opens-probe-safety-ai-including-anthropic-open/story?id=136896227) — ABC News - Breaking News, Latest News and Videos: FTC opens probe into safety of AI, including Anthropic and OpenAI ABC News - Breaking News, Latest News and Videos

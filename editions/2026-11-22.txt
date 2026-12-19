@@ -1,0 +1,54 @@
+# AI news on 22 November 2026 — AIShorts daily edition
+
+> On 22 November 2026, AIShorts tracked 27 artificial-intelligence news stories from 26 publishers. The lead story was “Inside the Secret Race to Build Artificial Intelligence | The Gray Area - American Enterprise Institute” (American Enterprise Institute - AEI). The biggest topics were business (9), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-11-22.html  
+Updated: 2026-11-22T09:07:36.988Z
+
+## Business
+
+- [Inside the Secret Race to Build Artificial Intelligence | The Gray Area - American Enterprise Institute](https://www.aei.org/multimedia/inside-the-secret-race-to-build-artificial-intelligence-the-gray-area/) — American Enterprise Institute - AEI: Inside the Secret Race to Build Artificial Intelligence | The Gray Area American Enterprise Institute - AEI
+- [Meta ads is now available in AWS Quick](https://aws.amazon.com/blogs/machine-learning/meta-ads-is-now-available-in-aws-quick/) — Amazon Web Services: AWS Quick now has a Meta ads AI connector. Meta advertisers can use natural language in Quick to create, manage, and analyze campaigns while staying connected to the Meta ad management network, and combine Meta ad data with first- and third-party sources…
+- [An A.I. Editor’s Essential Tool: The Typewriter](https://www.nytimes.com/2026/11/22/insider/typewriter-artificial-intelligence.html) — The New York Times
+- [Opinion | Artificial intelligence flourished in California election advertising — and divided voters](https://calmatters.org/commentary/2026/11/artificial-intelligence-california-election-advertising/) — CalMatters: Political campaigns nationwide spent over $137 million on computer-generated images of events. Some ads were comical, others were polarizing.
+- [ASML vs. SK Hynix: Which Artificial Intelligence Stock Is a Better Buy for 2027?](https://www.fool.com/coverage/better-buy/2026/11/21/asml-vs-sk-hynix-which-artificial-intelligence-stock-is-a-better-buy-for-2027/) — The Motley Fool: ASML's near-monopoly on EUV lithography stands against SK Hynix's surging AI memory business, but their valuation gap is wider than either company's fundamentals suggest.
+- [UC signs deal with OpenAI to expand AI access, lower costs](https://dailybruin.com/2026/11/21/uc-signs-deal-with-openai-to-expand-ai-access-lower-costs) — Daily Bruin: The UC announced Thursday that it signed a systemwide agreement with OpenAI to expand access to artificial intelligence tools and lower costs for the University’s campuses. The agreement – which will cost the UC $1.2 million annually, according to the Los Angeles…
+- [Letter to the editor: Tax worker displacement due to AI - Pittsburgh Post-Gazette](https://www.post-gazette.com/region/artificial-intelligence-job-displacement-QACSA4EKKRGTZJVFH4QENXTVRU/) — Pittsburgh Post-Gazette: Letter to the editor: Tax worker displacement due to AI Pittsburgh Post-Gazette
+- [Building better artificial intelligence requires people willing to do meticulous work at scale](https://federalnewsnetwork.com/workforce/2026/11/building-better-artificial-intelligence-requires-people-willing-to-do-meticulous-work-at-scale/) — Federal News Network: Don't make it a pilot program or a special program. These folks are already part of your workforce," said Peter Kant.
+- [Danaher teams up with Microsoft to boost ‘experimental execution’](https://www.fiercebiotech.com/medtech/danaher-teams-microsoft-boost-experimental-execution) — Fierce Biotech
+
+## Infrastructure
+
+- [Trump Wants AI Data Centers In West Virginia. The Gulf Wants Them Too, And Needs His Permission.](https://www.forbes.com/sites/guneyyildiz/2026/11/21/trump-wants-ai-data-centers-in-west-virginia-the-gulf-wants-them-too-and-needs-his-permission/) — Forbes
+- [Kevin O’Leary Says ‘The Bank of NVIDIA Is Closed’ as AI Data Center Boom Faces Scrutiny](https://www.benzinga.com/markets/tech/26/11/63516552/kevin-oleary-says-the-bank-of-nvidia-is-closed-as-ai-data-center-boom-faces-scrutiny) — Benzinga
+- [Beyond Building Management: DCS Coordinates the AI Data Center](https://www.arcweb.com/industry-best-practices/beyond-building-management-dcs-coordinates-ai-data-center) — ARC Advisory Group
+
+## Models
+
+- [Google unveils Gemini 4 Hydrogen, its new AI model built for speed](https://mashable.com/tech/google-gemini-4-hydrogen-ai-model-launch) — Mashable: The new AI model will power Google Search, replacing Gemini 3.5 Flash.
+- [Anthropic Rumored to Prep 2 New Claude Models \[2026\]](https://shattered.io/anthropic-two-new-claude-models-rumor-2026/) — shattered.io: Reports point to Anthropic prepping two new Claude models for a double release, echoing a pattern seen 5+ times since 2025.
+- [Google’s Gemini 4 Neon extends its rapid run of model releases](https://www.therundown.ai/news/google-gemini-4-neon-release) — The Rundown AI: Google’s Gemini 4 Neon reaches Pro users with strong reported scores. Its fourth release in under two months points to a shift in how fast Google ships.
+
+## Policy
+
+- [Artificial Intelligence: Covert Testing Used Common Platforms to Create Viable Attack Plans - U.S. Government Accountability Office (.gov)](https://www.gao.gov/products/gao-27-108814) — U.S. Government Accountability Office (.gov): Artificial Intelligence: Covert Testing Used Common Platforms to Create Viable Attack Plans U.S. Government Accountability Office (.gov)
+- [Google employees protest AI in schools policy](https://www.npr.org/2026/11/21/nx-s1-6048599/google-employees-protest-ai-in-schools-policy) — NPR
+- [Many Etsy Sellers Close Up Shop Over Site’s New A.I. Policy](https://www.nytimes.com/2026/11/20/arts/etsy-ai-policy.html) — The New York Times
+
+## Research
+
+- [AI may not work like the human brain after all, scientists discover](https://www.sciencedaily.com/releases/2026/11/261120075701.htm) — Science Daily: AI may not think like the human brain after all, according to a striking new discovery that challenges how scientists understand artificial intelligence. Researchers found that even AI models that closely predict brain activity may rely on internal processes the brain doesn't…
+- [Legal Research Bench Leaderboard and Methodology](https://www.vals.ai/benchmarks/legal_research) — Vals AI: Legal Research Bench compares AI agents on US legal research. Explore the leaderboard, citation grading, practice-area results and evaluation costs.
+- [More Patients Can Be the Wrong Investment in Medical AI Research](https://koreatechdesk.com/medical-ai-research-costs-fmri-scan-optimization) — KoreaTechDesk
+
+## Robotics
+
+- [‘The doom of humanity’: will the quest to make robotic hands render us obsolete? | AI (artificial intelligence)](https://www.theguardian.com/technology/2026/nov/21/robot-hands-future-of-humanity-ai) — The Guardian: The one thing stopping AI taking over the world – or at least everyone’s jobs? Dexterity. Human hands are anatomical marvels that engineers have struggled for years to replicate. Experts are racing to change that
+- [US firm unveils Phantom MKII battlefield humanoid robot with bigger payload, tougher build](https://interestingengineering.com/ai-robotics/us-foundation-phantom-mkii-humanoid-robot) — Interesting Engineering: Foundation unveils Phantom MKII humanoid robot and Cortex II AI, claiming a 200-pound payload capacity and weatherproofing for harsh terrain
+- [It's the Mighty Morphin' Quadrotors?!](https://spectrum.ieee.org/video-friday-morphing-robots-quadrotor) — IEEE Spectrum
+
+## Safety
+
+- [Governor Newsom’s nation-leading AI safety framework is getting even stronger as California releases next steps on mandatory safety standards and oversight](https://www.gov.ca.gov/2026/11/18/governor-newsoms-nation-leading-ai-safety-framework-is-getting-even-stronger-as-california-releases-next-steps-on-mandatory-safety-standards-and-oversight/) — California State Portal | CA.gov
+- [House members launch bipartisan AI safety and innovation caucus](https://www.nextgov.com/artificial-intelligence/2026/11/house-members-launch-bipartisan-ai-safety-and-innovation-caucus/417374/) — Nextgov/FCW: Reps. George Whitesides, D-Calif., Don Beyer, D-Va., and Nathaniel Moran, R-Texas, will lead the new AI caucus.
+- [The AI Safety Community Is Increasingly Freaked Out. Should They Be?](https://www.motherjones.com/politics/2026/11/ai-safety-anthropic-open-ai/) — Mother Jones
