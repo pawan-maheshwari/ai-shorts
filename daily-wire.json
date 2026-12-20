@@ -3,6 +3,31 @@
   "note": "Newest strip first is fine but not required. Put images in daily-wire/ and set \"image\" to e.g. \"daily-wire/2026-11-06.png\". Leave \"image\" empty to show the text edition.",
   "strips": [
     {
+      "date": "2026-12-20",
+      "title": "The Launch to End All Launches",
+      "headline": "Leading Google AI researcher resigns, warning of ‘AI Chernobyl’ and calling for slowdown",
+      "source": "The Guardian",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPUDlLeE5pcXFvZ0NlbzB6NFBVVXhLRGlhTWs4Nl9VS0xKSHktdzgyS0pNRkNCb01ZVjJnT3Y3NTBDejdZemF2MERicy0tRXlUb1RwV1c1MmE2a1RsdXRNNGxBdXppenUwbjlhUWNVLXVpMS1ZaWpkMDJPaVFBekk3ZWF2UGZGNlBZazFhQVJYVlItZw?oc=5",
+      "image": "",
+      "alt": "",
+      "theme": "launch",
+      "auto": true,
+      "panels": [
+        {
+          "speaker": "Pinocchio",
+          "line": "Every app now has AI inside!"
+        },
+        {
+          "speaker": "Pinocchio",
+          "line": "Even my toaster. It writes poems about bread."
+        },
+        {
+          "speaker": "Gandalf",
+          "line": "You shall not pass that feature without a use case."
+        }
+      ]
+    },
+    {
       "date": "2026-12-19",
       "title": "The Job Forecast",
       "headline": "Google's Sergey Brin Takes AI Control, Employees Bypass Sundar Pichai For Chips: Report",
