@@ -54,6 +54,34 @@ def _paired_z(d):
     return float(d.mean() / (d.std(ddof=1) / math.sqrt(len(d))))
 
 
+def num(v, default=np.nan):
+    """A stored stat as a float. Saved state turns NaN into null (store._jsonable, 18 Dec 2026), so a value read back
+    can be None; round() and format specs reject None and crashed the Agent scores page on 20 Dec 2026."""
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return default
+    return f if math.isfinite(f) else default
+
+
+STAGES = {"waiting": "Waiting for enough history", "queued": "Waiting for a shadow slot", "shadow": "Shadow trading",
+          "retired": "Retired"}
+
+
+def trial_rows(trials):
+    """Rows for the 'Loop details' table, safe for stats saved as null or missing."""
+    rows = []
+    for t in trials:
+        s = t.get("stats") or {}
+        rows.append({"Idea": t.get("title", ""), "Stage": STAGES.get(t.get("status"), t.get("status", "")),
+                     "History check": (t.get("gate") or {}).get("reason", ""),
+                     "Unseen sessions": int(num(s.get("days"), 0)),
+                     "R/session · live": round(num(s.get("champ")), 3),
+                     "R/session · idea": round(num(s.get("chall")), 3),
+                     "z": round(num(s.get("z")), 1)})
+    return rows
+
+
 def versus(champ, chall, days=None):
     """Compare two daily-R series on the same sessions (a session with no trades counts as 0R for that side)."""
     idx = sorted(set(champ.index) | set(chall.index))

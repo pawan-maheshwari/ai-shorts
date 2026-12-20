@@ -635,6 +635,20 @@ def test_gold_calibration_lines_history_up_with_city_rate():
     assert gd.calibrate(h, {"22K": 1020.0})[1] == 10.0
 
 
+def test_loop_table_survives_stats_saved_as_null():
+    # 20 Dec 2026: stats saved with NaN came back from Supabase as null; round(None) crashed the Agent scores page
+    import loop as lp
+    rows = lp.trial_rows([dict(title="t", status="shadow", gate={"reason": "ok"},
+                               stats={"days": 0, "champ": None, "chall": None, "z": None}),
+                          dict(title="u", status="waiting", gate={}, stats=None),
+                          dict(title="v", status="retired", gate={"reason": "x"},
+                               stats={"days": 12, "champ": 0.1234, "chall": "0.2", "z": float("nan")})])
+    assert rows[0]["Unseen sessions"] == 0 and np.isnan(rows[0]["R/session · live"])
+    assert rows[1]["Stage"] == "Waiting for enough history" and np.isnan(rows[1]["z"])
+    assert rows[2]["R/session · live"] == 0.123 and rows[2]["R/session · idea"] == 0.2 and np.isnan(rows[2]["z"])
+    assert f"{lp.num(None, 0):+.3f}" == "+0.000"
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):
