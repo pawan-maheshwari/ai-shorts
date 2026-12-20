@@ -11,7 +11,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `AI_Odyssey_BookSigning_AnimatedCover.html` | 4.4 MB | 48 | 3 |
 | `ai-odyssey.html` | 4.0 MB | 929 | 7 |
 | `index.html` | 375 KB | 5457 | 1 |
-| `apps/stock-lab/app.py` | 282 KB | 4221 |  |
+| `apps/stock-lab/app.py` | 282 KB | 4222 |  |
 | `vitalmetrics.html` | 190 KB | 3487 |  |
 | `ai-library.html` | 142 KB | 1307 | 2 |
 | `apps/stock-lab/agents.py` | 125 KB | 2175 |  |
@@ -22,8 +22,8 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `tools/weekly-brief.mjs` | 42 KB | 601 |  |
 | `ai-anchor.html` | 41 KB | 926 |  |
 | `festive.js` | 36 KB | 344 |  |
+| `apps/stock-lab/tests/test_regressions.py` | 34 KB | 674 |  |
 | `apps/stock-lab/store.py` | 34 KB | 712 |  |
-| `apps/stock-lab/tests/test_regressions.py` | 33 KB | 663 |  |
 | `briefs/2026-W51.html` | 29 KB | 218 |  |
 | `briefs/2026-W48.html` | 28 KB | 218 | 1 |
 | `briefs/2026-W49.html` | 28 KB | 218 | 1 |
@@ -35,6 +35,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `tools/build-edition.mjs` | 26 KB | 593 |  |
 | `editions/2026-11-24.html` | 25 KB | 160 | 1 |
 | `editions/2026-11-20.html` | 25 KB | 156 | 1 |
+| `editions/2026-12-20.html` | 24 KB | 153 | 1 |
 | `editions/2026-11-14.html` | 24 KB | 165 | 1 |
 | `editions/2026-12-07.html` | 24 KB | 167 | 1 |
 | `editions/2026-12-08.html` | 24 KB | 158 | 1 |
@@ -57,8 +58,8 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `editions/2026-12-10.html` | 22 KB | 146 | 1 |
 | `editions/2026-11-22.html` | 22 KB | 158 | 1 |
 | `editions/2026-12-14.html` | 22 KB | 152 | 1 |
-| `editions/2026-11-11.html` | 22 KB | 158 | 1 |
 | `editions/2026-12-19.html` | 22 KB | 156 | 1 |
+| `editions/2026-11-11.html` | 22 KB | 158 | 1 |
 | `editions/2026-11-21.html` | 22 KB | 159 | 1 |
 | `editions/2026-11-27.html` | 22 KB | 158 | 1 |
 | `editions/2026-12-15.html` | 22 KB | 146 | 1 |
@@ -87,7 +88,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `tools/policy-watch.mjs` | 11 KB | 230 |  |
 | `standards.html` | 11 KB | 222 |  |
 | `tools/local-desk.mjs` | 10 KB | 201 |  |
-| `editions/index.html` | 8 KB | 53 | 1 |
+| `editions/index.html` | 8 KB | 54 | 1 |
 | `apps/stock-lab/models.py` | 7 KB | 163 |  |
 | `privacy.html` | 7 KB | 74 |  |
 | `.github/workflows/daily-news.yaml` | 7 KB | 142 |  |
@@ -215,7 +216,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L5423 data `MON`
 - functions (234): get@70, meta@2331, $@2337, esc@2342, safeURL@2347, filtered@2355, fmtDate@2365, buildChips@2376, cardKey@2391, card@2394, render@2435, normImgUrl@2458, matchMeta@2469, fetchStoryImage@2487, hashStr@2524, shade@2529, coverSVG@2538, findPlateByKey@2568, applyCardImage@2575, loadCardImages@2607, updateRail@2624, updateBreaking@2634, goTo@2649, next@2656, syncReading@2681, queueReading@2694, setStatus@2716, normCat@2724, normRegion@2733, fetchT@2743, extractItems@2750, mapItems@2767, callClaude@2778, stripTags@2808, clipWords@2809, normDate@2810, freshOnly@2811, dedupeSummary@2827, guessCat@2845, fetchWorker@2859, lsGet@2876, lsSet@2877, readCache@2878, writeCache@2879, pickImg@2883, mapRSS@2891, parseFeedXML@2908, fetchRSS@2923, fetchHN@2946, fetchEdition@2978, fetchFresh@2994, refresh@3005, initFeed@3032, hitCounter@3045, countVisit@3051, setWireHeight@3068, introSeen@3084, markIntroSeen@3085, svgFor@3090, setText@3101, feature@3102, applyImage@3112, endIntro@3134, keyskip@3135, topNews@3147, summarize@3148, entity@3152, whatHappened@3158, compare@3164, search@3171, route@3179, push@3187, ask@3188, fill@3192, dashFill@3195, topText@3203, stopVoice@3204, openP@3212, closeP@3213, anchorScript@3218, pauseAnchor@3233, $@3265, openM@3266, closeM@3267, upiLink@3280, refreshPay@3286, mailFallback@3307, note@3317, valid@3318, subscribe@3319, ymd@3397, abaHit@3403, abaGet@3404, esc2@3405, renderQuiz@3408, answerQuiz@3435, showQuizStats@3441, renderPoll@3450, votePoll@3470, showPollResults@3483, renderPrevPoll@3497, fmtMarketCap@3515, getTodayStr@3522, fetchMarketCaps@3524, loadPrevMarket@3596, savePrevMarket@3602, renderMarket@3606, initMarket@3682, setMarketOpen@3722, fmtPx@3781, chgOf@3782, itemHTML@3790, copyHTML@3798, render@3801, flash@3803, paint@3810, step@3826, fetchLive@3836, move@3891, open@3919, shut@3927, onKey@3933, clipsRead@3960, clipsWrite@3965, isClipped@3969, findStory@3977, badge@3983, toggleClip@3990, renderClips@4013, syncButtons@4058, shareCutting@4099, layout@4118, wrap@4121, save@4244, applyTheme@4246, applySize@4253, mark@4257, observe@4321, revoke@4375, close@4378, fileOf@4385, canShareFile@4388, links@4393, el@4461, pct@4462, fmtDate@4463, safeUrl@4464, showBand@4466, rotate@4473, card@4481, chip@4492, render@4526, open@4567, remember@4584, hide@4593, introGone@4597, el@4633, lsGet@4634, lsSet@4635, safeUrl@4636, getJSON@4637, pad@4642, todayISO@4643, parts@4646, dayNum@4647, fmtDate@4648, fmtRange@4649, num@4655, T@4659, wind@4660, dist@4661, sky@4664, okLoc@4689, saveLoc@4690, storedLoc@4691, fromIP@4700, geocode@4708, fromTZ@4714, findLoc@4722, placeLine@4727, loadWx@4730, km@4750, upcoming@4756, tiers@4764, whenChip@4775, ics@4784, d@4785, esc@4786, nextStart@4801, offers@4811, ranked@4812, paintBand@4815, setHead@4843, cityBox@4845, pick@4855, search@4856, viewWeather@4887, fact@4907, eventRow@4961, section@4979, viewEvents@4984, courseCard@5021, cell@5033, viewCourses@5052, render@5084, open@5092, fromHash@5112, h@5153, safeUrl@5154, safeImg@5155, fmt@5156, today@5160, load@5162, cast@5183, figFor@5198, render@5204, open@5272, shut@5280, onKey@5288, markSeen@5290, el@5331, mb@5332, fname@5333, count@5334, render@5343, open@5376, fromHash@5391, seen@5421, esc@5422, fd@5424, unseen@5425, paint@5433, load@5442, place@5447
 ### `apps/stock-lab/app.py`
-- functions (92): _fresh_local_modules@23, intraday_args@192, ind_token@200, ind_instruments@212, ind_past@217, fetch_intraday@224, load_daily@247, swing_cached@256, swing_compare_cached@268, swing_for@278, _secret@288, _make_store@314, _store_schema@327, get_store@334, fetch_index_cached@344, nse_market_cached@349, nse_desk_cached@355, sentinel_batch@362, sentinel_rows@367, _memo@382, scan_jobs@391, ensure_daily_scan@395, narrate_cached@450, intraday_history@456, history_cached@465, train_coach@491, coach_trades@523, study_cached@528, _study_key@545, _study@550, raw_cached@556, panel_cached@564, panel_for@593, with_panel@601, scout_cached@616, scout_for@635, model_preds_cached@642, brain_cached@650, scorecard_cached@662, now_ist@675, distill_audit@680, health_last@693, store_memory_stats@703, score_for@707, load_cfg@715, save_cfg@732, cfg_diff@757, inr@765, arrow@769, arrow_txt@779, market_state@787, fmt_interval@797, kpis@803, shadow_view@809, section@853, intraday_chart@857, signal_card@889, agent_strip@949, _carbon_flush_state@992, carbon_flush@996, carbon_log_cached@1009, carbon_strip_html@1013, carbon_live_strip@1027, carbon_live_detail@1035, carbon_section@1059, _warm_days@1116, admin_gate@1179, practice_status@1226, paper_frame@1823, _hm@1847, desk_history@2273, _desk_attempts@2298, _desk_log@2302, _desk_calls@2309, _nanfree@2321, premarket_cues_cached@2327, premarket_history@2336, _premarket_log@2351, _postmarket_log@2358, _premarket_today@2365, _pm_score@2582, _pct@2783, score_card_html@3010, sys_line@3056, _gold_tick@3997, gold_city_cached@4002, gold_ibja_cached@4009, gold_history_cached@4014, gold_model_cached@4019, gold_deals_cached@4031, _ago@4037, gold_chart@4045
+- functions (92): _fresh_local_modules@23, intraday_args@192, ind_token@200, ind_instruments@212, ind_past@217, fetch_intraday@224, load_daily@247, swing_cached@256, swing_compare_cached@268, swing_for@278, _secret@288, _make_store@314, _store_schema@327, get_store@334, fetch_index_cached@344, nse_market_cached@349, nse_desk_cached@355, sentinel_batch@362, sentinel_rows@367, _memo@382, scan_jobs@391, ensure_daily_scan@395, narrate_cached@450, intraday_history@456, history_cached@465, train_coach@491, coach_trades@523, study_cached@528, _study_key@545, _study@550, raw_cached@556, panel_cached@564, panel_for@593, with_panel@601, scout_cached@616, scout_for@635, model_preds_cached@642, brain_cached@650, scorecard_cached@662, now_ist@675, distill_audit@680, health_last@693, store_memory_stats@703, score_for@707, load_cfg@715, save_cfg@732, cfg_diff@757, inr@765, arrow@769, arrow_txt@779, market_state@787, fmt_interval@797, kpis@803, shadow_view@809, section@853, intraday_chart@857, signal_card@889, agent_strip@949, _carbon_flush_state@992, carbon_flush@996, carbon_log_cached@1009, carbon_strip_html@1013, carbon_live_strip@1027, carbon_live_detail@1035, carbon_section@1059, _warm_days@1116, admin_gate@1179, practice_status@1226, paper_frame@1823, _hm@1847, desk_history@2273, _desk_attempts@2298, _desk_log@2302, _desk_calls@2309, _nanfree@2321, premarket_cues_cached@2327, premarket_history@2336, _premarket_log@2351, _postmarket_log@2358, _premarket_today@2365, _pm_score@2582, _pct@2783, score_card_html@3010, sys_line@3056, _gold_tick@3998, gold_city_cached@4003, gold_ibja_cached@4010, gold_history_cached@4015, gold_model_cached@4020, gold_deals_cached@4032, _ago@4038, gold_chart@4046
 ### `vitalmetrics.html`
 - L24 style
 - L213 h2 `VitalMetrics`
@@ -341,13 +342,13 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L179 data `CSS`
 - L260 data `CAP`
 - functions (14): ymd@61, addDays@62, parse@63, nthWeekday@64, dateFor@69, active@75, byId@85, pick@87, rnd@121, fx@122, decorate@142, isGrad@265, plate@267, apply@296
+### `apps/stock-lab/tests/test_regressions.py`
+- L476 class `_Resp`
+- functions (46): _idx@22, test_pulse_down_day_bouncing_is_not_called_flat@39, test_pulse_up_day_fading_is_not_called_flat@47, test_pulse_flat_day_still_flat@52, test_pulse_regimes_unchanged@57, test_cycle_status_reads_signal_count@65, test_cycle_regex_matches_app_kpi_markup@85, _raw@93, test_panel_never_arms_vwap_or_revert@111, test_panel_family_and_side_filters@121, test_arming_bar_is_a_setting@130, test_variant_must_beat_live_in_both_halves@147, test_variant_proposals_are_loop_trials@157, test_merged_keeps_panel_variant_keys@175, test_live_overlay_feeds_race_to_scoring@183, test_desk_record_gate@194, test_desk_day_verdict@208, test_desk_never_favours_tight_stop_families@217, test_swing_vs_intraday_comparison@223, test_indstocks_totp_rfc6238@236, test_indstocks_token_expiry_and_source@244, test_indstocks_candles_on_ist_index@265, test_indstocks_nse_codes_prefer_eq@279, test_shadow_trade_carries_rupee_pnl@287, test_panel_unready_stands_aside_not_classic@301, test_risk_counts_trades_logged_by_other_engines@313, _gap_fade_session@340, test_live_scan_sees_early_signals_without_waiting_for_15_bars@349, test_panel_targets_stay_within_reach@368, test_carbon_index_follows_green_llm_bands@377, test_carbon_llm_estimate_uses_tokens_and_model_class@387, test_carbon_nested_runs_and_llm_calls_are_counted_once@399, test_carbon_flush_adds_to_daily_log@413, test_carbon_measures_locally_or_says_it_did_not@442, test_learning_loop_state_saves_on_the_day_a_shadow_trial_starts@455, test_gold_city_page_parses_rates_date_and_history@497, test_gold_ibja_parses_india_api_answer@509, test_gold_nearest_city_stays_local_and_flags_far_away@521, test_gold_backtest_never_peeks_at_the_day_it_predicts@530, test_gold_hit_is_within_band_of_actual@544, test_gold_live_log_keeps_first_prediction_and_scores_it@551, test_gold_offer_extraction_and_validity@568, test_gold_deals_from_news_rss_and_optional_firecrawl@601, test_gold_calibration_lines_history_up_with_city_rate@627, test_loop_table_survives_stats_saved_as_null@638, test_every_local_module_app_imports_is_reloaded_on_redeploy@652
 ### `apps/stock-lab/store.py`
 - L102 class `StoreError`
 - L162 class `Store`
 - functions (6): _now@106, _iso@110, _clean@122, _finite@130, _jsonable@140, key_kind@145
-### `apps/stock-lab/tests/test_regressions.py`
-- L476 class `_Resp`
-- functions (45): _idx@22, test_pulse_down_day_bouncing_is_not_called_flat@39, test_pulse_up_day_fading_is_not_called_flat@47, test_pulse_flat_day_still_flat@52, test_pulse_regimes_unchanged@57, test_cycle_status_reads_signal_count@65, test_cycle_regex_matches_app_kpi_markup@85, _raw@93, test_panel_never_arms_vwap_or_revert@111, test_panel_family_and_side_filters@121, test_arming_bar_is_a_setting@130, test_variant_must_beat_live_in_both_halves@147, test_variant_proposals_are_loop_trials@157, test_merged_keeps_panel_variant_keys@175, test_live_overlay_feeds_race_to_scoring@183, test_desk_record_gate@194, test_desk_day_verdict@208, test_desk_never_favours_tight_stop_families@217, test_swing_vs_intraday_comparison@223, test_indstocks_totp_rfc6238@236, test_indstocks_token_expiry_and_source@244, test_indstocks_candles_on_ist_index@265, test_indstocks_nse_codes_prefer_eq@279, test_shadow_trade_carries_rupee_pnl@287, test_panel_unready_stands_aside_not_classic@301, test_risk_counts_trades_logged_by_other_engines@313, _gap_fade_session@340, test_live_scan_sees_early_signals_without_waiting_for_15_bars@349, test_panel_targets_stay_within_reach@368, test_carbon_index_follows_green_llm_bands@377, test_carbon_llm_estimate_uses_tokens_and_model_class@387, test_carbon_nested_runs_and_llm_calls_are_counted_once@399, test_carbon_flush_adds_to_daily_log@413, test_carbon_measures_locally_or_says_it_did_not@442, test_learning_loop_state_saves_on_the_day_a_shadow_trial_starts@455, test_gold_city_page_parses_rates_date_and_history@497, test_gold_ibja_parses_india_api_answer@509, test_gold_nearest_city_stays_local_and_flags_far_away@521, test_gold_backtest_never_peeks_at_the_day_it_predicts@530, test_gold_hit_is_within_band_of_actual@544, test_gold_live_log_keeps_first_prediction_and_scores_it@551, test_gold_offer_extraction_and_validity@568, test_gold_deals_from_news_rss_and_optional_firecrawl@601, test_gold_calibration_lines_history_up_with_city_rate@627, test_loop_table_survives_stats_saved_as_null@638
 ### `briefs/2026-W51.html`
 - L8 script
 - L9 style
@@ -437,6 +438,18 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L109 h2 `Research: 3 stories`
 - L125 h2 `Robotics: 3 stories`
 - L141 h2 `Safety: 3 stories`
+### `editions/2026-12-20.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 20 December 2026`
+- L22 h2 `What happened in AI on 20 December 2026?`
+- L25 h2 `Business: 8 stories`
+- L63 h2 `Infrastructure: 3 stories`
+- L79 h2 `Models: 3 stories`
+- L93 h2 `Policy: 3 stories`
+- L107 h2 `Research: 3 stories`
+- L123 h2 `Robotics: 3 stories`
+- L137 h2 `Safety: 3 stories`
 ### `editions/2026-11-14.html`
 - L11 script
 - L12 style
@@ -692,18 +705,6 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L108 h2 `Research: 3 stories`
 - L122 h2 `Robotics: 3 stories`
 - L137 h2 `Safety: 3 stories`
-### `editions/2026-11-11.html`
-- L11 script
-- L12 style
-- L21 h2 `AI news on 11 November 2026`
-- L22 h2 `What happened in AI on 11 November 2026?`
-- L25 h2 `Business: 9 stories`
-- L68 h2 `Infrastructure: 3 stories`
-- L82 h2 `Models: 3 stories`
-- L97 h2 `Policy: 3 stories`
-- L111 h2 `Research: 3 stories`
-- L127 h2 `Robotics: 3 stories`
-- L141 h2 `Safety: 3 stories`
 ### `editions/2026-12-19.html`
 - L11 script
 - L12 style
@@ -716,6 +717,18 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L108 h2 `Research: 3 stories`
 - L123 h2 `Robotics: 3 stories`
 - L138 h2 `Safety: 3 stories`
+### `editions/2026-11-11.html`
+- L11 script
+- L12 style
+- L21 h2 `AI news on 11 November 2026`
+- L22 h2 `What happened in AI on 11 November 2026?`
+- L25 h2 `Business: 9 stories`
+- L68 h2 `Infrastructure: 3 stories`
+- L82 h2 `Models: 3 stories`
+- L97 h2 `Policy: 3 stories`
+- L111 h2 `Research: 3 stories`
+- L127 h2 `Robotics: 3 stories`
+- L141 h2 `Safety: 3 stories`
 ### `editions/2026-11-21.html`
 - L11 script
 - L12 style

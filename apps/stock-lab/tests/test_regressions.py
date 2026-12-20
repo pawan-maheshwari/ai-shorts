@@ -649,6 +649,17 @@ def test_loop_table_survives_stats_saved_as_null():
     assert f"{lp.num(None, 0):+.3f}" == "+0.000"
 
 
+def test_every_local_module_app_imports_is_reloaded_on_redeploy():
+    # 20 Dec 2026: loop.py was missing from _fresh_local_modules, so after a redeploy Streamlit Cloud kept the old
+    # loop module in memory and app.py crashed on lp.trial_rows (AttributeError) until the app was rebooted
+    src = open(os.path.join(HERE, "..", "app.py"), encoding="utf-8").read()
+    listed = set(re.findall(r'"(\w+)"', re.search(r"for name in \(([^)]*)\)", src).group(1)))
+    local = {f[:-3] for f in os.listdir(os.path.join(HERE, "..")) if f.endswith(".py") and f != "app.py"}
+    imported = set(re.findall(r"^import (\w+)", src, re.M)) | set(re.findall(r"^from (\w+) import", src, re.M))
+    missing = (imported & local) - listed
+    assert not missing, f"add to _fresh_local_modules: {sorted(missing)}"
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):

@@ -24,7 +24,7 @@ def _fresh_local_modules():
     """Streamlit Cloud keeps imported helper modules in memory across redeploys, so an update can run new
     app.py against old store/agents code. Reload any local module whose file changed since it was loaded."""
     here = os.path.dirname(os.path.abspath(__file__))
-    for name in ("carbon", "cheetah_engine", "store", "models", "research", "learning", "nse_mcp", "agents", "desk", "premarket", "postmarket", "swing", "indstocks", "gold"):          # dependency order
+    for name in ("carbon", "cheetah_engine", "store", "models", "research", "learning", "loop", "nse_mcp", "agents", "desk", "premarket", "postmarket", "morning", "swing", "indstocks", "gold"):  # dependency order; every local module app.py imports must be listed (tests check)
         mod = sys.modules.get(name)
         path = os.path.join(here, name + ".py")
         if mod is None or not os.path.exists(path):
@@ -3553,7 +3553,8 @@ with tab_g:
         _trials = [t for t in LOOP.get("trials", {}).values() if t["status"] in ("waiting", "queued", "shadow", "retired")]
         with st.expander(f"Loop details · {len(_trials)} trials · journal", expanded=False):
             if _trials:
-                st.dataframe(pd.DataFrame(lp.trial_rows(_trials)), hide_index=True, width="stretch")
+                st.dataframe(pd.DataFrame(lp.trial_rows(_trials)) if hasattr(lp, "trial_rows") else
+                             pd.DataFrame({"Idea": [t.get("title", "") for t in _trials]}), hide_index=True, width="stretch")
             for m_ in reversed((LOOP.get("log") or [])[-15:]):
                 st.caption(f"{m_['day']} · {m_['msg']}")
         _stage = {t["id"]: t for t in LOOP.get("trials", {}).values()}
