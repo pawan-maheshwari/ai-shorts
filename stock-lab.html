@@ -223,7 +223,7 @@
     wait.classList.remove('gone');
     if (!frame) {
       frame = document.createElement('iframe'); frame.title = 'Stock Lab app';
-      frame.setAttribute('allow', 'clipboard-write');
+      frame.setAttribute('allow', 'clipboard-write; geolocation');
       frame.addEventListener('load', function(){ wait.classList.add('gone'); });
       stage.insertBefore(frame, wait);
     }

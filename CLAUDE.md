@@ -51,6 +51,10 @@ Owner: Pawan Maheshwari (planetAI LLP).
   `carbon.py` = carbon meter: CodeCarbon per agent run (`@cb.track` under `@st.cache_data`, `cb.run(...)`) plus a
   token-based estimate for remote LLM calls (GREEN-LLM Index coefficients) → live 🌱 Carbon Index strip + section in
   🎯 Agent scores; daily totals in Supabase kv `carbon_log` (app + pre/post-market jobs).
+  `gold.py` = 🪙 Gold tab: city rate (GoodReturns city page), IBJA benchmark (India API), browser location → nearest
+  city in `CITIES` (matched locally, never stored), next-day 22K prediction with skforecast (Ridge on daily moves,
+  one-step backtest vs naive, hit = within ±0.5%), live predictions in Supabase kv `gold_pred_log`, jeweller offers
+  from Google News RSS (+ Firecrawl search when `FIRECRAWL_API_KEY` is set).
   Theme in `.streamlit/config.toml`. Secrets via `st.secrets`/env (`_secret()` in app.py).
 - Brand: white paper `#ffffff`/`#f7f7f5`, ink `#121212`, serif type. Editorial tone,
   corrections logged in `corrections.json`, standards in `standards.html`.

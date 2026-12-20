@@ -472,6 +472,169 @@ def test_learning_loop_state_saves_on_the_day_a_shadow_trial_starts():
     assert _jsonable({"a": float("nan"), "b": [float("inf"), 1.5]}) == {"a": None, "b": [None, 1.5]}
 
 
+# ---------------------------------------------------------------------------- 🪙 Gold tab (gold.py), offline
+class _Resp:
+    def __init__(self, text="", status=200, js=None):
+        self.text, self.status_code, self._js = text, status, js
+        self.content = text.encode()
+
+    def json(self):
+        return self._js
+
+
+_GR_PAGE = """<html><head><title>Todays Gold Rate in Bangalore, 18, 22 &amp; 24 Carat Gold Price on 20 December 2026</title>
+<script>var x = "₹1 per gram for 22 karat";</script></head><body>
+<p>Today's gold price in Bangalore stands at <strong>&#8377;12,748</strong> per gram for 24 karat gold (99.9% purity),
+<strong>&#8377;11,685</strong> per gram for 22 karat gold (91.6% purity), and <strong>&#8377;9,561</strong> per gram
+for 18 karat gold (75% purity).</p>
+<table><tr><th>Date</th><th>24K</th><th>22K</th></tr>
+<tr><td>Dec 20, 2026</td><td>&#8377;12,748<br><span>(0)</span></td><td>&#8377;11,685<br><span>(0)</span></td></tr>
+<tr><td>Dec 19, 2026</td><td>&#8377;12,748<br><span>(+11)</span></td><td>&#8377;11,685<br><span>(+10)</span></td></tr>
+<tr><td>Dec 18, 2026</td><td>&#8377;12,737<br><span>(-27)</span></td><td>&#8377;11,675<br><span>(-25)</span></td></tr>
+</table></body></html>"""
+
+
+def test_gold_city_page_parses_rates_date_and_history():
+    import gold as gd
+    from datetime import date
+    out = gd.fetch_city_rate("Bengaluru", get=lambda url, **k: _Resp(_GR_PAGE))
+    assert (out["24K"], out["22K"], out["18K"]) == (12748, 11685, 9561), out
+    assert out["date"] == date(2026, 12, 20), out["date"]
+    assert [h[0].day for h in out["history"]] == [18, 19, 20] and out["history"][0][2] == 11675
+    assert out["source"] == "GoodReturns" and out["url"].endswith("/bangalore.html")
+    assert gd.fetch_city_rate("Bengaluru", get=lambda url, **k: _Resp("", 503)) is None
+    assert gd.parse_city_page("<html>no rates here</html>") is None
+
+
+def test_gold_ibja_parses_india_api_answer():
+    import gold as gd
+    body = {"data": {"date": "2026-12-19", "rates": [
+        {"metal": "gold", "purity": "999", "karat": "24K", "rupees": 127000, "unit": "10 g", "perGram": 12700},
+        {"metal": "gold", "purity": "916", "karat": "22K", "rupees": 116332, "unit": "10 g", "perGram": 11633.2,
+         "change": -120},
+        {"metal": "silver", "purity": "999", "rupees": 150000, "unit": "1 kg", "perGram": 150}]}}
+    out = gd.parse_ibja(body)
+    assert out["22K"] == 11633.2 and out["24K"] == 12700 and out["date"] == "2026-12-19" and out["change22"] == -12
+    assert gd.parse_ibja({"error": {"code": "x"}}) is None
+
+
+def test_gold_nearest_city_stays_local_and_flags_far_away():
+    import gold as gd
+    assert gd.nearest_city(12.93, 77.62)[0] == "Bengaluru"           # Koramangala
+    assert gd.nearest_city(9.97, 76.28)[0] == "Kochi"
+    c, km = gd.nearest_city(-33.92, 18.42)                            # Cape Town
+    assert km > gd.FAR_KM
+    assert gd.nearest_city("x", None) == (None, None) and gd.nearest_city(200, 0) == (None, None)
+
+
+def test_gold_backtest_never_peeks_at_the_day_it_predicts():
+    # Changing the last actual value must not change the prediction made for that day
+    import gold as gd
+    s = gd.demo_history(400)
+    f1, _ = gd.backtest(s, n_test=10)
+    s2 = s.copy()
+    s2.iloc[-1] *= 1.10
+    f2, sm2 = gd.backtest(s2, n_test=10)
+    assert abs(f1.predicted.iloc[-1] - f2.predicted.iloc[-1]) < 1e-6
+    assert f2.actual.iloc[-1] == s2.iloc[-1] and not f2.hit.iloc[-1]   # a 10% jump is a red miss
+    assert len(f1) == 10 and set(f1.columns) >= {"date", "actual", "predicted", "naive", "err_pct", "hit"}
+    assert 0 <= sm2["hit_rate"] <= 100 and sm2["band"] == gd.BAND_PCT
+
+
+def test_gold_hit_is_within_band_of_actual():
+    import gold as gd
+    s = pd.Series(np.full(200, 10000.0) + np.arange(200) * 0.0, index=pd.bdate_range("2026-01-01", periods=200))
+    f, sm = gd.backtest(s, n_test=10, band=0.5)
+    assert f.hit.all() and sm["hit_rate"] == 100                     # a flat line is predicted exactly
+
+
+def test_gold_live_log_keeps_first_prediction_and_scores_it():
+    import gold as gd
+    from datetime import date, timedelta
+    today = gd.now_ist().date()
+    d1, d2 = today - timedelta(days=1), today
+    log = gd.record_prediction({}, "Chennai", d1, 10000, 9990, made_at="x")
+    log = gd.record_prediction(log, "Chennai", d1, 12345, 9990)        # a later visit cannot rewrite it
+    log = gd.record_prediction(log, "Chennai", d2, 10100, 10000)
+    log = gd.record_prediction(log, "Mumbai", d2, 10100, 10000)
+    rows = gd.score_log(log, "Chennai", {d1: 10040})
+    assert [r["status"] for r in rows] == ["hit", "waiting"], rows     # 10000 vs 10040 = -0.4%: inside ±0.5%
+    rows = gd.score_log(log, "Chennai", {d1: 10100}, band=0.5)
+    assert rows[0]["status"] == "miss" and round(rows[0]["err_pct"], 2) == -0.99
+    old = gd.record_prediction({}, "Chennai", today - timedelta(days=400), 1, 1)
+    assert old == {}                                                  # pruned after LOG_KEEP_DAYS
+
+
+def test_gold_offer_extraction_and_validity():
+    import gold as gd
+    from datetime import date
+    today = date(2026, 12, 20)
+    assert gd.extract_offer("Joyalukkas: up to 50% off making charges")[:2] == (50, "making")
+    assert gd.extract_offer("Kalyan offers flat 25% off on making charges")[:2] == (25, "making")
+    assert gd.extract_offer("Zero making charges on gold coins")[1] == "zero_making"
+    assert gd.extract_offer("Tanishq launches new bridal collection") is None
+    assert gd.parse_valid_until("Offer Valid Until 2 January 2027", today) == date(2027, 1, 2)
+    assert gd.parse_valid_until("sale till 5 Jan", today) == date(2027, 1, 5)
+    assert gd.parse_valid_until("offer till 6 December", today) == date(2026, 12, 6)
+    # expired, foreign and other-jeweller hits are dropped
+    assert gd.make_deal("Joyalukkas", "Joyalukkas sale: 40% off making charges till 6 December 2026", "", "", "x",
+                        None, "Google News", today) is None
+    assert gd.make_deal("Joyalukkas", "Joyalukkas Dubai: 50% off making charges", "", "", "x", None, "g", today) is None
+    assert gd.make_deal("Tanishq", "Kalyan Jewellers: 25% off on making charges", "", "", "x", None, "g", today) is None
+    d = gd.make_deal("Malabar Gold and Diamonds", "Malabar Gold announces 30% off on making charges", "",
+                     "https://example.com/a", "Goodreturns", "Fri, 18 Dec 2026 10:00:00 GMT", "Google News", today)
+    assert d["strength"] == 30 and d["reported_by"] == "Goodreturns" and d["published"] == "2026-12-18"
+    own = gd.make_deal("Tanishq", "Tanishq: 20% off on making charges", "", "https://www.tanishq.co.in/offers",
+                       "tanishq.co.in", None, "Firecrawl search", today)
+    assert own["reported_by"] == "Tanishq (own site)"
+
+
+_RSS = """<?xml version="1.0"?><rss><channel>
+<item><title>Joyalukkas Biggest Jewellery Sale: save 40% on making charges till 2 January 2027 - Goodreturns</title>
+<link>https://news.example/1</link><pubDate>Fri, 18 Dec 2026 10:00:00 GMT</pubDate><source>Goodreturns</source>
+<description>&lt;a href="x"&gt;Joyalukkas sale&lt;/a&gt;</description></item>
+<item><title>Joyalukkas opens new showroom - The Hindu</title><link>https://news.example/2</link>
+<pubDate>Fri, 18 Dec 2026 10:00:00 GMT</pubDate><source>The Hindu</source></item>
+</channel></rss>"""
+
+
+def test_gold_deals_from_news_rss_and_optional_firecrawl():
+    import gold as gd
+    from datetime import date
+    seen = {"get": [], "post": []}
+
+    def get(url, **k):
+        seen["get"].append(url)
+        return _Resp(_RSS if "Joyalukkas" in url else "<rss><channel></channel></rss>")
+
+    def post(url, json=None, headers=None, **k):
+        seen["post"].append((url, headers.get("Authorization")))
+        return _Resp(js={"success": True, "data": {"web": [
+            {"url": "https://www.tanishq.co.in/offers", "title": "Tanishq offers",
+             "description": "Tanishq: flat 15% off on making charges on gold jewellery"}]}})
+
+    deals, at, src = gd.gather_deals("Bengaluru", get=get, post=post, today=date(2026, 12, 20))
+    assert [d["jeweller"] for d in deals] == ["Joyalukkas"] and deals[0]["valid_until"] == "2027-01-02"
+    assert not seen["post"] and src == ["Google News"]                 # no key → Firecrawl never called
+    deals, at, src = gd.gather_deals("Bengaluru", firecrawl_key="k", get=get, post=post, today=date(2026, 12, 20))
+    assert {d["jeweller"] for d in deals} == {"Joyalukkas", "Tanishq"} and "Firecrawl search" in src
+    assert deals[0]["strength"] >= deals[-1]["strength"]
+    assert seen["post"][0] == ("https://api.firecrawl.dev/v2/search", "Bearer k")
+    # a dead feed gives no deals, not an error
+    assert gd.gather_deals("Bengaluru", get=lambda u, **k: _Resp("", 500), today=date(2026, 12, 20))[0] == []
+
+
+def test_gold_calibration_lines_history_up_with_city_rate():
+    import gold as gd
+    from datetime import date
+    h = pd.Series([100.0, 101.0, 102.0], index=pd.to_datetime(["2026-12-17", "2026-12-18", "2026-12-19"]))
+    rate = {"22K": 1020.0, "history": [(date(2026, 12, 18), 1100, 1000.0), (date(2026, 12, 19), 1110, 1010.0),
+                                       (date(2026, 12, 20), 1120, 1020.0)]}
+    s, f, basis = gd.calibrate(h, rate)
+    assert abs(f - 10.0) < 1e-9 and basis.startswith("median of 3")
+    assert gd.calibrate(h, {"22K": 1020.0})[1] == 10.0
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):

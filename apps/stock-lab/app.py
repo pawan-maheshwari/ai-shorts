@@ -24,7 +24,7 @@ def _fresh_local_modules():
     """Streamlit Cloud keeps imported helper modules in memory across redeploys, so an update can run new
     app.py against old store/agents code. Reload any local module whose file changed since it was loaded."""
     here = os.path.dirname(os.path.abspath(__file__))
-    for name in ("carbon", "cheetah_engine", "store", "models", "research", "learning", "nse_mcp", "agents", "desk", "premarket", "postmarket", "swing", "indstocks"):          # dependency order
+    for name in ("carbon", "cheetah_engine", "store", "models", "research", "learning", "nse_mcp", "agents", "desk", "premarket", "postmarket", "swing", "indstocks", "gold"):          # dependency order
         mod = sys.modules.get(name)
         path = os.path.join(here, name + ".py")
         if mod is None or not os.path.exists(path):
@@ -49,6 +49,7 @@ import learning as ln  # noqa: E402
 import loop as lp  # noqa: E402
 import swing as sw  # noqa: E402
 import indstocks as ind  # noqa: E402
+import gold as gd  # noqa: E402
 from store import SUPABASE_SQL, MIGRATION_SQL, Store, StoreError, TABLE_ROLE, TRADE_DAYS, MEMORY_DAYS, EVENT_DAYS  # noqa: E402
 
 st.set_page_config(page_title="AIShorts Stock Lab (Beta)", page_icon="📈", layout="wide",
@@ -1264,9 +1265,9 @@ def practice_status():
 
 PRACTICE, PRACTICE_WHY = practice_status()
 
-tab_i, tab_t, tab_r, tab_p, tab_q, tab_d, tab_g, tab_b, tab_s, tab_a = st.tabs(["⚡ Intraday", "📒 Trade log", "🔭 Strategy lab",
+tab_i, tab_t, tab_r, tab_p, tab_q, tab_d, tab_g, tab_b, tab_s, tab_gold, tab_a = st.tabs(["⚡ Intraday", "📒 Trade log", "🔭 Strategy lab",
                                                            "🌅 Pre-market", "🌇 Post-market", "🧠 Analyst desk", "🎯 Agent scores", "🧪 Backtest", "📈 Swing picks",
-                                                           "🗂 Audit log"])
+                                                           "🪙 Gold", "🗂 Audit log"])
 
 # ============================================================================ intraday
 REFRESH = {"Off": 0, "30 seconds": 30, "1 minute": 60, "2 minutes": 120, "5 minutes": 300,
@@ -3963,6 +3964,267 @@ with tab_a:
     st.caption("Agents: 🧭 Pulse market mood · 🛡️ Sentinel news & events · 🗣️ Narrator explanations · "
                "🎓 Coach learning & post-mortems · 🚪 Exit · ⚖️ Risk · 🔔 Alerts · 👤 Reviewer decisions. "
                "Events are kept 7 days (digested into learning memory for 180); the trade journal 90 days.")
+# ============================================================================ gold (city rate, prediction, deals)
+_GEO_JS = """
+export default function(component) {
+    const { setStateValue, parentElement } = component;
+    const wrap = document.createElement('div');
+    wrap.className = 'geo';
+    const btn = document.createElement('button');
+    btn.textContent = '📍 Use my location';
+    const note = document.createElement('span');
+    wrap.appendChild(btn); wrap.appendChild(note); parentElement.appendChild(wrap);
+    function ask() {
+        if (!navigator.geolocation) { note.textContent = 'This browser cannot share its location.';
+            setStateValue('pos', {error: 'unsupported', t: Date.now()}); return; }
+        note.textContent = 'Asking your browser…';
+        navigator.geolocation.getCurrentPosition(
+            p => { note.textContent = '';
+                   setStateValue('pos', {lat: p.coords.latitude, lon: p.coords.longitude, t: Date.now()}); },
+            e => { note.textContent = e.code === 1 ? 'Location permission was declined.' : 'Your location could not be found.';
+                   setStateValue('pos', {error: e.code, t: Date.now()}); },
+            {enableHighAccuracy: false, timeout: 10000, maximumAge: 600000});
+    }
+    btn.onclick = ask;
+    // already allowed on an earlier visit → detect without a prompt
+    try { navigator.permissions.query({name: 'geolocation'}).then(r => { if (r.state === 'granted') ask(); }); } catch (e) {}
+}
+"""
+_GEO_CSS = """
+.geo{display:flex;gap:10px;align-items:center;font-family:Georgia,serif;font-size:14px}
+.geo button{border:1px solid #121212;background:#fff;color:#121212;border-radius:6px;padding:6px 12px;cursor:pointer;
+font-family:inherit;font-size:14px}
+.geo span{color:#666;font-size:13px}
+"""
+try:
+    import streamlit.components.v2 as _stc2
+    _geo_component = _stc2.component("stocklab_geo", js=_GEO_JS, css=_GEO_CSS)
+except Exception:                       # older Streamlit without components v2: the city picker still works
+    _geo_component = None
+
+
+def _gold_tick(minutes):
+    return int(time.time() // (minutes * 60))
+
+
+@st.cache_data(ttl=1800, show_spinner=False, max_entries=60)
+def gold_city_cached(city, demo, tick):
+    if demo:
+        return gd.demo_city_rate(city, gd.demo_history())
+    return gd.fetch_city_rate(city)
+
+
+@st.cache_data(ttl=1800, show_spinner=False, max_entries=4)
+def gold_ibja_cached(demo, tick):
+    return None if demo else gd.fetch_ibja()
+
+
+@st.cache_data(ttl=6 * 3600, show_spinner=False, max_entries=4)
+def gold_history_cached(demo, tick):
+    return gd.demo_history() if demo else gd.yahoo_history()
+
+
+@st.cache_data(ttl=6 * 3600, show_spinner=False, max_entries=60)
+def gold_model_cached(city, demo, band, hist_key, rate_key, _hist, _rate):
+    """Backtest + next-day prediction on the history scaled to the city's 22K rate. Keyed by the history's last day
+    and the city's rate, so it reruns when either changes."""
+    s22, factor, basis = gd.calibrate(_hist, _rate)
+    frame, summary = gd.backtest(s22, band=band)
+    nxt = gd.predict_next(s22)
+    last = float(s22.iloc[-1])
+    return dict(frame=frame, summary=summary, next_pct=(nxt / last - 1) * 100, factor=factor, basis=basis,
+                hist_last=str(s22.index[-1].date()))
+
+
+@st.cache_data(ttl=6 * 3600, show_spinner=False, max_entries=60)
+def gold_deals_cached(city, demo, has_key, tick):
+    if demo:
+        return gd.demo_deals(city)
+    return gd.gather_deals(city, firecrawl_key=_secret("FIRECRAWL_API_KEY") if has_key else None)
+
+
+def _ago(iso):
+    try:
+        mins = int((pd.Timestamp.now(tz=ce.IST) - pd.Timestamp(iso)).total_seconds() // 60)
+    except Exception:
+        return ""
+    return "just now" if mins < 1 else f"{mins} min ago" if mins < 90 else f"{mins // 60} h ago"
+
+
+def gold_chart(frame, live_rows, next_day, next_val, band):
+    fig_ = go.Figure()
+    fig_.add_scatter(x=frame.date, y=frame.actual, mode="lines", name="Actual 22K ₹/g", line=dict(color="#121212", width=2))
+    fig_.add_scatter(x=frame.date, y=frame.predicted, mode="lines", name="Predicted (day before)",
+                     line=dict(color="#1f5f99", width=1.5, dash="dash"))
+    fig_.add_scatter(x=frame.date, y=frame.predicted, mode="markers", showlegend=False,
+                     marker=dict(size=8, color=[UP if h else DOWN for h in frame.hit], line=dict(width=0)),
+                     customdata=np.stack([frame.actual, frame.err_pct], axis=-1),
+                     hovertemplate="%{x|%d %b}<br>Predicted ₹%{y:,.0f}<br>Actual ₹%{customdata[0]:,.0f}"
+                                   "<br>Off by %{customdata[1]:+.2f}%<extra></extra>")
+    if live_rows:
+        done = [r for r in live_rows if r["status"] != "waiting"]
+        if done:
+            fig_.add_scatter(x=[pd.Timestamp(r["day"]) for r in done], y=[r["predicted"] for r in done], mode="markers",
+                             name="Live predictions", marker=dict(size=12, symbol="diamond",
+                                                                  color=[UP if r["hit"] else DOWN for r in done]))
+    if next_val:
+        fig_.add_scatter(x=[pd.Timestamp(next_day)], y=[next_val], mode="markers+text", name="Next prediction",
+                         text=[f"₹{next_val:,.0f}"], textposition="top center",
+                         marker=dict(size=12, symbol="star", color="#1f5f99"))
+    fig_.update_layout(height=360, margin=dict(l=10, r=10, t=10, b=10), plot_bgcolor="#fff", paper_bgcolor="#fff",
+                       legend=dict(orientation="h", y=-0.15), hovermode="closest",
+                       yaxis=dict(tickprefix="₹", gridcolor="#eee"), xaxis=dict(gridcolor="#eee"))
+    return fig_
+
+
+with tab_gold:
+    ss = st.session_state
+    st.caption("Live gold rate for your city, a next-day predicted rate with its track record, and current offers from "
+               "the city's jewellers. Rates are indicative, before GST and making charges. Not investment advice.")
+    cities = list(gd.CITIES)
+    ss.setdefault("gold_city", gd.DEFAULT_CITY)
+    gc1, gc2 = st.columns([1.2, 2], vertical_alignment="bottom")
+    with gc2:
+        pos = None
+        if _geo_component is not None:
+            res = _geo_component(key="gold_geo", on_pos_change=lambda: None)
+            pos = getattr(res, "pos", None)
+        if isinstance(pos, dict) and pos.get("lat") is not None and ss.get("gold_geo_t") != pos.get("t"):
+            ss.gold_geo_t = pos.get("t")
+            near, km = gd.nearest_city(pos["lat"], pos["lon"])
+            ss.gold_geo_note = (near, km)
+            if near and km <= gd.FAR_KM:
+                ss.gold_city = near
+    city = gc1.selectbox("City", cities, key="gold_city",
+                         help="Picked from your location when you allow it; you can always choose another city.")
+    near_note = ss.get("gold_geo_note")
+    if near_note and near_note[0]:
+        if near_note[1] <= gd.FAR_KM:
+            st.caption(f"📍 Nearest covered city to you: **{near_note[0]}** (about {near_note[1]} km). Your location is "
+                       "matched to a city inside this app and is not saved or sent anywhere.")
+        else:
+            st.caption(f"📍 You seem to be about {near_note[1]:,} km from the nearest covered city ({near_note[0]}), "
+                       "so pick a city by hand.")
+    elif _geo_component is None:
+        st.caption("Location detection needs a newer Streamlit; pick your city above.")
+
+    rate = gold_city_cached(city, demo, _gold_tick(30))
+    ibja = gold_ibja_cached(demo, _gold_tick(30))
+    section(f"🪙 Gold rate · {city}", "₹ per gram")
+    if rate:
+        ch22 = None
+        if len(rate.get("history") or []) >= 2:
+            h_ = rate["history"]
+            ch22 = h_[-1][2] - h_[-2][2]
+        items = [("24K", f"₹{rate['24K']:,.0f}" if rate.get("24K") else "—", "99.9% purity"),
+                 ("22K", f"₹{rate['22K']:,.0f}", (arrow_txt(ch22, 0, "") + " vs day before") if ch22 is not None else "91.6% purity"),
+                 ("18K", f"₹{rate['18K']:,.0f}" if rate.get("18K") else "—", "75% purity")]
+        if ibja and ibja.get("22K"):
+            items.append(("IBJA 22K (India)", f"₹{ibja['22K']:,.0f}", f"benchmark {ibja.get('date') or ''}"))
+        kpis(items)
+        rd = rate.get("date")
+        st.caption(f"Source: [{rate['source']}]({rate['url']}) for {rd:%d %b %Y}" if rate.get("url") and rd else
+                   f"Source: {rate['source']}", help="Indicative retail rate before GST (3%), TCS and making charges. "
+                                                     "Ask the jeweller for the exact price.")
+        st.caption(f"Read {_ago(rate['read_at'])}" + (f" · IBJA via India API, read {_ago(ibja['read_at'])}" if ibja else ""))
+    else:
+        st.warning(f"The city rate page for {city} did not answer just now, so the rate can't be shown. "
+                   "It is checked again every 30 minutes.")
+        if ibja and ibja.get("22K"):
+            kpis([("IBJA 24K (India)", f"₹{ibja.get('24K', 0):,.0f}", ibja.get("date") or ""),
+                  ("IBJA 22K (India)", f"₹{ibja['22K']:,.0f}", "national benchmark, before GST")])
+
+    # ------------------------------------------------------------------ prediction
+    section("🔮 Predicted rate", f"hit = within ±{gd.BAND_PCT}% of the actual rate")
+    band = st.select_slider("Count a prediction as right when it is within", [0.25, 0.5, 0.75, 1.0], gd.BAND_PCT,
+                            format_func=lambda v: f"±{v}%", key="gold_band",
+                            help="Gold usually moves less than 1% a day, so ±0.5% is a fair test. "
+                                 "Green = within this band of the actual rate, red = outside it.")
+    hist = gold_history_cached(demo, _gold_tick(360))
+    model = None
+    if hist is None:
+        st.warning("The price history (Yahoo Finance) did not answer, so no prediction can be made just now.")
+    else:
+        try:
+            with st.spinner("Training the forecaster on the price history…"):
+                model = gold_model_cached(city, demo, band, str(hist.index[-1].date()),
+                                          json.dumps({k: rate.get(k) for k in ("22K", "date")}, default=str) if rate else "",
+                                          hist, rate)
+        except Exception as e:
+            st.warning(f"The forecaster could not run ({type(e).__name__}), so no prediction is shown.")
+    if model:
+        sm = model["summary"]
+        base22 = float(rate["22K"]) if rate else float(model["frame"].actual.iloc[-1])
+        base_day = rate["date"] if rate and rate.get("date") else pd.Timestamp(model["hist_last"]).date()
+        next_day = gd.next_rate_day(base_day)
+        next_val = base22 * (1 + model["next_pct"] / 100)
+        # live track record: first prediction per city and day is kept, then scored against the city page
+        live_rows = []
+        if rate and not demo:
+            log = STORE.kv_get(gd.LOG_KEY, {}) or {}
+            new = gd.record_prediction(log, city, next_day, next_val, base22)
+            if new != log:
+                STORE.kv_set(gd.LOG_KEY, new)
+            actuals = {d: k22 for d, _k24, k22 in rate.get("history") or []}
+            if rate.get("date"):
+                actuals[rate["date"]] = rate["22K"]
+            live_rows = gd.score_log(new, city, actuals, band)
+        beat = sm["hit_rate"] - sm["naive_hit_rate"]
+        kpis([(f"Predicted 22K · {next_day:%d %b}", f"₹{next_val:,.0f}", arrow_txt(model["next_pct"]) + " vs today"),
+              (f"Backtest hit rate ({sm['n']} days)",
+               f'<span class="{"up" if sm["hit_rate"] >= 50 else "down"}">{sm["hit_rate"]:.0f}%</span>',
+               f"within ±{band}%"),
+              ("Naive rule (tomorrow = today)", f"{sm['naive_hit_rate']:.0f}%",
+               "model ahead by " + f"{beat:.0f} pts" if beat > 0 else "model not ahead of it" if beat < 0 else "same as model"),
+              ("Average miss", f"{sm['mape']:.2f}%", f"naive {sm['naive_mape']:.2f}%")])
+        st.plotly_chart(gold_chart(model["frame"], live_rows, next_day, next_val, band), width="stretch",
+                        config={"displayModeBar": False})
+        st.caption(f"🟢 within ±{band}% of the actual rate · 🔴 missed by more. Each backtest dot was predicted from "
+                   "data up to the day before only (one-step-ahead, model refit every day on the last 500 sessions). "
+                   f"Model: skforecast ForecasterRecursive with Ridge regression on the last 10 daily moves and 5/20-day "
+                   f"averages. History: Yahoo gold futures × US$/₹, scaled to {city}'s 22K rate "
+                   f"({model['basis']}, factor {model['factor']:.3f}).")
+        if live_rows:
+            done = [r for r in live_rows if r["status"] != "waiting"]
+            hits = sum(1 for r in done if r["hit"])
+            st.markdown(f"**Live track record for {city}:** " + (f"{hits} of {len(done)} right" if done else
+                        "no day scored yet") + f" · {sum(1 for r in live_rows if r['status'] == 'waiting')} waiting "
+                        "for the rate to be published")
+            lt = pd.DataFrame([{"Day": f"{r['day']:%d %b}", "Predicted": f"₹{r['predicted']:,.0f}",
+                                "Actual": f"₹{r['actual']:,.0f}" if r["actual"] else "—",
+                                "Off by": f"{r['err_pct']:+.2f}%" if r["err_pct"] is not None else "—",
+                                "Result": {"hit": "🟢 right", "miss": "🔴 missed", "waiting": "⏳ waiting"}[r["status"]],
+                                "Made": str(r.get("made_at") or "")[:16].replace("T", " ")} for r in live_rows[::-1]])
+            st.dataframe(lt, hide_index=True, width="stretch")
+        elif demo:
+            st.caption("Demo mode: live predictions are not saved.")
+
+    # ------------------------------------------------------------------ deals
+    has_fc = bool(_secret("FIRECRAWL_API_KEY"))
+    section(f"🏷️ Gold offers from {city} jewellers", "last 30 days, strongest first")
+    deals, deals_at, deal_src = gold_deals_cached(city, demo, has_fc, _gold_tick(360))
+    if deals:
+        for d_ in deals[:12]:
+            meta = [f"reported by {html.escape(d_['reported_by'])}"]
+            if d_.get("published"):
+                meta.append(f"published {pd.Timestamp(d_['published']):%d %b}")
+            if d_.get("valid_until"):
+                meta.append(f"valid till {pd.Timestamp(d_['valid_until']):%d %b %Y}")
+            link = (f' · <a href="{html.escape(d_["link"])}" target="_blank" rel="noopener">source</a>'
+                    if d_.get("link", "").startswith("http") else "")
+            st.markdown(f'<div class="sl" style="border-left:3px solid var(--up);padding:6px 10px;margin:6px 0">'
+                        f'<b>{html.escape(d_["jeweller"])}</b> · {html.escape(d_["offer"])}'
+                        f'<div style="font-size:13px;color:var(--meta)">{html.escape(d_["title"])}</div>'
+                        f'<div style="font-size:12px;color:var(--meta)">{" · ".join(meta)}{link}</div></div>',
+                        unsafe_allow_html=True)
+    else:
+        st.info(f"No current gold offers were found for {city}'s jewellers in the last 30 days.")
+    st.caption(f"Checked {_ago(deals_at)} via {', '.join(deal_src)}; refreshed every 6 hours. Offers are as reported "
+               "by the source shown and can change or end without notice, so confirm with the store before buying."
+               + ("" if has_fc or demo else " Adding a FIRECRAWL_API_KEY secret also searches the jewellers' own sites."))
+    st.caption("Jewellers checked: " + ", ".join(gd.jewellers_for(city)[:8]))
+
+
 STORE.flush()
 _warm_days().add(_BOOT_DAY)
 _BOOT.empty()
