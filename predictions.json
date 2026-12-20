@@ -1,276 +1,271 @@
 {
-  "generated": "2026-12-19T20:49:16.186Z",
-  "forDate": "2026-12-21",
+  "generated": "2026-12-20T21:00:31.796Z",
+  "forDate": "2026-12-22",
   "window": {
-    "from": "2026-12-18T20:49:16.186Z",
-    "to": "2026-12-19T20:49:16.186Z"
+    "from": "2026-12-19T21:00:31.796Z",
+    "to": "2026-12-20T21:00:31.796Z"
   },
   "scanned": {
-    "stories": 930,
-    "outlets": 439,
+    "stories": 759,
+    "outlets": 380,
     "regions": [
       "Global desks",
       "North America",
       "Community",
-      "Asia-Pacific",
       "Europe",
+      "Asia-Pacific",
+      "South Asia",
       "Africa",
-      "South Asia"
+      "Middle East"
     ],
-    "storylines": 637
+    "storylines": 561
   },
   "definition": "Probability that the storyline is among the ten most-covered AI stories on the forecast date.",
   "predictions": [
     {
       "rank": 1,
-      "score": 0.6401,
-      "probability": 0.85,
+      "score": 0.6891,
+      "probability": 0.89,
       "confidence": "High",
-      "entity": "Anthropic",
-      "theme": "Agents & products",
-      "headline": "Anthropic expands Claude safeguards on AI research",
-      "outlook": "Product adoption stories and comparisons around Anthropic are likely to continue.",
+      "entity": "US Government",
+      "theme": "Chips & compute",
+      "headline": "Congress rushes to tighten AI export controls in aftermath of Nvidia investigations",
+      "outlook": "Supply, pricing and export angles on US Government should keep this in the headlines.",
       "signals": {
-        "outlets": 18,
+        "outlets": 22,
         "regions": [
           "North America",
-          "South Asia"
+          "Europe",
+          "Africa"
         ],
-        "stories": 23,
-        "momentum": 2.79,
-        "recent6h": 12,
-        "authority": 6.4,
-        "hnPoints": 87,
+        "stories": 22,
+        "momentum": 10,
+        "recent6h": 19,
+        "authority": 8.8,
+        "hnPoints": 0,
         "nextStepCues": 0,
-        "arcDays": 2,
+        "arcDays": 3,
         "calendar": null
       },
       "factors": {
-        "reach": 0.86,
-        "breadth": 0.33,
-        "momentum": 0.83,
+        "reach": 0.91,
+        "breadth": 0.5,
+        "momentum": 1,
         "authority": 1,
-        "community": 0.65,
+        "community": 0,
         "nextStep": 0,
-        "arc": 0.67
+        "arc": 1
       },
       "sig": [
-        "anthropic",
-        "claude",
-        "research",
-        "block",
-        "pretraining",
-        "expand",
-        "llm",
-        "safeguard"
+        "export",
+        "control",
+        "senate",
+        "chip",
+        "nvidia",
+        "passe",
+        "house",
+        "tighten"
       ],
       "evidence": [
         {
-          "title": "Anthropic Hobbles Claude’s Research Skills, Frustrating Researchers",
-          "source": "The Information",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQVhxSV9ObDFEa3F5My1Wa0NZYmdXa3FUZHJKRWtZY3lWWFp2YlJKUHhWc3dCakJyZ0ZGaVhkT05QMG5MUjA4azYxRHF5ZC1oR0lHTGl4d0NBY2FBV0FRUzRMelJ6Qzh1LUFFVUtPQlJvcGkyQVBtbkVjUGkyZjdvY3VXeGdhMGhSUlkzUEl0TDFlMGRNQ05fTUdhVkJ0d3Z5WTRRWnVDZUZXUQ?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Anthropic expands Claude safeguards on AI research",
+          "title": "US Senate passes export-control legislation amid Nvidia concerns",
           "source": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNYjFsOWpZZmhyZEVFSTVtWnRpWVZfWXNXLTRpLXktd2c5cUUweC0xOEhiSEFqTWZydzAyaS1mRzZmUXJZNDg4a3VtMmJMQmFEeUpLRmdJOUlXYzZkeVRUZWdoMWtRYVVPdkh1QVRqODZvNUJiY0llOWtmX3BCUnBtQkdkNTkzM29YMmlocUNoNzd0S0dYWUwxLURNYkFsb3hjdzZSWjNFWFZhMTA?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxONG93STZKakpfLXJJbVdVZTJUYnRCbXQ2WnUzQTFnSjVITnhqLVNFYWRyejBxQnVTNnl2cDJMRl9DT0x1SEE2djRVVFVRZldMa2VXQlRrS0VSY3hFN0Z4cW53YXdNa0Faazl2dWFCUHFkWE9FS2NaYXkzc1QtR2JMZnlZZ2lkaWhTS09uOHA4R1BjQ1RscFZyRzlVZlF2aWlSQTdaaHVQUlgta0lhOWpFYlFVMFBxVnoz?oc=5",
           "region": "North America"
         },
         {
-          "title": "Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?",
-          "source": "TechCrunch",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQU25qRGVRVTF4UnVEQ3FiR1h4U2NiUmxLNkRyTkdjZ3I1SWhhb3NCTHk2UGQ4WDBSR1VUb28yc3c2VkwxUUhZWGwzTERrb3N1RmpXODhkSi1fanpMQnhPX25LeXI5czhKM3A3MkEyRHBJamNneHY4SUtvZEpGMUlOU3hFbDdOVlFsZEV3X2JycHdOeUpYTzh3a2dtZHhIa1hHb1BLNjVtaWZIaENJZlhsZjZn?oc=5",
+          "title": "Congress rushes to tighten AI export controls in aftermath of Nvidia investigations",
+          "source": "AP News",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQNW5VN3ZqeTdXMGRSVzBwMV94VG55ZVVpWEZJZ3MxajZ1c2NmcjlVOVFzWktCb241Vm5UbXJZREk1aXhidWEwM29GRFAydUlZSVZvQzk3aUhMeklldjNabkZWRWZod1lhTlE2aHdWbF9oQzRxdTBZQVdLQktwdjUzR2dDUWItSlhhQ3FLM3RzUEZGRjVua1NWbnRVc3BYX1o0Y2loS1otVHc?oc=5",
           "region": "North America"
         },
         {
-          "title": "Thanks, Anthropic",
-          "source": "Hacker News",
-          "url": "https://timkellogg1.substack.com/p/thanks-anthropic",
-          "region": "Community"
+          "title": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House",
+          "source": "CNBC",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNSlBMeVdRTERMd1AtVnJTMEFlSHJ3Z0JwOFo2bGhMby11V0xtUWtzSzZ3UGxiT0pBVVlfc045d19sakEtaVZXb2RKNDIwcmFIVVpZZE9XRjFuVXo0QzJzaDZPUzRnMzdQaThyeHAwUFRncUZNNWkycjJXT0x6dkxhQ21QYVU1ZFlPaTR5ckFvRWlWNkkydEt1a01HRmphZ9IBowFBVV95cUxORGNHUkhkZXl1aWZzYW9WNFlIdlF0bGwtMFQwT1Q2OUp5R3RLQjk1WUtxck9fcG85enA1UFpPRUJYM2pSOW9fSzdpbDhYWU5tQ0lQc08xVzEwOEF6eDZLTHQzekJoZXE4a0RhOFZSZWNHTEN1RGFQVXNYUXphQzJxRHFRbmx2eGZHTFhybE84YmhadHlPWGZkSEZJemVPUDFxRjVn?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Chips Export Controls Pass Senate, Head to House for Votes",
+          "source": "Bloomberg",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxORHV4bTJ3dm9mZ0oyYnV1a19jRUVRaTJMcTE0VGVILTJWcnJsYjlfb0RZbGg5TndIVDFRSFhpNHg3SnR5MnJ2a2VJLUM1cUo5MlF0aXJIeVdCV3ZoNHROdFozVnZqWmFwMFRuS3hCem1HbGJHbWFKNUEycUx1Q3ZZZENIX24yOHNMVlFNRnhhZlZ4R0kza055QmxRU3hiaEwyRkhUdDU2MTVpNno2Z3MxbQ?oc=5",
+          "region": "North America"
         }
       ]
     },
     {
       "rank": 2,
-      "score": 0.6383,
-      "probability": 0.84,
+      "score": 0.5732,
+      "probability": 0.77,
       "confidence": "High",
       "entity": "Google",
       "theme": "Safety & risk",
-      "headline": "\"AI Chernobyl\": Inside the safety brain drain hitting OpenAI, Anthropic and Google",
+      "headline": "Second Google engineer resigns publicly amid AI concerns",
       "outlook": "Expect follow-ups and expert commentary on the Google safety question.",
       "signals": {
-        "outlets": 33,
+        "outlets": 23,
         "regions": [
           "North America",
-          "Asia-Pacific",
-          "Africa",
           "South Asia",
           "Europe"
         ],
-        "stories": 34,
-        "momentum": 1.22,
-        "recent6h": 10,
-        "authority": 10.1,
-        "hnPoints": 15,
+        "stories": 23,
+        "momentum": 0.86,
+        "recent6h": 5,
+        "authority": 5.8,
+        "hnPoints": 5,
         "nextStepCues": 0,
-        "arcDays": 1,
+        "arcDays": 2,
         "calendar": null
       },
       "factors": {
-        "reach": 1,
-        "breadth": 0.83,
-        "momentum": 0.43,
+        "reach": 0.93,
+        "breadth": 0.5,
+        "momentum": 0.26,
         "authority": 1,
-        "community": 0.4,
+        "community": 0.26,
         "nextStep": 0,
-        "arc": 0.33
+        "arc": 0.67
       },
       "sig": [
         "google",
-        "resign",
         "safety",
-        "engineer",
-        "concern",
+        "deepmind",
         "researcher",
-        "warn",
-        "second"
+        "quit",
+        "engineer",
+        "resign",
+        "neel"
       ],
       "evidence": [
         {
-          "title": "\"AI Chernobyl\": Inside the safety brain drain hitting OpenAI, Anthropic and Google",
-          "source": "Axios",
-          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNVklZQTJZaFlabEhSMlBsR1BJZFJNaDF4UGxEd1dXUFZQUHVMLTRsUmViZTVjWU1QMFltT1Z6R0tnWExlTW1IT21Ja2VXRTRTbUZuS0lCdVNmX0NTMC0xNDdLRE9lNl9QQndXbHpXeEZ2dXZQVV8ycGlzVzg3UmNyM2U2WnE?oc=5",
+          "title": "Second Google engineer resigns publicly amid AI concerns",
+          "source": "Hacker News",
+          "url": "https://apnews.com/article/google-engineer-resigns-neel-nanda-jeff-klingner-fd1a6e106b8c44c65e6a79ed0a0fbab1",
+          "region": "Community"
+        },
+        {
+          "title": "Second Google engineer resigns publicly amid AI concerns",
+          "source": "ABC7 Bay Area",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNN0pZa0FQWUl4QmhrNW1SWWJSbnFJQ3hoWm95b1BTejEzVy11TkpaNTN4YTJvczIzUlBoeHdRR0hBQVRta0w4RVV3VHVCOENXdGtJRkpSelBPN0o0SnRJSUNNenFPYTkzUVB1NnNVMkI1Mlh1cjNrY2FrRklDa1NxTUNCYzdxajlhaW5kS1V5LVY?oc=5",
           "region": "North America"
         },
         {
           "title": "Second Google engineer resigns publicly amid AI concerns",
-          "source": "NBC Bay Area",
-          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQcGhjRGdReDlGUVpxNjBma1hoOXpNbld2aks0VWJuU2VXX0cyZVh0MFlDX1BqRUFmTGtCMnlGOE1aYmZvQ0stQ2VBS0RoN1NtWUJaNElPVllpSkt2WkdZWUZWYU91MlprUGNiNFpLZ2VOdWsyS3JYQWsxeV9iWi02RFlrcVoxTExfbm1iTUFid050MGQwaXc5OUJrZHRsVW43b1dzQmtVUdIBrwFBVV95cUxOQUVOZGgzVEJURGd1THJkNURZM3RxRkl5Q251dUw2TkMzWG5oZ21rZDlxY0dUV3lsQms2Q2NwanFwNWhMUmFjWjBta2dsNERKZkg2VHAwdkYyYnNRQ2dVdUxRT2EyZ0dOTUp0czdwSV9SSFVoWEhtVWZkV01MYkVqc01MeGxieEJHaE80R25Kclo3SUNKU0NsVzNrclN4SlNTOVBEZGhxMWVQY3NiaGJV?oc=5",
+          "source": "ABC7 Los Angeles",
+          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBjZVlqX2M2OWM3aFREV0NzSzJWYWo1NmtFendiQ21sOHFyRjVhR0lQejBTbUJmQlBkMFpuREx3aTNGNTlVWXc1YWhFbVA?oc=5",
           "region": "North America"
         },
         {
-          "title": "Second Google engineer resigns publicly amid AI concerns",
-          "source": "NBC New York",
-          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQSExZZ2tOVXhMN2pxM2twUERIYUhOX002RlVoZEt3Wjl6RHdJZHpKb0c3Y0FOSnlCSGExRGNKb2Z2Z0xBTEUyVmxaZDBzNmJ4a3JIbjA1QUIwUG1LNVg4X2E1UnpaSVk5RzJrMGxXdDZXTjhDcEVqWl9VcWVQR1F4YVhnaFA0bGpfekFDbjc2YUZXS2VmM1Q1a2duU2F3X21yMjhSWFZSVQ?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Second Google engineer resigns publicly amid AI concerns",
-          "source": "The Straits Times",
-          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOdXIzUmM4TTdHU1pVdmFFYkN4QkdTYzV3dDZycVZsMUNjT0p5QWg4Uk0yWTVuR1J3QW9iaTd1TTBQM1RpamJpRFJ0Vi13blhiU3VmenZwR0FCVnF2WlZEbUo4dTNKX1U1M3MxbW8zQzczSC1tNFNnQmhCVV82aHQ1Y09xbU9Mc1p0LWhoQlRLS3plV21La3lKYmFYWnlvN21ueW9XalpDd2VmamF2cDhQcnNkMTM1TDA?oc=5",
-          "region": "Asia-Pacific"
+          "title": "Chilling AI warning as Google engineer quits - 'no one knows how much time we have left'",
+          "source": "Daily Express",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQTmI4UXpLakVKZjRTRWZ5b0ZtUkMxeEk1SFQ3dUg5QnZQaU9YamphWDNWeDhNck5RUGttUXRLTktPa21CdmxlTEsta3VQZGphZFFjZ3AwOW5mWGVPS2I1ZlNCNXpnTmVrTFR0Mm5yVkVCejJqYWJJZ2lNMGNtRFE4aGp3UnJiQkVXVl8zMlBOdGp3bXJNeC1pZDQtalRmQ0FuTTZ1RjI0OWnSAa4BQVVfeXFMTzBQVVpsTW1jMlJQNlEtMWNFYUxYTHFwQlBDODdFX1Y5dERVSEROOXhNdFFES180NWVrZlprdU9yamV0cFNRem5zVlFIUGxlb0xicWZuVkxISXFydlpEZDlXb1J2ZE9ZTXFoenNkS0pBQnliQ0Q3LURQLVFCaXhCMnF1MDNFWG0xbW45R1JocU1ndnNyUmtwNlFtSWUzdU5BTVdxajdPMXNBZzluUVRn?oc=5",
+          "region": "Europe"
         }
       ]
     },
     {
       "rank": 3,
-      "score": 0.5531,
-      "probability": 0.74,
+      "score": 0.5432,
+      "probability": 0.73,
       "confidence": "High",
-      "entity": "Nvidia",
-      "theme": "Chips & compute",
-      "headline": "Taiwan rejects Trump’s remarks on ‘made in China’ AI chips",
-      "outlook": "Supply, pricing and export angles on Nvidia should keep this in the headlines.",
+      "entity": "Anthropic",
+      "theme": "Agents & products",
+      "headline": "Anthropic to block Claude from being used to pretrain new AI models",
+      "outlook": "Product adoption stories and comparisons around Anthropic are likely to continue.",
       "signals": {
-        "outlets": 17,
+        "outlets": 8,
         "regions": [
           "North America"
         ],
-        "stories": 18,
-        "momentum": 0.67,
-        "recent6h": 3,
-        "authority": 5,
-        "hnPoints": 0,
-        "nextStepCues": 1,
-        "arcDays": 3,
+        "stories": 8,
+        "momentum": 6,
+        "recent6h": 7,
+        "authority": 2.8,
+        "hnPoints": 1267,
+        "nextStepCues": 0,
+        "arcDays": 2,
         "calendar": null
       },
       "factors": {
-        "reach": 0.84,
+        "reach": 0.64,
         "breadth": 0.17,
-        "momentum": 0.14,
-        "authority": 0.99,
-        "community": 0,
-        "nextStep": 0.33,
-        "arc": 1
+        "momentum": 1,
+        "authority": 0.56,
+        "community": 1,
+        "nextStep": 0,
+        "arc": 0.67
       },
       "sig": [
-        "chip",
-        "nvidia",
-        "taiwan",
+        "anthropic",
+        "block",
+        "claude",
+        "model",
         "china",
-        "foxconn",
-        "stolen",
-        "alleged",
-        "facility"
+        "training",
+        "next",
+        "opus"
       ],
       "evidence": [
         {
-          "title": "'Crazy in love with Alice?': Jensen Huang s*x secrets spill on Senate floor; NVIDIA chips under fire",
-          "source": "The Economic Times",
-          "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNeldaS19HbWxiZFhYbjZvZlRnVTA4eng4cWd1RW1SWWtEQTBRelh4UHdpbXM4UGw2RTA3R3lOTmd3YV9CZWdQeVJSR0NERDNITE5IdlNqZnRZSDVpQWRYWm9NVG1ISnV6NFFqdnhDeUplRGVYQ0gtQjc1ZGdQcDVpU01jbjc5WlZqUWVaVjJpSEFmWG5kSTY5bmlMUS1PenlfbFFGUXAxMGhMLUVfXzA2R0IyemNoN01BUFBmV1N5TjJwRGctX1dHcEk4MHVYNThJMXdaSDdWZG1ZZHJaTXZLU3Iwdk1paWNMbW5YbUJWME40cjlMdzhfN09fbXpkV2x0T2IxOGxSYw?oc=5",
+          "title": "Anthropic to block Claude from being used to pretrain new AI models",
+          "source": "CNBC",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5FLWxFX1paa0gxRnU5RGNtT1hvMUJhc29sdnItU3k0OUNuZFNVUElZVWNZV0lobWhQQW0yY1Rwc2h2Z2JKV212d21ac2lrTHE0c0ZiUk1rQXVXTVhRNmlvdEhZaFphWGPSAWxBVV95cUxNOEJIWXg3RkR5TkVQREkxc3BQWFliTzEwVFpUZ1lMZkEzdlBVWks1UkkyY1R5TUJGcUFKejJIUlBMUlpwRXhNRTR4QVBTTmJTSWdVa2JMdTc3d01SbHI0Wk8xM1BfMnVlcUowRXM?oc=5",
           "region": "North America"
         },
         {
-          "title": "Taiwan rejects Trump’s remarks on ‘made in China’ AI chips",
-          "source": "The Straits Times",
-          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNYm5OSTJLQUJjMGFEM3owQzRkbEwyR2F1TlhZcWU2Q19qZEZuSDI1SjVNMGwyVVljTEtTM3A4blFQREE2RjBQT0l2RDNWNmRtcGRHczJyLUxKRzVKOHhmaV9VODNScTFNVjdNYmd5YXU3ZndKTlV0QjN0NUdLSXJENWUzejJJZTM4YlptV3k1LXNnSjVwaGw1U01Ob1Q4RGFP?oc=5",
+          "title": "Block Anthropic traffic from your websites",
+          "source": "Hacker News",
+          "url": "https://github.com/LEXUGE/robotic",
+          "region": "Community"
+        },
+        {
+          "title": "Anthropic Blocks Claude From AI Model Training Use",
+          "source": "The Tech Buzz",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOemtmWGJ2dmtvbWhKbXhnZGpyWmxuVTZpYjR2YkRUVE1ybUk1ZnZBSHk5dWU3ZVJnSnZheFo5SFlfTWxKel8yZkNLZTZSYWdaaG5MME1SdEVhMzlxcTVWY19mR3o5aUhPX2V2bHNfeVpfMmJ1cXdYXzlrcGJwMU53ZWdFbW5QLXJjcGNj?oc=5",
           "region": "North America"
         },
         {
-          "title": "Why Is Nvidia (NVDA) Reworking AI Chip Sales As China Scrutiny Grows?",
-          "source": "Simply Wall St",
-          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPZWVBMFBSXzIzN3lscDMwWko3SzU3elA3UUNVN1I4S1E4OVM1UHF2Y2d3ZTBKMkFudkc3TkViQnp4X2RLbmNxUnNLWjZmb1plRHBhbDFIaC04WTlmb21WbkdoalIxaEVhb3EwY0ZoWkYyNkdyMmNaVmlqbi1YYWJiel9qNDVCdEdRWGFpejNZY3RqbjVhV1VaT2xtYlZhSnU3YTJsUkh0Wk5SYXhFc2NKWE54TzROS2hTZVAxU3ZiRlNBRnNZWmdwdEtGRdIB0AFBVV95cUxQSFlpN3lncjFSUnktN2ZoSGJsUlpJeElmV2N1N2VaTUppeEh1WU5zMjZHYXZJempwSi1UbDhNOFFKZFZIbkJ1bjNTaUZWcTdJZmZHTnl3UzhnZnFaOHJSeFZsYjlDWWJVYVY2LUdNNjViY0FjOXI5WU5wOUVSYzRuQ1VfVjZnQ3lyYnNteGV3OG91M0xQbEJKSEZPbkR4QlZjd1lLRHV3REUya2hNb3ViRXJnRHFoZnB1R0pqRXYyczJrdzd2VDRvN0g3Y2NXakZY?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Trump calls Taiwan-made chips \"made in China\" and draws a rebuke",
-          "source": "Daily Voice Of Asia",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOSkRCUWtKLTdVLUUzR18yY29pUE4tbFlUVlRSZWQ2S3dEZTE0WTdYeERCWFJvS1ZKTXBHY2RzZWhxRF9raURFWkM0bzMtNGZfbkJ4NDhsZGt0d3M1eThuOHBDWDdyQWk5VTV3b05fQ3dVM0FKb3Jhcm9ZZnhQNmRpWFNtN2t5MnpTVlVoR3IzaHJJQjgzbjBsVVpjS1ZfOHM?oc=5",
+          "title": "LEXUGE ships 'robotic' to block Anthropic networks via nftables",
+          "source": "AI Weekly",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQN080dFlPNllLVkNYS1VEZlVuc3hnYVZ5RENXWS13cTdiR1BuaGhkNzFvbjdFcFNvTUlCcG5oeVFHYlRPeWhlendaWTY5YWFfWjJlQXJNb3ppR1BReExGcWF0ZFZySGZVSXZBNjVGa19taWxOVlNYdHlGSzdVZUFxNFNzRUF0Z0xiZ3J3WWpBSDVIZw?oc=5",
           "region": "North America"
         }
       ]
     }
   ],
   "scorecard": {
-    "date": "2026-12-20",
+    "date": "2026-12-21",
     "calls": [
       {
         "rank": 1,
-        "headline": "Senators Skewer Howard Lutnick on Nvidia, Chips and China",
-        "probability": 0.92,
+        "headline": "Anthropic expands Claude safeguards on AI research",
+        "probability": 0.85,
         "hit": true,
-        "matched": "Taiwan rejects Trump’s remarks on ‘made in China’ AI chips"
+        "matched": "Anthropic to block Claude from being used to pretrain new AI models"
       },
       {
         "rank": 2,
-        "headline": "Google launches Gemini Helium AI model that can cut coding costs",
-        "probability": 0.8,
+        "headline": "\"AI Chernobyl\": Inside the safety brain drain hitting OpenAI, Anthropic and Google",
+        "probability": 0.84,
         "hit": true,
-        "matched": "Gemini Helium is available today, replacing the month-old Gemini 4 Hydrogen"
+        "matched": "Second Google engineer resigns publicly amid AI concerns"
       },
       {
         "rank": 3,
-        "headline": "Top 5 Artificial Intelligence Shares in the Spotlight: Nvidia (NASDAQ:NVDA), Agility Robotics (NASDAQ:AGLT), Arm Holdings (NASDAQ:ARM), CoreWeave (NASDAQ:CRWV), Anthropic (NASDAQ:ANT), Who Faces the Toughest Test Next?",
-        "probability": 0.49,
-        "hit": true,
-        "matched": "Anthropic soars 12% to close above $2 trillion market cap for the first time"
+        "headline": "Taiwan rejects Trump’s remarks on ‘made in China’ AI chips",
+        "probability": 0.74,
+        "hit": false,
+        "matched": null
       }
     ],
-    "hits": 3
+    "hits": 2
   },
   "track": {
-    "days": 48,
-    "calls": 144,
-    "hits": 116,
+    "days": 49,
+    "calls": 147,
+    "hits": 118,
     "log": [
-      {
-        "date": "2026-11-19",
-        "hits": 3,
-        "calls": 3
-      },
       {
         "date": "2026-11-20",
         "hits": 2,
@@ -415,9 +410,14 @@
         "date": "2026-12-20",
         "hits": 3,
         "calls": 3
+      },
+      {
+        "date": "2026-12-21",
+        "hits": 2,
+        "calls": 3
       }
     ],
-    "hitRate": 0.81
+    "hitRate": 0.8
   },
   "method": "AIShorts Top AI Prediction v1 — storyline clustering + reach, breadth, momentum, authority, community, next-step, arc and calendar signals."
 }
