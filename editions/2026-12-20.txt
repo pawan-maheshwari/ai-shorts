@@ -1,0 +1,53 @@
+# AI news on 20 December 2026 — AIShorts daily edition
+
+> On 20 December 2026, AIShorts tracked 26 artificial-intelligence news stories from 24 publishers. The lead story was “Opinion | The Jagged Consequences of Artificial Intelligence” (The New York Times). The biggest topics were business (8), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-12-20.html  
+Updated: 2026-12-20T07:24:45.080Z
+
+## Business
+
+- [Opinion | The Jagged Consequences of Artificial Intelligence](https://www.nytimes.com/2026/12/20/opinion/artificial-intelligence-google-go-deep-mind.html) — The New York Times
+- [Collection policies | Artificial Intelligence in Plant Science: From Understanding to Sustainable Production](https://www.nature.com/collections/bejgcdbeef/collection-policies) — Nature: This Collection explores how artificial intelligence can advance plant understanding, phenotyping, health monitoring, crop improvement and sustainable production.
+- [FAA officials push for AI to take over some air traffic controller duties](https://www.kltv.com/2026/12/20/faa-officials-push-ai-take-over-some-air-traffic-controller-duties/) — KLTV.com: The FAA is looking into using artificial intelligence to take over some of the jobs done by human air traffic controllers.
+- [York Students Explore Readiness for Artificial Intelligence](https://www.york.cuny.edu/news/york-students-explore-readiness-for-artificial-intelligence) — York College: York College’s Cybersecurity & Artificial Intelligence Club (CYAI) hosted “Ready or Not? A Conversation on AI.” Fifty-seven participants filled the UCRC lab last month to discuss a timely question: Are we ready for AI?
+- [Artificial intelligence and the climate challenge](http://jamaica-gleaner.com/article/news/20261220/artificial-intelligence-and-climate-challenge) — Jamaica Gleaner: Recently, there has been much discontent in the news about artificial intelligence (AI) and its potential to disrupt job markets, politics and economies around the world. Despite these contentions, far less attention has gone to what AI might do for the Global…
+- [FAA AI news: Federal Aviation Administration officials push for artificial intelligence take over some air traffic control duties](https://news.google.com/rss/articles/CBMi3wFBVV95cUxPTi01RFowQTNCWU1OTWxtVEtObkNESXBJRmh4Vjd6emt1Vk1rWk42WmRjNVZIalJiaXJyQjM3dXN5dXpOdkt3VnZrbzlFM0toNVBvYXdJRUlTZFJoNE5qQWpYWWhXeElTbC03ZDYwcDR4enpmeWdBUDZ0TEo5R2toVm1uS3hGSVRXQWlQeGtTb3A1MzZZZzhOYTJpNkl1SWdCSUc0UGFCcUZVN0VVYkU5ZWtsaVEwbzBDM2xDNXU0a2M3LWQycnZBR0tyNS0zU0JfUzVRLUNFSEtwN3VtV0w00gHkAUFVX3lxTFBTQ29fbHZkeHRXaWhyZ1Q5WldVMXJldVc4aDg4VzF1djZJVU51b19TekZhMEhGal8tM3ZoUzUwOUhBZXZVSkw3MUZYbUEzbWRaSkNod3IzSV9nS3JNVWcwcDl6LWVaelAxSm1BV0FOUGMtbWpGVDBGUlpJWUo1QktUZ2dNS3lHbS14ZzVWLXEtQzhmU2JHZTYzVmdEaFpnck0tOHhyYXU0UlNwTWxlZ3ZFWG9rVllmMDRZbENRSTJmSkFfanNJbEZIUG45cVlIdGd6YTZTZ3NBUTBTNmZfc1RDS3g3TQ?oc=5) — ABC7 Los Angeles
+- [Google AI news: Neel Nanda, Google engineer, resigns amid artificial intelligence concerns following Jeff Klingner's departure](https://news.google.com/rss/articles/CBMi5gFBVV95cUxONG82cUJvQ2ZjUWE4MG4zV244LVY2Zm51dmQyd3IwaVFXM2pvMkstVGFUVlBzVkJySDlDbEdxOUplTTFDbnh4MjBMMXFMdWFYMXZRN2htMHYwUVNaNUVfYWVLcEpRUlNkRFE4N041SzV2dk44ckZ1MG9RSTA1cmdhMVMyYU1WMENHcEJ4NWt2cTBFZW1JeGtWMDFNVldiUzIzdDl6YmhYcGtpSXU2bVFFekFKX1FNTjJpTzFoWTVOWFVTQW1uSi1sZXpWUWIxbkJyY1lhQzVlR1lRZi1vZThIbmFLZHE2UdIB5gFBVV95cUxONG82cUJvQ2ZjUWE4MG4zV244LVY2Zm51dmQyd3IwaVFXM2pvMkstVGFUVlBzVkJySDlDbEdxOUplTTFDbnh4MjBMMXFMdWFYMXZRN2htMHYwUVNaNUVfYWVLcEpRUlNkRFE4N041SzV2dk44ckZ1MG9RSTA1cmdhMVMyYU1WMENHcEJ4NWt2cTBFZW1JeGtWMDFNVldiUzIzdDl6YmhYcGtpSXU2bVFFekFKX1FNTjJpTzFoWTVOWFVTQW1uSi1sZXpWUWIxbkJyY1lhQzVlR1lRZi1vZThIbmFLZHE2UQ?oc=5) — ABC7 Los Angeles
+- [What Pilots Learned From Autopilot Could Change How Doctors Use Artificial Intelligence](https://hms.harvard.edu/news/what-pilots-learned-autopilot-could-change-how-doctors-use-artificial-intelligence) — Harvard Medical School: Lessons from aviation could help gastroenterologists avoid deskilling
+
+## Infrastructure
+
+- [AMERICA AT 250: Computers, the Internet and Artificial Intelligence](https://www.wfmz.com/news/politics/realclearwire/america-at-250-computers-the-internet-and-artificial-intelligence/article_4d903f7e-e37b-558d-b496-4fbdd7b51666.html) — WFMZ.com: “Computers in the future may weigh no more than 1.5 tons.”
+- [Artificial intelligence scaling competes with the clean energy transition for critical minerals](https://www.nature.com/articles/s41558-026-02812-9) — Nature: Data centres’ race for critical minerals threatens the energy transition, risking new mineral and energy lock-ins. We call for demand-oriented management of artificial intelligence infrastructure that enables policymakers to align its growth with planetary boundaries, and corporations to implement industry-specific sustainability blueprints.
+- [Data Center Moratoriums (2026) — Which States Are Restricting Data Centers?](https://www.electricchoice.com/datacenters/moratoriums/) — Electric Choice: 1329 active data center restrictions across 49 states. The Ratepayer Protection Act passed the U.S. House 417–3.
+
+## Models
+
+- [Former employees say OpenAI and Anthropic prioritized winning over safety](https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety) — NPR
+- [Expanding our safeguards on AI research](https://www.anthropic.com/news/expanding-safeguards-ai-research) — Anthropic: Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development.
+- [Foundation Friday: Google, OpenAI and Meta release new AI models](https://siliconangle.com/2026/12/18/foundation-friday-google-openai-and-meta-release-new-ai-models/) — SiliconANGLE
+
+## Policy
+
+- [We’re Finally Seeing a Desire for National AI Regulation](https://www.wsj.com/tech/ai/big-tech-ai-regulation-congress-0904c927) — WSJ
+- [Georgetown Alumna, AI Policy Researcher Sophia Lu Named 2027 Marshall Scholar](https://www.georgetown.edu/news/2027-marshall-scholarship-sophia-lu/) — Georgetown University: As a Marshall Scholar, Sophia Lu (SFS'26) will pursue a graduate education in the United Kingdom to study philosophy, political thought and intellectual history.
+- [Rethinking Device Regulation for the AI Era: Key Takeaways from the FDA–MDIC Regulatory Science Public Meeting](https://www.fdli.org/2026/12/rethinking-device-regulation-for-the-ai-era-key-takeaways-from-the-fda-mdic-regulatory-science-public-meeting/) — Food and Drug Law Institute (FDLI)
+
+## Research
+
+- [FIU uses artificial intelligence to advance medicine and research](https://www.newsnationnow.com/business/tech/ai/fiu-ai-medicine-and-research/) — NewsNation: FIU uses AI to advance cancer treatment and detect pollution in Biscayne Bay, cutting underwater robot routes by 92%.
+- [Staying in the loop: Measuring human oversight of agent-mediated AI research](https://openai.com/index/human-oversight-of-ai-research/) — OpenAI: OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.
+- [AI Transforms Mathematical Research, Science's Top Breakthrough of 2026](https://www.chosun.com/english/industry-en/2026/12/20/TKZA5U4SLBAWLFFOYGMYHZII7Y/) — 조선일보: From solving century-old problems to doubling pancreatic cancer survival, Science highlights major scientific achievements and failures of the year
+
+## Robotics
+
+- [Embodied AI as the Next Major Evolution of Artificial Intelligence](https://www.roboticstomorrow.com/article/2026/11/embodied-ai-as-the-next-major-evolution-of-artificial-intelligence/27424) — Robotics Tomorrow: Screen-based AI is powerful for information retrieval, but it remains transactional and impersonal. Physical AI can occupy the same spaces as people, perceive the environment visually, use facial expressions and body language, and build trust.
+- [China may lose the lead in humanoid robot race against US, industry experts warn](https://news.google.com/rss/articles/CBMiygFBVV95cUxPWUQzRENvcHFaZDhGRmZXRWdkTHFndnh0N0xvZV9GSmxPYzM3RnkzTDJjaTVXa3VBTmRvOWxwbmxmVmdQeWFnWkV2ZGJtQU9sQUg4RjlMSW15UDMybjJ0UGRCdUllQXZ1M2pTdWpMeTF1QVJINkhXTC01Q2JuZk9LcE1pZW10VXRtb3dFdW0wTHdWVTd3RnB3c1l6QXdaQmU1THA1Yk9OcW9aZ1NRN25VMWdhVG5DcW1mN2hIRWNJVlRwMy1nenF0bGhR0gHKAUFVX3lxTE9UQUY5VTU4UEdXaldoZ3BSS0U4SmZGVUV1NFgzZ3I0SzFKRlpnX09aVENteDVLb1NoaG1paUE3WGt0bjE0bk1OeWVrcnBTaXdlT1ZlUXBtLXFJWXV5LXVpOE0zb3FvaVZOQjZ5aklUM1o2LXJGZG1FXzlYVWE5UUQzQW5kd0RrVTBDcFdiOW1NVG5fZXJTeEFuVlo4eVktZXR0ZFZqR1k2M096dTAwby1pbGx1VzJ0ei1mNk5ONTZqTnQwc0hSSnV6SEE?oc=5) — South China Morning Post
+- [Doozy Robotics to scale physical AI workforce worldwide](https://www.therobotreport.com/doozy-robotics-scales-physical-ai-workforce-worldwide/) — The Robot Report
+
+## Safety
+
+- ["AI Chernobyl": Inside the safety brain drain hitting OpenAI, Anthropic and Google](https://www.axios.com/2026/12/19/ai-chernobyl-inside-the-ai-safety-brain-drain) — Axios
+- [UN chief urges talks on global AI safety framework, warns of historic shift in power](https://www.un.org/ar/unis-nairobi/un-chief-urges-talks-global-ai-safety-framework-warns-historic-shift-power) — Welcome to the United Nations
+- [Timothee Chalamet Closes SNL with Passionate Plea for AI Safety](https://consequence.net/2026/12/timothee-chalamet-snl-ai-safety/) — Consequence of Sound: The Dune actor used the goodbyes of SNL's Christmas episode to advocate for AI guardrails.
