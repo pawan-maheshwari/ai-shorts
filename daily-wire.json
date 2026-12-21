@@ -3,6 +3,31 @@
   "note": "Newest strip first is fine but not required. Put images in daily-wire/ and set \"image\" to e.g. \"daily-wire/2026-11-06.png\". Leave \"image\" empty to show the text edition.",
   "strips": [
     {
+      "date": "2026-12-21",
+      "title": "The Trillion-Dollar Tuesday",
+      "headline": "India's AI Startups Raised $1.6 Billion In 2026. Here's What 2027 May Bring",
+      "source": "NDTV",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNekRYbElLZnhwNEdjRFJjeFY3ZWlUOWpDcEl4ZXRyVzY0WmRqX0FQS3paNjd3ZkpmSmd0YnhNV2Y2MTBpUmpjMlpyVkVBZGwxVGl6aXdXSktvYlpwYjNZaTR1TUtoNVp5bm9fT0lxcVdNaDZTYVl6Nmx1R1VMWGpIdEw4R1UwWTlWa05hLTllaGx0Zk9ZLTRZTmloYzljSTV0dVA4aTc5dGVfYzlJbzI4dHJ3MFpkdDVfWGs2a3pIa1hmOTJxYTJ3b9IB0AFBVV95cUxNdER4blZXMGx0c0E1dXJYc1JQZGV2ZDNxbTIyWG5TUWtPUVZna3FQQXRzWk8yVmFGRmx2bW1tNGZnYkJ4aG50V2lHWmZ5aE9LVUVKOHE0aE44bFRnOVZVb09XU3F2S2JDQnlheTRCNHNfU1oyNmZVdUVIV3dtMUJGRGxJNW5Ua1dpTHFhOThpeXFLNkZVZUk1RjBhRXhEUUtPNENBYnQxb1ZhV3hRcDBhbkhYaGV3QjNQTFVPMUt5YWFPSERTSkFQZHRyeEVmSEdP?oc=5",
+      "image": "",
+      "alt": "",
+      "theme": "valuation",
+      "auto": true,
+      "panels": [
+        {
+          "speaker": "Pinocchio",
+          "line": "This AI company is worth a trillion dollars!"
+        },
+        {
+          "speaker": "Pinocchio",
+          "line": "And I invented their product last Tuesday."
+        },
+        {
+          "speaker": "Gandalf",
+          "line": "You shall not pass that valuation without revenue."
+        }
+      ]
+    },
+    {
       "date": "2026-12-20",
       "title": "The Launch to End All Launches",
       "headline": "Leading Google AI researcher resigns, warning of ‘AI Chernobyl’ and calling for slowdown",
