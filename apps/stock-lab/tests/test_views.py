@@ -46,6 +46,9 @@ def main():
     txt = _texts(at)
     if "data-tip=" not in txt:
         fails.append("no hover notes on the page")
+    n_cards = txt.count('class="tile"')
+    if n_cards != 5 or "data-goto=" not in txt:
+        fails.append(f"dashboard has {n_cards} cards, expected 5")
     if "Review & approve" in txt or "Model lab" in txt:
         fails.append("general user sees the reviewer's sections")
     print(f"general user: {len(tabs)} tabs · {txt.count('data-tip=')} hover notes", flush=True)

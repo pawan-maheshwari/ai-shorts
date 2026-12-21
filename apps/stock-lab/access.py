@@ -21,8 +21,9 @@ import math
 # sha256 of the owner's sign-in email (lower-case). Replace via ADMIN_EMAILS in Secrets rather than editing this.
 OWNER_EMAIL_SHA256 = "fedf44f955380a4a48d275ddb314def4ee7933def916c5e755e5e3acfd4589d0"
 
-# (key, label, who): "all" = every visitor, "admin" = admin only. Order is the tab order.
+# (key, label, who): "all" = every visitor, "admin" = admin only, "user" = the simple view only. Order is the tab order.
 TABS = [
+    ("home", "🏠 Dashboard", "user"),
     ("i", "⚡ Today", "all"),
     ("t", "📒 Trade log", "all"),
     ("g", "🎯 Agents", "all"),
@@ -63,7 +64,8 @@ def is_admin(email=None, pin_ok=False, pin_set=False, auth_set=False, hashes=Non
 
 def visible_tabs(admin):
     """[(key, label)] in tab order for this session."""
-    return [(k, (ADMIN_LABELS.get(k, lab) if admin else lab)) for k, lab, who in TABS if admin or who == "all"]
+    return [(k, (ADMIN_LABELS.get(k, lab) if admin else lab)) for k, lab, who in TABS
+            if who == "all" or who == ("admin" if admin else "user")]
 
 
 # ============================================================================ hover notes
@@ -293,3 +295,161 @@ def trials_table_html(trials, stages, shadow_min=10):
                     + "".join(f'<td style="white-space:normal">{c}</td>' if i == 0 else f"<td>{c}</td>"
                               for i, c in enumerate(cells)) + "</tr>")
     return f'<div class="sl hovwrap"><table class="hov"><thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
+
+
+# ============================================================================ dashboard (simple view's landing tab)
+def trades_summary(L, days=7):
+    """Paper trades of the last `days` days (from the newest logged day): counts, win rate, net P&L, average R."""
+    if L is None or len(L) == 0:
+        return dict(n=0)
+    import pandas as pd
+    d = pd.to_datetime(L.day)
+    V = L[d >= d.max() - pd.Timedelta(days=days - 1)]
+    ex = V[V.status == "CLOSED"]
+    last = L.sort_values("rec_time", ascending=False).iloc[0]
+    return dict(n=int((V.status != "SKIPPED").sum()), open=int((V.status == "OPEN").sum()), closed=len(ex),
+                win=float((ex.r > 0).mean()) if len(ex) else None, pnl=float(ex.pnl.sum()) if len(ex) else 0.0,
+                avg_r=float(ex.r.mean()) if len(ex) else None, days=days,
+                last=dict(symbol=_s(last.get("symbol")), side=last.get("side"), status=_s(last.get("status")),
+                          r=_num(last.get("r")), time=last.get("rec_time")))
+
+
+DASH_CSS = """<style>
+.dash-h{font-family:"Newsreader",Georgia,serif;font-size:20px;font-weight:600;margin:4px 0 2px}
+.dash-s{font-size:13px;color:var(--meta);margin-bottom:10px}
+.dash{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 10px}
+@media (max-width:900px){.dash{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.dash{grid-template-columns:1fr}}
+.tile{border:1px solid var(--rule);background:#fff;padding:13px 14px 11px;display:flex;flex-direction:column;
+ cursor:pointer;transition:box-shadow .15s,border-color .15s;min-height:168px;font-family:"Libre Franklin",sans-serif}
+.tile:hover,.tile:focus{border-color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.08);outline:none}
+.tile .th{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:15px}
+.tile .th span{font-size:11px;font-weight:600;color:var(--meta);letter-spacing:.4px}
+.tile .big{display:flex;gap:16px;margin:8px 0 4px}
+.tile .big div{display:flex;flex-direction:column}
+.tile .big b{font-size:22px;font-weight:800;line-height:1.1}
+.tile .big small{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--meta);font-weight:700}
+.tile ul{list-style:none;padding:0;margin:4px 0 0;font-size:13px;line-height:1.55}
+.tile li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .tn{font-size:12.5px;color:#444;margin-top:4px;line-height:1.45}
+.tile .go{margin-top:auto;padding-top:8px;font-size:12.5px;font-weight:700;color:var(--blue)}
+</style>"""
+
+
+def _when(t, fmt="%d %b %H:%M"):
+    return t.strftime(fmt) if hasattr(t, "strftime") else ""
+
+
+def _tile(key, labels, title, aside, big, lines=(), note="", help_=""):
+    lab = labels.get(key, title)
+    bigs = "".join(f"<div><b>{v}</b><small>{html.escape(k)}</small></div>" for k, v in big)
+    lis = "".join(f"<li>{x}</li>" for x in lines)
+    return (f'<div class="tile" role="button" data-goto="{html.escape(lab, quote=True)}"{tip(help_)}>'
+            f'<div class="th">{html.escape(title)}<span>{html.escape(aside)}</span></div>'
+            f'<div class="big">{bigs}</div>' + (f"<ul>{lis}</ul>" if lis else "")
+            + (f'<div class="tn">{note}</div>' if note else "")
+            + f'<div class="go">Open {html.escape(lab)} →</div></div>')
+
+
+def dashboard_html(today, trades, agents, swing, gold, labels, up="#0f7b3f", down="#c2181f"):
+    """Landing page of the simple view: one card per tab with its headline numbers. A card's data-goto names the
+    tab it opens (the page script clicks that tab)."""
+    def col(v, txt):
+        return f'<span style="color:{up if v > 0 else down if v < 0 else "inherit"}">{txt}</span>' if v is not None else txt
+
+    def side(sd):
+        return (f'<b style="color:{up}">BUY</b>' if sd == 1 else f'<b style="color:{down}">SELL</b>' if sd == -1 else "")
+
+    tiles = []
+    # today
+    t = today or {}
+    if t:
+        lines = [f'{side(x["side"])} <b>{html.escape(x["symbol"])}</b> at {_rs(x["entry"])} · stop {_rs(x["stop"])} · '
+                 f'target {_rs(x["target"])}' + (" · open" if x.get("open") else "") for x in t.get("top") or []]
+        note = html.escape(t.get("note", "")) or ("<b>Practice only</b>: these signals are not recommendations yet."
+                                                    if t.get("practice") and t.get("n") else
+                                                    "" if t.get("n") else "No signals yet today.")
+        tiles.append(_tile("i", labels, "Today", f'{t.get("market", "")} · {_when(t.get("at"), "%H:%M")}',
+                           [("Signals", t.get("n", 0)), ("Open now", t.get("open", 0))]
+                           + ([("Up / down", f'{col(1, t["adv"])} / {col(-1, t["dec"])}')] if "adv" in t else []),
+                           lines, note, "Today's intraday signals with entry, stop-loss and target, refreshed during "
+                           "market hours. Open the tab for the charts and why each signal was given."))
+    else:
+        tiles.append(_tile("i", labels, "Today", "", [("Signals", "—")], (), "Open the tab to load today's prices.",
+                           "Today's intraday signals with entry, stop-loss and target."))
+    # trade log
+    tr = trades or {}
+    if tr.get("n") or tr.get("closed"):
+        l_ = tr.get("last") or {}
+        avg_txt = f'{tr["avg_r"]:+.2f}R' if tr.get("avg_r") is not None else ""
+        last_r = f'{l_["r"]:+.2f}R' if l_.get("r") is not None else ""
+        tiles.append(_tile("t", labels, "Trade log", f'last {tr.get("days", 7)} days',
+                           [("Trades", tr["n"]),
+                            ("Won", f'{tr["win"] * 100:.0f}%' if tr.get("win") is not None else "—"),
+                            ("Net P&L", col(tr.get("pnl"), _rs(tr.get("pnl"), sign=True)))],
+                           [f'Average {col(tr["avg_r"], avg_txt)} per closed trade'
+                            if tr.get("avg_r") is not None else "No closed trades yet",
+                            f'Latest: {side(l_.get("side"))} <b>{html.escape(l_.get("symbol", ""))}</b> '
+                            f'{_when(l_.get("time"))} · {html.escape(l_.get("status", "").title())}'
+                            + (f' · {col(l_["r"], last_r)}' if last_r else "")],
+                           "", "Every recommendation is paper-traded at its stated time and price, and the result "
+                           "is recorded here after costs. 1R = the amount risked on one trade."))
+    else:
+        tiles.append(_tile("t", labels, "Trade log", "", [("Trades", 0)], (),
+                           "No paper trades yet. They appear once Today gives a recommendation.",
+                           "Every recommendation is paper-traded and recorded here."))
+    # agents
+    ag_ = agents or {}
+    if ag_:
+        tiles.append(_tile("g", labels, "Agents", f'{ag_["days"]} test days',
+                           [("With agents", col(ag_["sys"], f'{ag_["sys"]:+.2f}R')),
+                            ("Without", col(ag_["base"], f'{ag_["base"]:+.2f}R'))],
+                           ([f'Strongest agent: <b>{html.escape(ag_["best"])}</b> · {ag_["best_score"]}/100']
+                            if ag_.get("best") else [])
+                           + [f'Learning: {ag_["tested"]} ideas tested · {ag_["shadow"]} in trial · '
+                              f'{ag_["ready"]} ready for review'],
+                           "", "Average result per trade with the agents' filters and sizing, against the raw signals "
+                           "without them, on days the agents had not learned from. The learning loop tests new ideas "
+                           "on unseen days before a reviewer can switch them on."))
+    else:
+        tiles.append(_tile("g", labels, "Agents", "", [("Score", "—")], (),
+                           "Not enough history yet to score the agents.", "How much the agents improve the signals."))
+    # swing
+    sw_ = swing or {}
+    if sw_:
+        exp_txt = f'{sw_["exp"]:+.2f}R' if sw_.get("exp") is not None else ""
+        tiles.append(_tile("s", labels, "Swing picks", f'{_when(sw_.get("as_of"), "%d %b")} close',
+                           [("New picks", sw_["n"]), ("Favourable", sw_["fav"]), ("Still open", sw_["active"])],
+                           [f'<b>{html.escape(str(p["symbol"]))}</b> · {html.escape(str(p["setup"]))} · '
+                            f'{col(1 if p["verdict"] == "Favourable" else -1 if p["verdict"] == "Avoid" else 0, html.escape(str(p["verdict"])))}'
+                            for p in sw_.get("picks") or []]
+                           or ["No swing setup triggered on the last close."],
+                           (f'Past record {col(sw_["exp"], exp_txt)} per trade over '
+                            f'{sw_["trades"]} trades.' if sw_.get("exp") is not None else ""),
+                           "Positional trades held up to about 2 weeks, from daily charts. Each pick is graded by "
+                           "its setup's own past record."))
+    else:
+        tiles.append(_tile("s", labels, "Swing picks", "", [("New picks", "—")], (),
+                           "Daily prices could not be loaded just now.", "1–2 week positional picks."))
+    # gold
+    g = gold or {}
+    if g:
+        big = [("22K today", _rs(g["rate22"]).replace(".00", "") if g.get("rate22") else "—")]
+        if g.get("next_val") is not None:
+            big.append((f'Predicted {_when(g.get("next_day"), "%d %b")}',
+                        col(g["next_pct"], _rs(g["next_val"]).replace(".00", ""))))
+        lines = []
+        if g.get("next_pct") is not None:
+            mv = g["next_pct"]
+            lines.append(col(mv, ("▲" if mv > 0 else "▼" if mv < 0 else "•") + f" {mv:+.2f}%") + " expected move")
+        if g.get("hit") is not None:
+            lines.append(f'Past predictions right {g["hit"]:.0f}% of days')
+        tiles.append(_tile("gold", labels, "Gold", html.escape(str(g.get("city", ""))) + " · ₹/gram", big, lines, "",
+                           "Live 22K gold rate for your city and a next-day prediction with its track record. "
+                           "Rates are before GST and making charges."))
+    else:
+        tiles.append(_tile("gold", labels, "Gold", "", [("22K today", "—")], (), "The rate could not be read just now.",
+                           "Live gold rate for your city."))
+    return ('<div class="sl"><div class="dash-h">Your Stock Lab at a glance</div>'
+            '<div class="dash-s">Tap a card to open its tab. Hover a card for what it shows.</div>'
+            f'<div class="dash">{"".join(tiles)}</div></div>')

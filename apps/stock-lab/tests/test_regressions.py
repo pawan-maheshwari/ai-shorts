@@ -679,9 +679,10 @@ def test_general_users_get_the_short_tab_list():
     import access as ax
     user = [k for k, _ in ax.visible_tabs(False)]
     admin = [k for k, _ in ax.visible_tabs(True)]
-    assert user == ["i", "t", "g", "s", "gold"]
+    assert user == ["home", "i", "t", "g", "s", "gold"]          # landing dashboard first (simple view only)
     assert set(admin) == {"i", "t", "r", "p", "q", "d", "g", "b", "s", "gold", "a"} and len(admin) == 11
     src = open(os.path.join(HERE, "..", "app.py"), encoding="utf-8").read()
+    assert "home" not in admin
     for k in set(admin) - set(user):          # every admin-only tab body is skipped when its tab is not built
         assert re.search(rf"^if tab_{k} is not None:\n    with tab_{k}:", src, re.M), f"tab_{k} is not gated"
 
@@ -706,6 +707,33 @@ def test_hover_notes_escape_text_and_survive_missing_values():
     assert "Shadow trading" in tr and "4 of 10 needed" in tr and "nan" not in tr
     card = ax.agent_tip("Coach", {"n": 120, "n_label": "trades", "z": 1.4, "vs": "no filter"})
     assert "Coach:" in card and "120 trades" in card and "Compared with: no filter" in card
+
+
+def test_dashboard_has_a_card_per_tab_that_opens_it():
+    # 21 Dec 2026: the simple view lands on a dashboard summing up every tab, each card opening its tab
+    import access as ax
+    labels = dict(ax.visible_tabs(False))
+    L = pd.DataFrame([dict(day="2026-12-19", symbol="TITAN", status="CLOSED", rec_time=pd.Timestamp("2026-12-19 09:40"),
+                           side=-1, r=1.5, pnl=1400.0),
+                      dict(day="2026-12-01", symbol="OLD", status="CLOSED", rec_time=pd.Timestamp("2026-12-01 10:05"),
+                           side=1, r=-1.0, pnl=-900.0)])
+    tr = ax.trades_summary(L)
+    assert tr["n"] == 1 and tr["pnl"] == 1400.0 and tr["win"] == 1.0          # only the last 7 days count
+    full = ax.dashboard_html(
+        dict(market="Market open", at=pd.Timestamp("2026-12-21 10:30"), n=1, open=1, practice=False, adv=3, dec=2,
+             top=[dict(symbol="TITAN", side=-1, entry=3400, stop=3420, target=3360, open=True)]), tr,
+        dict(days=40, base=-0.05, sys=0.12, trades=80, best="Coach", best_score=63, tested=9, shadow=2, ready=1, confirmed=3),
+        dict(n=1, fav=1, active=0, as_of=pd.Timestamp("2026-12-19"), exp=0.3, trades=50,
+             picks=[dict(symbol="HDFCBANK", setup="pullback", verdict="Favourable")]),
+        dict(city="Bengaluru", rate22=12450.0, next_val=12510.0, next_day=pd.Timestamp("2026-12-22"), next_pct=0.48,
+             hit=61.0), labels)
+    empty = ax.dashboard_html(None, None, None, None, None, labels)
+    for h_ in (full, empty):
+        assert h_.count('class="tile"') == 5
+        for k in ("i", "t", "g", "s", "gold"):
+            assert f'data-goto="{labels[k]}"' in h_
+    assert "TITAN" in full and "+₹1,400" in full and "Coach" in full and "HDFCBANK" in full and "Bengaluru" in full
+    assert "$" not in full and "\n" not in full           # no LaTeX markers or line breaks for Streamlit's markdown
 
 
 if __name__ == "__main__":
