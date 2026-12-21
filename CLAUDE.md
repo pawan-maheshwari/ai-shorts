@@ -56,6 +56,12 @@ Owner: Pawan Maheshwari (planetAI LLP).
   city in `CITIES` (matched locally, never stored), next-day 22K prediction with skforecast (Ridge on daily moves,
   one-step backtest vs naive, hit = within ±0.5%), live predictions in Supabase kv `gold_pred_log`, jeweller offers
   from Google News RSS (+ Firecrawl search when `FIRECRAWL_API_KEY` is set).
+  `access.py` = who sees what: general users get 5 tabs (⚡ Today, 📒 Trade log, 🎯 Agents, 📈 Swing picks, 🪙 Gold),
+  the admin all 11 (`TABS`). Admin = Google sign-in with an admin email (`st.login`, `[auth]` in Secrets; emails kept
+  only as SHA-256, `ADMIN_EMAILS` secret overrides) or the reviewer PIN (Settings → 🔐 Admin); `IS_ADMIN` in app.py.
+  Admin-only tabs are wrapped in `if tab_x is not None:` so they are never built for others; the headless cycle runs as
+  admin. Hover notes: `ax.tip()` (`data-tip`), `ax.trade_table_html` / `ax.trials_table_html` (row notes), CSS `TIP_CSS`.
+  `tests/test_views.py` (CI) renders the app as a general user and as admin.
   Theme in `.streamlit/config.toml`. Secrets via `st.secrets`/env (`_secret()` in app.py).
 - Brand: white paper `#ffffff`/`#f7f7f5`, ink `#121212`, serif type. Editorial tone,
   corrections logged in `corrections.json`, standards in `standards.html`.
