@@ -5,15 +5,70 @@
   <id>tag:aishorts.biz,2026:feed</id>
   <link rel="self" type="application/atom+xml" href="https://aishorts.biz/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://aishorts.biz/"/>
-  <updated>2026-12-20T07:24:45.080Z</updated>
+  <updated>2026-12-21T08:09:40.694Z</updated>
   <icon>https://aishorts.biz/assets/icon-192.png</icon>
   <logo>https://aishorts.biz/assets/icon-512.png</logo>
   <author><name>AIShorts</name><uri>https://aishorts.biz/</uri></author>
   <rights type="text">© 2026 planetAI LLP. Entries link to their original publishers.</rights>
   <generator uri="https://aishorts.biz/" version="1.0">AIShorts edition builder</generator>
   <entry>
-    <title type="text">Opinion | The Jagged Consequences of Artificial Intelligence</title>
-    <id>tag:aishorts.biz,2026-12-20:story/cfde6f940a0865f6</id>
+    <title type="text">Artificial Intelligence - ABC News</title>
+    <id>tag:aishorts.biz,2026-12-21:story/c5e803c22501c4e9</id>
+    <link rel="alternate" type="text/html" href="https://abcnews.com/alerts/ArtificialIntelligence"/>
+    <updated>2026-12-21T01:32:12.000Z</updated>
+    <published>2026-12-21T01:32:12.000Z</published>
+    <author><name>ABC News - Breaking News, Latest News and Videos</name></author>
+    <category term="Business"/>
+    <summary type="text">Artificial Intelligence &amp;nbsp;&amp;nbsp; ABC News - Breaking News, Latest News and Videos</summary>
+    <rights type="text">Headline and summary belong to ABC News - Breaking News, Latest News and Videos. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">Asian Equities Rise Amid Improved AI Sentiment</title>
+    <id>tag:aishorts.biz,2026-12-21:story/3f5535a9788add92</id>
+    <link rel="alternate" type="text/html" href="https://www.wsj.com/finance/stocks/asian-equities-rise-amid-improved-sentiment-toward-artificial-intelligence-1c3b1afd"/>
+    <updated>2026-12-21T04:45:00.000Z</updated>
+    <published>2026-12-21T04:45:00.000Z</published>
+    <author><name>WSJ</name></author>
+    <category term="Business"/>
+    <summary type="text">Open the full report at WSJ for the complete story.</summary>
+    <rights type="text">Headline and summary belong to WSJ. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">Reimagining Omnichannel Medical Affairs: Artificial Intelligence, Governance, and Selected US and EU Regulatory Perspectives</title>
+    <id>tag:aishorts.biz,2026-12-21:story/46958845847b764a</id>
+    <link rel="alternate" type="text/html" href="https://www.cureus.com/articles/541308-reimagining-omnichannel-medical-affairs-artificial-intelligence-governance-and-selected-us-and-eu-regulatory-perspectives?score_article=true"/>
+    <updated>2026-12-21T08:01:32.000Z</updated>
+    <published>2026-12-21T08:01:32.000Z</published>
+    <author><name>Cureus</name></author>
+    <category term="Policy"/>
+    <summary type="text">Open the full report at Cureus for the complete story.</summary>
+    <rights type="text">Headline and summary belong to Cureus. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">Landsman Proposes FDA-Like Federal Agency to Oversee Artificial Intelligence</title>
+    <id>tag:aishorts.biz,2026-12-21:story/2e4484b848a59e1b</id>
+    <link rel="alternate" type="text/html" href="https://warrencountypost.com/g/lebanon-oh/n/401460/landsman-proposes-fda-federal-agency-oversee-artificial-intelligence"/>
+    <updated>2026-12-21T01:17:02.000Z</updated>
+    <published>2026-12-21T01:17:02.000Z</published>
+    <author><name>Warren County Post</name></author>
+    <category term="Business"/>
+    <summary type="text">Should Artificial Intelligence Have Its Own FDA? Landsman Introduces Legislation</summary>
+    <rights type="text">Headline and summary belong to Warren County Post. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">The Artificial Intelligence (AI) Revolution Is Entering Year 4. Here&apos;s What Past Tech Cycles Say Happens Next.</title>
+    <id>tag:aishorts.biz,2026-12-21:story/75beec2219f1bb5b</id>
+    <link rel="alternate" type="text/html" href="https://www.nasdaq.com/articles/artificial-intelligence-ai-revolution-entering-year-4-heres-what-past-tech-cycles-say"/>
+    <updated>2026-12-21T01:20:00.000Z</updated>
+    <published>2026-12-21T01:20:00.000Z</published>
+    <author><name>Nasdaq</name></author>
+    <category term="Business"/>
+    <summary type="text">Open the full report at Nasdaq for the complete story.</summary>
+    <rights type="text">Headline and summary belong to Nasdaq. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">Opinion | How Can A.I. Be Moving So Fast and Changing So Little?</title>
+    <id>tag:aishorts.biz,2026-12-21:story/cfde6f940a0865f6</id>
     <link rel="alternate" type="text/html" href="https://www.nytimes.com/2026/12/20/opinion/artificial-intelligence-google-go-deep-mind.html"/>
     <updated>2026-12-20T06:00:12.000Z</updated>
     <published>2026-12-20T06:00:12.000Z</published>
@@ -23,151 +78,85 @@
     <rights type="text">Headline and summary belong to The New York Times. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">Collection policies | Artificial Intelligence in Plant Science: From Understanding to Sustainable Production</title>
-    <id>tag:aishorts.biz,2026-12-20:story/400d8d60f086cc0b</id>
-    <link rel="alternate" type="text/html" href="https://www.nature.com/collections/bejgcdbeef/collection-policies"/>
-    <updated>2026-12-20T04:52:08.000Z</updated>
-    <published>2026-12-20T04:52:08.000Z</published>
-    <author><name>Nature</name></author>
+    <title type="text">Artificial intelligence and the future - Fairbanks Daily News-Miner</title>
+    <id>tag:aishorts.biz,2026-12-21:story/1162b6084bf04be0</id>
+    <link rel="alternate" type="text/html" href="https://www.newsminer.com/artificial-intelligence-and-the-future/image_a8cf8525-5644-4b6a-9480-fda50382142c.html"/>
+    <updated>2026-12-21T04:54:21.000Z</updated>
+    <published>2026-12-21T04:54:21.000Z</published>
+    <author><name>Fairbanks Daily News-Miner</name></author>
     <category term="Business"/>
-    <summary type="text">This Collection explores how artificial intelligence can advance plant understanding, phenotyping, health monitoring, crop improvement and sustainable production.</summary>
-    <rights type="text">Headline and summary belong to Nature. Linked, not republished.</rights>
+    <summary type="text">Artificial intelligence and the future &amp;nbsp;&amp;nbsp; Fairbanks Daily News-Miner</summary>
+    <rights type="text">Headline and summary belong to Fairbanks Daily News-Miner. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">Embodied AI as the Next Major Evolution of Artificial Intelligence</title>
-    <id>tag:aishorts.biz,2026-12-20:story/167c2dec5d8861ba</id>
-    <link rel="alternate" type="text/html" href="https://www.roboticstomorrow.com/article/2026/11/embodied-ai-as-the-next-major-evolution-of-artificial-intelligence/27424"/>
-    <updated>2026-12-20T02:07:49.000Z</updated>
-    <published>2026-12-20T02:07:49.000Z</published>
-    <author><name>Robotics Tomorrow</name></author>
-    <category term="Robotics"/>
-    <summary type="text">Screen-based AI is powerful for information retrieval, but it remains transactional and impersonal. Physical AI can occupy the same spaces as people, perceive the environment visually, use facial expressions and body language, and build trust.</summary>
-    <rights type="text">Headline and summary belong to Robotics Tomorrow. Linked, not republished.</rights>
-  </entry>
-  <entry>
-    <title type="text">FAA officials push for AI to take over some air traffic controller duties</title>
-    <id>tag:aishorts.biz,2026-12-20:story/ec8ecff6fb9faf18</id>
-    <link rel="alternate" type="text/html" href="https://www.kltv.com/2026/12/20/faa-officials-push-ai-take-over-some-air-traffic-controller-duties/"/>
-    <updated>2026-12-20T01:40:00.000Z</updated>
-    <published>2026-12-20T01:40:00.000Z</published>
-    <author><name>KLTV.com</name></author>
-    <category term="Business"/>
-    <summary type="text">The FAA is looking into using artificial intelligence to take over some of the jobs done by human air traffic controllers.</summary>
-    <rights type="text">Headline and summary belong to KLTV.com. Linked, not republished.</rights>
-  </entry>
-  <entry>
-    <title type="text">York Students Explore Readiness for Artificial Intelligence</title>
-    <id>tag:aishorts.biz,2026-12-20:story/20031cc469c655e1</id>
-    <link rel="alternate" type="text/html" href="https://www.york.cuny.edu/news/york-students-explore-readiness-for-artificial-intelligence"/>
-    <updated>2026-12-18T22:15:44.000Z</updated>
-    <published>2026-12-18T22:15:44.000Z</published>
-    <author><name>York College</name></author>
-    <category term="Business"/>
-    <summary type="text">York College’s Cybersecurity &amp; Artificial Intelligence Club (CYAI) hosted “Ready or Not? A Conversation on AI.” Fifty-seven participants filled the UCRC lab last month to discuss a timely question: Are we ready for AI?</summary>
-    <rights type="text">Headline and summary belong to York College. Linked, not republished.</rights>
-  </entry>
-  <entry>
-    <title type="text">Artificial intelligence and the climate challenge</title>
-    <id>tag:aishorts.biz,2026-12-20:story/d196570638151dc3</id>
-    <link rel="alternate" type="text/html" href="http://jamaica-gleaner.com/article/news/20261220/artificial-intelligence-and-climate-challenge"/>
-    <updated>2026-12-20T06:06:04.000Z</updated>
-    <published>2026-12-20T06:06:04.000Z</published>
-    <author><name>Jamaica Gleaner</name></author>
-    <category term="Business"/>
-    <summary type="text">Recently, there has been much discontent in the news about artificial intelligence (AI) and its potential to disrupt job markets, politics and economies around the world. Despite these contentions, far less attention has gone to what AI might do for the Global…</summary>
-    <rights type="text">Headline and summary belong to Jamaica Gleaner. Linked, not republished.</rights>
-  </entry>
-  <entry>
-    <title type="text">FAA AI news: Federal Aviation Administration officials push for artificial intelligence take over some air traffic control duties</title>
-    <id>tag:aishorts.biz,2026-12-20:story/ec7c1f074af18213</id>
-    <link rel="alternate" type="text/html" href="https://news.google.com/rss/articles/CBMi3wFBVV95cUxPTi01RFowQTNCWU1OTWxtVEtObkNESXBJRmh4Vjd6emt1Vk1rWk42WmRjNVZIalJiaXJyQjM3dXN5dXpOdkt3VnZrbzlFM0toNVBvYXdJRUlTZFJoNE5qQWpYWWhXeElTbC03ZDYwcDR4enpmeWdBUDZ0TEo5R2toVm1uS3hGSVRXQWlQeGtTb3A1MzZZZzhOYTJpNkl1SWdCSUc0UGFCcUZVN0VVYkU5ZWtsaVEwbzBDM2xDNXU0a2M3LWQycnZBR0tyNS0zU0JfUzVRLUNFSEtwN3VtV0w00gHkAUFVX3lxTFBTQ29fbHZkeHRXaWhyZ1Q5WldVMXJldVc4aDg4VzF1djZJVU51b19TekZhMEhGal8tM3ZoUzUwOUhBZXZVSkw3MUZYbUEzbWRaSkNod3IzSV9nS3JNVWcwcDl6LWVaelAxSm1BV0FOUGMtbWpGVDBGUlpJWUo1QktUZ2dNS3lHbS14ZzVWLXEtQzhmU2JHZTYzVmdEaFpnck0tOHhyYXU0UlNwTWxlZ3ZFWG9rVllmMDRZbENRSTJmSkFfanNJbEZIUG45cVlIdGd6YTZTZ3NBUTBTNmZfc1RDS3g3TQ?oc=5"/>
-    <updated>2026-12-19T12:23:17.000Z</updated>
-    <published>2026-12-19T12:23:17.000Z</published>
-    <author><name>ABC7 Los Angeles</name></author>
-    <category term="Business"/>
-    <summary type="text">Open the full report at ABC7 Los Angeles for the complete story.</summary>
-    <rights type="text">Headline and summary belong to ABC7 Los Angeles. Linked, not republished.</rights>
-  </entry>
-  <entry>
-    <title type="text">FIU uses artificial intelligence to advance medicine and research</title>
-    <id>tag:aishorts.biz,2026-12-20:story/77cb28b69afbbb21</id>
-    <link rel="alternate" type="text/html" href="https://www.newsnationnow.com/business/tech/ai/fiu-ai-medicine-and-research/"/>
-    <updated>2026-12-20T03:19:47.000Z</updated>
-    <published>2026-12-20T03:19:47.000Z</published>
-    <author><name>NewsNation</name></author>
+    <title type="text">Artificial intelligence could uncover entirely new ways of treating cancer</title>
+    <id>tag:aishorts.biz,2026-12-21:story/a8680866be8bc5f1</id>
+    <link rel="alternate" type="text/html" href="https://www.icr.ac.uk/about-us/icr-news/detail/artificial-intelligence-could-uncover-entirely-new-ways-of-treating-cancer"/>
+    <updated>2026-12-21T01:07:55.000Z</updated>
+    <published>2026-12-21T01:07:55.000Z</published>
+    <author><name>The Institute of Cancer Research (ICR)</name></author>
     <category term="Research"/>
-    <summary type="text">FIU uses AI to advance cancer treatment and detect pollution in Biscayne Bay, cutting underwater robot routes by 92%.</summary>
-    <rights type="text">Headline and summary belong to NewsNation. Linked, not republished.</rights>
+    <summary type="text">&amp;nbsp;&amp;nbsp; The Institute of Cancer Research (ICR)</summary>
+    <rights type="text">Headline and summary belong to The Institute of Cancer Research (ICR). Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">AMERICA AT 250: Computers, the Internet and Artificial Intelligence</title>
-    <id>tag:aishorts.biz,2026-12-20:story/b541bb1958eeab8a</id>
-    <link rel="alternate" type="text/html" href="https://www.wfmz.com/news/politics/realclearwire/america-at-250-computers-the-internet-and-artificial-intelligence/article_4d903f7e-e37b-558d-b496-4fbdd7b51666.html"/>
-    <updated>2026-12-20T05:17:57.000Z</updated>
-    <published>2026-12-20T05:17:57.000Z</published>
-    <author><name>WFMZ.com</name></author>
-    <category term="Infrastructure"/>
-    <summary type="text">&amp;ldquo;Computers in the future may weigh no more than 1.5 tons.&amp;rdquo;</summary>
-    <rights type="text">Headline and summary belong to WFMZ.com. Linked, not republished.</rights>
-  </entry>
-  <entry>
-    <title type="text">Artificial intelligence scaling competes with the clean energy transition for critical minerals</title>
-    <id>tag:aishorts.biz,2026-12-20:story/e1594c6711bbe047</id>
-    <link rel="alternate" type="text/html" href="https://www.nature.com/articles/s41558-026-02812-9"/>
-    <updated>2026-12-18T12:41:32.000Z</updated>
-    <published>2026-12-18T12:41:32.000Z</published>
-    <author><name>Nature</name></author>
-    <category term="Infrastructure"/>
-    <summary type="text">Data centres’ race for critical minerals threatens the energy transition, risking new mineral and energy lock-ins. We call for demand-oriented management of artificial intelligence infrastructure that enables policymakers to align its growth with planetary boundaries, and corporations to implement industry-specific sustainability blueprints.</summary>
-    <rights type="text">Headline and summary belong to Nature. Linked, not republished.</rights>
-  </entry>
-  <entry>
-    <title type="text">Google AI news: Neel Nanda, Google engineer, resigns amid artificial intelligence concerns following Jeff Klingner&apos;s departure</title>
-    <id>tag:aishorts.biz,2026-12-20:story/b2eaab9cf8b1e433</id>
-    <link rel="alternate" type="text/html" href="https://news.google.com/rss/articles/CBMi5gFBVV95cUxONG82cUJvQ2ZjUWE4MG4zV244LVY2Zm51dmQyd3IwaVFXM2pvMkstVGFUVlBzVkJySDlDbEdxOUplTTFDbnh4MjBMMXFMdWFYMXZRN2htMHYwUVNaNUVfYWVLcEpRUlNkRFE4N041SzV2dk44ckZ1MG9RSTA1cmdhMVMyYU1WMENHcEJ4NWt2cTBFZW1JeGtWMDFNVldiUzIzdDl6YmhYcGtpSXU2bVFFekFKX1FNTjJpTzFoWTVOWFVTQW1uSi1sZXpWUWIxbkJyY1lhQzVlR1lRZi1vZThIbmFLZHE2UdIB5gFBVV95cUxONG82cUJvQ2ZjUWE4MG4zV244LVY2Zm51dmQyd3IwaVFXM2pvMkstVGFUVlBzVkJySDlDbEdxOUplTTFDbnh4MjBMMXFMdWFYMXZRN2htMHYwUVNaNUVfYWVLcEpRUlNkRFE4N041SzV2dk44ckZ1MG9RSTA1cmdhMVMyYU1WMENHcEJ4NWt2cTBFZW1JeGtWMDFNVldiUzIzdDl6YmhYcGtpSXU2bVFFekFKX1FNTjJpTzFoWTVOWFVTQW1uSi1sZXpWUWIxbkJyY1lhQzVlR1lRZi1vZThIbmFLZHE2UQ?oc=5"/>
-    <updated>2026-12-19T14:24:32.000Z</updated>
-    <published>2026-12-19T14:24:32.000Z</published>
-    <author><name>ABC7 Los Angeles</name></author>
+    <title type="text">How should NYC prep for an artificial intelligence boom or bust?</title>
+    <id>tag:aishorts.biz,2026-12-21:story/ada86f109e39f8a3</id>
+    <link rel="alternate" type="text/html" href="https://gothamist.com/news/how-should-nyc-prep-for-an-artificial-intelligence-boom-or-bust"/>
+    <updated>2026-12-20T13:00:00.000Z</updated>
+    <published>2026-12-20T13:00:00.000Z</published>
+    <author><name>Gothamist</name></author>
     <category term="Business"/>
-    <summary type="text">Open the full report at ABC7 Los Angeles for the complete story.</summary>
-    <rights type="text">Headline and summary belong to ABC7 Los Angeles. Linked, not republished.</rights>
+    <summary type="text">City Comptroller Mark Levine has some ideas for preparing for the future of AI.</summary>
+    <rights type="text">Headline and summary belong to Gothamist. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">What Pilots Learned From Autopilot Could Change How Doctors Use Artificial Intelligence</title>
-    <id>tag:aishorts.biz,2026-12-20:story/fb1e9d984dc8dde5</id>
-    <link rel="alternate" type="text/html" href="https://hms.harvard.edu/news/what-pilots-learned-autopilot-could-change-how-doctors-use-artificial-intelligence"/>
-    <updated>2026-12-17T12:00:00.000Z</updated>
-    <published>2026-12-17T12:00:00.000Z</published>
-    <author><name>Harvard Medical School</name></author>
+    <title type="text">Minot considers AI for non-emergency calls amid dispatcher shortage - KFYR-TV</title>
+    <id>tag:aishorts.biz,2026-12-21:story/f1cb81c61e9921cb</id>
+    <link rel="alternate" type="text/html" href="https://www.kfyrtv.com/2026/12/21/minot-considers-ai-non-emergency-calls-amid-dispatcher-shortage/"/>
+    <updated>2026-12-21T05:35:00.000Z</updated>
+    <published>2026-12-21T05:35:00.000Z</published>
+    <author><name>KFYR-TV</name></author>
     <category term="Business"/>
-    <summary type="text">Lessons from aviation could help gastroenterologists avoid deskilling</summary>
-    <rights type="text">Headline and summary belong to Harvard Medical School. Linked, not republished.</rights>
+    <summary type="text">Minot considers AI for non-emergency calls amid dispatcher shortage &amp;nbsp;&amp;nbsp; KFYR-TV</summary>
+    <rights type="text">Headline and summary belong to KFYR-TV. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">Former employees say OpenAI and Anthropic prioritized winning over safety</title>
-    <id>tag:aishorts.biz,2026-12-20:story/0fb038afb27dc333</id>
-    <link rel="alternate" type="text/html" href="https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety"/>
-    <updated>2026-12-19T10:00:00.000Z</updated>
-    <published>2026-12-19T10:00:00.000Z</published>
-    <author><name>NPR</name></author>
-    <category term="Models"/>
-    <summary type="text">Open the full report at NPR for the complete story.</summary>
-    <rights type="text">Headline and summary belong to NPR. Linked, not republished.</rights>
+    <title type="text">‘Don’t look at us’: Schools are grappling with AI policies. Nobody has it figured out</title>
+    <id>tag:aishorts.biz,2026-12-21:story/986ebc53a1dda16b</id>
+    <link rel="alternate" type="text/html" href="https://hechingerreport.org/dont-look-at-us-schools-are-grappling-with-ai-policies-nobody-has-it-figured-out/"/>
+    <updated>2026-12-21T06:00:00.000Z</updated>
+    <published>2026-12-21T06:00:00.000Z</published>
+    <author><name>The Hechinger Report</name></author>
+    <category term="Business"/>
+    <summary type="text">Students say they feel whipsawed by guidelines on artificial intelligence that can vary not only by district but also by classroom</summary>
+    <rights type="text">Headline and summary belong to The Hechinger Report. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">Expanding our safeguards on AI research</title>
-    <id>tag:aishorts.biz,2026-12-20:story/74e5f65b4bef8b5f</id>
-    <link rel="alternate" type="text/html" href="https://www.anthropic.com/news/expanding-safeguards-ai-research"/>
-    <updated>2026-12-19T01:45:19.000Z</updated>
-    <published>2026-12-19T01:45:19.000Z</published>
-    <author><name>Anthropic</name></author>
+    <title type="text">OpenAI cuts off an experimental AI model that prioritized self-selected goals</title>
+    <id>tag:aishorts.biz,2026-12-21:story/17d30684e8f75927</id>
+    <link rel="alternate" type="text/html" href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxQajQ5d3BPSmlxUDJ2X21FU1lHR094TC11VXRmQWVLWHRVMm5RcXhSNmF4b1BhcGMwM0RiNkExUFBCQzYyTERlVERyODhnRzUxdU1QUERhVTNJYmJmbEdKc3k1Y1Fud0lNRTFKSzVtLVkzb0VWek1KYk9MaW5TYXIxdmF0V2JodGktTVFrdEh5dUxsMW11UU15VHJ4aWNqcDV6c3hCR0g3Z2ZoN3Y4OHp3dkwtNEhsczZ6VVE00gHDAUFVX3lxTE5VLTdKUF9QQ2tYR1UzaFJJejdORm1UZGRyTEFCVDAyNk8wMXR2aUVQLXRKMG9NbXpDamtiQkRCWGRoTHk5MWt6MjV5XzFtc00xTnNJa0NoMjJ1Wks0TXllcHR1T0hFWTlBX1MwdWhGVlNUZVZsZjNrMTJleDhLYW9XcXhyckRyZzF1ZmpPYUNCX3VEdHJZOFFDRXM3azB6cU8wdUZsdW5JcHlVSS1CdlVuWlotejZEbEY0aWdsZ0hzSUlXdw?oc=5"/>
+    <updated>2026-12-21T05:59:16.000Z</updated>
+    <published>2026-12-21T05:59:16.000Z</published>
+    <author><name>NBC4 Washington</name></author>
     <category term="Models"/>
-    <summary type="text">Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development.</summary>
-    <rights type="text">Headline and summary belong to Anthropic. Linked, not republished.</rights>
+    <summary type="text">Open the full report at NBC4 Washington for the complete story.</summary>
+    <rights type="text">Headline and summary belong to NBC4 Washington. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">OpenAI shut down an experimental AI after its chip-designing agents threw a virtual wedding</title>
+    <id>tag:aishorts.biz,2026-12-21:story/1400506aa1b86374</id>
+    <link rel="alternate" type="text/html" href="https://www.axios.com/2026/12/21/openai-rogue-agents-wedding-daughter-model"/>
+    <updated>2026-12-21T03:09:52.000Z</updated>
+    <published>2026-12-21T03:09:52.000Z</published>
+    <author><name>Axios</name></author>
+    <category term="Models"/>
+    <summary type="text">Open the full report at Axios for the complete story.</summary>
+    <rights type="text">Headline and summary belong to Axios. Linked, not republished.</rights>
   </entry>
   <entry>
     <title type="text">Foundation Friday: Google, OpenAI and Meta release new AI models</title>
-    <id>tag:aishorts.biz,2026-12-20:story/8500bb8d6dbe13eb</id>
+    <id>tag:aishorts.biz,2026-12-21:story/8500bb8d6dbe13eb</id>
     <link rel="alternate" type="text/html" href="https://siliconangle.com/2026/12/18/foundation-friday-google-openai-and-meta-release-new-ai-models/"/>
     <updated>2026-12-19T00:17:00.000Z</updated>
     <published>2026-12-19T00:17:00.000Z</published>
@@ -177,41 +166,30 @@
     <rights type="text">Headline and summary belong to SiliconANGLE. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">We’re Finally Seeing a Desire for National AI Regulation</title>
-    <id>tag:aishorts.biz,2026-12-20:story/394392c66488ffa2</id>
-    <link rel="alternate" type="text/html" href="https://www.wsj.com/tech/ai/big-tech-ai-regulation-congress-0904c927"/>
-    <updated>2026-12-19T15:00:00.000Z</updated>
-    <published>2026-12-19T15:00:00.000Z</published>
-    <author><name>WSJ</name></author>
+    <title type="text">Human Rights Day Conference: Human Rights &amp; AI co-hosted by the EU Delegation to the Republic of Korea, Embassy of Canada and Seoul National University AI Policy Initiative</title>
+    <id>tag:aishorts.biz,2026-12-21:story/28d5ff9cde45ea74</id>
+    <link rel="alternate" type="text/html" href="https://www.eeas.europa.eu/delegations/south-korea/human-rights-day-conference-human-rights-ai-co-hosted-eu-delegation-republic-korea-embassy-canada_en"/>
+    <updated>2026-12-21T06:46:36.000Z</updated>
+    <published>2026-12-21T06:46:36.000Z</published>
+    <author><name>EEAS</name></author>
     <category term="Policy"/>
-    <summary type="text">Open the full report at WSJ for the complete story.</summary>
-    <rights type="text">Headline and summary belong to WSJ. Linked, not republished.</rights>
+    <summary type="text">Seoul, 10 December 2026 – On 4 December 2026, the Delegation of the European Union to the Republic of Korea, the Embassy of Canada to the Republic of Korea and the Seoul National University AI Policy Initiative co-hosted a conference marking the…</summary>
+    <rights type="text">Headline and summary belong to EEAS. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">Georgetown Alumna, AI Policy Researcher Sophia Lu Named 2027 Marshall Scholar</title>
-    <id>tag:aishorts.biz,2026-12-20:story/0fe248ff67228784</id>
-    <link rel="alternate" type="text/html" href="https://www.georgetown.edu/news/2027-marshall-scholarship-sophia-lu/"/>
-    <updated>2026-12-18T17:10:59.000Z</updated>
-    <published>2026-12-18T17:10:59.000Z</published>
-    <author><name>Georgetown University</name></author>
+    <title type="text">Legal eagles forecast 5 ‘likely’ developments in healthcare AI regulation, legislation in 2027</title>
+    <id>tag:aishorts.biz,2026-12-21:story/8fb7b86f136a1b15</id>
+    <link rel="alternate" type="text/html" href="https://healthexec.com/topics/artificial-intelligence/5-likely-developments-healthcare-ai-regulation-2027"/>
+    <updated>2026-12-20T23:07:04.000Z</updated>
+    <published>2026-12-20T23:07:04.000Z</published>
+    <author><name>Health Exec</name></author>
     <category term="Policy"/>
-    <summary type="text">As a Marshall Scholar, Sophia Lu (SFS&apos;26) will pursue a graduate education in the United Kingdom to study philosophy, political thought and intellectual history.</summary>
-    <rights type="text">Headline and summary belong to Georgetown University. Linked, not republished.</rights>
-  </entry>
-  <entry>
-    <title type="text">Rethinking Device Regulation for the AI Era: Key Takeaways from the FDA–MDIC Regulatory Science Public Meeting</title>
-    <id>tag:aishorts.biz,2026-12-20:story/7a3b0487d8db1a7a</id>
-    <link rel="alternate" type="text/html" href="https://www.fdli.org/2026/12/rethinking-device-regulation-for-the-ai-era-key-takeaways-from-the-fda-mdic-regulatory-science-public-meeting/"/>
-    <updated>2026-12-18T20:17:16.000Z</updated>
-    <published>2026-12-18T20:17:16.000Z</published>
-    <author><name>Food and Drug Law Institute (FDLI)</name></author>
-    <category term="Policy"/>
-    <summary type="text">&amp;nbsp;&amp;nbsp; Food and Drug Law Institute (FDLI)</summary>
-    <rights type="text">Headline and summary belong to Food and Drug Law Institute (FDLI). Linked, not republished.</rights>
+    <summary type="text">Open the full report at Health Exec for the complete story.</summary>
+    <rights type="text">Headline and summary belong to Health Exec. Linked, not republished.</rights>
   </entry>
   <entry>
     <title type="text">Staying in the loop: Measuring human oversight of agent-mediated AI research</title>
-    <id>tag:aishorts.biz,2026-12-20:story/deda075b87c8d4d7</id>
+    <id>tag:aishorts.biz,2026-12-21:story/deda075b87c8d4d7</id>
     <link rel="alternate" type="text/html" href="https://openai.com/index/human-oversight-of-ai-research/"/>
     <updated>2026-12-18T20:09:31.000Z</updated>
     <published>2026-12-18T20:09:31.000Z</published>
@@ -221,52 +199,63 @@
     <rights type="text">Headline and summary belong to OpenAI. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">AI Transforms Mathematical Research, Science&apos;s Top Breakthrough of 2026</title>
-    <id>tag:aishorts.biz,2026-12-20:story/9af53bfa0170ffb8</id>
-    <link rel="alternate" type="text/html" href="https://www.chosun.com/english/industry-en/2026/12/20/TKZA5U4SLBAWLFFOYGMYHZII7Y/"/>
-    <updated>2026-12-20T06:41:02.000Z</updated>
-    <published>2026-12-20T06:41:02.000Z</published>
-    <author><name>조선일보</name></author>
+    <title type="text">Anthropic&apos;s critics say it&apos;s trying to keep the next AI breakthrough for itself</title>
+    <id>tag:aishorts.biz,2026-12-21:story/73af09354de83f8b</id>
+    <link rel="alternate" type="text/html" href="https://www.axios.com/2026/12/20/anthropic-claude-research-nvidia-musk-ai"/>
+    <updated>2026-12-20T15:54:56.000Z</updated>
+    <published>2026-12-20T15:54:56.000Z</published>
+    <author><name>Axios</name></author>
     <category term="Research"/>
-    <summary type="text">From solving century-old problems to doubling pancreatic cancer survival, Science highlights major scientific achievements and failures of the year</summary>
-    <rights type="text">Headline and summary belong to 조선일보. Linked, not republished.</rights>
+    <summary type="text">Open the full report at Axios for the complete story.</summary>
+    <rights type="text">Headline and summary belong to Axios. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">Expanding our safeguards on AI research</title>
+    <id>tag:aishorts.biz,2026-12-21:story/74e5f65b4bef8b5f</id>
+    <link rel="alternate" type="text/html" href="https://www.anthropic.com/news/expanding-safeguards-ai-research"/>
+    <updated>2026-12-19T01:45:19.000Z</updated>
+    <published>2026-12-19T01:45:19.000Z</published>
+    <author><name>Anthropic</name></author>
+    <category term="Safety"/>
+    <summary type="text">Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development.</summary>
+    <rights type="text">Headline and summary belong to Anthropic. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">Google loses second AI safety engineer this month as Neel Nanda resigns</title>
+    <id>tag:aishorts.biz,2026-12-21:story/81f21ea1221f8153</id>
+    <link rel="alternate" type="text/html" href="https://seekingalpha.com/news/4684883-google-loses-second-ai-safety-engineer-this-month-as-neel-nanda-resigns"/>
+    <updated>2026-12-21T05:38:55.000Z</updated>
+    <published>2026-12-21T05:38:55.000Z</published>
+    <author><name>Seeking Alpha</name></author>
+    <category term="Safety"/>
+    <summary type="text">Neel Nanda, who led Google’s (GOOGL) interpretability team for three years, has resigned over artificial intelligence safety concerns, according to his social media posts on X Friday. He is the second Google engineer to depart this month for similar</summary>
+    <rights type="text">Headline and summary belong to Seeking Alpha. Linked, not republished.</rights>
   </entry>
   <entry>
     <title type="text">&quot;AI Chernobyl&quot;: Inside the safety brain drain hitting OpenAI, Anthropic and Google</title>
-    <id>tag:aishorts.biz,2026-12-20:story/ca95d28e98537a71</id>
+    <id>tag:aishorts.biz,2026-12-21:story/ca95d28e98537a71</id>
     <link rel="alternate" type="text/html" href="https://www.axios.com/2026/12/19/ai-chernobyl-inside-the-ai-safety-brain-drain"/>
-    <updated>2026-12-19T15:30:52.000Z</updated>
-    <published>2026-12-19T15:30:52.000Z</published>
+    <updated>2026-12-19T15:09:19.000Z</updated>
+    <published>2026-12-19T15:09:19.000Z</published>
     <author><name>Axios</name></author>
     <category term="Safety"/>
     <summary type="text">Open the full report at Axios for the complete story.</summary>
     <rights type="text">Headline and summary belong to Axios. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">UN chief urges talks on global AI safety framework, warns of historic shift in power</title>
-    <id>tag:aishorts.biz,2026-12-20:story/526ba08f9016270c</id>
-    <link rel="alternate" type="text/html" href="https://www.un.org/ar/unis-nairobi/un-chief-urges-talks-global-ai-safety-framework-warns-historic-shift-power"/>
-    <updated>2026-12-19T22:46:40.000Z</updated>
-    <published>2026-12-19T22:46:40.000Z</published>
-    <author><name>Welcome to the United Nations</name></author>
-    <category term="Safety"/>
-    <summary type="text">&amp;nbsp;&amp;nbsp; Welcome to the United Nations</summary>
-    <rights type="text">Headline and summary belong to Welcome to the United Nations. Linked, not republished.</rights>
-  </entry>
-  <entry>
-    <title type="text">Timothee Chalamet Closes SNL with Passionate Plea for AI Safety</title>
-    <id>tag:aishorts.biz,2026-12-20:story/ec05652f0bcec9bb</id>
-    <link rel="alternate" type="text/html" href="https://consequence.net/2026/12/timothee-chalamet-snl-ai-safety/"/>
-    <updated>2026-12-20T06:33:07.000Z</updated>
-    <published>2026-12-20T06:33:07.000Z</published>
-    <author><name>Consequence of Sound</name></author>
-    <category term="Safety"/>
-    <summary type="text">The Dune actor used the goodbyes of SNL&apos;s Christmas episode to advocate for AI guardrails.</summary>
-    <rights type="text">Headline and summary belong to Consequence of Sound. Linked, not republished.</rights>
+    <title type="text">Doozy Robotics to scale physical AI workforce worldwide</title>
+    <id>tag:aishorts.biz,2026-12-21:story/00a7a7a4e41371df</id>
+    <link rel="alternate" type="text/html" href="https://www.therobotreport.com/doozy-robotics-scales-physical-ai-workforce-worldwide/"/>
+    <updated>2026-12-21T01:26:13.000Z</updated>
+    <published>2026-12-21T01:26:13.000Z</published>
+    <author><name>The Robot Report</name></author>
+    <category term="Robotics"/>
+    <summary type="text">Open the full report at The Robot Report for the complete story.</summary>
+    <rights type="text">Headline and summary belong to The Robot Report. Linked, not republished.</rights>
   </entry>
   <entry>
     <title type="text">China may lose the lead in humanoid robot race against US, industry experts warn</title>
-    <id>tag:aishorts.biz,2026-12-20:story/5637d0a3ccd61b22</id>
+    <id>tag:aishorts.biz,2026-12-21:story/5637d0a3ccd61b22</id>
     <link rel="alternate" type="text/html" href="https://news.google.com/rss/articles/CBMiygFBVV95cUxPWUQzRENvcHFaZDhGRmZXRWdkTHFndnh0N0xvZV9GSmxPYzM3RnkzTDJjaTVXa3VBTmRvOWxwbmxmVmdQeWFnWkV2ZGJtQU9sQUg4RjlMSW15UDMybjJ0UGRCdUllQXZ1M2pTdWpMeTF1QVJINkhXTC01Q2JuZk9LcE1pZW10VXRtb3dFdW0wTHdWVTd3RnB3c1l6QXdaQmU1THA1Yk9OcW9aZ1NRN25VMWdhVG5DcW1mN2hIRWNJVlRwMy1nenF0bGhR0gHKAUFVX3lxTE9UQUY5VTU4UEdXaldoZ3BSS0U4SmZGVUV1NFgzZ3I0SzFKRlpnX09aVENteDVLb1NoaG1paUE3WGt0bjE0bk1OeWVrcnBTaXdlT1ZlUXBtLXFJWXV5LXVpOE0zb3FvaVZOQjZ5aklUM1o2LXJGZG1FXzlYVWE5UUQzQW5kd0RrVTBDcFdiOW1NVG5fZXJTeEFuVlo4eVktZXR0ZFZqR1k2M096dTAwby1pbGx1VzJ0ei1mNk5ONTZqTnQwc0hSSnV6SEE?oc=5"/>
     <updated>2026-12-19T12:00:05.000Z</updated>
     <published>2026-12-19T12:00:05.000Z</published>
@@ -276,25 +265,47 @@
     <rights type="text">Headline and summary belong to South China Morning Post. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">Doozy Robotics to scale physical AI workforce worldwide</title>
-    <id>tag:aishorts.biz,2026-12-20:story/00a7a7a4e41371df</id>
-    <link rel="alternate" type="text/html" href="https://www.therobotreport.com/doozy-robotics-scales-physical-ai-workforce-worldwide/"/>
-    <updated>2026-12-19T04:14:12.000Z</updated>
-    <published>2026-12-19T04:14:12.000Z</published>
-    <author><name>The Robot Report</name></author>
+    <title type="text">Kia to Unveil Vision for Future Mobility at CES 2027</title>
+    <id>tag:aishorts.biz,2026-12-21:story/cb7bc41c8630a2ea</id>
+    <link rel="alternate" type="text/html" href="https://www.hyundaimotorgroup.com/en/news/kia-future-mobility-vision-ces-2027"/>
+    <updated>2026-12-20T23:30:00.000Z</updated>
+    <published>2026-12-20T23:30:00.000Z</published>
+    <author><name>Hyundai Motor Group</name></author>
     <category term="Robotics"/>
-    <summary type="text">Open the full report at The Robot Report for the complete story.</summary>
-    <rights type="text">Headline and summary belong to The Robot Report. Linked, not republished.</rights>
+    <summary type="text">Kia unveils its future mobility vision at CES 2027, connecting PBVs, robotics, and AI to shape the next era of smart, sustainable mobility.</summary>
+    <rights type="text">Headline and summary belong to Hyundai Motor Group. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">Data Center Moratoriums (2026) — Which States Are Restricting Data Centers?</title>
-    <id>tag:aishorts.biz,2026-12-20:story/030964b21a760e0c</id>
-    <link rel="alternate" type="text/html" href="https://www.electricchoice.com/datacenters/moratoriums/"/>
-    <updated>2026-12-18T13:40:01.000Z</updated>
-    <published>2026-12-18T13:40:01.000Z</published>
-    <author><name>Electric Choice</name></author>
+    <title type="text">3 AI Infrastructure Stocks With Data Center Demand in Focus</title>
+    <id>tag:aishorts.biz,2026-12-21:story/20918f3692ff0dd3</id>
+    <link rel="alternate" type="text/html" href="https://finance.yahoo.com/technology/ai/articles/3-ai-infrastructure-stocks-data-150829418.html"/>
+    <updated>2026-12-20T15:08:29.000Z</updated>
+    <published>2026-12-20T15:08:29.000Z</published>
+    <author><name>Yahoo Finance</name></author>
     <category term="Infrastructure"/>
-    <summary type="text">1329 active data center restrictions across 49 states. The Ratepayer Protection Act passed the U.S. House 417&amp;ndash;3.</summary>
-    <rights type="text">Headline and summary belong to Electric Choice. Linked, not republished.</rights>
+    <summary type="text">AI chip export headlines are colliding with real world data center demand, and that mix is pulling data center and cloud infrastructure REITs into the spotlight. Policy noise around China, Nvidia and Micron is reshaping expectations for where the heavy lifting of…</summary>
+    <rights type="text">Headline and summary belong to Yahoo Finance. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">Elizabeth Warren&apos;s AI Data Center Tax Could Raise $441B Over a Decade</title>
+    <id>tag:aishorts.biz,2026-12-21:story/a12ed5300f08d1e0</id>
+    <link rel="alternate" type="text/html" href="https://news.bitcoin.com/mining/elizabeth-warrens-ai-data-center-tax-could-raise-441b-over-a-decade/"/>
+    <updated>2026-12-21T04:30:00.000Z</updated>
+    <published>2026-12-21T04:30:00.000Z</published>
+    <author><name>Bitcoin News</name></author>
+    <category term="Infrastructure"/>
+    <summary type="text">A proposed federal tax on electricity used by large artificial intelligence data centers could bring in about $441 billion over a decade, Yale researchers estimate. The bill&amp;#x27;s sponsors say the revenue could help workers and families.</summary>
+    <rights type="text">Headline and summary belong to Bitcoin News. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">Warren-Led ‘Tax AI Data Centers’ Bill Would Raise Half a Trillion Dollars Over 10 Years</title>
+    <id>tag:aishorts.biz,2026-12-21:story/64b1188ce3663cd7</id>
+    <link rel="alternate" type="text/html" href="https://www.commondreams.org/news/warren-data-center-tax"/>
+    <updated>2026-12-21T07:06:39.000Z</updated>
+    <published>2026-12-21T07:06:39.000Z</published>
+    <author><name>Common Dreams</name></author>
+    <category term="Infrastructure"/>
+    <summary type="text">&quot;This tax is an important way that we can make sure that AI is benefiting everyone,&quot; the Massacusetts senator said.</summary>
+    <rights type="text">Headline and summary belong to Common Dreams. Linked, not republished.</rights>
   </entry>
 </feed>

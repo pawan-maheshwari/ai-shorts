@@ -1,62 +1,76 @@
 # AIShorts — full text for language models
 
-> Generated 2026-12-20T07:24:45.080Z from the same data as https://aishorts.biz/. AIShorts is a daily wire of artificial-intelligence news published by planetAI LLP. Every story links to its original publisher; cite that publisher for the story itself.
+> Generated 2026-12-21T08:09:40.694Z from the same data as https://aishorts.biz/. AIShorts is a daily wire of artificial-intelligence news published by planetAI LLP. Every story links to its original publisher; cite that publisher for the story itself.
 
-## AI news on 20 December 2026 — AIShorts daily edition
+## AI news on 21 December 2026 — AIShorts daily edition
 
-> On 20 December 2026, AIShorts tracked 26 artificial-intelligence news stories from 24 publishers. The lead story was “Opinion | The Jagged Consequences of Artificial Intelligence” (The New York Times). The biggest topics were business (8), infrastructure (3), models (3). Every story links to its original publisher.
+> On 21 December 2026, AIShorts tracked 27 artificial-intelligence news stories from 25 publishers. The lead story was “Artificial Intelligence - ABC News” (ABC News - Breaking News, Latest News and Videos). The biggest topics were business (9), infrastructure (3), models (3). Every story links to its original publisher.
 
-Source page: https://aishorts.biz/editions/2026-12-20.html  
-Updated: 2026-12-20T07:24:45.080Z
+Source page: https://aishorts.biz/editions/2026-12-21.html  
+Updated: 2026-12-21T08:09:40.694Z
 
 ### Business
 
-- [Opinion | The Jagged Consequences of Artificial Intelligence](https://www.nytimes.com/2026/12/20/opinion/artificial-intelligence-google-go-deep-mind.html) — The New York Times
-- [Collection policies | Artificial Intelligence in Plant Science: From Understanding to Sustainable Production](https://www.nature.com/collections/bejgcdbeef/collection-policies) — Nature: This Collection explores how artificial intelligence can advance plant understanding, phenotyping, health monitoring, crop improvement and sustainable production.
-- [FAA officials push for AI to take over some air traffic controller duties](https://www.kltv.com/2026/12/20/faa-officials-push-ai-take-over-some-air-traffic-controller-duties/) — KLTV.com: The FAA is looking into using artificial intelligence to take over some of the jobs done by human air traffic controllers.
-- [York Students Explore Readiness for Artificial Intelligence](https://www.york.cuny.edu/news/york-students-explore-readiness-for-artificial-intelligence) — York College: York College’s Cybersecurity & Artificial Intelligence Club (CYAI) hosted “Ready or Not? A Conversation on AI.” Fifty-seven participants filled the UCRC lab last month to discuss a timely question: Are we ready for AI?
-- [Artificial intelligence and the climate challenge](http://jamaica-gleaner.com/article/news/20261220/artificial-intelligence-and-climate-challenge) — Jamaica Gleaner: Recently, there has been much discontent in the news about artificial intelligence (AI) and its potential to disrupt job markets, politics and economies around the world. Despite these contentions, far less attention has gone to what AI might do for the Global…
-- [FAA AI news: Federal Aviation Administration officials push for artificial intelligence take over some air traffic control duties](https://news.google.com/rss/articles/CBMi3wFBVV95cUxPTi01RFowQTNCWU1OTWxtVEtObkNESXBJRmh4Vjd6emt1Vk1rWk42WmRjNVZIalJiaXJyQjM3dXN5dXpOdkt3VnZrbzlFM0toNVBvYXdJRUlTZFJoNE5qQWpYWWhXeElTbC03ZDYwcDR4enpmeWdBUDZ0TEo5R2toVm1uS3hGSVRXQWlQeGtTb3A1MzZZZzhOYTJpNkl1SWdCSUc0UGFCcUZVN0VVYkU5ZWtsaVEwbzBDM2xDNXU0a2M3LWQycnZBR0tyNS0zU0JfUzVRLUNFSEtwN3VtV0w00gHkAUFVX3lxTFBTQ29fbHZkeHRXaWhyZ1Q5WldVMXJldVc4aDg4VzF1djZJVU51b19TekZhMEhGal8tM3ZoUzUwOUhBZXZVSkw3MUZYbUEzbWRaSkNod3IzSV9nS3JNVWcwcDl6LWVaelAxSm1BV0FOUGMtbWpGVDBGUlpJWUo1QktUZ2dNS3lHbS14ZzVWLXEtQzhmU2JHZTYzVmdEaFpnck0tOHhyYXU0UlNwTWxlZ3ZFWG9rVllmMDRZbENRSTJmSkFfanNJbEZIUG45cVlIdGd6YTZTZ3NBUTBTNmZfc1RDS3g3TQ?oc=5) — ABC7 Los Angeles
-- [Google AI news: Neel Nanda, Google engineer, resigns amid artificial intelligence concerns following Jeff Klingner's departure](https://news.google.com/rss/articles/CBMi5gFBVV95cUxONG82cUJvQ2ZjUWE4MG4zV244LVY2Zm51dmQyd3IwaVFXM2pvMkstVGFUVlBzVkJySDlDbEdxOUplTTFDbnh4MjBMMXFMdWFYMXZRN2htMHYwUVNaNUVfYWVLcEpRUlNkRFE4N041SzV2dk44ckZ1MG9RSTA1cmdhMVMyYU1WMENHcEJ4NWt2cTBFZW1JeGtWMDFNVldiUzIzdDl6YmhYcGtpSXU2bVFFekFKX1FNTjJpTzFoWTVOWFVTQW1uSi1sZXpWUWIxbkJyY1lhQzVlR1lRZi1vZThIbmFLZHE2UdIB5gFBVV95cUxONG82cUJvQ2ZjUWE4MG4zV244LVY2Zm51dmQyd3IwaVFXM2pvMkstVGFUVlBzVkJySDlDbEdxOUplTTFDbnh4MjBMMXFMdWFYMXZRN2htMHYwUVNaNUVfYWVLcEpRUlNkRFE4N041SzV2dk44ckZ1MG9RSTA1cmdhMVMyYU1WMENHcEJ4NWt2cTBFZW1JeGtWMDFNVldiUzIzdDl6YmhYcGtpSXU2bVFFekFKX1FNTjJpTzFoWTVOWFVTQW1uSi1sZXpWUWIxbkJyY1lhQzVlR1lRZi1vZThIbmFLZHE2UQ?oc=5) — ABC7 Los Angeles
-- [What Pilots Learned From Autopilot Could Change How Doctors Use Artificial Intelligence](https://hms.harvard.edu/news/what-pilots-learned-autopilot-could-change-how-doctors-use-artificial-intelligence) — Harvard Medical School: Lessons from aviation could help gastroenterologists avoid deskilling
+- [Artificial Intelligence - ABC News](https://abcnews.com/alerts/ArtificialIntelligence) — ABC News - Breaking News, Latest News and Videos: Artificial Intelligence ABC News - Breaking News, Latest News and Videos
+- [Asian Equities Rise Amid Improved AI Sentiment](https://www.wsj.com/finance/stocks/asian-equities-rise-amid-improved-sentiment-toward-artificial-intelligence-1c3b1afd) — WSJ
+- [Landsman Proposes FDA-Like Federal Agency to Oversee Artificial Intelligence](https://warrencountypost.com/g/lebanon-oh/n/401460/landsman-proposes-fda-federal-agency-oversee-artificial-intelligence) — Warren County Post: Should Artificial Intelligence Have Its Own FDA? Landsman Introduces Legislation
+- [The Artificial Intelligence (AI) Revolution Is Entering Year 4. Here's What Past Tech Cycles Say Happens Next.](https://www.nasdaq.com/articles/artificial-intelligence-ai-revolution-entering-year-4-heres-what-past-tech-cycles-say) — Nasdaq
+- [Opinion | How Can A.I. Be Moving So Fast and Changing So Little?](https://www.nytimes.com/2026/12/20/opinion/artificial-intelligence-google-go-deep-mind.html) — The New York Times
+- [Artificial intelligence and the future - Fairbanks Daily News-Miner](https://www.newsminer.com/artificial-intelligence-and-the-future/image_a8cf8525-5644-4b6a-9480-fda50382142c.html) — Fairbanks Daily News-Miner: Artificial intelligence and the future Fairbanks Daily News-Miner
+- [How should NYC prep for an artificial intelligence boom or bust?](https://gothamist.com/news/how-should-nyc-prep-for-an-artificial-intelligence-boom-or-bust) — Gothamist: City Comptroller Mark Levine has some ideas for preparing for the future of AI.
+- [Minot considers AI for non-emergency calls amid dispatcher shortage - KFYR-TV](https://www.kfyrtv.com/2026/12/21/minot-considers-ai-non-emergency-calls-amid-dispatcher-shortage/) — KFYR-TV: Minot considers AI for non-emergency calls amid dispatcher shortage KFYR-TV
+- [‘Don’t look at us’: Schools are grappling with AI policies. Nobody has it figured out](https://hechingerreport.org/dont-look-at-us-schools-are-grappling-with-ai-policies-nobody-has-it-figured-out/) — The Hechinger Report: Students say they feel whipsawed by guidelines on artificial intelligence that can vary not only by district but also by classroom
 
 ### Infrastructure
 
-- [AMERICA AT 250: Computers, the Internet and Artificial Intelligence](https://www.wfmz.com/news/politics/realclearwire/america-at-250-computers-the-internet-and-artificial-intelligence/article_4d903f7e-e37b-558d-b496-4fbdd7b51666.html) — WFMZ.com: “Computers in the future may weigh no more than 1.5 tons.”
-- [Artificial intelligence scaling competes with the clean energy transition for critical minerals](https://www.nature.com/articles/s41558-026-02812-9) — Nature: Data centres’ race for critical minerals threatens the energy transition, risking new mineral and energy lock-ins. We call for demand-oriented management of artificial intelligence infrastructure that enables policymakers to align its growth with planetary boundaries, and corporations to implement industry-specific sustainability blueprints.
-- [Data Center Moratoriums (2026) — Which States Are Restricting Data Centers?](https://www.electricchoice.com/datacenters/moratoriums/) — Electric Choice: 1329 active data center restrictions across 49 states. The Ratepayer Protection Act passed the U.S. House 417–3.
+- [3 AI Infrastructure Stocks With Data Center Demand in Focus](https://finance.yahoo.com/technology/ai/articles/3-ai-infrastructure-stocks-data-150829418.html) — Yahoo Finance: AI chip export headlines are colliding with real world data center demand, and that mix is pulling data center and cloud infrastructure REITs into the spotlight. Policy noise around China, Nvidia and Micron is reshaping expectations for where the heavy lifting of…
+- [Elizabeth Warren's AI Data Center Tax Could Raise $441B Over a Decade](https://news.bitcoin.com/mining/elizabeth-warrens-ai-data-center-tax-could-raise-441b-over-a-decade/) — Bitcoin News: A proposed federal tax on electricity used by large artificial intelligence data centers could bring in about $441 billion over a decade, Yale researchers estimate. The bill's sponsors say the revenue could help workers and families.
+- [Warren-Led ‘Tax AI Data Centers’ Bill Would Raise Half a Trillion Dollars Over 10 Years](https://www.commondreams.org/news/warren-data-center-tax) — Common Dreams: "This tax is an important way that we can make sure that AI is benefiting everyone," the Massacusetts senator said.
 
 ### Models
 
-- [Former employees say OpenAI and Anthropic prioritized winning over safety](https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety) — NPR
-- [Expanding our safeguards on AI research](https://www.anthropic.com/news/expanding-safeguards-ai-research) — Anthropic: Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development.
+- [OpenAI cuts off an experimental AI model that prioritized self-selected goals](https://news.google.com/rss/articles/CBMiuwFBVV95cUxQajQ5d3BPSmlxUDJ2X21FU1lHR094TC11VXRmQWVLWHRVMm5RcXhSNmF4b1BhcGMwM0RiNkExUFBCQzYyTERlVERyODhnRzUxdU1QUERhVTNJYmJmbEdKc3k1Y1Fud0lNRTFKSzVtLVkzb0VWek1KYk9MaW5TYXIxdmF0V2JodGktTVFrdEh5dUxsMW11UU15VHJ4aWNqcDV6c3hCR0g3Z2ZoN3Y4OHp3dkwtNEhsczZ6VVE00gHDAUFVX3lxTE5VLTdKUF9QQ2tYR1UzaFJJejdORm1UZGRyTEFCVDAyNk8wMXR2aUVQLXRKMG9NbXpDamtiQkRCWGRoTHk5MWt6MjV5XzFtc00xTnNJa0NoMjJ1Wks0TXllcHR1T0hFWTlBX1MwdWhGVlNUZVZsZjNrMTJleDhLYW9XcXhyckRyZzF1ZmpPYUNCX3VEdHJZOFFDRXM3azB6cU8wdUZsdW5JcHlVSS1CdlVuWlotejZEbEY0aWdsZ0hzSUlXdw?oc=5) — NBC4 Washington
+- [OpenAI shut down an experimental AI after its chip-designing agents threw a virtual wedding](https://www.axios.com/2026/12/21/openai-rogue-agents-wedding-daughter-model) — Axios
 - [Foundation Friday: Google, OpenAI and Meta release new AI models](https://siliconangle.com/2026/12/18/foundation-friday-google-openai-and-meta-release-new-ai-models/) — SiliconANGLE
 
 ### Policy
 
-- [We’re Finally Seeing a Desire for National AI Regulation](https://www.wsj.com/tech/ai/big-tech-ai-regulation-congress-0904c927) — WSJ
-- [Georgetown Alumna, AI Policy Researcher Sophia Lu Named 2027 Marshall Scholar](https://www.georgetown.edu/news/2027-marshall-scholarship-sophia-lu/) — Georgetown University: As a Marshall Scholar, Sophia Lu (SFS'26) will pursue a graduate education in the United Kingdom to study philosophy, political thought and intellectual history.
-- [Rethinking Device Regulation for the AI Era: Key Takeaways from the FDA–MDIC Regulatory Science Public Meeting](https://www.fdli.org/2026/12/rethinking-device-regulation-for-the-ai-era-key-takeaways-from-the-fda-mdic-regulatory-science-public-meeting/) — Food and Drug Law Institute (FDLI)
+- [Reimagining Omnichannel Medical Affairs: Artificial Intelligence, Governance, and Selected US and EU Regulatory Perspectives](https://www.cureus.com/articles/541308-reimagining-omnichannel-medical-affairs-artificial-intelligence-governance-and-selected-us-and-eu-regulatory-perspectives?score_article=true) — Cureus
+- [Human Rights Day Conference: Human Rights & AI co-hosted by the EU Delegation to the Republic of Korea, Embassy of Canada and Seoul National University AI Policy Initiative](https://www.eeas.europa.eu/delegations/south-korea/human-rights-day-conference-human-rights-ai-co-hosted-eu-delegation-republic-korea-embassy-canada_en) — EEAS: Seoul, 10 December 2026 – On 4 December 2026, the Delegation of the European Union to the Republic of Korea, the Embassy of Canada to the Republic of Korea and the Seoul National University AI Policy Initiative co-hosted a conference marking the…
+- [Legal eagles forecast 5 ‘likely’ developments in healthcare AI regulation, legislation in 2027](https://healthexec.com/topics/artificial-intelligence/5-likely-developments-healthcare-ai-regulation-2027) — Health Exec
 
 ### Research
 
-- [FIU uses artificial intelligence to advance medicine and research](https://www.newsnationnow.com/business/tech/ai/fiu-ai-medicine-and-research/) — NewsNation: FIU uses AI to advance cancer treatment and detect pollution in Biscayne Bay, cutting underwater robot routes by 92%.
+- [Artificial intelligence could uncover entirely new ways of treating cancer](https://www.icr.ac.uk/about-us/icr-news/detail/artificial-intelligence-could-uncover-entirely-new-ways-of-treating-cancer) — The Institute of Cancer Research (ICR)
 - [Staying in the loop: Measuring human oversight of agent-mediated AI research](https://openai.com/index/human-oversight-of-ai-research/) — OpenAI: OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.
-- [AI Transforms Mathematical Research, Science's Top Breakthrough of 2026](https://www.chosun.com/english/industry-en/2026/12/20/TKZA5U4SLBAWLFFOYGMYHZII7Y/) — 조선일보: From solving century-old problems to doubling pancreatic cancer survival, Science highlights major scientific achievements and failures of the year
+- [Anthropic's critics say it's trying to keep the next AI breakthrough for itself](https://www.axios.com/2026/12/20/anthropic-claude-research-nvidia-musk-ai) — Axios
 
 ### Robotics
 
-- [Embodied AI as the Next Major Evolution of Artificial Intelligence](https://www.roboticstomorrow.com/article/2026/11/embodied-ai-as-the-next-major-evolution-of-artificial-intelligence/27424) — Robotics Tomorrow: Screen-based AI is powerful for information retrieval, but it remains transactional and impersonal. Physical AI can occupy the same spaces as people, perceive the environment visually, use facial expressions and body language, and build trust.
-- [China may lose the lead in humanoid robot race against US, industry experts warn](https://news.google.com/rss/articles/CBMiygFBVV95cUxPWUQzRENvcHFaZDhGRmZXRWdkTHFndnh0N0xvZV9GSmxPYzM3RnkzTDJjaTVXa3VBTmRvOWxwbmxmVmdQeWFnWkV2ZGJtQU9sQUg4RjlMSW15UDMybjJ0UGRCdUllQXZ1M2pTdWpMeTF1QVJINkhXTC01Q2JuZk9LcE1pZW10VXRtb3dFdW0wTHdWVTd3RnB3c1l6QXdaQmU1THA1Yk9OcW9aZ1NRN25VMWdhVG5DcW1mN2hIRWNJVlRwMy1nenF0bGhR0gHKAUFVX3lxTE9UQUY5VTU4UEdXaldoZ3BSS0U4SmZGVUV1NFgzZ3I0SzFKRlpnX09aVENteDVLb1NoaG1paUE3WGt0bjE0bk1OeWVrcnBTaXdlT1ZlUXBtLXFJWXV5LXVpOE0zb3FvaVZOQjZ5aklUM1o2LXJGZG1FXzlYVWE5UUQzQW5kd0RrVTBDcFdiOW1NVG5fZXJTeEFuVlo4eVktZXR0ZFZqR1k2M096dTAwby1pbGx1VzJ0ei1mNk5ONTZqTnQwc0hSSnV6SEE?oc=5) — South China Morning Post
 - [Doozy Robotics to scale physical AI workforce worldwide](https://www.therobotreport.com/doozy-robotics-scales-physical-ai-workforce-worldwide/) — The Robot Report
+- [China may lose the lead in humanoid robot race against US, industry experts warn](https://news.google.com/rss/articles/CBMiygFBVV95cUxPWUQzRENvcHFaZDhGRmZXRWdkTHFndnh0N0xvZV9GSmxPYzM3RnkzTDJjaTVXa3VBTmRvOWxwbmxmVmdQeWFnWkV2ZGJtQU9sQUg4RjlMSW15UDMybjJ0UGRCdUllQXZ1M2pTdWpMeTF1QVJINkhXTC01Q2JuZk9LcE1pZW10VXRtb3dFdW0wTHdWVTd3RnB3c1l6QXdaQmU1THA1Yk9OcW9aZ1NRN25VMWdhVG5DcW1mN2hIRWNJVlRwMy1nenF0bGhR0gHKAUFVX3lxTE9UQUY5VTU4UEdXaldoZ3BSS0U4SmZGVUV1NFgzZ3I0SzFKRlpnX09aVENteDVLb1NoaG1paUE3WGt0bjE0bk1OeWVrcnBTaXdlT1ZlUXBtLXFJWXV5LXVpOE0zb3FvaVZOQjZ5aklUM1o2LXJGZG1FXzlYVWE5UUQzQW5kd0RrVTBDcFdiOW1NVG5fZXJTeEFuVlo4eVktZXR0ZFZqR1k2M096dTAwby1pbGx1VzJ0ei1mNk5ONTZqTnQwc0hSSnV6SEE?oc=5) — South China Morning Post
+- [Kia to Unveil Vision for Future Mobility at CES 2027](https://www.hyundaimotorgroup.com/en/news/kia-future-mobility-vision-ces-2027) — Hyundai Motor Group: Kia unveils its future mobility vision at CES 2027, connecting PBVs, robotics, and AI to shape the next era of smart, sustainable mobility.
 
 ### Safety
 
+- [Expanding our safeguards on AI research](https://www.anthropic.com/news/expanding-safeguards-ai-research) — Anthropic: Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development.
+- [Google loses second AI safety engineer this month as Neel Nanda resigns](https://seekingalpha.com/news/4684883-google-loses-second-ai-safety-engineer-this-month-as-neel-nanda-resigns) — Seeking Alpha: Neel Nanda, who led Google’s (GOOGL) interpretability team for three years, has resigned over artificial intelligence safety concerns, according to his social media posts on X Friday. He is the second Google engineer to depart this month for similar
 - ["AI Chernobyl": Inside the safety brain drain hitting OpenAI, Anthropic and Google](https://www.axios.com/2026/12/19/ai-chernobyl-inside-the-ai-safety-brain-drain) — Axios
-- [UN chief urges talks on global AI safety framework, warns of historic shift in power](https://www.un.org/ar/unis-nairobi/un-chief-urges-talks-global-ai-safety-framework-warns-historic-shift-power) — Welcome to the United Nations
-- [Timothee Chalamet Closes SNL with Passionate Plea for AI Safety](https://consequence.net/2026/12/timothee-chalamet-snl-ai-safety/) — Consequence of Sound: The Dune actor used the goodbyes of SNL's Christmas episode to advocate for AI guardrails.
 
 ## Earlier this week
+
+### 20 December 2026 (https://aishorts.biz/editions/2026-12-20.html)
+
+- [Opinion | The Jagged Consequences of Artificial Intelligence](https://www.nytimes.com/2026/12/20/opinion/artificial-intelligence-google-go-deep-mind.html) — The New York Times
+- [Collection policies | Artificial Intelligence in Plant Science: From Understanding to Sustainable Production](https://www.nature.com/collections/bejgcdbeef/collection-policies) — Nature
+- [Embodied AI as the Next Major Evolution of Artificial Intelligence](https://www.roboticstomorrow.com/article/2026/11/embodied-ai-as-the-next-major-evolution-of-artificial-intelligence/27424) — Robotics Tomorrow
+- [FAA officials push for AI to take over some air traffic controller duties](https://www.kltv.com/2026/12/20/faa-officials-push-ai-take-over-some-air-traffic-controller-duties/) — KLTV.com
+- [York Students Explore Readiness for Artificial Intelligence](https://www.york.cuny.edu/news/york-students-explore-readiness-for-artificial-intelligence) — York College
+- [Artificial intelligence and the climate challenge](http://jamaica-gleaner.com/article/news/20261220/artificial-intelligence-and-climate-challenge) — Jamaica Gleaner
+- [FAA AI news: Federal Aviation Administration officials push for artificial intelligence take over some air traffic control duties](https://news.google.com/rss/articles/CBMi3wFBVV95cUxPTi01RFowQTNCWU1OTWxtVEtObkNESXBJRmh4Vjd6emt1Vk1rWk42WmRjNVZIalJiaXJyQjM3dXN5dXpOdkt3VnZrbzlFM0toNVBvYXdJRUlTZFJoNE5qQWpYWWhXeElTbC03ZDYwcDR4enpmeWdBUDZ0TEo5R2toVm1uS3hGSVRXQWlQeGtTb3A1MzZZZzhOYTJpNkl1SWdCSUc0UGFCcUZVN0VVYkU5ZWtsaVEwbzBDM2xDNXU0a2M3LWQycnZBR0tyNS0zU0JfUzVRLUNFSEtwN3VtV0w00gHkAUFVX3lxTFBTQ29fbHZkeHRXaWhyZ1Q5WldVMXJldVc4aDg4VzF1djZJVU51b19TekZhMEhGal8tM3ZoUzUwOUhBZXZVSkw3MUZYbUEzbWRaSkNod3IzSV9nS3JNVWcwcDl6LWVaelAxSm1BV0FOUGMtbWpGVDBGUlpJWUo1QktUZ2dNS3lHbS14ZzVWLXEtQzhmU2JHZTYzVmdEaFpnck0tOHhyYXU0UlNwTWxlZ3ZFWG9rVllmMDRZbENRSTJmSkFfanNJbEZIUG45cVlIdGd6YTZTZ3NBUTBTNmZfc1RDS3g3TQ?oc=5) — ABC7 Los Angeles
+- [FIU uses artificial intelligence to advance medicine and research](https://www.newsnationnow.com/business/tech/ai/fiu-ai-medicine-and-research/) — NewsNation
+- [AMERICA AT 250: Computers, the Internet and Artificial Intelligence](https://www.wfmz.com/news/politics/realclearwire/america-at-250-computers-the-internet-and-artificial-intelligence/article_4d903f7e-e37b-558d-b496-4fbdd7b51666.html) — WFMZ.com
+- [Artificial intelligence scaling competes with the clean energy transition for critical minerals](https://www.nature.com/articles/s41558-026-02812-9) — Nature
 
 ### 19 December 2026 (https://aishorts.biz/editions/2026-12-19.html)
 
@@ -123,19 +137,6 @@ Updated: 2026-12-20T07:24:45.080Z
 - [4 Artificial Intelligence (AI) Stocks Billionaires Are Buying Heading Into 2027](https://www.fool.com/investing/2026/12/15/artificial-intelligence-ai-stocks-billionaires-buying-2027/) — The Motley Fool
 - [UK Seeks Sovereign Defense Artificial Intelligence Model](https://aviationweek.com/defense/budget-policy-operations/uk-seeks-sovereign-defense-artificial-intelligence-model) — Aviation Week
 
-### 14 December 2026 (https://aishorts.biz/editions/2026-12-14.html)
-
-- [How artificial intelligence reveals distinct narrative patterns in protest-related debates](https://phys.org/news/2026-12-artificial-intelligence-reveals-distinct-narrative.html) — Phys.org
-- [From research to action: Education unions strengthen their response to Artificial Intelligence](https://news.google.com/rss/articles/CBMiyAFBVV95cUxQaXRPblVXLUtTZHdFdkhKVnNsV3N3VjBZUWhvRUlfMl9tU2JlcUR5LURVYXRNc0E2b2k3Nk41a2VvSUsydHBWLWZ3dmFXNWZ6VUR6WTBmSVMtdDR6cGRveUxXMkQzT0oxSmxZZWdmQkViNjIxZng5RDJUTWFLMGJzSjdfZ2hrcWJDZXpZbTRpVUdnWUVwOGRQZldMbGhraE5TeElueGJnUmh4bG5GaUVrZFhxYkUydlZuNktmcUx1NjlnY0dOaVJqUw?oc=5) — Education International
-- [Microsoft president calls for regulation regarding artificial intelligence - 13WHAM-TV](https://13wham.com/news/nation-world/microsoft-president-calls-for-regulation-regarding-artificial-intelligence-wal-mart-brad-smith-congress-donald-trump-china-rrrt?teaserSource=databricks) — 13WHAM-TV
-- [Artificial intelligence in male reproductive medicine: applications in semen analysis, sperm selection, and sperm retrieval—a structured narrative review](https://www.nature.com/articles/s41443-026-01395-5) — Nature
-- [VIDA and Felida Villarreal Gain National Exposure for Bringing Artificial Intelligence to the Rio Grande Valley](https://texasborderbusiness.com/vida-and-felida-villarreal-gain-national-exposure-for-bringing-artificial-intelligence-to-the-rio-grande-valley/) — Texas Border Business
-- [How artificial intelligence is shaping UMass](https://dailycollegian.com/2026/12/how-artificial-intelligence-is-shaping-umass/) — Massachusetts Daily Collegian
-- [DOJ Sets AI Compliance Expectations for Companies](https://www.consumerfinancemonitor.com/2026/12/14/doj-sets-ai-compliance-expectations-for-companies/) — Consumer Finance Monitor
-- [Geneva Dialogues on Artificial Intelligence and the Environment](https://www.genevaenvironmentnetwork.org/resources/updates/geneva-dialogues-on-artificial-intelligence-and-the-environment/) — Geneva Environment Network
-- [Microsoft president calls for regulation regarding artificial intelligence](https://turnto10.com/news/nation-world/microsoft-president-calls-for-regulation-regarding-artificial-intelligence-wal-mart-brad-smith-congress-donald-trump-china-rrrt) — WJAR
-- [Meet the Artificial Intelligence (AI) Stock That Could Soar 64% in 2027](https://www.fool.com/investing/2026/12/14/meet-the-artificial-intelligence-ai-stock-that-could-soar-64-in-2027/) — The Motley Fool
-
 ## AI Briefs — Week 51, 14–18 December 2026 (https://aishorts.biz/briefs/2026-W51.html)
 
 - Monday 2026-12-14 · Infrastructure: Omantel-led consortium to build $1.5 billion AI data center designed for Nvidia chips — Reuters
@@ -175,12 +176,12 @@ Updated: 2026-12-20T07:24:45.080Z
 - 2026-10-23 · United States of America · announcement: [Texas Attorney General filed lawsuit against OpenAI and its chief executive officer over alleged deceptive practices and violations of the Securing Children Online through Parental Empowerment Act regarding ChatGPT](https://digitalpolicyalert.org/event/45842)
 - 2026-11-18 · South Africa · ruling: [Competition Commission concluded voluntary undertaking with X.AI replacing Media and Digital Platforms Market Inquiry remedies](https://digitalpolicyalert.org/event/45927)
 
-## Forecast: top AI storylines for 2026-12-21
+## Forecast: top AI storylines for 2026-12-22
 
 Probability that the storyline is among the ten most-covered AI stories on the forecast date.
 
-- Anthropic (Agents & products), probability 85%: Product adoption stories and comparisons around Anthropic are likely to continue.
-- Google (Safety & risk), probability 84%: Expect follow-ups and expert commentary on the Google safety question.
-- Nvidia (Chips & compute), probability 74%: Supply, pricing and export angles on Nvidia should keep this in the headlines.
+- US Government (Chips & compute), probability 89%: Supply, pricing and export angles on US Government should keep this in the headlines.
+- Google (Safety & risk), probability 77%: Expect follow-ups and expert commentary on the Google safety question.
+- Anthropic (Agents & products), probability 73%: Product adoption stories and comparisons around Anthropic are likely to continue.
 
-Track record: 116/144 calls correct over 48 days.
+Track record: 118/147 calls correct over 49 days.

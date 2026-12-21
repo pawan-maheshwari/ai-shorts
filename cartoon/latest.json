@@ -1,18 +1,18 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "auto": true,
-  "writer": "theme:accuracy",
-  "scene": "lab",
-  "speaker": "right",
-  "line": "I am never wrong. On the rare days I am, I am wrong very quickly and at great scale.",
-  "alt": "A lab: Ada the analyst talks to Bolt the robot, who sits on a stool by a workbench of flasks. Bolt the robot says: “I am never wrong. On the rare days I am, I am wrong very quickly and at great scale.”",
-  "image": "cartoon/2026-12-20.svg",
-  "raster": "cartoon/2026-12-20.jpg",
+  "writer": "theme:generic",
+  "scene": "office",
+  "speaker": "left",
+  "line": "Strip out the hype, and the hype about the hype, and it’s still a very busy Tuesday.",
+  "alt": "An office: Ada the analyst stands by a desk where the boss sits behind a laptop. Ada the analyst says: “Strip out the hype, and the hype about the hype, and it’s still a very busy Tuesday.”",
+  "image": "cartoon/2026-12-21.svg",
+  "raster": "cartoon/2026-12-21.webp",
   "width": 720,
   "height": 660,
   "story": {
-    "headline": "Opinion | The Jagged Consequences of Artificial Intelligence",
-    "url": "https://www.nytimes.com/2026/12/20/opinion/artificial-intelligence-google-go-deep-mind.html",
-    "source": "The New York Times"
+    "headline": "Artificial Intelligence - ABC News",
+    "url": "https://abcnews.com/alerts/ArtificialIntelligence",
+    "source": "ABC News - Breaking News, Latest News and Videos"
   }
 }

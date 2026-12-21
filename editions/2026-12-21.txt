@@ -1,0 +1,54 @@
+# AI news on 21 December 2026 — AIShorts daily edition
+
+> On 21 December 2026, AIShorts tracked 27 artificial-intelligence news stories from 25 publishers. The lead story was “Artificial Intelligence - ABC News” (ABC News - Breaking News, Latest News and Videos). The biggest topics were business (9), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-12-21.html  
+Updated: 2026-12-21T08:09:40.694Z
+
+## Business
+
+- [Artificial Intelligence - ABC News](https://abcnews.com/alerts/ArtificialIntelligence) — ABC News - Breaking News, Latest News and Videos: Artificial Intelligence ABC News - Breaking News, Latest News and Videos
+- [Asian Equities Rise Amid Improved AI Sentiment](https://www.wsj.com/finance/stocks/asian-equities-rise-amid-improved-sentiment-toward-artificial-intelligence-1c3b1afd) — WSJ
+- [Landsman Proposes FDA-Like Federal Agency to Oversee Artificial Intelligence](https://warrencountypost.com/g/lebanon-oh/n/401460/landsman-proposes-fda-federal-agency-oversee-artificial-intelligence) — Warren County Post: Should Artificial Intelligence Have Its Own FDA? Landsman Introduces Legislation
+- [The Artificial Intelligence (AI) Revolution Is Entering Year 4. Here's What Past Tech Cycles Say Happens Next.](https://www.nasdaq.com/articles/artificial-intelligence-ai-revolution-entering-year-4-heres-what-past-tech-cycles-say) — Nasdaq
+- [Opinion | How Can A.I. Be Moving So Fast and Changing So Little?](https://www.nytimes.com/2026/12/20/opinion/artificial-intelligence-google-go-deep-mind.html) — The New York Times
+- [Artificial intelligence and the future - Fairbanks Daily News-Miner](https://www.newsminer.com/artificial-intelligence-and-the-future/image_a8cf8525-5644-4b6a-9480-fda50382142c.html) — Fairbanks Daily News-Miner: Artificial intelligence and the future Fairbanks Daily News-Miner
+- [How should NYC prep for an artificial intelligence boom or bust?](https://gothamist.com/news/how-should-nyc-prep-for-an-artificial-intelligence-boom-or-bust) — Gothamist: City Comptroller Mark Levine has some ideas for preparing for the future of AI.
+- [Minot considers AI for non-emergency calls amid dispatcher shortage - KFYR-TV](https://www.kfyrtv.com/2026/12/21/minot-considers-ai-non-emergency-calls-amid-dispatcher-shortage/) — KFYR-TV: Minot considers AI for non-emergency calls amid dispatcher shortage KFYR-TV
+- [‘Don’t look at us’: Schools are grappling with AI policies. Nobody has it figured out](https://hechingerreport.org/dont-look-at-us-schools-are-grappling-with-ai-policies-nobody-has-it-figured-out/) — The Hechinger Report: Students say they feel whipsawed by guidelines on artificial intelligence that can vary not only by district but also by classroom
+
+## Infrastructure
+
+- [3 AI Infrastructure Stocks With Data Center Demand in Focus](https://finance.yahoo.com/technology/ai/articles/3-ai-infrastructure-stocks-data-150829418.html) — Yahoo Finance: AI chip export headlines are colliding with real world data center demand, and that mix is pulling data center and cloud infrastructure REITs into the spotlight. Policy noise around China, Nvidia and Micron is reshaping expectations for where the heavy lifting of…
+- [Elizabeth Warren's AI Data Center Tax Could Raise $441B Over a Decade](https://news.bitcoin.com/mining/elizabeth-warrens-ai-data-center-tax-could-raise-441b-over-a-decade/) — Bitcoin News: A proposed federal tax on electricity used by large artificial intelligence data centers could bring in about $441 billion over a decade, Yale researchers estimate. The bill's sponsors say the revenue could help workers and families.
+- [Warren-Led ‘Tax AI Data Centers’ Bill Would Raise Half a Trillion Dollars Over 10 Years](https://www.commondreams.org/news/warren-data-center-tax) — Common Dreams: "This tax is an important way that we can make sure that AI is benefiting everyone," the Massacusetts senator said.
+
+## Models
+
+- [OpenAI cuts off an experimental AI model that prioritized self-selected goals](https://news.google.com/rss/articles/CBMiuwFBVV95cUxQajQ5d3BPSmlxUDJ2X21FU1lHR094TC11VXRmQWVLWHRVMm5RcXhSNmF4b1BhcGMwM0RiNkExUFBCQzYyTERlVERyODhnRzUxdU1QUERhVTNJYmJmbEdKc3k1Y1Fud0lNRTFKSzVtLVkzb0VWek1KYk9MaW5TYXIxdmF0V2JodGktTVFrdEh5dUxsMW11UU15VHJ4aWNqcDV6c3hCR0g3Z2ZoN3Y4OHp3dkwtNEhsczZ6VVE00gHDAUFVX3lxTE5VLTdKUF9QQ2tYR1UzaFJJejdORm1UZGRyTEFCVDAyNk8wMXR2aUVQLXRKMG9NbXpDamtiQkRCWGRoTHk5MWt6MjV5XzFtc00xTnNJa0NoMjJ1Wks0TXllcHR1T0hFWTlBX1MwdWhGVlNUZVZsZjNrMTJleDhLYW9XcXhyckRyZzF1ZmpPYUNCX3VEdHJZOFFDRXM3azB6cU8wdUZsdW5JcHlVSS1CdlVuWlotejZEbEY0aWdsZ0hzSUlXdw?oc=5) — NBC4 Washington
+- [OpenAI shut down an experimental AI after its chip-designing agents threw a virtual wedding](https://www.axios.com/2026/12/21/openai-rogue-agents-wedding-daughter-model) — Axios
+- [Foundation Friday: Google, OpenAI and Meta release new AI models](https://siliconangle.com/2026/12/18/foundation-friday-google-openai-and-meta-release-new-ai-models/) — SiliconANGLE
+
+## Policy
+
+- [Reimagining Omnichannel Medical Affairs: Artificial Intelligence, Governance, and Selected US and EU Regulatory Perspectives](https://www.cureus.com/articles/541308-reimagining-omnichannel-medical-affairs-artificial-intelligence-governance-and-selected-us-and-eu-regulatory-perspectives?score_article=true) — Cureus
+- [Human Rights Day Conference: Human Rights & AI co-hosted by the EU Delegation to the Republic of Korea, Embassy of Canada and Seoul National University AI Policy Initiative](https://www.eeas.europa.eu/delegations/south-korea/human-rights-day-conference-human-rights-ai-co-hosted-eu-delegation-republic-korea-embassy-canada_en) — EEAS: Seoul, 10 December 2026 – On 4 December 2026, the Delegation of the European Union to the Republic of Korea, the Embassy of Canada to the Republic of Korea and the Seoul National University AI Policy Initiative co-hosted a conference marking the…
+- [Legal eagles forecast 5 ‘likely’ developments in healthcare AI regulation, legislation in 2027](https://healthexec.com/topics/artificial-intelligence/5-likely-developments-healthcare-ai-regulation-2027) — Health Exec
+
+## Research
+
+- [Artificial intelligence could uncover entirely new ways of treating cancer](https://www.icr.ac.uk/about-us/icr-news/detail/artificial-intelligence-could-uncover-entirely-new-ways-of-treating-cancer) — The Institute of Cancer Research (ICR)
+- [Staying in the loop: Measuring human oversight of agent-mediated AI research](https://openai.com/index/human-oversight-of-ai-research/) — OpenAI: OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.
+- [Anthropic's critics say it's trying to keep the next AI breakthrough for itself](https://www.axios.com/2026/12/20/anthropic-claude-research-nvidia-musk-ai) — Axios
+
+## Robotics
+
+- [Doozy Robotics to scale physical AI workforce worldwide](https://www.therobotreport.com/doozy-robotics-scales-physical-ai-workforce-worldwide/) — The Robot Report
+- [China may lose the lead in humanoid robot race against US, industry experts warn](https://news.google.com/rss/articles/CBMiygFBVV95cUxPWUQzRENvcHFaZDhGRmZXRWdkTHFndnh0N0xvZV9GSmxPYzM3RnkzTDJjaTVXa3VBTmRvOWxwbmxmVmdQeWFnWkV2ZGJtQU9sQUg4RjlMSW15UDMybjJ0UGRCdUllQXZ1M2pTdWpMeTF1QVJINkhXTC01Q2JuZk9LcE1pZW10VXRtb3dFdW0wTHdWVTd3RnB3c1l6QXdaQmU1THA1Yk9OcW9aZ1NRN25VMWdhVG5DcW1mN2hIRWNJVlRwMy1nenF0bGhR0gHKAUFVX3lxTE9UQUY5VTU4UEdXaldoZ3BSS0U4SmZGVUV1NFgzZ3I0SzFKRlpnX09aVENteDVLb1NoaG1paUE3WGt0bjE0bk1OeWVrcnBTaXdlT1ZlUXBtLXFJWXV5LXVpOE0zb3FvaVZOQjZ5aklUM1o2LXJGZG1FXzlYVWE5UUQzQW5kd0RrVTBDcFdiOW1NVG5fZXJTeEFuVlo4eVktZXR0ZFZqR1k2M096dTAwby1pbGx1VzJ0ei1mNk5ONTZqTnQwc0hSSnV6SEE?oc=5) — South China Morning Post
+- [Kia to Unveil Vision for Future Mobility at CES 2027](https://www.hyundaimotorgroup.com/en/news/kia-future-mobility-vision-ces-2027) — Hyundai Motor Group: Kia unveils its future mobility vision at CES 2027, connecting PBVs, robotics, and AI to shape the next era of smart, sustainable mobility.
+
+## Safety
+
+- [Expanding our safeguards on AI research](https://www.anthropic.com/news/expanding-safeguards-ai-research) — Anthropic: Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development.
+- [Google loses second AI safety engineer this month as Neel Nanda resigns](https://seekingalpha.com/news/4684883-google-loses-second-ai-safety-engineer-this-month-as-neel-nanda-resigns) — Seeking Alpha: Neel Nanda, who led Google’s (GOOGL) interpretability team for three years, has resigned over artificial intelligence safety concerns, according to his social media posts on X Friday. He is the second Google engineer to depart this month for similar
+- ["AI Chernobyl": Inside the safety brain drain hitting OpenAI, Anthropic and Google](https://www.axios.com/2026/12/19/ai-chernobyl-inside-the-ai-safety-brain-drain) — Axios
