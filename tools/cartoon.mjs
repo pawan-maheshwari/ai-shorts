@@ -208,7 +208,8 @@ function rasterise(svgFile) {
     '--window-size=720,660', '--default-background-color=fffdf6ff', `--screenshot=${png}`, 'file://' + path.resolve(svgFile)], { timeout: 60000 });
   if (r.status !== 0 || !fs.existsSync(png) || fs.statSync(png).size < 20000) { console.warn('Picture version failed:', String(r.stderr || '').slice(0, 300)); try { fs.unlinkSync(png); } catch {} return ''; }
   const jpg = png.replace(/\.png$/, '.jpg');
-  if (has('convert') && spawnSync('convert', [png, '-background', '#fffdf6', '-flatten', '-strip', '-quality', '84', jpg]).status === 0 && fs.existsSync(jpg)) {
+  const im = ['magick', 'convert'].find(has);   // ImageMagick 7 names it magick, 6 names it convert
+  if (im && spawnSync(im, [png, '-background', '#fffdf6', '-flatten', '-strip', '-quality', '84', jpg]).status === 0 && fs.existsSync(jpg) && fs.statSync(jpg).size > 20000) {
     fs.unlinkSync(png); return path.relative(process.cwd(), jpg).split(path.sep).join('/');
   }
   return path.relative(process.cwd(), png).split(path.sep).join('/');

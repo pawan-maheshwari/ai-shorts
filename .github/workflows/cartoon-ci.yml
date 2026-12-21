@@ -31,6 +31,10 @@ jobs:
           test -s cartoon/2026-12-31.svg
           r=$(node -e "console.log(require('/tmp/toon/cartoon/latest.json').raster||'')")
           test -n "$r" && test -s "$r" && ls -la cartoon/
+          # the picture must be 1080x990 and not blank (mean brightness well below pure white)
+          if command -v magick >/dev/null; then ID="magick identify"; else ID=identify; fi; $ID -format '%w x %h, mean %[fx:mean]\n' "$r"
+          test "$($ID -format '%w %h' "$r")" = "1080 990"
+          node -e "process.exit(Number(process.argv[1])<0.95?0:1)" "$($ID -format '%[fx:mean]' "$r")"
       - uses: actions/upload-artifact@v4
         with:
           name: test-cartoon
