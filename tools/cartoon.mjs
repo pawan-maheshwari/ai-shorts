@@ -22,6 +22,7 @@
 --------------------------------------------------------------------- */
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { drawCartoon } from './cartoon-art.mjs';
 
 const DIR = 'cartoon';
@@ -196,9 +197,26 @@ catch (e) { console.warn('Lettering font missing, using fallbacks:', e.message);
 const file = `${DIR}/${date}.svg`;
 fs.writeFileSync(file, drawCartoon({ ...draft, date, dateLabel: longDate(date), headline, alt,
   title: `AIShorts cartoon, ${longDate(date)}`, fontCSS, seedFrom: headline }));
+/* A picture version (JPEG) for the pop-over: some phones show a broken image for a rich SVG in <img>.
+   Drawn with the runner's headless Chrome; skipped quietly where no browser is installed. */
+function rasterise(svgFile) {
+  const has = b => spawnSync('which', [b]).status === 0;
+  const bin = ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser'].find(has);
+  if (!bin) { console.warn('No headless browser here: no picture version today.'); return ''; }
+  const png = path.resolve(svgFile.replace(/\.svg$/, '.png'));
+  const r = spawnSync(bin, ['--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars', '--force-device-scale-factor=1.5',
+    '--window-size=720,660', '--default-background-color=fffdf6ff', `--screenshot=${png}`, 'file://' + path.resolve(svgFile)], { timeout: 60000 });
+  if (r.status !== 0 || !fs.existsSync(png) || fs.statSync(png).size < 20000) { console.warn('Picture version failed:', String(r.stderr || '').slice(0, 300)); try { fs.unlinkSync(png); } catch {} return ''; }
+  const jpg = png.replace(/\.png$/, '.jpg');
+  if (has('convert') && spawnSync('convert', [png, '-background', '#fffdf6', '-flatten', '-strip', '-quality', '84', jpg]).status === 0 && fs.existsSync(jpg)) {
+    fs.unlinkSync(png); return path.relative(process.cwd(), jpg).split(path.sep).join('/');
+  }
+  return path.relative(process.cwd(), png).split(path.sep).join('/');
+}
+const raster = rasterise(file);
 const out = {
   date, auto: true, writer: draft.writer, scene: draft.scene, speaker: draft.speaker,
-  line: draft.line, alt, image: file, width: 720, height: 660,
+  line: draft.line, alt, image: file, raster: raster || undefined, width: 720, height: 660,
   story: { headline: lead.headline, url: /^https?:\/\//.test(lead.url || '') ? lead.url : '', source: lead.source || '' },
 };
 fs.writeFileSync(LATEST, JSON.stringify(out, null, 2) + '\n');
@@ -206,7 +224,7 @@ fs.writeFileSync(LATEST, JSON.stringify(out, null, 2) + '\n');
 /* keep the last KEEP_DAYS drawings */
 const cutoff = new Date(Date.parse(date + 'T00:00:00Z') - KEEP_DAYS * 864e5).toISOString().slice(0, 10);
 for (const f of fs.readdirSync(DIR)) {
-  const m = f.match(/^(\d{4}-\d{2}-\d{2})\.svg$/);
+  const m = f.match(/^(\d{4}-\d{2}-\d{2})\.(svg|jpg|png)$/);
   if (m && m[1] < cutoff) fs.unlinkSync(path.join(DIR, f));
 }
 console.log(`Cartoon ${date}: ${draft.scene}, ${draft.speaker}, by ${draft.writer} — “${draft.line}”`);

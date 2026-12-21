@@ -1,0 +1,37 @@
+name: Cartoon checks
+
+# Draws a test cartoon (SVG + picture version) whenever the cartoon tools change,
+# so a broken drawing or a missing picture version shows up before it reaches the site.
+on:
+  push:
+    paths:
+      - "tools/cartoon*.mjs"
+      - ".github/workflows/cartoon-ci.yml"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Draw a test cartoon in a scratch folder
+        run: |
+          node --check tools/cartoon.mjs && node --check tools/cartoon-art.mjs
+          mkdir -p /tmp/toon/editions /tmp/toon/cartoon
+          cp -r cartoon/font /tmp/toon/cartoon/
+          echo '{"edition":"2026-12-31","items":[{"headline":"New AI rules agreed by lawmakers","source":"Test","url":"https://example.com"}]}' > /tmp/toon/editions/latest.json
+          cd /tmp/toon && node "$GITHUB_WORKSPACE/tools/cartoon.mjs"
+          cat cartoon/latest.json
+          test -s cartoon/2026-12-31.svg
+          r=$(node -e "console.log(require('/tmp/toon/cartoon/latest.json').raster||'')")
+          test -n "$r" && test -s "$r" && ls -la cartoon/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-cartoon
+          path: /tmp/toon/cartoon/2026-12-31.*
