@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540" width="640" height="540" role="img" aria-labelledby="t d">
+<title id="t">AIShorts cartoon, 20 Dec 2026</title>
+<desc id="d">A lab: Ada the analyst talks to Bolt the robot, who sits on a stool by a workbench of flasks. Bolt the robot says: “I am never wrong. On the rare days I am, I am wrong very quickly and at great scale.”</desc>
+<defs>
+  <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="9" height="9" fill="#e8e0cc"/><path d="M0 0 V9" stroke="#b7ab90" stroke-width="2"/></pattern>
+  <filter id="ink" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="66" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs>
+<rect width="640" height="540" fill="#fffdf6"/>
+<g filter="url(#ink)">
+<rect x="10" y="10" width="620" height="440" fill="#f4efe2"/>
+  <rect x="10" y="450" width="620" height="60" fill="url(#hatch)"/>
+  <path d="M10 450 H630" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="430" y="190" width="160" height="12" fill="#a9825a" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M450 190 v-26 h12 v26z M480 190 l-6 -30 h18 l-6 30z" fill="#cfe3d6" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="530" cy="172" r="16" fill="#f2d9a0" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M530 156 v-14" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="390" y="350" width="160" height="14" fill="#a9825a" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M400 364 V450 M540 364 V450" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M410 350 v-22 h14 v22z M500 350 l-8 -36 h22 l-8 36z" fill="#cfe3d6" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M300 380 h60 M310 380 V450 M350 380 V450" fill="none" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g class="ada">
+  <path d="M146 446 l-4 -80 M172 446 l4 -80" fill="none" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="138" cy="447" rx="13" ry="5" fill="#1b1a17"/><ellipse cx="180" cy="447" rx="13" ry="5" fill="#1b1a17"/>
+  <path d="M134 278 q-6 60 -4 98 h60 q2 -38 -4 -98 q-26 -10 -52 0z" fill="#d9c49a" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M136 378 h52 l6 -34 h-64z" fill="#5c6b73" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M154 268 l6 26 l6 -26" fill="none" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="154" y="300" width="13" height="16" rx="2" fill="#fff" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M136 290 q-14 40 -8 78" fill="none" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M182 290 q12 40 6 78" fill="none" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="154" y="258" width="12" height="14" fill="#f1d8bd" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="160" cy="238" r="24" fill="#f1d8bd" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M136 236 q4 -30 26 -28 q22 2 22 28 q-10 -14 -26 -14 q-12 0 -22 14z" fill="#3b2a20" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="164" cy="208" r="9" fill="#3b2a20" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="151" cy="240" r="7" fill="#fff" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="171" cy="240" r="7" fill="#fff" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M158 240 h4" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="152" cy="241" r="1.8" fill="#1b1a17"/><circle cx="172" cy="241" r="1.8" fill="#1b1a17"/>
+  <path d="M161 245 q3 4 0 6" fill="none" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M153 253 q7 2 14 0" fill="none" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g><g class="bolt">
+  <path d="M312 366 v26 M348 366 v26" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="294" y="284" width="72" height="84" rx="10" fill="#c9d3e6" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="310" y="302" width="40" height="26" rx="4" fill="#eef2f8" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="321" cy="315" r="3" fill="#8a1a22"/><circle cx="333" cy="315" r="3" fill="#c8a43a"/><circle cx="344" cy="315" r="3" fill="#3f7a4c"/>
+  <path d="M294 304 q-20 24 -14 52" fill="none" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="280" cy="358" r="6" fill="#c9d3e6" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M366 304 q30 -6 34 -40" fill="none" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="400" cy="262" r="6" fill="#c9d3e6" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="322" y="270" width="16" height="14" fill="#9aa6bb" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="296" y="214" width="68" height="58" rx="12" fill="#c9d3e6" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M330 214 v-20" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="330" cy="190" r="6" fill="#e4b84a" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="316" cy="236" r="10" fill="#fffbe8" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="344" cy="236" r="10" fill="#fffbe8" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="318" cy="237" r="3.5" fill="#1b1a17"/><circle cx="346" cy="237" r="3.5" fill="#1b1a17"/>
+  <rect x="314" y="254" width="32" height="10" rx="3" fill="#3f7a4c" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M319 259 l4 -3 l4 4 l4 -4 l4 4 l4 -3" fill="none" stroke="#dff5e2" stroke-width="2"/>
+</g>
+<path d="M312 133.9 Q324 147.95 320 168 Q340 147.95 344 133.9" fill="#fff" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="34" y="24" width="572" height="111.9" rx="26" fill="#fff" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M312 133.9 L344 133.9" stroke="#fff" stroke-width="5"/>
+<rect x="10" y="10" width="620" height="500" fill="none" stroke="#1b1a17" stroke-width="4"/>
+</g>
+<text font-family="'Comic Neue','Comic Sans MS','Chalkboard SE','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="700" fill="#1b1a17" text-anchor="middle" letter-spacing=".4"><tspan x="320" y="62.8">I AM NEVER WRONG. ON THE RARE DAYS I AM,</tspan><tspan x="320" y="90.1">I AM WRONG VERY QUICKLY AND AT GREAT</tspan><tspan x="320" y="117.4">SCALE.</tspan></text>
+<text x="14" y="530" font-family="Georgia,serif" font-size="12" font-style="italic" fill="#555">AIShorts cartoon · 20 Dec 2026</text>
+<text x="626" y="530" font-family="Georgia,serif" font-size="12" fill="#555" text-anchor="end">aishorts.biz</text>
+</svg>
