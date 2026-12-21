@@ -31,6 +31,18 @@ jobs:
           BRIEF_MODEL: ${{ vars.BRIEF_MODEL }}
         run: node tools/build-edition.mjs
 
+      - name: Draw today's cartoon on the top story
+        # One-panel cartoon drawn in code (cartoon/DATE.svg + cartoon/latest.json) for the
+        # front-page pop-over. The speech-bubble line comes from Claude when the
+        # ANTHROPIC_API_KEY secret is set, else from the BRIEF_* model, else a theme line.
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BRIEF_API_KEY: ${{ secrets.BRIEF_API_KEY }}
+          BRIEF_ENDPOINT: ${{ vars.BRIEF_ENDPOINT }}
+          BRIEF_MODEL: ${{ vars.BRIEF_MODEL }}
+        run: node tools/cartoon.mjs
+
       - name: Write agent-readable files (edition pages, llms.txt, llms-full.txt, sitemap)
         continue-on-error: true
         run: node tools/agent-files.mjs
@@ -135,6 +147,7 @@ jobs:
           git add headlines.json bulletin.json bulletin.mp3
           if [ -f feed.xml ]; then git add feed.xml; fi
           if [ -d editions ]; then git add editions; fi
+          if [ -d cartoon ]; then git add cartoon; fi
           git add index.html
           git add llms.txt llms-full.txt sitemap.xml 2>/dev/null || true
           git diff --cached --quiet || git commit -m "Daily edition: dispatches, Atom feed, headlines and neural voice"

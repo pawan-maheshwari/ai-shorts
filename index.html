@@ -1841,10 +1841,48 @@
   @media (max-width:560px){ .promise-h{font-size:13.5px;} .promise .promise-cta{padding:7px 11px;font-size:11.5px;} .promise-sub{display:none;} }
   @media (max-height:680px){ .promise-sub,.trust{display:none;} }
   .ns-grp small{font-size:.75em;opacity:.7;margin-left:3px;}
+  /* ---- Today's cartoon pop-over (data: cartoon/latest.json, written by tools/cartoon.mjs) ---- */
+  .toon-scrim{position:fixed;inset:0;z-index:94;background:rgba(18,16,12,.32);opacity:0;transition:opacity .5s ease;cursor:pointer;}
+  .toon-scrim.on{opacity:1;}
+  .toon-scrim[hidden],.toon[hidden]{display:none;}
+  .toon{position:fixed;left:50%;top:50%;z-index:95;width:min(94vw,560px);max-height:94vh;overflow:visible;
+    background:#fffdf6;color:var(--ink);padding:10px 10px 8px;border-radius:3px;
+    box-shadow:0 1px 0 rgba(0,0,0,.08),0 10px 20px rgba(0,0,0,.18),0 30px 70px rgba(0,0,0,.30);
+    transform:translate(-50%,-50%) rotate(-1.2deg);opacity:1;transform-origin:100% 0;
+    transition:transform .95s cubic-bezier(.16,1.22,.36,1),opacity .35s ease;}
+  .toon::before{content:"";position:absolute;left:50%;top:-11px;width:92px;height:24px;transform:translateX(-50%) rotate(2deg);
+    background:rgba(233,220,180,.82);box-shadow:0 1px 2px rgba(0,0,0,.12);}
+  .toon.off{transform:translate(calc(-50% + 50vw - 40px),calc(-50% - 50vh + 40px)) rotate(16deg) scale(.16);opacity:0;
+    transition:transform .7s cubic-bezier(.55,0,.75,.2),opacity .55s ease .1s;}
+  .toon-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  .toon-img{display:block;width:100%;height:auto;max-height:calc(94vh - 70px);object-fit:contain;background:#fffdf6;}
+  .toon-x{position:absolute;top:-16px;right:-16px;width:40px;height:40px;border:2px solid #fffdf6;border-radius:50%;
+    background:var(--ink);color:#fffdf6;font:700 22px/1 Georgia,serif;cursor:pointer;touch-action:manipulation;
+    box-shadow:0 3px 10px rgba(0,0,0,.3);transition:transform .15s ease,background-color .15s ease;}
+  .toon-x:hover{transform:scale(1.08);background:#8a1a22;}
+  .toon-x:focus-visible,.toon-foot a:focus-visible{outline:3px solid #21506f;outline-offset:3px;}
+  .toon-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 2px 0;font:600 12px/1.3 "Libre Franklin",sans-serif;color:var(--meta);}
+  .toon-foot a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;min-width:0;overflow-wrap:anywhere;}
+  .toon-time{white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .toon-bar{position:absolute;left:10px;right:10px;bottom:0;height:3px;background:transparent;overflow:hidden;}
+  .toon-bar i{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(1);}
+  @media (prefers-reduced-motion:reduce){
+    .toon,.toon.off{transition:opacity .2s linear;transform:translate(-50%,-50%);}
+    .toon-scrim{transition:none;}
+  }
+  @media print{ .toon,.toon-scrim{display:none !important;} }
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to today&rsquo;s AI stories</a>
+<div class="toon-scrim" id="toonScrim" hidden></div>
+<aside class="toon off" id="toonPop" role="dialog" aria-modal="false" aria-labelledby="toonTitle" hidden>
+  <h2 class="toon-title" id="toonTitle">Today&rsquo;s AIShorts cartoon, on the top story</h2>
+  <button class="toon-x" id="toonClose" type="button" aria-label="Close today&rsquo;s cartoon">&times;</button>
+  <img class="toon-img" id="toonImg" alt="" width="720" height="660" decoding="async">
+  <div class="toon-foot"><span id="toonCap"></span><span class="toon-time" id="toonTime" aria-hidden="true"></span></div>
+  <div class="toon-bar" aria-hidden="true"><i id="toonBar"></i></div>
+</aside>
 <div class="intro" id="intro" role="dialog" aria-label="AIShorts front page">
   <div class="intro-paper">
     <div class="intro-masthead">AIShorts</div>
@@ -5451,6 +5489,49 @@ var showCutting;
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){pop.hidden=true;bell.setAttribute('aria-expanded','false');}});
   window.addEventListener('storage',function(e){if(e.key===KEY)paint();});
   load();setInterval(load,10*60*1000);
+})();
+</script>
+<script>
+/* Today's cartoon: slides in from the top right to the middle once the intro has gone, stays 10 s
+   (paused while the pointer or keyboard focus is on it), closes with × or Escape. Shown once a day
+   per reader; add #cartoon to the address to see it again. */
+(function(){
+  var pop=document.getElementById('toonPop'); if(!pop) return;
+  var img=document.getElementById('toonImg'),cap=document.getElementById('toonCap'),bar=document.getElementById('toonBar'),x=document.getElementById('toonClose'),scrim=document.getElementById('toonScrim'),tm=document.getElementById('toonTime'),tick=0;
+  var KEY='aishorts-cartoon-seen', SHOW_MS=10000, force=location.hash==='#cartoon';
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var left=SHOW_MS,startedAt=0,timer=0,open=false,date='';
+  function seen(d){ try{ return localStorage.getItem(KEY)===d; }catch(e){ return false; } }
+  function mark(){ try{ localStorage.setItem(KEY,date); }catch(e){} }
+  function esc(t){ return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function introGone(){ var i=document.getElementById('intro'); return !i||i.style.display==='none'||i.classList.contains('hide'); }
+  function count(){ tm.textContent=startedAt?'Closes in '+Math.max(1,Math.ceil((left-(Date.now()-startedAt))/1000))+' s':'Paused'; }
+  function run(){ startedAt=Date.now(); clearTimeout(timer); timer=setTimeout(close,left); clearInterval(tick); tick=setInterval(count,250); count();
+    if(!reduce&&bar.animate){ bar.getAnimations&&bar.getAnimations().forEach(function(a){a.cancel();});
+      bar.animate([{transform:'scaleX('+(left/SHOW_MS)+')'},{transform:'scaleX(0)'}],{duration:left,fill:'forwards',easing:'linear'}); } }
+  function pause(){ if(!open||!startedAt) return; clearTimeout(timer); left=Math.max(1500,left-(Date.now()-startedAt)); startedAt=0; clearInterval(tick); count();
+    bar.getAnimations&&bar.getAnimations().forEach(function(a){a.pause();}); }
+  function close(){ if(!open) return; open=false; clearTimeout(timer); clearInterval(tick); mark(); scrim.classList.remove('on'); setTimeout(function(){ scrim.hidden=true; },500);
+    var hadFocus=pop.contains(document.activeElement);
+    pop.classList.add('off'); setTimeout(function(){ pop.hidden=true; },reduce?220:760);
+    if(hadFocus){ var m=document.getElementById('main'); if(m) m.focus({preventScroll:true}); } }
+  function show(){ if(open) return; open=true; pop.hidden=false; scrim.hidden=false;
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ pop.classList.remove('off'); scrim.classList.add('on'); }); }); run(); }
+  x.addEventListener('click',close); scrim.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){ if(open&&(e.key==='Escape'||e.key==='Esc')){ close(); } });
+  pop.addEventListener('mouseenter',pause); pop.addEventListener('focusin',pause);
+  pop.addEventListener('mouseleave',function(){ if(open&&!startedAt&&!pop.contains(document.activeElement)) run(); });
+  pop.addEventListener('focusout',function(e){ if(open&&!startedAt&&!pop.contains(e.relatedTarget)&&!pop.matches(':hover')) run(); });
+  if(location.hash&&!force) return;                 /* deep links (e.g. #daily-wire) go straight to their panel */
+  fetch('cartoon/latest.json?v='+Date.now(),{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(c){
+    if(!c||!c.image||!c.date) return; date=c.date; if(seen(date)&&!force) return;
+    img.alt=c.alt||'Today\u2019s AIShorts cartoon'; if(c.width&&c.height){ img.width=c.width; img.height=c.height; } img.src=c.image+'?v='+encodeURIComponent(c.date);
+    var st=c.story||{}, h=esc(st.headline||'');
+    cap.innerHTML=st.url&&/^https?:\/\//.test(st.url)
+      ? '<a href="'+esc(st.url)+'" target="_blank" rel="noopener noreferrer">Read the story'+(st.source?' in '+esc(st.source):'')+'</a>'
+      : '';
+    var tries=0;(function wait(){ if(introGone()) return setTimeout(show,900); if(++tries<80) setTimeout(wait,500); })();
+  }).catch(function(){});
 })();
 </script>
 </body>
