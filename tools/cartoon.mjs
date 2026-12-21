@@ -9,9 +9,10 @@
         - else BRIEF_* settings set  → the briefs model drafts it;
         - otherwise, or on any failure, a theme line from the list below,
           rotated by date. Every draft is validated before use.
-   3. Draws an original single-panel cartoon as SVG, in code (no image
-      model): two recurring characters, Ada the analyst and Bolt the
-      robot, in one of five scenes picked from the story's theme.
+   3. Draws an original single-panel cartoon as SVG, in code, with the
+      kit in tools/cartoon-art.mjs (no image model): hand-inked lines,
+      hatching, a colour wash and a lettered bubble; recurring cast Ada
+      the analyst, Bolt the robot and the Boss, in one of five scenes.
    4. Writes cartoon/YYYY-MM-DD.svg and cartoon/latest.json, which the
       front-page pop-over reads. Keeps the last 60 days of drawings.
 
@@ -21,9 +22,11 @@
 --------------------------------------------------------------------- */
 import fs from 'node:fs';
 import path from 'node:path';
+import { drawCartoon } from './cartoon-art.mjs';
 
 const DIR = 'cartoon';
 const LATEST = path.join(DIR, 'latest.json');
+const FONT = path.join(DIR, 'font', 'PatrickHandSC-latin.woff2');
 const KEEP_DAYS = 60;
 const FORCE = process.env.FORCE === '1' || process.env.FORCE === 'true';
 const ANTHROPIC_KEY = process.env.ANTHROPIC_API_KEY || '';
@@ -162,171 +165,6 @@ function themeDraft(headline, date) {
   return { scene: t.scene, speaker, line, writer: 'theme:' + t.key };
 }
 
-/* ---------- drawing ---------- */
-const INK = '#1b1a17';
-const S = `stroke="${INK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"`;
-
-/* Ada: tall analyst with round glasses, bun, cardigan and lanyard. (x = centre, f = floor y) */
-function ada(x, f, speaking) {
-  const hy = f - 212;                       // head centre
-  const arm = speaking
-    ? `<path d="M${x + 22} ${hy + 52} q22 -6 30 -34" fill="none" ${S}/><path d="M${x + 52} ${hy + 18} l2 -12 M${x + 52} ${hy + 18} l7 -8" fill="none" ${S}/>`
-    : `<path d="M${x + 22} ${hy + 52} q12 40 6 78" fill="none" ${S}/>`;
-  return `<g class="ada">
-  <path d="M${x - 14} ${f - 4} l-4 -80 M${x + 12} ${f - 4} l4 -80" fill="none" ${S}/>
-  <ellipse cx="${x - 22}" cy="${f - 3}" rx="13" ry="5" fill="${INK}"/><ellipse cx="${x + 20}" cy="${f - 3}" rx="13" ry="5" fill="${INK}"/>
-  <path d="M${x - 26} ${hy + 40} q-6 60 -4 98 h60 q2 -38 -4 -98 q-26 -10 -52 0z" fill="#d9c49a" ${S}/>
-  <path d="M${x - 24} ${f - 72} h52 l6 -34 h-64z" fill="#5c6b73" ${S}/>
-  <path d="M${x - 6} ${hy + 30} l6 26 l6 -26" fill="none" ${S}/><rect x="${x - 6}" y="${hy + 62}" width="13" height="16" rx="2" fill="#fff" ${S}/>
-  <path d="M${x - 24} ${hy + 52} q-14 40 -8 78" fill="none" ${S}/>
-  ${arm}
-  <rect x="${x - 6}" y="${hy + 20}" width="12" height="14" fill="#f1d8bd" ${S}/>
-  <circle cx="${x}" cy="${hy}" r="24" fill="#f1d8bd" ${S}/>
-  <path d="M${x - 24} ${hy - 2} q4 -30 26 -28 q22 2 22 28 q-10 -14 -26 -14 q-12 0 -22 14z" fill="#3b2a20" ${S}/>
-  <circle cx="${x + 4}" cy="${hy - 30}" r="9" fill="#3b2a20" ${S}/>
-  <circle cx="${x - 9}" cy="${hy + 2}" r="7" fill="#fff" ${S}/><circle cx="${x + 11}" cy="${hy + 2}" r="7" fill="#fff" ${S}/>
-  <path d="M${x - 2} ${hy + 2} h4" ${S}/><circle cx="${x - 8}" cy="${hy + 3}" r="1.8" fill="${INK}"/><circle cx="${x + 12}" cy="${hy + 3}" r="1.8" fill="${INK}"/>
-  <path d="M${x + 1} ${hy + 7} q3 4 0 6" fill="none" ${S}/>
-  <path d="M${x - 7} ${hy + 15} q7 ${speaking ? 6 : 2} 14 0" fill="${speaking ? '#7a2e2e' : 'none'}" ${S}/>
-</g>`;
-}
-
-/* The boss: round, balding, moustache, seated (only above-desk part drawn). */
-function boss(x, deskY, speaking) {
-  const hy = deskY - 86;
-  return `<g class="boss">
-  <path d="M${x - 44} ${deskY} q0 -50 44 -54 q44 4 44 54z" fill="#7d8a6a" ${S}/>
-  <path d="M${x - 8} ${deskY - 54} l8 30 l8 -30" fill="#efe9dc" ${S}/><path d="M${x - 3} ${deskY - 50} l3 22 l3 -22z" fill="#8a1a22" ${S}/>
-  <circle cx="${x}" cy="${hy}" r="30" fill="#f0cfae" ${S}/>
-  <path d="M${x - 30} ${hy - 2} q-4 -14 8 -18 M${x + 30} ${hy - 2} q4 -14 -8 -18" fill="none" ${S}/>
-  <path d="M${x - 14} ${hy - 22} q14 -6 28 0" fill="none" stroke="${INK}" stroke-width="2"/>
-  <circle cx="${x - 10}" cy="${hy - 2}" r="2.4" fill="${INK}"/><circle cx="${x + 10}" cy="${hy - 2}" r="2.4" fill="${INK}"/>
-  <path d="M${x - 15} ${hy - 9} l8 2 M${x + 15} ${hy - 9} l-8 2" ${S}/>
-  <path d="M${x - 16} ${hy + 12} q8 -8 16 -2 q8 -6 16 2 q-8 6 -16 1 q-8 5 -16 -1z" fill="#6b6b6b" ${S}/>
-  ${speaking ? `<ellipse cx="${x}" cy="${hy + 20}" rx="6" ry="4" fill="#7a2e2e" ${S}/>` : `<path d="M${x - 5} ${hy + 20} h10" ${S}/>`}
-</g>`;
-}
-
-/* Bolt: boxy robot with antenna, round lamp eyes and a screen mouth. (x = centre, f = floor/seat y) */
-function bolt(x, f, speaking, seated) {
-  const by = seated ? f - 96 : f - 130;
-  const legs = seated
-    ? `<path d="M${x - 18} ${by + 82} v26 M${x + 18} ${by + 82} v26" ${S}/>`
-    : `<path d="M${x - 18} ${by + 82} v40 M${x + 18} ${by + 82} v40" ${S}/><rect x="${x - 34}" y="${f - 10}" width="30" height="10" rx="4" fill="${INK}"/><rect x="${x + 4}" y="${f - 10}" width="30" height="10" rx="4" fill="${INK}"/>`;
-  const arm = speaking
-    ? `<path d="M${x + 36} ${by + 20} q30 -6 34 -40" fill="none" ${S}/><circle cx="${x + 70}" cy="${by - 22}" r="6" fill="#c9d3e6" ${S}/>`
-    : `<path d="M${x + 36} ${by + 20} q20 24 14 52" fill="none" ${S}/><circle cx="${x + 50}" cy="${by + 74}" r="6" fill="#c9d3e6" ${S}/>`;
-  return `<g class="bolt">
-  ${legs}
-  <rect x="${x - 36}" y="${by}" width="72" height="84" rx="10" fill="#c9d3e6" ${S}/>
-  <rect x="${x - 20}" y="${by + 18}" width="40" height="26" rx="4" fill="#eef2f8" ${S}/>
-  <circle cx="${x - 9}" cy="${by + 31}" r="3" fill="#8a1a22"/><circle cx="${x + 3}" cy="${by + 31}" r="3" fill="#c8a43a"/><circle cx="${x + 14}" cy="${by + 31}" r="3" fill="#3f7a4c"/>
-  <path d="M${x - 36} ${by + 20} q-20 24 -14 52" fill="none" ${S}/><circle cx="${x - 50}" cy="${by + 74}" r="6" fill="#c9d3e6" ${S}/>
-  ${arm}
-  <rect x="${x - 8}" y="${by - 14}" width="16" height="14" fill="#9aa6bb" ${S}/>
-  <rect x="${x - 34}" y="${by - 70}" width="68" height="58" rx="12" fill="#c9d3e6" ${S}/>
-  <path d="M${x} ${by - 70} v-20" ${S}/><circle cx="${x}" cy="${by - 94}" r="6" fill="#e4b84a" ${S}/>
-  <circle cx="${x - 14}" cy="${by - 48}" r="10" fill="#fffbe8" ${S}/><circle cx="${x + 14}" cy="${by - 48}" r="10" fill="#fffbe8" ${S}/>
-  <circle cx="${x - 12}" cy="${by - 47}" r="3.5" fill="${INK}"/><circle cx="${x + 16}" cy="${by - 47}" r="3.5" fill="${INK}"/>
-  <rect x="${x - 16}" y="${by - 30}" width="32" height="10" rx="3" fill="${speaking ? '#3f7a4c' : '#55606f'}" ${S}/>
-  ${speaking ? `<path d="M${x - 11} ${by - 25} l4 -3 l4 4 l4 -4 l4 4 l4 -3" fill="none" stroke="#dff5e2" stroke-width="2"/>` : ''}
-</g>`;
-}
-
-function scene(name, speaker) {
-  const f = 450;                                   // floor line
-  const L = speaker === 'left', R = !L;
-  const wall = `<rect x="10" y="10" width="620" height="${f - 10}" fill="#f4efe2"/>
-  <rect x="10" y="${f}" width="620" height="${510 - f}" fill="url(#hatch)"/>
-  <path d="M10 ${f} H630" ${S}/>`;
-  let back = '', mid = '', front = '';
-  if (name === 'office') {
-    back = `<rect x="70" y="200" width="120" height="90" fill="#dfe8ec" ${S}/><path d="M130 200 v90 M70 245 h120" ${S}/>`;
-    mid = ada(190, f, L);
-    front = `${boss(450, 352, R)}
-  <rect x="330" y="350" width="250" height="16" fill="#a9825a" ${S}/><path d="M345 366 V${f} M565 366 V${f}" ${S}/>
-  <path d="M370 350 l10 -44 h70 l-6 44z" fill="#d4d7db" ${S}/><circle cx="412" cy="328" r="5" fill="#fff" stroke="${INK}" stroke-width="2"/>
-  <rect x="500" y="330" width="26" height="20" rx="3" fill="#fff" ${S}/><path d="M526 336 q10 2 0 10" fill="none" ${S}/>`;
-  } else if (name === 'lab') {
-    back = `<rect x="430" y="190" width="160" height="12" fill="#a9825a" ${S}/>
-  <path d="M450 190 v-26 h12 v26z M480 190 l-6 -30 h18 l-6 30z" fill="#cfe3d6" ${S}/><circle cx="530" cy="172" r="16" fill="#f2d9a0" ${S}/><path d="M530 156 v-14" ${S}/>`;
-    mid = `<rect x="390" y="${f - 100}" width="160" height="14" fill="#a9825a" ${S}/><path d="M400 ${f - 86} V${f} M540 ${f - 86} V${f}" ${S}/>
-  <path d="M410 ${f - 100} v-22 h14 v22z M500 ${f - 100} l-8 -36 h22 l-8 36z" fill="#cfe3d6" ${S}/>
-  <path d="M300 ${f - 70} h60 M310 ${f - 70} V${f} M350 ${f - 70} V${f}" fill="none" ${S}/>`;
-    front = ada(160, f, L) + bolt(330, f - 70, R, true);
-  } else if (name === 'boardroom') {
-    back = `<path d="M90 ${f} l40 -190 l40 190 M130 260 v-12" fill="none" ${S}/><rect x="60" y="150" width="150" height="112" fill="#fff" ${S}/>
-  <path d="M74 246 l30 -20 l26 8 l28 -40 l38 -30" fill="none" stroke="#3f7a4c" stroke-width="4" stroke-linecap="round"/><path d="M190 162 l6 -6 l-1 10" fill="none" stroke="#3f7a4c" stroke-width="4"/>`;
-    mid = ada(260, f, L);
-    front = `${boss(470, 360, R)}<rect x="350" y="358" width="250" height="16" fill="#6e4b32" ${S}/><path d="M365 374 V${f} M585 374 V${f}" ${S}/>
-  <rect x="400" y="346" width="40" height="12" fill="#fff" ${S}/>`;
-  } else if (name === 'hearing') {
-    back = `<circle cx="300" cy="262" r="38" fill="#e6dcc3" ${S}/><circle cx="300" cy="262" r="26" fill="none" stroke="${INK}" stroke-width="2" stroke-dasharray="5 6"/><path d="M300 248 l4 9 l10 1 l-8 6 l3 10 l-9 -5 l-9 5 l3 -10 l-8 -6 l10 -1z" fill="#c8a43a" stroke="${INK}" stroke-width="2"/>`;
-    front = ada(160, f, L) +
-      `<path d="M104 ${f} l14 -120 h84 l14 120z" fill="#8c6a48" ${S}/><path d="M200 ${f - 118} l18 -22" ${S}/><ellipse cx="220" cy="${f - 146}" rx="5" ry="8" fill="${INK}"/>
-  ${bolt(470, f - 60, R, true)}<rect x="380" y="${f - 64}" width="190" height="16" fill="#8c6a48" ${S}/><path d="M395 ${f - 48} V${f} M555 ${f - 48} V${f}" ${S}/>
-  <path d="M430 ${f - 64} v-30 l16 -10" fill="none" ${S}/><ellipse cx="450" cy="${f - 106}" rx="6" ry="9" fill="${INK}"/>
-  <rect x="500" y="${f - 82}" width="54" height="18" fill="#fff" ${S}/><path d="M508 ${f - 73} h38" stroke="${INK}" stroke-width="2"/>`;
-  } else { // datacenter
-    let racks = '';
-    for (const rx of [40, 520]) {
-      racks += `<rect x="${rx}" y="170" width="80" height="${f - 170}" fill="#3b3f46" ${S}/>`;
-      for (let y = 186; y < f - 20; y += 26) racks += `<rect x="${rx + 10}" y="${y}" width="60" height="16" fill="#555b64" stroke="${INK}" stroke-width="1.5"/><circle cx="${rx + 60}" cy="${y + 8}" r="2.5" fill="${(y / 26) % 3 < 1 ? '#7fd18b' : '#e4b84a'}"/>`;
-    }
-    back = racks;
-    front = ada(220, f, L) + bolt(410, f, R, false);
-  }
-  return wall + back + mid + front;
-}
-
-function wrap(text, max) {
-  const out = []; let cur = '';
-  for (const w of text.split(/\s+/)) {
-    if ((cur + ' ' + w).trim().length > max && cur) { out.push(cur); cur = w; } else cur = (cur + ' ' + w).trim();
-  }
-  if (cur) out.push(cur);
-  return out;
-}
-
-/* speaker head anchor per scene, for the bubble tail */
-const HEAD = {
-  office: { left: [190, 214], right: [450, 236] }, lab: { left: [160, 214], right: [330, 190] },
-  boardroom: { left: [260, 214], right: [470, 244] }, hearing: { left: [160, 214], right: [470, 196] },
-  datacenter: { left: [220, 214], right: [410, 226] },
-};
-
-function drawSVG({ scene: sc, speaker, line, date, alt }) {
-  let size = 21, max = 40, lines = wrap(line.toUpperCase(), max);
-  if (lines.length > 4) { size = 17.5; max = 50; lines = wrap(line.toUpperCase(), max); }
-  const lh = size * 1.3, bh = lines.length * lh + 30;
-  const [hx, hy] = HEAD[sc][speaker];
-  const by = 24;
-  const bubbleBottom = by + bh;
-  const tx = Math.min(Math.max(hx, 120), 520);
-  const tail = `M${tx - 18} ${bubbleBottom - 2} Q${tx - 6} ${(bubbleBottom + hy - 30) / 2} ${hx + (speaker === 'left' ? 10 : -10)} ${hy - 22} Q${tx + 10} ${(bubbleBottom + hy - 30) / 2} ${tx + 14} ${bubbleBottom - 2}`;
-  const text = lines.map((l, i) => `<tspan x="320" y="${by + 22 + size * 0.8 + i * lh}">${esc(l)}</tspan>`).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540" width="640" height="540" role="img" aria-labelledby="t d">
-<title id="t">AIShorts cartoon, ${esc(longDate(date))}</title>
-<desc id="d">${esc(alt)}</desc>
-<defs>
-  <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="9" height="9" fill="#e8e0cc"/><path d="M0 0 V9" stroke="#b7ab90" stroke-width="2"/></pattern>
-  <filter id="ink" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="${hash(date) % 97}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter>
-</defs>
-<rect width="640" height="540" fill="#fffdf6"/>
-<g filter="url(#ink)">
-${scene(sc, speaker)}
-<path d="${tail}" fill="#fff" ${S}/>
-<rect x="34" y="${by}" width="572" height="${bh}" rx="26" fill="#fff" ${S}/>
-<path d="${tail.split(' Q')[0]} L${tx + 14} ${bubbleBottom - 2}" stroke="#fff" stroke-width="5"/>
-<rect x="10" y="10" width="620" height="500" fill="none" stroke="${INK}" stroke-width="4"/>
-</g>
-<text font-family="'Comic Neue','Comic Sans MS','Chalkboard SE','Marker Felt','Segoe Print',cursive" font-size="${size}" font-weight="700" fill="${INK}" text-anchor="middle" letter-spacing=".4">${text}</text>
-<text x="14" y="530" font-family="Georgia,serif" font-size="12" font-style="italic" fill="#555">AIShorts cartoon · ${esc(longDate(date))}</text>
-<text x="626" y="530" font-family="Georgia,serif" font-size="12" fill="#555" text-anchor="end">aishorts.biz</text>
-</svg>
-`;
-}
-
 /* ---------- main ---------- */
 let ed;
 try { ed = JSON.parse(fs.readFileSync('editions/latest.json', 'utf8')); }
@@ -351,11 +189,16 @@ const who = draft.speaker === 'left' ? (draft.scene === 'hearing' ? 'Ada, at the
   : (['office', 'boardroom'].includes(draft.scene) ? 'The boss' : 'Bolt the robot');
 const alt = `${SCENES[draft.scene]} ${who} says: “${draft.line}”`;
 
+/* the lettering font (Patrick Hand SC, SIL OFL, cartoon/font/) is embedded so the SVG reads the same anywhere */
+let fontCSS = '';
+try { fontCSS = `@font-face{font-family:'Patrick Hand SC';src:url(data:font/woff2;base64,${fs.readFileSync(FONT).toString('base64')}) format('woff2');}`; }
+catch (e) { console.warn('Lettering font missing, using fallbacks:', e.message); }
 const file = `${DIR}/${date}.svg`;
-fs.writeFileSync(file, drawSVG({ ...draft, date, alt }));
+fs.writeFileSync(file, drawCartoon({ ...draft, date, dateLabel: longDate(date), headline, alt,
+  title: `AIShorts cartoon, ${longDate(date)}`, fontCSS, seedFrom: headline }));
 const out = {
   date, auto: true, writer: draft.writer, scene: draft.scene, speaker: draft.speaker,
-  line: draft.line, alt, image: file, width: 640, height: 540,
+  line: draft.line, alt, image: file, width: 720, height: 660,
   story: { headline: lead.headline, url: /^https?:\/\//.test(lead.url || '') ? lead.url : '', source: lead.source || '' },
 };
 fs.writeFileSync(LATEST, JSON.stringify(out, null, 2) + '\n');

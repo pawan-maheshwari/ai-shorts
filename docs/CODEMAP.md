@@ -10,7 +10,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 |---|---|---|---|
 | `AI_Odyssey_BookSigning_AnimatedCover.html` | 4.4 MB | 48 | 3 |
 | `ai-odyssey.html` | 4.0 MB | 929 | 7 |
-| `index.html` | 381 KB | 5528 | 1 |
+| `index.html` | 382 KB | 5538 | 1 |
 | `apps/stock-lab/app.py` | 282 KB | 4222 |  |
 | `vitalmetrics.html` | 190 KB | 3487 |  |
 | `ai-library.html` | 142 KB | 1307 | 2 |
@@ -83,6 +83,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `stock-lab.html` | 14 KB | 264 |  |
 | `tools/daily-wire.mjs` | 14 KB | 260 |  |
 | `apps/stock-lab/carbon.py` | 14 KB | 353 |  |
+| `tools/cartoon.mjs` | 13 KB | 212 |  |
 | `apps/stock-lab/loop.py` | 13 KB | 257 |  |
 | `apps/stock-lab/indstocks.py` | 11 KB | 261 |  |
 | `tools/policy-watch.mjs` | 11 KB | 230 |  |
@@ -156,68 +157,68 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L20 script
 - L64 script
 - L81 style
-- L1870 h2 `Today&rsquo;s Cartoon &middot; on the top story`
-- L1944 section `main`
-- L1963 section `chips`
-- L1976 h2 `Top 5 AI Companies by Market Cap`
-- L2220 h2 `Pinocchio`
-- L2236 section `view-ask`
-- L2258 script
-- L2267 data `SEED`
-- L2349 data `CATS`
-- L2350 data `CAT_META`
-- L2447 h2 `${esc(n.headline)}`
-- L2483 data `IMG_FETCH_LIMIT`
-- L2752 data `KNOWN`
-- L2886 data `CACHE_KEY`
-- L2887 data `API_BASE`
-- L2911 data `RSS_FEED`
-- L3107 data `INTRO_SECONDS`
-- L3112 data `INTRO_KEY`
-- L3199 data `STOP`
-- L3283 script
-- L3285 data `VPA`
-- L3287 data `DELIVERY_EMAIL`
-- L3289 data `SUBSCRIBE_ENDPOINT`
-- L3291 data `LOOPS_FORM_ID`
-- L3351 data `API`
-- L3394 data `ABA`
-- L3396 data `QUIZ`
-- L3410 data `POLL`
-- L3425 data `DAY`
-- L3427 data `TID`
-- L3533 data `AI_COMPANIES`
-- L3542 data `MARKET_PROXY`
-- L3738 data `SEED_CAPS`
-- L3795 data `STOCKS`
-- L3808 data `MINUS`
-- L3901 script
-- L3976 script
-- L3987 data `CLIP_KEY`
-- L4142 data `PAPER`
-- L4259 script
-- L4271 data `BAR`
-- L4320 script
-- L4376 script
-- L4402 data `NAME`
-- L4481 script
-- L4508 data `FACTORS`
-- L4607 data `UNTIL`
-- L4640 script
-- L4658 data `LOC_KEY`
-- L4673 data `MON`
-- L4674 data `DAY`
-- L4711 data `TZ_CITY`
-- L4784 data `NEAR_KM`
-- L5161 script
-- L5204 data `CAST`
-- L5350 script
-- L5443 script
-- L5449 data `KEY`
-- L5452 data `MON`
-- L5485 script
-- L5492 data `KEY`
-- functions (242): get@70, meta@2360, $@2366, esc@2371, safeURL@2376, filtered@2384, fmtDate@2394, buildChips@2405, cardKey@2420, card@2423, render@2464, normImgUrl@2487, matchMeta@2498, fetchStoryImage@2516, hashStr@2553, shade@2558, coverSVG@2567, findPlateByKey@2597, applyCardImage@2604, loadCardImages@2636, updateRail@2653, updateBreaking@2663, goTo@2678, next@2685, syncReading@2710, queueReading@2723, setStatus@2745, normCat@2753, normRegion@2762, fetchT@2772, extractItems@2779, mapItems@2796, callClaude@2807, stripTags@2837, clipWords@2838, normDate@2839, freshOnly@2840, dedupeSummary@2856, guessCat@2874, fetchWorker@2888, lsGet@2905, lsSet@2906, readCache@2907, writeCache@2908, pickImg@2912, mapRSS@2920, parseFeedXML@2937, fetchRSS@2952, fetchHN@2975, fetchEdition@3007, fetchFresh@3023, refresh@3034, initFeed@3061, hitCounter@3074, countVisit@3080, setWireHeight@3097, introSeen@3113, markIntroSeen@3114, svgFor@3119, setText@3130, feature@3131, applyImage@3141, endIntro@3163, keyskip@3164, topNews@3176, summarize@3177, entity@3181, whatHappened@3187, compare@3193, search@3200, route@3208, push@3216, ask@3217, fill@3221, dashFill@3224, topText@3232, stopVoice@3233, openP@3241, closeP@3242, anchorScript@3247, pauseAnchor@3262, $@3294, openM@3295, closeM@3296, upiLink@3309, refreshPay@3315, mailFallback@3336, note@3346, valid@3347, subscribe@3348, ymd@3426, abaHit@3432, abaGet@3433, esc2@3434, renderQuiz@3437, answerQuiz@3464, showQuizStats@3470, renderPoll@3479, votePoll@3499, showPollResults@3512, renderPrevPoll@3526, fmtMarketCap@3544, getTodayStr@3551, fetchMarketCaps@3553, loadPrevMarket@3625, savePrevMarket@3631, renderMarket@3635, initMarket@3711, setMarketOpen@3751, fmtPx@3810, chgOf@3811, itemHTML@3819, copyHTML@3827, render@3830, flash@3832, paint@3839, step@3855, fetchLive@3865, move@3920, open@3948, shut@3956, onKey@3962, clipsRead@3989, clipsWrite@3994, isClipped@3998, findStory@4006, badge@4012, toggleClip@4019, renderClips@4042, syncButtons@4087, shareCutting@4128, layout@4147, wrap@4150, save@4273, applyTheme@4275, applySize@4282, mark@4286, observe@4350, revoke@4404, close@4407, fileOf@4414, canShareFile@4417, links@4422, el@4490, pct@4491, fmtDate@4492, safeUrl@4493, showBand@4495, rotate@4502, card@4510, chip@4521, render@4555, open@4596, remember@4613, hide@4622, introGone@4626, el@4662, lsGet@4663, lsSet@4664, safeUrl@4665, getJSON@4666, pad@4671, todayISO@4672, parts@4675, dayNum@4676, fmtDate@4677, fmtRange@4678, num@4684, T@4688, wind@4689, dist@4690, sky@4693, okLoc@4718, saveLoc@4719, storedLoc@4720, fromIP@4729, geocode@4737, fromTZ@4743, findLoc@4751, placeLine@4756, loadWx@4759, km@4779, upcoming@4785, tiers@4793, whenChip@4804, ics@4813, d@4814, esc@4815, nextStart@4830, offers@4840, ranked@4841, paintBand@4844, setHead@4872, cityBox@4874, pick@4884, search@4885, viewWeather@4916, fact@4936, eventRow@4990, section@5008, viewEvents@5013, courseCard@5050, cell@5062, viewCourses@5081, render@5113, open@5121, fromHash@5141, h@5182, safeUrl@5183, safeImg@5184, fmt@5185, today@5189, load@5191, cast@5212, figFor@5227, render@5233, open@5301, shut@5309, onKey@5317, markSeen@5319, el@5360, mb@5361, fname@5362, count@5363, render@5372, open@5405, fromHash@5420, seen@5450, esc@5451, fd@5453, unseen@5454, paint@5462, load@5471, place@5476, seen@5495, mark@5496, esc@5497, introGone@5498, run@5499, pause@5502, close@5504, show@5508
+- L1880 h2 `Today&rsquo;s AIShorts cartoon, on the top story`
+- L1953 section `main`
+- L1972 section `chips`
+- L1985 h2 `Top 5 AI Companies by Market Cap`
+- L2229 h2 `Pinocchio`
+- L2245 section `view-ask`
+- L2267 script
+- L2276 data `SEED`
+- L2358 data `CATS`
+- L2359 data `CAT_META`
+- L2456 h2 `${esc(n.headline)}`
+- L2492 data `IMG_FETCH_LIMIT`
+- L2761 data `KNOWN`
+- L2895 data `CACHE_KEY`
+- L2896 data `API_BASE`
+- L2920 data `RSS_FEED`
+- L3116 data `INTRO_SECONDS`
+- L3121 data `INTRO_KEY`
+- L3208 data `STOP`
+- L3292 script
+- L3294 data `VPA`
+- L3296 data `DELIVERY_EMAIL`
+- L3298 data `SUBSCRIBE_ENDPOINT`
+- L3300 data `LOOPS_FORM_ID`
+- L3360 data `API`
+- L3403 data `ABA`
+- L3405 data `QUIZ`
+- L3419 data `POLL`
+- L3434 data `DAY`
+- L3436 data `TID`
+- L3542 data `AI_COMPANIES`
+- L3551 data `MARKET_PROXY`
+- L3747 data `SEED_CAPS`
+- L3804 data `STOCKS`
+- L3817 data `MINUS`
+- L3910 script
+- L3985 script
+- L3996 data `CLIP_KEY`
+- L4151 data `PAPER`
+- L4268 script
+- L4280 data `BAR`
+- L4329 script
+- L4385 script
+- L4411 data `NAME`
+- L4490 script
+- L4517 data `FACTORS`
+- L4616 data `UNTIL`
+- L4649 script
+- L4667 data `LOC_KEY`
+- L4682 data `MON`
+- L4683 data `DAY`
+- L4720 data `TZ_CITY`
+- L4793 data `NEAR_KM`
+- L5170 script
+- L5213 data `CAST`
+- L5359 script
+- L5452 script
+- L5458 data `KEY`
+- L5461 data `MON`
+- L5494 script
+- L5501 data `KEY`
+- functions (243): get@70, meta@2369, $@2375, esc@2380, safeURL@2385, filtered@2393, fmtDate@2403, buildChips@2414, cardKey@2429, card@2432, render@2473, normImgUrl@2496, matchMeta@2507, fetchStoryImage@2525, hashStr@2562, shade@2567, coverSVG@2576, findPlateByKey@2606, applyCardImage@2613, loadCardImages@2645, updateRail@2662, updateBreaking@2672, goTo@2687, next@2694, syncReading@2719, queueReading@2732, setStatus@2754, normCat@2762, normRegion@2771, fetchT@2781, extractItems@2788, mapItems@2805, callClaude@2816, stripTags@2846, clipWords@2847, normDate@2848, freshOnly@2849, dedupeSummary@2865, guessCat@2883, fetchWorker@2897, lsGet@2914, lsSet@2915, readCache@2916, writeCache@2917, pickImg@2921, mapRSS@2929, parseFeedXML@2946, fetchRSS@2961, fetchHN@2984, fetchEdition@3016, fetchFresh@3032, refresh@3043, initFeed@3070, hitCounter@3083, countVisit@3089, setWireHeight@3106, introSeen@3122, markIntroSeen@3123, svgFor@3128, setText@3139, feature@3140, applyImage@3150, endIntro@3172, keyskip@3173, topNews@3185, summarize@3186, entity@3190, whatHappened@3196, compare@3202, search@3209, route@3217, push@3225, ask@3226, fill@3230, dashFill@3233, topText@3241, stopVoice@3242, openP@3250, closeP@3251, anchorScript@3256, pauseAnchor@3271, $@3303, openM@3304, closeM@3305, upiLink@3318, refreshPay@3324, mailFallback@3345, note@3355, valid@3356, subscribe@3357, ymd@3435, abaHit@3441, abaGet@3442, esc2@3443, renderQuiz@3446, answerQuiz@3473, showQuizStats@3479, renderPoll@3488, votePoll@3508, showPollResults@3521, renderPrevPoll@3535, fmtMarketCap@3553, getTodayStr@3560, fetchMarketCaps@3562, loadPrevMarket@3634, savePrevMarket@3640, renderMarket@3644, initMarket@3720, setMarketOpen@3760, fmtPx@3819, chgOf@3820, itemHTML@3828, copyHTML@3836, render@3839, flash@3841, paint@3848, step@3864, fetchLive@3874, move@3929, open@3957, shut@3965, onKey@3971, clipsRead@3998, clipsWrite@4003, isClipped@4007, findStory@4015, badge@4021, toggleClip@4028, renderClips@4051, syncButtons@4096, shareCutting@4137, layout@4156, wrap@4159, save@4282, applyTheme@4284, applySize@4291, mark@4295, observe@4359, revoke@4413, close@4416, fileOf@4423, canShareFile@4426, links@4431, el@4499, pct@4500, fmtDate@4501, safeUrl@4502, showBand@4504, rotate@4511, card@4519, chip@4530, render@4564, open@4605, remember@4622, hide@4631, introGone@4635, el@4671, lsGet@4672, lsSet@4673, safeUrl@4674, getJSON@4675, pad@4680, todayISO@4681, parts@4684, dayNum@4685, fmtDate@4686, fmtRange@4687, num@4693, T@4697, wind@4698, dist@4699, sky@4702, okLoc@4727, saveLoc@4728, storedLoc@4729, fromIP@4738, geocode@4746, fromTZ@4752, findLoc@4760, placeLine@4765, loadWx@4768, km@4788, upcoming@4794, tiers@4802, whenChip@4813, ics@4822, d@4823, esc@4824, nextStart@4839, offers@4849, ranked@4850, paintBand@4853, setHead@4881, cityBox@4883, pick@4893, search@4894, viewWeather@4925, fact@4945, eventRow@4999, section@5017, viewEvents@5022, courseCard@5059, cell@5071, viewCourses@5090, render@5122, open@5130, fromHash@5150, h@5191, safeUrl@5192, safeImg@5193, fmt@5194, today@5198, load@5200, cast@5221, figFor@5236, render@5242, open@5310, shut@5318, onKey@5326, markSeen@5328, el@5369, mb@5370, fname@5371, count@5372, render@5381, open@5414, fromHash@5429, seen@5459, esc@5460, fd@5462, unseen@5463, paint@5471, load@5480, place@5485, seen@5504, mark@5505, esc@5506, introGone@5507, count@5508, run@5509, pause@5512, close@5514, show@5518
 ### `apps/stock-lab/app.py`
 - functions (92): _fresh_local_modules@23, intraday_args@192, ind_token@200, ind_instruments@212, ind_past@217, fetch_intraday@224, load_daily@247, swing_cached@256, swing_compare_cached@268, swing_for@278, _secret@288, _make_store@314, _store_schema@327, get_store@334, fetch_index_cached@344, nse_market_cached@349, nse_desk_cached@355, sentinel_batch@362, sentinel_rows@367, _memo@382, scan_jobs@391, ensure_daily_scan@395, narrate_cached@450, intraday_history@456, history_cached@465, train_coach@491, coach_trades@523, study_cached@528, _study_key@545, _study@550, raw_cached@556, panel_cached@564, panel_for@593, with_panel@601, scout_cached@616, scout_for@635, model_preds_cached@642, brain_cached@650, scorecard_cached@662, now_ist@675, distill_audit@680, health_last@693, store_memory_stats@703, score_for@707, load_cfg@715, save_cfg@732, cfg_diff@757, inr@765, arrow@769, arrow_txt@779, market_state@787, fmt_interval@797, kpis@803, shadow_view@809, section@853, intraday_chart@857, signal_card@889, agent_strip@949, _carbon_flush_state@992, carbon_flush@996, carbon_log_cached@1009, carbon_strip_html@1013, carbon_live_strip@1027, carbon_live_detail@1035, carbon_section@1059, _warm_days@1116, admin_gate@1179, practice_status@1226, paper_frame@1823, _hm@1847, desk_history@2273, _desk_attempts@2298, _desk_log@2302, _desk_calls@2309, _nanfree@2321, premarket_cues_cached@2327, premarket_history@2336, _premarket_log@2351, _postmarket_log@2358, _premarket_today@2365, _pm_score@2582, _pct@2783, score_card_html@3010, sys_line@3056, _gold_tick@3998, gold_city_cached@4003, gold_ibja_cached@4010, gold_history_cached@4015, gold_model_cached@4020, gold_deals_cached@4032, _ago@4038, gold_chart@4046
 ### `vitalmetrics.html`
@@ -937,6 +938,21 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - functions (13): sleep@77, get@80, localItems@102, loadItems@117, unesc@128, parseItems@133, norm@150, dayNum@151, themeOf@153, pick@157, fromTemplate@168, fromClaude@175, words@206
 ### `apps/stock-lab/carbon.py`
 - functions (21): configure@58, _codecarbon@72, codecarbon_status@90, _start_tracker@101, _stop_tracker@119, model_class@135, llm_wh@140, usage_tokens@146, add_llm@158, run@179, track@205, _finish@216, carbon_index@241, grade@254, summarize@263, snapshot@278, _rollup@293, flush@304, daily@332, fmt_g@338, setup_from_env@350
+### `tools/cartoon.mjs`
+- L27 data `DIR`
+- L28 data `LATEST`
+- L29 data `FONT`
+- L30 data `KEEP_DAYS`
+- L31 data `FORCE`
+- L32 data `ANTHROPIC_KEY`
+- L33 data `MODEL`
+- L34 data `BRIEF_KEY`
+- L35 data `BRIEF_ENDPOINT`
+- L36 data `BRIEF_MODEL`
+- L40 data `SCENES`
+- L48 data `THEMES`
+- L80 data `GENERIC`
+- functions (11): esc@85, words@86, hash@87, cleanHeadline@88, longDate@92, validLine@98, prompt@107, pickDraft@124, draftWithClaude@133, draftWithBriefModel@147, themeDraft@162
 ### `apps/stock-lab/loop.py`
 - functions (12): daily_r@39, _paired_z@50, num@57, trial_rows@71, versus@85, gate@100, empty_state@121, _log@125, _days_after@129, step@136, mark@234, maturity@246
 ### `apps/stock-lab/indstocks.py`
