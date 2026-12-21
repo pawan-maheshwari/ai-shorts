@@ -829,8 +829,8 @@ def fmt_interval(s):
 
 def kpis(items):
     """items: (label, value, small[, hover note])."""
-    cells = "".join(f'<div class="kpi"{ax.tip(it[3]) if len(it) > 3 else ""}><label>{html.escape(it[0])}</label><b>{it[1]}</b>'
-                    f'{f"<small>{it[2]}</small>" if it[2] else ""}</div>' for it in items)
+    cells = "".join(f'<div class="kpi"{ax.tip(t[0]) if t else ""}><label>{html.escape(l)}</label><b>{v}</b>'
+                    f'{f"<small>{s}</small>" if s else ""}</div>' for l, v, s, *t in items)
     st.markdown(f'<div class="sl kpis">{cells}</div>', unsafe_allow_html=True)
 
 
