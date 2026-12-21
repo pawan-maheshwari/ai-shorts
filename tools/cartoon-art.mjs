@@ -79,20 +79,21 @@ const g = (inner, x = 0, y = 0, s = 1, flip = false) => `<g transform="translate
 const shadow = (cx, cy, rx) => hatch(ell(cx, cy, rx, rx * 0.16, 14), { angle: 15, gap: 4, op: 0.5, sharp: false });
 
 /* ---------- the cast (drawn around the feet at 0,0, facing right) ---------- */
-/* mood: deadpan | smug | worried | wide | talk ; pose: point | mug | hips | shrug */
-function face(mood, talking, eyeY, scale = 1) {
-  let s = '';
-  const e = (x) => {
-    if (mood === 'smug') return ink([[x - 6, eyeY + 1], [x, eyeY - 3], [x + 6, eyeY + 1]], { closed: false, w: 2.2 });
-    if (mood === 'deadpan') return `<circle cx="${x + 1}" cy="${eyeY + 1.5}" r="2.6" fill="${INK}"/>` + ink([[x - 7, eyeY - 1], [x + 7, eyeY - 1]], { closed: false, w: 2.4 });
-    const r = mood === 'wide' ? 3.4 : 2.6;
-    return `<circle cx="${x + 1}" cy="${eyeY}" r="${r}" fill="${INK}"/><circle cx="${x + 2}" cy="${eyeY - 1}" r=".9" fill="#fff"/>`;
-  };
-  s += e(-8) + e(12);
-  return s;
+/* mood: deadpan | smug | worried | wide ; pose: point | mug | hips | shrug */
+/* One cartoon eye: white, iris, pupil and two highlights; lids and closed eyes per mood. look = iris shift in x. */
+function eye(x, y, { rx = 7, ry = 8.5, mood = 'deadpan', look = 1.5, skin = C.skin, iris = '#4a3426' } = {}) {
+  if (mood === 'smug') return `<path d="M${x - rx} ${y + 1} Q${x} ${y - ry * 0.9} ${x + rx} ${y + 1}" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/><path d="M${x + rx - 1} ${y} l3 -3" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/>`;
+  const R = mood === 'wide' ? ry * 1.15 : mood === 'worried' ? ry * 1.08 : ry;
+  const ir = mood === 'wide' ? 3.2 : mood === 'worried' ? 3.6 : 4.3, iy = mood === 'worried' ? -2 : 0.5;
+  let e = `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${f1(R)}" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
+  e += `<ellipse cx="${f1(x + look)}" cy="${f1(y + iy)}" rx="${ir}" ry="${f1(ir * 1.18)}" fill="${iris}"/><circle cx="${f1(x + look)}" cy="${f1(y + iy)}" r="${f1(ir * 0.5)}" fill="${INK}"/>`;
+  e += `<circle cx="${f1(x + look - ir * 0.4)}" cy="${f1(y + iy - ir * 0.5)}" r="1.6" fill="#fff"/><circle cx="${f1(x + look + ir * 0.45)}" cy="${f1(y + iy + ir * 0.45)}" r=".8" fill="#fff"/>`;
+  if (mood === 'deadpan') e += `<path d="M${x - rx - 1.5} ${f1(y - R - 2)} H${x + rx + 1.5} V${f1(y - R * 0.12)} H${x - rx - 1.5}Z" fill="${skin}"/><path d="M${x - rx - 1} ${f1(y - R * 0.12)} Q${x} ${f1(y - R * 0.3)} ${x + rx + 1} ${f1(y - R * 0.12)}" stroke="${INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+  return e;
 }
+const brow = (pts, w = 3.4) => `<path d="${smooth(pts, false)}" stroke="${INK}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
 
-function ada({ mood = 'deadpan', talking = false, pose = 'hips' } = {}) {
+function ada({ mood = 'deadpan', talking = false, pose = 'hips', look: speakerLook = 1.8 } = {}) {
   let s = shadow(0, 0, 46);
   // legs + shoes
   s += ink([[-22, -122], [-4, -122], [-6, -8], [-20, -8]], { fill: C.trousers, sharp: true });
@@ -127,26 +128,36 @@ function ada({ mood = 'deadpan', talking = false, pose = 'hips' } = {}) {
     s += ink([[26, -196], [40, -160], [28, -130], [20, -136], [28, -160], [18, -184]], { fill: C.cardigan });
   }
   // neck + head
-  s += ink([[-7, -212], [7, -212], [8, -198], [-8, -198]], { fill: C.skin2, w: 1.8, sharp: true });
-  s += ink(ell(2, -246, 30, 34, 18), { fill: C.skin });
-  s += ink(ell(-27, -244, 6, 9, 10), { fill: C.skin, w: 1.8 });
-  // hair: cap, fringe and a big bun
-  s += ink([[-30, -250], [-28, -272], [-10, -284], [14, -284], [30, -270], [33, -252], [22, -262], [4, -266], [-14, -260]], { fill: C.hair });
-  s += ink(ell(-6, -292, 16, 13, 14), { fill: C.hair }) + hatch(ell(-6, -292, 16, 13, 14), { gap: 3.5, op: 0.5, sharp: false });
-  // glasses
-  s += ink(ell(-6, -244, 10, 9, 12), { w: 2 }) + ink(ell(18, -244, 10, 9, 12), { w: 2 }) + line(4, -246, 8, -246, 1.8, 0);
-  s += `<path d="M-11 -249 l4 -3 M13 -249 l4 -3" stroke="#fff" stroke-width="2"/>`;
-  s += face(mood, talking, -243);
-  // brows
-  const by = mood === 'worried' ? [[-14, -258], [-1, -262]] : mood === 'smug' ? [[-14, -259], [-1, -257]] : [[-14, -258], [-1, -258]];
-  s += ink(by, { closed: false, w: 2.4 }) + ink(mood === 'worried' ? [[11, -262], [24, -258]] : [[11, -258], [24, -258]], { closed: false, w: 2.4 });
-  // nose, cheek wash, mouth
-  s += ink([[7, -238], [11, -228], [6, -226]], { closed: false, w: 2 });
-  s += `<ellipse cx="22" cy="-228" rx="6" ry="3.5" fill="#e79a86" opacity=".5"/>`;
-  if (talking) s += ink([[-2, -219], [12, -219], [9, -211], [1, -211]], { fill: '#6a2626', w: 2 });
-  else if (mood === 'smug') s += ink([[-2, -218], [6, -215], [14, -220]], { closed: false, w: 2.2 });
-  else if (mood === 'worried') s += ink([[-1, -214], [6, -218], [13, -214]], { closed: false, w: 2.2 });
-  else s += ink([[0, -217], [12, -218]], { closed: false, w: 2.2 });
+  s += ink([[-7, -214], [7, -214], [8, -198], [-8, -198]], { fill: C.skin2, w: 1.8, sharp: true });
+  s += '<g transform="translate(0 -210) scale(1.22) translate(0 210)">';
+  s += ink(ell(-6, -300, 17, 14, 14), { fill: C.hair }) + hatch(ell(-6, -300, 17, 14, 14), { gap: 3.5, op: 0.45, sharp: false });   // bun
+  s += ink([[-34, -256], [-30, -280], [-12, -294], [12, -294], [32, -280], [38, -256], [34, -236], [-30, -232]], { fill: C.hair });   // back of the hair
+  const head = [[-28, -262], [-22, -282], [-2, -290], [20, -288], [33, -274], [37, -252], [33, -230], [21, -216], [5, -211], [-12, -216], [-25, -230]];
+  s += ink(head, { fill: C.skin, w: 2.6 });
+  s += ink(ell(-24, -246, 6, 9, 10), { fill: C.skin, w: 1.8 }) + `<path d="M-25 -250 q3 4 0 8" stroke="${INK}" stroke-width="1.4" fill="none"/>`;
+  s += ink([[-30, -262], [-30, -282], [-12, -296], [12, -297], [31, -284], [37, -262], [28, -272], [14, -277], [4, -270], [-6, -278], [-18, -268], [-24, -258]], { fill: C.hair });   // fringe
+  s += ink([[-29, -262], [-33, -240], [-29, -222], [-23, -232], [-23, -252]], { fill: C.hair, w: 2 });   // side lock
+  s += `<path d="M-14 -288 q10 -6 22 -4" stroke="#6b4a36" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  // eyes (behind light round glasses), brows
+  const look = speakerLook;
+  s += eye(-4, -250, { mood, look }) + eye(20, -250, { mood, look });
+  s += `<circle cx="-4" cy="-250" r="11.5" fill="#dff1ff" fill-opacity=".18" stroke="${INK}" stroke-width="1.7"/><circle cx="20" cy="-250" r="11.5" fill="#dff1ff" fill-opacity=".18" stroke="${INK}" stroke-width="1.7"/>`;
+  s += `<path d="M7.5 -251 q1 -2 1 0" stroke="${INK}" stroke-width="1.7" fill="none"/><path d="M-15.5 -251 L-23 -249" stroke="${INK}" stroke-width="1.7"/>`;
+  s += `<path d="M-10 -256 l5 -4 M14 -256 l5 -4" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".85"/>`;
+  const B = { deadpan: [[[-12, -265], [-4, -266], [4, -265]], [[12, -270], [20, -274], [28, -270]]],
+    smug: [[[-12, -265], [-4, -269], [4, -266]], [[12, -266], [20, -270], [28, -266]]],
+    worried: [[[-12, -263], [-4, -266], [4, -271]], [[12, -271], [20, -266], [28, -263]]],
+    wide: [[[-12, -268], [-4, -273], [4, -269]], [[12, -269], [20, -273], [28, -268]]] }[mood] || [[[-12, -265], [-4, -266], [4, -265]], [[12, -265], [20, -266], [28, -265]]];
+  s += brow(B[0]) + brow(B[1]);
+  // nose, cheeks, mouth
+  s += `<path d="M10 -243 q5 6 1 9 q-2 1 -3 0" stroke="${INK}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  s += `<ellipse cx="27" cy="-232" rx="6" ry="3.4" fill="#ea8f7d" opacity=".45"/><ellipse cx="-13" cy="-233" rx="5" ry="3" fill="#ea8f7d" opacity=".35"/>`;
+  if (talking) s += `<path d="M1 -227 Q11 -229 21 -228 Q19 -216 11 -215 Q3 -216 1 -227Z" fill="#5a1f22" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><path d="M3 -226.5 H19 L18.5 -224 H3.5Z" fill="#fff"/><ellipse cx="11" cy="-218.5" rx="5" ry="2.4" fill="#e07b7b"/>`;
+  else if (mood === 'smug') s += `<path d="M0 -226 Q11 -218 21 -228" stroke="${INK}" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M21 -228 l3 -1" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/>`;
+  else if (mood === 'worried') s += `<path d="M2 -221 q3 -3 6 0 t6 0 t6 0" stroke="${INK}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  else if (mood === 'wide') s += `<ellipse cx="11" cy="-222" rx="4" ry="5" fill="#5a1f22" stroke="${INK}" stroke-width="2"/>`;
+  else s += `<path d="M3 -223 Q12 -223 20 -226" stroke="${INK}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  s += '</g>';
   return s;
 }
 
@@ -172,22 +183,38 @@ function bolt({ mood = 'smug', talking = false, pose = 'point' } = {}) {
   if (pose === 'point') s += tube([[54, -134], [66, -148], [76, -164], [82, -180]], [86, -196]);
   else if (pose === 'shrug') s += tube([[54, -132], [68, -138], [80, -148]], [90, -162]);
   else s += tube([[54, -132], [62, -118], [66, -102], [66, -86]], [66, -72]);
-  // head: wide box with a screen face
+  // head: wide box with a screen face (drawn a little large, cartoon-style)
+  s += '<g transform="translate(0 -166) scale(1.15) translate(0 166)">';
   s += ink([[-6, -168], [6, -168], [6, -150], [-6, -150]], { fill: C.robot2, w: 2, sharp: true });
   s += ink(rrect(-52, -236, 104, 70, 14), { fill: C.robot });
   s += hatch([[24, -236], [52, -236], [52, -166], [24, -166]], { gap: 5, op: 0.35 });
   s += ink(rrect(-40, -226, 80, 50, 8), { fill: C.screen, w: 2.2 });
   s += ink(ell(-56, -202, 6, 12, 10), { fill: C.robot2, w: 1.8 }) + ink(ell(56, -202, 6, 12, 10), { fill: C.robot2, w: 1.8 });
-  // screen face, in glowing pixels
-  const eye = x => mood === 'smug' ? `<path d="M${x - 9} -200 l9 -8 l9 8" stroke="${C.glow}" stroke-width="4" fill="none" stroke-linecap="round"/>`
-    : mood === 'worried' ? `<path d="M${x - 8} -206 l16 4" stroke="${C.glow}" stroke-width="3.5" stroke-linecap="round"/><circle cx="${x}" cy="-196" r="4" fill="${C.glow}"/>`
-    : `<circle cx="${x}" cy="-202" r="${mood === 'wide' ? 8 : 6}" fill="none" stroke="${C.glow}" stroke-width="3.5"/><circle cx="${x}" cy="-202" r="2" fill="${C.glow}"/>`;
-  s += eye(-17) + eye(17);
-  s += talking ? `<path d="M-12 -188 h24 l-4 7 h-16z" fill="${C.glow}"/>` : mood === 'worried' ? `<path d="M-10 -184 q10 -6 20 0" stroke="${C.glow}" stroke-width="3" fill="none"/>` : `<path d="M-12 -187 q12 8 24 0" stroke="${C.glow}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-  s += `<path d="M-34 -222 l10 0" stroke="#fff" stroke-width="2" opacity=".5"/>`;
+  // screen face: big glowing eyes with highlights, pixel brows, an expressive mouth
+  const G = C.glow, ex = [-16, 16];
+  s += `<rect x="-37" y="-223" width="74" height="44" rx="6" fill="#2a4a4f" opacity=".55"/>`;
+  for (let yy = -221; yy < -180; yy += 4) s += `<path d="M-38 ${yy} H38" stroke="#000" stroke-width="1" opacity=".18"/>`;
+  if (mood === 'smug') {
+    ex.forEach(x => { s += `<path d="M${x - 9} -201 Q${x} -214 ${x + 9} -201" stroke="${G}" stroke-width="5" fill="none" stroke-linecap="round"/>`; });
+    s += `<path d="M-26 -217 l12 -3 M14 -220 l12 3" stroke="${G}" stroke-width="3" stroke-linecap="round"/>`;
+    s += `<rect x="-33" y="-197" width="7" height="4" rx="1" fill="#ff9fb0" opacity=".8"/><rect x="26" y="-197" width="7" height="4" rx="1" fill="#ff9fb0" opacity=".8"/>`;
+  } else {
+    const r = mood === 'wide' ? 10 : 8.5;
+    ex.forEach(x => { s += `<rect x="${x - r * 0.8}" y="${-206 - r}" width="${f1(r * 1.6)}" height="${f1(r * 2)}" rx="${f1(r * 0.75)}" fill="${G}"/>`;
+      s += `<rect x="${f1(x - r * 0.15)}" y="${f1(-206 - r * 0.15)}" width="${f1(r * 0.7)}" height="${f1(r * 0.95)}" rx="2" fill="#0f2a2c"/><rect x="${f1(x - r * 0.55)}" y="${f1(-206 - r * 0.8)}" width="4" height="4" rx="1" fill="#fff"/>`; });
+    if (mood === 'worried') s += `<path d="M-26 -219 l12 4 M14 -215 l12 -4" stroke="${G}" stroke-width="3" stroke-linecap="round"/>`;
+    else s += `<path d="M-24 -221 h10 M14 -221 h10" stroke="${G}" stroke-width="3" stroke-linecap="round"/>`;
+  }
+  if (talking) s += `<ellipse cx="0" cy="-187" rx="11" ry="6.5" fill="${G}"/><ellipse cx="0" cy="-185.5" rx="7.5" ry="3.6" fill="#0f2a2c"/>`;
+  else if (mood === 'smug') s += `<path d="M-13 -191 H13 Q12 -181 0 -180 Q-12 -181 -13 -191Z" fill="${G}"/><path d="M-11 -188 H11" stroke="#0f2a2c" stroke-width="1.6"/>`;
+  else if (mood === 'worried') s += `<path d="M-12 -185 l4 -3 l4 3 l4 -3 l4 3 l4 -3 l4 3" stroke="${G}" stroke-width="2.6" fill="none" stroke-linejoin="round"/>`;
+  else if (mood === 'wide') s += `<ellipse cx="0" cy="-186" rx="4.5" ry="5" fill="none" stroke="${G}" stroke-width="3"/>`;
+  else s += `<path d="M-10 -188 Q0 -182 10 -188" stroke="${G}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  s += `<path d="M-35 -214 L-24 -225 M-35 -206 L-16 -225" stroke="#fff" stroke-width="2" opacity=".28"/>`;
   // antenna + spark lines
   s += line(0, -236, 2, -262, 2.4) + ink(ell(2, -268, 7, 7, 10), { fill: C.amber, w: 2 });
   if (talking) s += [[-16, -280, -24, -290], [20, -280, 28, -290], [2, -282, 2, -296]].map(([a, b, c, d]) => line(a, b, c, d, 1.8, 0.5)).join('');
+  s += '</g>';
   return s;
 }
 
@@ -199,16 +226,26 @@ function boss({ mood = 'worried', talking = false } = {}) {
   s += ink([[-14, -86], [0, -60], [14, -86]], { fill: C.blouse, w: 1.8, sharp: true });
   s += ink([[-5, -78], [5, -78], [8, -40], [0, -30], [-8, -40]], { fill: C.red, w: 1.8, sharp: true });
   s += ink([[-8, -96], [8, -96], [10, -84], [-10, -84]], { fill: C.skin2, w: 1.8, sharp: true });
+  s += '<g transform="translate(0 -92) scale(1.12) translate(0 92)">';
   s += ink(ell(0, -132, 40, 38, 18), { fill: C.skin });
   s += ink(ell(-40, -130, 7, 10, 10), { fill: C.skin, w: 1.8 }) + ink(ell(40, -130, 7, 10, 10), { fill: C.skin, w: 1.8 });
-  s += ink([[-36, -140], [-40, -126], [-34, -116]], { closed: false, w: 3.4 }) + ink([[36, -140], [40, -126], [34, -116]], { closed: false, w: 3.4 });
-  s += [-10, 0, 10].map(x => ink([[x - 14, -164], [x, -172], [x + 16, -166]], { closed: false, w: 1.6 })).join('');   // comb-over
-  s += face(mood === 'worried' ? 'wide' : mood, talking, -136);
-  s += ink(mood === 'worried' ? [[-16, -152], [-4, -148]] : [[-16, -150], [-4, -150]], { closed: false, w: 3 }) + ink(mood === 'worried' ? [[8, -148], [20, -152]] : [[8, -150], [20, -150]], { closed: false, w: 3 });
-  s += ink([[0, -130], [6, -120], [0, -118]], { closed: false, w: 2 });
-  s += ink([[-18, -110], [-6, -116], [2, -112], [10, -116], [22, -110], [10, -106], [2, -108], [-8, -106]], { fill: '#8b8173', w: 2 });
-  s += talking ? ink(ell(2, -98, 8, 5, 10), { fill: '#6a2626', w: 2 }) : ink([[-6, -98], [10, -99]], { closed: false, w: 2.2 });
+  s += [-12, 0, 12].map(x => `<path d="M${x - 16} -166 Q${x} -178 ${x + 18} -168" stroke="${INK}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`).join('');   // comb-over
+  s += ink([[-40, -146], [-44, -128], [-38, -112], [-34, -132]], { fill: '#9b9387', w: 1.8 }) + ink([[40, -146], [44, -128], [38, -112], [34, -132]], { fill: '#9b9387', w: 1.8 });
+  const bm = mood === 'smug' ? 'smug' : (mood === 'worried' || mood === 'wide') ? 'wide' : 'deadpan';
+  s += eye(-14, -140, { rx: 7.5, ry: 9, mood: bm, look: 0, iris: '#3e4a5a' }) + eye(14, -140, { rx: 7.5, ry: 9, mood: bm, look: 0, iris: '#3e4a5a' });
+  s += `<path d="M-21 -128 q7 3 14 0 M7 -128 q7 3 14 0" stroke="${INK}" stroke-width="1.2" fill="none" opacity=".6"/>`;
+  const bb = mood === 'worried' ? [[[-26, -152], [-14, -157], [-4, -162]], [[4, -162], [14, -157], [26, -152]]]
+    : mood === 'smug' ? [[[-26, -156], [-14, -161], [-4, -156]], [[4, -156], [14, -161], [26, -156]]]
+    : [[[-26, -158], [-14, -156], [-4, -152]], [[4, -152], [14, -156], [26, -158]]];
+  s += brow(bb[0], 6) + brow(bb[1], 6);
+  s += ink(ell(0, -124, 9, 8, 12), { fill: C.skin2, w: 2 });
+  s += ink([[-24, -110], [-10, -118], [0, -114], [10, -118], [24, -110], [16, -104], [6, -108], [0, -106], [-6, -108], [-16, -104]], { fill: '#8b8173', w: 2 });
+  if (talking) s += `<path d="M-12 -101 Q0 -103 12 -101 Q9 -88 0 -88 Q-9 -88 -12 -101Z" fill="#5a1f22" stroke="${INK}" stroke-width="2"/><path d="M-10 -100.5 H10 L9.5 -98 H-9.5Z" fill="#fff"/>`;
+  else if (mood === 'smug') s += `<path d="M-12 -100 Q0 -90 13 -101" stroke="${INK}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  else if (mood === 'worried') s += `<rect x="-11" y="-102" width="22" height="9" rx="3" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M-11 -97.5 H11 M-4 -102 V-93 M3 -102 V-93" stroke="${INK}" stroke-width="1.2"/>`;
+  else s += `<path d="M-8 -98 H9" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>`;
   if (mood === 'worried') s += `<path d="M44 -154 q-6 10 0 14 q6 -4 0 -14z" fill="#bfe3f2" stroke="${INK}" stroke-width="1.4"/>`;
+  s += '</g>';
   return s;
 }
 
@@ -280,8 +317,8 @@ function sceneOffice(speaker) {
   s += g(boss({ mood: speaker === 'right' ? 'smug' : 'worried', talking: speaker === 'right' }), 486, 356);
   s += desk(350, 352, 270) + laptop(372, 352) + ink(rrect(560, 324, 26, 28, 4), { fill: '#fff', sharp: true, w: 2 }) + plant(612, 352);
   s += ink([[372, 354], [440, 354]], { closed: false, w: 1 });
-  s += g(ada({ mood: speaker === 'left' ? 'deadpan' : 'smug', talking: speaker === 'left', pose: speaker === 'left' ? 'point' : 'mug' }), 210, 520, 0.9);
-  return { art: s, head: { left: [217, 250], right: [486, 184] } };
+  s += g(ada({ mood: 'deadpan', talking: speaker === 'left', pose: speaker === 'left' ? 'point' : 'mug' }), 210, 520, 0.9);
+  return { art: s, head: { left: [217, 234], right: [486, 176] } };
 }
 function sceneLab(speaker) {
   let s = room({ wall: '#e6e8dc', floor: '#b9b39a' });
@@ -294,9 +331,9 @@ function sceneLab(speaker) {
   s += ink([[440, 392], [440, 352], [430, 340], [458, 340], [448, 352], [448, 392]], { fill: C.glass, w: 2 });
   s += [0, 1, 2].map(i => ink(ell(444 + J(4), 330 - i * 14, 4 + i, 4 + i, 8), { w: 1.4 })).join('');
   s += ink(ell(560, 374, 26, 18, 12), { fill: '#f0b9a0', w: 2 }) + `<path d="M548 362 q12 -14 24 0" stroke="${INK}" stroke-width="1.4" fill="none"/>`;
-  s += g(ada({ mood: speaker === 'left' ? 'deadpan' : 'worried', talking: speaker === 'left', pose: speaker === 'left' ? 'point' : 'mug' }), 170, 522, 0.9);
+  s += g(ada({ mood: 'deadpan', talking: speaker === 'left', pose: speaker === 'left' ? 'point' : 'mug' }), 170, 522, 0.9);
   s += g(bolt({ mood: speaker === 'right' ? 'smug' : 'wide', talking: speaker === 'right', pose: speaker === 'right' ? 'point' : 'rest' }), 340, 524, 0.9, true);
-  return { art: s, head: { left: [177, 252], right: [340, 308] } };
+  return { art: s, head: { left: [177, 236], right: [340, 299] } };
 }
 function sceneBoardroom(speaker) {
   let s = room({ wall: '#e9dcc2' }) + windowCity(430, 100, 220, 140, false);
@@ -311,8 +348,8 @@ function sceneBoardroom(speaker) {
   s += ink([[328, 452], [700, 430], [700, 442], [328, 466]], { fill: C.wood, sharp: true });
   s += g(boss({ mood: speaker === 'right' ? 'smug' : 'worried', talking: speaker === 'right' }), 560, 404, 0.95);
   s += ink(rrect(440, 376, 40, 18, 3), { fill: '#fff', w: 1.6 }) + ink(rrect(610, 370, 22, 20, 3), { fill: '#fff', w: 1.6 });
-  s += g(ada({ mood: speaker === 'left' ? 'smug' : 'worried', talking: speaker === 'left', pose: speaker === 'left' ? 'point' : 'shrug' }), 300, 526, 0.9);
-  return { art: s, head: { left: [307, 256], right: [560, 241] } };
+  s += g(ada({ mood: speaker === 'left' ? 'smug' : 'deadpan', talking: speaker === 'left', pose: speaker === 'left' ? 'point' : 'shrug' }), 300, 526, 0.9);
+  return { art: s, head: { left: [307, 240], right: [560, 233] } };
 }
 function sceneHearing(speaker) {
   let s = room({ wall: '#e8dfc9', floor: '#a88a64' });
@@ -321,7 +358,7 @@ function sceneHearing(speaker) {
   for (const x of [60, 610]) { s += line(x, 420, x, 226, 3) + ink([[x, 230], [x + 56, 238], [x + 52, 284], [x, 276]], { fill: x < 300 ? '#3f5f8a' : C.red, w: 2 }); }
   s += vignette();
   // lectern (left) and witness table (right) with a tall stack of papers
-  s += g(ada({ mood: speaker === 'left' ? 'deadpan' : 'worried', talking: speaker === 'left', pose: speaker === 'left' ? 'point' : 'hips' }), 170, 526, 0.9);
+  s += g(ada({ mood: 'deadpan', talking: speaker === 'left', pose: speaker === 'left' ? 'point' : 'hips' }), 170, 526, 0.9);
   s += ink([[108, 526], [120, 400], [222, 400], [234, 526]], { fill: C.woodDark, sharp: true }) + hatch([[108, 526], [120, 400], [222, 400], [234, 526]], { gap: 5, op: 0.45 });
   s += line(216, 400, 236, 372, 2.2) + ink(ell(238, 366, 6, 9, 10), { fill: INK, w: 1.6 });
   s += g(bolt({ mood: speaker === 'right' ? 'smug' : 'worried', talking: speaker === 'right', pose: speaker === 'right' ? 'point' : 'rest' }), 500, 470, 0.85, true);
@@ -330,7 +367,7 @@ function sceneHearing(speaker) {
   s += `<text x="622" y="324" class="lt" font-size="13" text-anchor="middle" fill="${INK}">T&amp;Cs, VOL. 1</text>`;
   s += line(450, 430, 438, 396, 2) + ink(ell(436, 390, 5, 8, 10), { fill: INK, w: 1.4 });
   s += sign(408, 452, 120, 30, 'WITNESS', 16, 0, '#fff');
-  return { art: s, head: { left: [177, 256], right: [500, 266] } };
+  return { art: s, head: { left: [177, 240], right: [500, 257] } };
 }
 function sceneDatacenter(speaker) {
   let s = room({ wall: '#d9dfe2', floor: '#8f979c', boards: false });
@@ -343,9 +380,9 @@ function sceneDatacenter(speaker) {
   s += vignette();
   for (let i = 0; i < 4; i++) s += ink([[60 + i * 40, 460], [200 + i * 30, 500 + J(10)], [330 + i * 20, 470], [470 + i * 25, 510 + J(10)], [600 + i * 10, 470]], { closed: false, w: 3 }).replace(/stroke="#1d1a16" stroke-width="3"/, `stroke="${['#2f5d8a', C.red, C.amber, '#4e9a62'][i]}" stroke-width="4"`);
   s += `<path d="M590 140 q8 -10 0 -20 q-8 -10 0 -20 M612 140 q8 -10 0 -20 q-8 -10 0 -20" stroke="${C.red}" stroke-width="2" fill="none" opacity=".7"/>`;
-  s += g(ada({ mood: speaker === 'left' ? 'deadpan' : 'worried', talking: speaker === 'left', pose: speaker === 'left' ? 'point' : 'mug' }), 260, 526, 0.9);
+  s += g(ada({ mood: speaker === 'left' ? 'deadpan' : 'wide', talking: speaker === 'left', pose: speaker === 'left' ? 'point' : 'mug' }), 260, 526, 0.9);
   s += g(bolt({ mood: speaker === 'right' ? 'smug' : 'worried', talking: speaker === 'right', pose: speaker === 'right' ? 'point' : 'shrug' }), 450, 528, 0.9, true);
-  return { art: s, head: { left: [267, 256], right: [450, 312] } };
+  return { art: s, head: { left: [267, 240], right: [450, 303] } };
 }
 const SCENE_FN = { office: sceneOffice, lab: sceneLab, boardroom: sceneBoardroom, hearing: sceneHearing, datacenter: sceneDatacenter };
 
@@ -404,3 +441,7 @@ ${capLines.map((l, i) => `<text x="360" y="${590 + i * 22}" class="mh" font-size
 </svg>
 `;
 }
+
+/* for close-up previews and tests */
+export const cast = { ada, bolt, boss };
+export function resetSeed(n = 7) { seed = n; clipN = 0; }
