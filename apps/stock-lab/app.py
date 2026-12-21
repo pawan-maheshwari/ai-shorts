@@ -181,6 +181,25 @@ _TOP_JS = """<script>
    b.style.transform = on ? 'translateY(0)' : 'translateY(8px)'; };
  d.addEventListener('scroll', show, true); setInterval(show, 1500);
 })();
+// dashboard cards: a click (or Enter) on an element with data-goto opens the tab with that label
+(function(){
+ const d = window.parent.document;
+ if (d.__slGoto) return;
+ d.__slGoto = true;
+ const go = (el) => {
+   const want = (el.getAttribute('data-goto') || '').trim();
+   const tab = [...d.querySelectorAll('button[role="tab"]')].find(t => t.innerText.trim() === want);
+   if (!tab) return;
+   tab.click();
+   [d.querySelector('[data-testid="stMain"]'), d.querySelector('[data-testid="stAppViewContainer"]'), d.scrollingElement]
+     .filter(Boolean).forEach(s => s.scrollTo({top: 0, behavior: 'smooth'}));
+ };
+ d.addEventListener('click', (e) => { const el = e.target.closest && e.target.closest('[data-goto]'); if (el) go(el); }, true);
+ d.addEventListener('keydown', (e) => {
+   if (e.key !== 'Enter' && e.key !== ' ') return;
+   const el = e.target.closest && e.target.closest('[data-goto]'); if (el) { e.preventDefault(); go(el); }
+ }, true);
+})();
 </script>"""
 if hasattr(st, "iframe"):
     st.iframe(_TOP_JS, height=1)
@@ -1320,6 +1339,9 @@ PRACTICE, PRACTICE_WHY = practice_status()
 
 _TABS = ax.visible_tabs(IS_ADMIN)
 _TAB = dict(zip([k for k, _ in _TABS], st.tabs([lab for _, lab in _TABS])))
+TAB_LABEL = dict(_TABS)
+tab_home = _TAB.get("home")      # simple view's landing dashboard; filled at the end, once every tab has run
+DASH = {}                        # each tab leaves a short summary here for the dashboard
 # Tabs this session may not see are None: their code below is skipped, so nothing of them reaches the browser.
 tab_i, tab_t, tab_r, tab_p, tab_q, tab_d, tab_g, tab_b, tab_s, tab_gold, tab_a = (
     _TAB.get(k) for k in ("i", "t", "r", "p", "q", "d", "g", "b", "s", "gold", "a"))
@@ -1401,6 +1423,8 @@ with tab_i:
                 morning.render(st, data, now.date())
             else:
                 st.error("Not enough history to scan.")
+            ss.dash_today = dict(market=mkt_txt, at=fetched, n=0, open=0, note="The session has just opened; signals "
+                                 "start once enough five-minute bars are in.")
             return
         if not demo and now.weekday() < 5 and now.time() < dtime(10, 30):
             with st.expander("🌅 Morning setup · watchlist and 9:15 candle levels", expanded=now.time() < dtime(9, 30)):
@@ -1745,6 +1769,16 @@ with tab_i:
         if IS_ADMIN:                    # practice-only book: useful to the reviewer, confusing to everyone else
             shadow_view(shadow)
         adv, dec = int((S.chg_pct > 0).sum()), int((S.chg_pct < 0).sum())
+        try:
+            _sg = sig[~sig.blocked] if "blocked" in sig else sig
+            ss.dash_today = dict(market=mkt_txt, at=fetched, session=pd.Timestamp(S.date.iloc[0]), n=len(sig),
+                                 open=int(sig.is_open.sum()), blocked=int(sig.blocked.sum()) if "blocked" in sig else 0,
+                                 practice=bool(PRACTICE), adv=int((S.chg_pct > 0).sum()), dec=int((S.chg_pct < 0).sum()),
+                                 top=[dict(symbol=r_.symbol, side=int(r_.side), entry=float(r_.entry), stop=float(r_.stop),
+                                           target=float(r_.target), time=r_.signal_time, open=bool(r_.is_open))
+                                      for r_ in _sg.head(3).itertuples()])
+        except Exception:
+            pass
         kpis([("Session", f'{pd.Timestamp(S.date.iloc[0]):%d %b %Y}', f"{len(S)} stocks scanned"),
               ("Breadth", f'<span class="up">▲{adv}</span> <span class="down">▼{dec}</span>', "up vs down on the day"),
               ("In play", int(S.in_play.sum()), f"rel. vol ≥ {A.min_relvol}×"),
@@ -1916,6 +1950,10 @@ with tab_t:
                 'Signals the agents blocked are shadow-tested as <i>skipped</i> so you can check whether blocking them was right.</div>',
                 unsafe_allow_html=True)
     L = paper_frame(STORE.paper_list())
+    try:
+        DASH["trades"] = ax.trades_summary(L)
+    except Exception:
+        pass
     if L.empty:
         st.markdown('<div class="sl empty">No paper trades yet. They appear as soon as the Intraday tab produces a '
                     'recommendation — the Trader records it and closes it at the end of the execution window.</div>',
@@ -2150,6 +2188,13 @@ with tab_s:
         st_all = SW["stats"].set_index("setup").loc["All setups"]
         pk_ = SW["picks"]
         n_fav = int((pk_.verdict == "Favourable").sum()) if len(pk_) else 0
+        try:
+            _pk = pk_.assign(_o=pk_.verdict.map({"Favourable": 0, "Unproven": 1}).fillna(2)).sort_values("_o") if len(pk_) else pk_
+            DASH["swing"] = dict(n=len(pk_), fav=n_fav, active=len(SW["active"]), as_of=SW["as_of"],
+                                 exp=float(st_all.exp) if st_all.n else None, trades=int(st_all.n),
+                                 picks=[dict(symbol=r_.symbol, setup=r_.setup, verdict=r_.verdict) for r_ in _pk.head(3).itertuples()])
+        except Exception:
+            pass
         kpis([("Today's signals", str(len(pk_)), f"{n_fav} favourable · as of {SW['as_of']:%d %b} close"),
               ("Still open", str(len(SW["active"])), "earlier signals inside their 2-week window"),
               ("Past record", f"{st_all.exp:+.2f}R" if st_all.n else "—",
@@ -3590,6 +3635,14 @@ with tab_g:
             except Exception as e:           # the loop must never break the page or the headless cycle
                 st.caption(f"Learning loop skipped this pass: {type(e).__name__}: {e}")
         _M = lp.maturity(LOOP)
+        try:
+            _cards = {n_: SC["agents"][n_] for n_ in SC["agents"] if SC["agents"][n_].get("score") is not None}
+            _best = max(_cards, key=lambda n_: _cards[n_]["score"]) if _cards else None
+            DASH["agents"] = dict(days=SC["days"], base=float(b_["exp"]), sys=float(s_["exp"]), trades=int(s_["trades"]),
+                                  best=_best, best_score=_cards[_best]["score"] if _best else None,
+                                  tested=_M["tested"], shadow=_M["shadow"], ready=_M["ready"], confirmed=_M["confirmed"])
+        except Exception:
+            pass
         st.markdown('<div class="sl" style="font-weight:700;margin:4px 0">🔁 Learning loop</div>', unsafe_allow_html=True)
         st.markdown('<div class="sl note">Each proposal is <b>checked on history</b> (better in both the earlier and '
                     'the later part), then <b>shadow-traded</b> on new sessions it has never seen, and only then offered '
@@ -4294,6 +4347,14 @@ with tab_gold:
         elif demo:
             st.caption("Demo mode: live predictions are not saved.")
 
+    try:
+        DASH["gold"] = dict(city=city, rate22=float(rate["22K"]) if rate and rate.get("22K") else None,
+                            date=rate.get("date") if rate else None,
+                            next_val=float(next_val) if model else None, next_day=next_day if model else None,
+                            next_pct=float(model["next_pct"]) if model else None,
+                            hit=float(model["summary"]["hit_rate"]) if model else None)
+    except Exception:
+        pass
     # ------------------------------------------------------------------ deals
     has_fc = bool(_secret("FIRECRAWL_API_KEY"))
     section(f"🏷️ Gold offers from {city} jewellers", "last 30 days, strongest first")
@@ -4319,6 +4380,16 @@ with tab_gold:
                + ("" if has_fc or demo else " Adding a FIRECRAWL_API_KEY secret also searches the jewellers' own sites."))
     st.caption("Jewellers checked: " + ", ".join(gd.jewellers_for(city)[:8]))
 
+
+# ============================================================================ dashboard (simple view's landing tab)
+if tab_home is not None:
+    with tab_home:
+        st.markdown(ax.DASH_CSS, unsafe_allow_html=True)
+        st.markdown(ax.dashboard_html(st.session_state.get("dash_today"), DASH.get("trades"), DASH.get("agents"),
+                                      DASH.get("swing"), DASH.get("gold"), TAB_LABEL, UP, DOWN),
+                    unsafe_allow_html=True)
+        st.caption("Educational tool, not investment advice. Paper trades only. Tap a card, or a tab above, for the "
+                   "full detail.")
 
 STORE.flush()
 _warm_days().add(_BOOT_DAY)
