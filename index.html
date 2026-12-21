@@ -5525,13 +5525,20 @@ var showCutting;
   if(location.hash&&!force) return;                 /* deep links (e.g. #daily-wire) go straight to their panel */
   fetch('cartoon/latest.json?v='+Date.now(),{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(c){
     if(!c||!c.image||!c.date) return; date=c.date; if(seen(date)&&!force) return;
-    img.alt=c.alt||'Today\u2019s AIShorts cartoon'; if(c.width&&c.height){ img.width=c.width; img.height=c.height; } img.src=c.image+'?v='+encodeURIComponent(c.date);
+    img.alt=c.alt||'Today\u2019s AIShorts cartoon'; if(c.width&&c.height){ img.width=c.width; img.height=c.height; }
     var st=c.story||{}, h=esc(st.headline||'');
     cap.innerHTML=st.url&&/^https?:\/\//.test(st.url)
       ? '<a href="'+esc(st.url)+'" target="_blank" rel="noopener noreferrer">Read the story'+(st.source?' in '+esc(st.source):'')+'</a>'
       : '';
-    var tries=0;(function wait(){ if(introGone()) return setTimeout(show,900); if(++tries<80) setTimeout(wait,500); })();
+    /* Load the picture first (JPEG, then the SVG); the pop-over only opens once one of them has really loaded. */
+    var srcs=[c.raster,c.image].filter(function(u){ return typeof u==='string'&&/^cartoon\/[\w.-]+\.(jpg|png|webp|svg)$/.test(u); });
+    (function tryNext(){ var u=srcs.shift(); if(!u) return;
+      var probe=new Image(); probe.decoding='async';
+      probe.onload=function(){ if(!probe.naturalWidth) return tryNext(); img.src=probe.src;
+        var tries=0;(function wait(){ if(introGone()) return setTimeout(show,900); if(++tries<80) setTimeout(wait,500); })(); };
+      probe.onerror=tryNext; probe.src=u+'?v='+encodeURIComponent(c.date); })();
   }).catch(function(){});
+  img.addEventListener('error',function(){ if(open) close(); });
 })();
 </script>
 </body>

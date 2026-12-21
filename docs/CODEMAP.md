@@ -10,7 +10,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 |---|---|---|---|
 | `AI_Odyssey_BookSigning_AnimatedCover.html` | 4.4 MB | 48 | 3 |
 | `ai-odyssey.html` | 4.0 MB | 929 | 7 |
-| `index.html` | 382 KB | 5538 | 1 |
+| `index.html` | 383 KB | 5545 | 1 |
 | `apps/stock-lab/app.py` | 282 KB | 4222 |  |
 | `vitalmetrics.html` | 190 KB | 3487 |  |
 | `ai-library.html` | 142 KB | 1307 | 2 |
@@ -21,6 +21,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `apps/stock-lab/cheetah_engine.py` | 46 KB | 969 |  |
 | `tools/weekly-brief.mjs` | 42 KB | 601 |  |
 | `ai-anchor.html` | 41 KB | 926 |  |
+| `tools/cartoon-art.mjs` | 37 KB | 447 |  |
 | `festive.js` | 36 KB | 344 |  |
 | `apps/stock-lab/tests/test_regressions.py` | 34 KB | 674 |  |
 | `apps/stock-lab/store.py` | 34 KB | 712 |  |
@@ -81,9 +82,9 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `apps/stock-lab/postmarket.py` | 16 KB | 299 |  |
 | `africa-radar.html` | 15 KB | 193 |  |
 | `stock-lab.html` | 14 KB | 264 |  |
+| `tools/cartoon.mjs` | 14 KB | 230 |  |
 | `tools/daily-wire.mjs` | 14 KB | 260 |  |
 | `apps/stock-lab/carbon.py` | 14 KB | 353 |  |
-| `tools/cartoon.mjs` | 13 KB | 212 |  |
 | `apps/stock-lab/loop.py` | 13 KB | 257 |  |
 | `apps/stock-lab/indstocks.py` | 11 KB | 261 |  |
 | `tools/policy-watch.mjs` | 11 KB | 230 |  |
@@ -334,6 +335,10 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L696 data `BASE_CLIP`
 - L862 data `KIOSK`
 - functions (31): $@347, saveState@369, loadState@377, f@421, fetchHeadlines@430, activeHeadlines@474, renderHeadlines@478, startTicker@496, step@500, nanoScript@515, generateScript@529, refreshBudget@558, loadVoices@586, langScore@601, femScore@602, qualScore@603, ensureKokoro@621, speakKokoro@639, setTally@652, detectBulletin@659, probeExpressionClips@686, cutToStory@698, startDirector@726, stopDirector@750, goLive@763, onStart@774, wrap@795, speakDevice@828, cut@844, EMBED@864, showReplay@911
+### `tools/cartoon-art.mjs`
+- L19 data `INK`
+- L387 data `SCENE_FN`
+- functions (42): rnd@14, J@16, f1@17, smooth@28, poly@37, jit@38, ink@41, line@50, ell@55, rect@59, rrect@60, hatch@64, lines@69, g@78, shadow@79, eye@84, brow@94, ada@96, bolt@164, tube@180, boss@221, room@254, vignette@264, ring@265, lines@267, windowCity@273, plant@283, sign@289, desk@292, laptop@300, bubbleTail@306, sceneOffice@312, sceneLab@323, sceneBoardroom@338, sceneHearing@354, sceneDatacenter@372, rack@374, escX@389, wrap@390, drawCartoon@397, bubble@406, resetSeed@447
 ### `festive.js`
 - L17 data `BEFORE`
 - L19 data `MOVABLE`
@@ -926,6 +931,21 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L178 script
 - L242 data `KEY`
 - functions (6): pace@190, paintSize@199, appUrl@210, load@213, saved@243, choose@247
+### `tools/cartoon.mjs`
+- L28 data `DIR`
+- L29 data `LATEST`
+- L30 data `FONT`
+- L31 data `KEEP_DAYS`
+- L32 data `FORCE`
+- L33 data `ANTHROPIC_KEY`
+- L34 data `MODEL`
+- L35 data `BRIEF_KEY`
+- L36 data `BRIEF_ENDPOINT`
+- L37 data `BRIEF_MODEL`
+- L41 data `SCENES`
+- L49 data `THEMES`
+- L81 data `GENERIC`
+- functions (13): esc@86, words@87, hash@88, cleanHeadline@89, longDate@93, validLine@99, prompt@108, pickDraft@125, draftWithClaude@134, draftWithBriefModel@148, themeDraft@163, rasterise@202, has@203
 ### `tools/daily-wire.mjs`
 - L21 data `FILE`
 - L22 data `FEED`
@@ -938,21 +958,6 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - functions (13): sleep@77, get@80, localItems@102, loadItems@117, unesc@128, parseItems@133, norm@150, dayNum@151, themeOf@153, pick@157, fromTemplate@168, fromClaude@175, words@206
 ### `apps/stock-lab/carbon.py`
 - functions (21): configure@58, _codecarbon@72, codecarbon_status@90, _start_tracker@101, _stop_tracker@119, model_class@135, llm_wh@140, usage_tokens@146, add_llm@158, run@179, track@205, _finish@216, carbon_index@241, grade@254, summarize@263, snapshot@278, _rollup@293, flush@304, daily@332, fmt_g@338, setup_from_env@350
-### `tools/cartoon.mjs`
-- L27 data `DIR`
-- L28 data `LATEST`
-- L29 data `FONT`
-- L30 data `KEEP_DAYS`
-- L31 data `FORCE`
-- L32 data `ANTHROPIC_KEY`
-- L33 data `MODEL`
-- L34 data `BRIEF_KEY`
-- L35 data `BRIEF_ENDPOINT`
-- L36 data `BRIEF_MODEL`
-- L40 data `SCENES`
-- L48 data `THEMES`
-- L80 data `GENERIC`
-- functions (11): esc@85, words@86, hash@87, cleanHeadline@88, longDate@92, validLine@98, prompt@107, pickDraft@124, draftWithClaude@133, draftWithBriefModel@147, themeDraft@162
 ### `apps/stock-lab/loop.py`
 - functions (12): daily_r@39, _paired_z@50, num@57, trial_rows@71, versus@85, gate@100, empty_state@121, _log@125, _days_after@129, step@136, mark@234, maturity@246
 ### `apps/stock-lab/indstocks.py`
