@@ -203,16 +203,21 @@ function rasterise(svgFile) {
   const has = b => spawnSync('which', [b]).status === 0;
   const bin = ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser'].find(has);
   if (!bin) { console.warn('No headless browser here: no picture version today.'); return ''; }
-  const png = path.resolve(svgFile.replace(/\.svg$/, '.png'));
-  const r = spawnSync(bin, ['--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars', '--force-device-scale-factor=1.5',
-    '--window-size=720,660', '--default-background-color=fffdf6ff', `--screenshot=${png}`, 'file://' + path.resolve(svgFile)], { timeout: 60000 });
-  if (r.status !== 0 || !fs.existsSync(png) || fs.statSync(png).size < 20000) { console.warn('Picture version failed:', String(r.stderr || '').slice(0, 300)); try { fs.unlinkSync(png); } catch {} return ''; }
-  const jpg = png.replace(/\.png$/, '.jpg');
-  const im = ['magick', 'convert'].find(has);   // ImageMagick 7 names it magick, 6 names it convert
-  if (im && spawnSync(im, [png, '-background', '#fffdf6', '-flatten', '-strip', '-quality', '84', jpg]).status === 0 && fs.existsSync(jpg) && fs.statSync(jpg).size > 20000) {
-    fs.unlinkSync(png); return path.relative(process.cwd(), jpg).split(path.sep).join('/');
+  const shot = out => spawnSync(bin, ['--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars', '--force-device-scale-factor=1.5',
+    '--window-size=720,660', '--default-background-color=fffdf6ff', `--screenshot=${out}`, 'file://' + path.resolve(svgFile)], { timeout: 60000 });
+  const magic = { webp: b => b.slice(0, 4).toString() === 'RIFF' && b.slice(8, 12).toString() === 'WEBP',
+    jpg: b => b[0] === 0xff && b[1] === 0xd8, png: b => b.slice(1, 4).toString() === 'PNG' };
+  /* Chrome picks the format from the file name; WebP keeps the picture small (Safari reads it since iOS 14). */
+  for (const ext of ['webp', 'jpg', 'png']) {
+    const out = path.resolve(svgFile.replace(/\.svg$/, '.' + ext));
+    const r = shot(out);
+    let ok = false;
+    try { const buf = fs.readFileSync(out); ok = r.status === 0 && buf.length > 20000 && magic[ext](buf); } catch {}
+    if (ok) { console.log(`Picture version: ${path.basename(out)} (${Math.round(fs.statSync(out).size / 1024)} KB)`); return path.relative(process.cwd(), out).split(path.sep).join('/'); }
+    try { fs.unlinkSync(out); } catch {}
   }
-  return path.relative(process.cwd(), png).split(path.sep).join('/');
+  console.warn('Picture version failed in every format.');
+  return '';
 }
 const raster = rasterise(file);
 const out = {
@@ -225,7 +230,7 @@ fs.writeFileSync(LATEST, JSON.stringify(out, null, 2) + '\n');
 /* keep the last KEEP_DAYS drawings */
 const cutoff = new Date(Date.parse(date + 'T00:00:00Z') - KEEP_DAYS * 864e5).toISOString().slice(0, 10);
 for (const f of fs.readdirSync(DIR)) {
-  const m = f.match(/^(\d{4}-\d{2}-\d{2})\.(svg|jpg|png)$/);
+  const m = f.match(/^(\d{4}-\d{2}-\d{2})\.(svg|webp|jpg|png)$/);
   if (m && m[1] < cutoff) fs.unlinkSync(path.join(DIR, f));
 }
 console.log(`Cartoon ${date}: ${draft.scene}, ${draft.speaker}, by ${draft.writer} — “${draft.line}”`);
