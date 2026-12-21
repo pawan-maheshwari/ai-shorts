@@ -24,7 +24,7 @@ def _fresh_local_modules():
     """Streamlit Cloud keeps imported helper modules in memory across redeploys, so an update can run new
     app.py against old store/agents code. Reload any local module whose file changed since it was loaded."""
     here = os.path.dirname(os.path.abspath(__file__))
-    for name in ("carbon", "cheetah_engine", "store", "models", "research", "learning", "loop", "nse_mcp", "agents", "desk", "premarket", "postmarket", "morning", "swing", "indstocks", "gold"):  # dependency order; every local module app.py imports must be listed (tests check)
+    for name in ("access", "carbon", "cheetah_engine", "store", "models", "research", "learning", "loop", "nse_mcp", "agents", "desk", "premarket", "postmarket", "morning", "swing", "indstocks", "gold"):  # dependency order; every local module app.py imports must be listed (tests check)
         mod = sys.modules.get(name)
         path = os.path.join(here, name + ".py")
         if mod is None or not os.path.exists(path):
@@ -50,6 +50,7 @@ import loop as lp  # noqa: E402
 import swing as sw  # noqa: E402
 import indstocks as ind  # noqa: E402
 import gold as gd  # noqa: E402
+import access as ax  # noqa: E402
 from store import SUPABASE_SQL, MIGRATION_SQL, Store, StoreError, TABLE_ROLE, TRADE_DAYS, MEMORY_DAYS, EVENT_DAYS  # noqa: E402
 
 st.set_page_config(page_title="AIShorts Stock Lab (Beta)", page_icon="📈", layout="wide",
@@ -290,6 +291,32 @@ def _secret(name):
         return st.secrets.get(name)
     except Exception:
         return None
+
+
+ADMIN_PIN = _secret("ADMIN_PIN")
+
+
+def _auth_set():
+    """True when Streamlit sign-in (st.login, an [auth] section in Secrets) is configured."""
+    try:
+        return "auth" in st.secrets
+    except Exception:
+        return False
+
+
+def _signed_in_email():
+    try:
+        return st.user.get("email") if st.user.is_logged_in else None
+    except Exception:
+        return None
+
+
+AUTH_SET = _auth_set()
+USER_EMAIL = _signed_in_email() if AUTH_SET else None
+# Admin = signed in with an admin email, or unlocked with the reviewer PIN (or no lock configured at all: local / CI).
+# Decided on the server for every rerun; admin-only tabs are never built for anyone else.
+IS_ADMIN = ax.is_admin(USER_EMAIL, st.session_state.get("admin_ok", False), bool(ADMIN_PIN), AUTH_SET,
+                       ax.admin_hashes(_secret("ADMIN_EMAILS")))
 
 
 _KEYS = {"anthropic": _secret("ANTHROPIC_API_KEY"), "groq": _secret("GROQ_API_KEY"), "gemini": _secret("GEMINI_API_KEY")}
@@ -801,8 +828,9 @@ def fmt_interval(s):
 
 
 def kpis(items):
-    cells = "".join(f'<div class="kpi"><label>{html.escape(l)}</label><b>{v}</b>'
-                    f'{f"<small>{s}</small>" if s else ""}</div>' for l, v, s in items)
+    """items: (label, value, small[, hover note])."""
+    cells = "".join(f'<div class="kpi"{ax.tip(it[3]) if len(it) > 3 else ""}><label>{html.escape(it[0])}</label><b>{it[1]}</b>'
+                    f'{f"<small>{it[2]}</small>" if it[2] else ""}</div>' for it in items)
     st.markdown(f'<div class="sl kpis">{cells}</div>', unsafe_allow_html=True)
 
 
@@ -1099,15 +1127,16 @@ with st.sidebar:
     eng_slot = st.container()
     st.caption("AGENTS")
     cfg_slot = st.empty()
-    st.caption(f"LLM ({LLM_NAME}, {ag.llm_model('fast')}): connected — richer news reading, explanations and the "
-               "Analyst desk" if API_KEY else "LLM: not set — agents run rule-based. Free: GROQ_API_KEY or GEMINI_API_KEY "
-               "in Secrets.")
+    if IS_ADMIN:
+        st.caption(f"LLM ({LLM_NAME}, {ag.llm_model('fast')}): connected — richer news reading, explanations and the "
+                   "Analyst desk" if API_KEY else "LLM: not set — agents run rule-based. Free: GROQ_API_KEY or GEMINI_API_KEY "
+                   "in Secrets.")
 
 STORE = get_store(demo)
 CFG_STATE = load_cfg(STORE)
 if CFG_STATE.get("offline"):
     st.warning("⚠️ The database did not answer, so this visit runs on default settings and nothing will be saved. "
-               f"Details in 🗂 Audit log → Storage. ({STORE.last_error})")
+               + (f"Details in 🗂 Audit log → Storage. ({STORE.last_error})" if IS_ADMIN else ""))
 CFG_BASE = CFG_STATE["active"]          # the approved settings, exactly as saved
 CFG = CFG_BASE
 
@@ -1150,7 +1179,7 @@ ENGINE_SETUPS = ([a_["name"] for a_ in CFG["race"]] if CFG.get("race") else
 FOCUS_N = int(CFG.get("focus_n") or 0) if CFG.get("race") else 0
 with eng_slot:
     st.caption("SHARED SETTINGS · v%s" % CFG_STATE["version"])
-    _hl = health_last(demo)
+    _hl = health_last(demo) if IS_ADMIN else None
     if _hl:
         _bad = [r["check"] for r in _hl.get("rows", []) if r.get("status") == "fail"]
         st.caption(f"🩺 Health {_hl.get('day', '')}: " + ("all checks passed" if not _bad else
@@ -1172,15 +1201,11 @@ with eng_slot:
            + (f' · min stop <b>{A.min_stop_pct:g}%</b>' if A.min_stop_pct else '') + '<br>') +
         f'Watchlist <b>{len(symbols)}</b> stocks · exposure cap <b>{CFG["max_exposure_x"]:g}×</b></div>',
         unsafe_allow_html=True)
-    st.caption("These are the same for everyone. A reviewer changes them in 🎯 Agent scores → Fine-tune.")
-ADMIN_PIN = _secret("ADMIN_PIN")
-
-
+    st.caption("These are the same for everyone. " + ("A reviewer changes them in 🎯 Agent scores → Fine-tune."
+                                                         if IS_ADMIN else "Only a reviewer can change them."))
 def admin_gate(where):
     """Reviewer PIN gate shared by tabs. Returns True when changes are allowed."""
-    if not ADMIN_PIN:
-        return True
-    if st.session_state.get("admin_ok"):
+    if not ADMIN_PIN or IS_ADMIN:
         return True
     c1, c2 = st.columns([2, 1], vertical_alignment="bottom")
     pin = c1.text_input("Reviewer PIN", type="password", key=f"pin_{where}")
@@ -1189,7 +1214,7 @@ def admin_gate(where):
         st.rerun()
     return False
 cfg_slot.caption(f"Agent settings v{CFG_STATE['version']} · exit: {CFG['exit_policy']} · Coach filter "
-                 f"{'on' if CFG['coach_filter'] else 'off'} · review in 🎯 Agent scores")
+                 f"{'on' if CFG['coach_filter'] else 'off'} · " + ("review in 🎯 Agent scores" if IS_ADMIN else "see 🎯 Agents"))
 
 # ============================================================================ text size
 FONT_ZOOM = {"s": 0.9, "m": 1.0, "l": 1.18}
@@ -1200,6 +1225,33 @@ with st.sidebar:
     _f = st.radio("Text size", ["s", "m", "l"], horizontal=True, key="font",
                   format_func={"s": "Small", "m": "Medium", "l": "Large"}.get,
                   help="Saved in the page address, so bookmarks and the aishorts.biz page keep your choice.")
+    # ---------------- admin: full view (every tab) after sign-in with an admin email or the reviewer PIN
+    with st.expander("🔐 Admin" + (" · full view on" if IS_ADMIN and (ADMIN_PIN or AUTH_SET) else ""), expanded=False):
+        if USER_EMAIL:
+            st.caption(f"Signed in as {USER_EMAIL}" + (" · admin" if IS_ADMIN else " · not an admin account"))
+            if st.button("Sign out", key="adm_logout", width="stretch"):
+                st.logout()
+        elif AUTH_SET:
+            if st.button("Sign in with Google", key="adm_login", width="stretch"):
+                st.login()
+        if ADMIN_PIN and not st.session_state.get("admin_ok"):
+            _pin = st.text_input("Reviewer PIN", type="password", key="pin_sidebar")
+            if st.button("Unlock full view", key="unlock_sidebar", width="stretch"):
+                st.session_state.admin_ok = _pin == str(ADMIN_PIN)
+                if not st.session_state.admin_ok:
+                    st.session_state.pin_bad = True
+                st.rerun()
+            if st.session_state.pop("pin_bad", False):
+                st.caption("That PIN did not match.")
+        elif ADMIN_PIN and st.session_state.get("admin_ok"):
+            if st.button("Lock (back to the simple view)", key="lock_sidebar", width="stretch"):
+                st.session_state.admin_ok = False
+                st.rerun()
+        if not ADMIN_PIN and not AUTH_SET:
+            st.caption("No reviewer PIN or sign-in is set, so everyone sees every tab. Add ADMIN_PIN, or an [auth] "
+                       "section for Google sign-in, in Secrets to give general users the simple view.")
+        elif not IS_ADMIN:
+            st.caption("The simple view shows what most people need. Admins see every tab.")
 if st.query_params.get("font") != _f:
     st.query_params["font"] = _f
 if FONT_ZOOM[_f] != 1.0:
@@ -1219,6 +1271,7 @@ st.markdown(
     unsafe_allow_html=True)
 if demo:
     st.info("Demo mode: synthetic prices. Switch it off in Settings for the live market feed.")
+st.markdown(ax.TIP_CSS, unsafe_allow_html=True)       # hover notes (data-tip) and the compact hover tables
 carbon_live_strip()
 
 
@@ -1265,9 +1318,11 @@ def practice_status():
 
 PRACTICE, PRACTICE_WHY = practice_status()
 
-tab_i, tab_t, tab_r, tab_p, tab_q, tab_d, tab_g, tab_b, tab_s, tab_gold, tab_a = st.tabs(["⚡ Intraday", "📒 Trade log", "🔭 Strategy lab",
-                                                           "🌅 Pre-market", "🌇 Post-market", "🧠 Analyst desk", "🎯 Agent scores", "🧪 Backtest", "📈 Swing picks",
-                                                           "🪙 Gold", "🗂 Audit log"])
+_TABS = ax.visible_tabs(IS_ADMIN)
+_TAB = dict(zip([k for k, _ in _TABS], st.tabs([lab for _, lab in _TABS])))
+# Tabs this session may not see are None: their code below is skipped, so nothing of them reaches the browser.
+tab_i, tab_t, tab_r, tab_p, tab_q, tab_d, tab_g, tab_b, tab_s, tab_gold, tab_a = (
+    _TAB.get(k) for k in ("i", "t", "r", "p", "q", "d", "g", "b", "s", "gold", "a"))
 
 # ============================================================================ intraday
 REFRESH = {"Off": 0, "30 seconds": 30, "1 minute": 60, "2 minutes": 120, "5 minutes": 300,
@@ -1684,9 +1739,11 @@ with tab_i:
             st.markdown("".join(f'<div class="sl alert"><span class="t">{a["t"]:%H:%M}</span><span>{a["icon"]}</span>'
                                 f'<span>{html.escape(a["msg"])}</span></div>' for a in ss.alerts[:25]),
                         unsafe_allow_html=True)
-            st.caption("Alerts show while this page is open. Everything is also kept in the Audit log tab for 7 days.")
+            st.caption("Alerts show while this page is open." + (" Everything is also kept in the Audit log tab for 7 days."
+                                                                  if IS_ADMIN else ""))
         ss.alerts_shown = True
-        shadow_view(shadow)
+        if IS_ADMIN:                    # practice-only book: useful to the reviewer, confusing to everyone else
+            shadow_view(shadow)
         adv, dec = int((S.chg_pct > 0).sum()), int((S.chg_pct < 0).sum())
         kpis([("Session", f'{pd.Timestamp(S.date.iloc[0]):%d %b %Y}', f"{len(S)} stocks scanned"),
               ("Breadth", f'<span class="up">▲{adv}</span> <span class="down">▼{dec}</span>', "up vs down on the day"),
@@ -1700,13 +1757,13 @@ with tab_i:
             st.markdown('<div class="sl note">🏛️ <b>First to fire</b>: ' + html.escape(", ".join(a_["name"] for a_ in CFG["race"]))
                         + f' are armed on the top {FOCUS_N or len(symbols)} Nifty stocks. The first armed strategy to '
                         'trigger on a stock is traded at once; the Risk agent still applies its caps. '
-                        'Details in 🔭 Strategy lab.</div>', unsafe_allow_html=True)
+                        + ('Details in 🔭 Strategy lab.' if IS_ADMIN else '') + '</div>', unsafe_allow_html=True)
         elif CFG_BASE.get("panel") and PANEL and not RACE:
             st.markdown('<div class="sl note">🏛️ <b>Recommendation panel</b>: ' + (
                 f'today\'s signals come from the <b>{html.escape(PANEL["pick"]["name"])}</b> specialist, picked by the Selector '
                 f'from 8 — {html.escape(PANEL["pick"]["label"])}.' if PANEL["pick"] else
                 'the Selector is standing aside today; the classic engine still runs for practice.')
-                + ' Details in 🔭 Strategy lab.</div>', unsafe_allow_html=True)
+                + (' Details in 🔭 Strategy lab.' if IS_ADMIN else '') + '</div>', unsafe_allow_html=True)
         if PRACTICE:
             st.markdown('<div class="sl warnbox"><b>Practice only — not trade recommendations.</b> These signals are shown '
                         f'for paper trading because {html.escape(PRACTICE_WHY)}. They switch back to normal recommendations '
@@ -1878,12 +1935,19 @@ with tab_t:
             V = V[V.symbol.str.contains(q.strip().upper(), regex=False)]
         ex = V[V.status == "CLOSED"]
         net = ex.pnl.sum() if len(ex) else 0.0
-        kpis([("Paper trades", len(V[V.status != "SKIPPED"]), f"{int((V.status == 'OPEN').sum())} open now"),
-              ("Win rate", f"{(ex.r > 0).mean() * 100:.0f}%" if len(ex) else "—", f"{len(ex)} closed"),
+        kpis([("Paper trades", len(V[V.status != "SKIPPED"]), f"{int((V.status == 'OPEN').sum())} open now",
+               "Recommendations the Trader agent paper-traded in this period. Skipped signals are not counted."),
+              ("Win rate", f"{(ex.r > 0).mean() * 100:.0f}%" if len(ex) else "—", f"{len(ex)} closed",
+               "Share of closed trades that made money after costs."),
               ("Net P&L", f'<span class="{"up" if net >= 0 else "down"}">{"▲" if net >= 0 else "▼"} {inr(abs(net), 0)}</span>',
-               "after costs"),
-              ("Per trade", f"{ex.r.mean():+.2f}R" if len(ex) else "—", "average result"),
-              ("Logged live", f"{V.live.mean() * 100:.0f}%" if len(V) else "—", "recorded at recommendation time")])
+               "after costs", f"Profit or loss of all closed paper trades, after {A.cost_pct:g}% costs. "
+                              f"Each trade risks ₹{RISK_RS:,.0f}."),
+              ("Per trade", f"{ex.r.mean():+.2f}R" if len(ex) else "—", "average result",
+               f"Average result per closed trade in R. 1R = the amount risked on a trade (₹{RISK_RS:,.0f}), "
+               "so +0.5R means each trade made half of what it risked."),
+              ("Logged live", f"{V.live.mean() * 100:.0f}%" if len(V) else "—", "recorded at recommendation time",
+               "Share of trades written to the log at the moment they were recommended, rather than filled in "
+               "later from the day's prices. Higher means the record is more trustworthy.")])
         st.markdown(f'<div class="sl analyst"><b>🔎 Analyst</b><br>{html.escape(ag.analyst_summary(V, CFG, API_KEY if API_KEY else None))}</div>',
                     unsafe_allow_html=True)
         if len(ex) >= 2:
@@ -1911,13 +1975,23 @@ with tab_t:
                 "R": R.r.map(lambda v: f"{'▲' if v > 0 else '▼' if v < 0 else '•'} {v:+.2f}" if pd.notna(v) else "—"),
                 "P&L ₹": R.pnl, "Status": R.status, "Your review": R.verdict.map(
                     {"agree": "👍 agree", "disagree": "👎 disagree", "unsure": "🤔 unsure"}).fillna("")})
-            sty = tab.style.map(lambda v: f"color:{UP};font-weight:600" if str(v).startswith("▲") else
-                                f"color:{DOWN};font-weight:600" if str(v).startswith("▼") else "", subset=["Side", "R"]) \
-                           .map(lambda v: f"color:{UP}" if isinstance(v, (int, float)) and v > 0 else
-                                f"color:{DOWN}" if isinstance(v, (int, float)) and v < 0 else "", subset=["P&L ₹"]) \
-                           .format({"Entry ₹": "{:,.2f}", "Stop ₹": "{:,.2f}", "Target ₹": "{:,.2f}", "Exit ₹": "{:,.2f}",
-                                    "P&L ₹": "{:+,.0f}", "Qty": "{:,.0f}"}, na_rep="—")
-            st.dataframe(sty, hide_index=True, width="stretch", height=min(35 * (len(tab) + 1) + 3, 460))
+            _n_opts = [30] + ([100] if len(R) > 100 else []) + [len(R)]
+            _n_show = st.radio("Rows", _n_opts, horizontal=True, key="tl_rows",
+                               format_func=lambda n_: f"All {n_}" if n_ == len(R) else f"Latest {n_}",
+                               label_visibility="collapsed") if len(R) > 30 else len(R)
+            st.caption("Hover over a row (or tap it on a phone) for the full trade: stop, target, quantity, how it "
+                       "closed and what helped or hurt.")
+            st.markdown(ax.trade_table_html(R.head(int(_n_show)).to_dict("records"), _hm, UP, DOWN),
+                        unsafe_allow_html=True)
+            if IS_ADMIN:
+                with st.expander("Full table · every column, sortable"):
+                    sty = tab.style.map(lambda v: f"color:{UP};font-weight:600" if str(v).startswith("▲") else
+                                        f"color:{DOWN};font-weight:600" if str(v).startswith("▼") else "", subset=["Side", "R"]) \
+                                   .map(lambda v: f"color:{UP}" if isinstance(v, (int, float)) and v > 0 else
+                                        f"color:{DOWN}" if isinstance(v, (int, float)) and v < 0 else "", subset=["P&L ₹"]) \
+                                   .format({"Entry ₹": "{:,.2f}", "Stop ₹": "{:,.2f}", "Target ₹": "{:,.2f}", "Exit ₹": "{:,.2f}",
+                                            "P&L ₹": "{:+,.0f}", "Qty": "{:,.0f}"}, na_rep="—")
+                    st.dataframe(sty, hide_index=True, width="stretch", height=min(35 * (len(tab) + 1) + 3, 460))
             if R.strategy.nunique() > 1:          # compare strategies side by side
                 cl_ = R[R.status == "CLOSED"]
                 if len(cl_):
@@ -2009,27 +2083,28 @@ with tab_t:
 
             st.markdown('<div class="sl" style="font-weight:700;margin:10px 0 2px">Your review of this recommendation</div>',
                         unsafe_allow_html=True)
-            ok_edit = admin_gate("tradelog")
-            hv = T_.human or {}
-            c1, c2 = st.columns([1.4, 2.6])
-            verdict = c1.radio("Was the recommendation sound?", ["agree", "disagree", "unsure"], horizontal=True,
-                               index=["agree", "disagree", "unsure"].index(hv.get("verdict", "unsure")),
-                               format_func={"agree": "👍 Agree", "disagree": "👎 Disagree", "unsure": "🤔 Unsure"}.get,
-                               key=f"hv_{T_.key}", disabled=not ok_edit)
-            tags = c2.multiselect("What drove it, in your view?", ["Market direction", "Entry timing", "Stop placement",
-                                  "Target too far", "Window too short", "Window too long", "News / event", "Volume",
-                                  "Position size", "Good setup", "Bad setup", "Luck / noise"],
-                                  default=hv.get("tags", []), key=f"ht_{T_.key}", disabled=not ok_edit)
-            note = st.text_input("Note", value=hv.get("note", ""), key=f"hn_{T_.key}", disabled=not ok_edit,
-                                 placeholder="What should the agents learn from this one?")
-            if st.button("Save review", disabled=not ok_edit, key=f"hs_{T_.key}"):
-                who = ss.get("reviewer", "Reviewer")
-                STORE.paper_review(T_.key, dict(verdict=verdict, tags=tags, note=note, by=who, ts=now_ist().isoformat()))
-                STORE.log("Reviewer", "trade-review", f"{who} reviewed {T_.symbol} {side_w} {T_.rec_time:%d %b %H:%M}: "
-                          f"{verdict}" + (f" · {', '.join(tags)}" if tags else "") + (f" — {note}" if note else ""),
-                          symbol=T_.symbol, dkey=f"hrev|{T_.key}|{now_ist():%Y%m%d%H%M%S}")
-                st.toast("Review saved", icon="✅")
-                st.rerun()
+            if IS_ADMIN:
+                ok_edit = admin_gate("tradelog")
+                hv = T_.human or {}
+                c1, c2 = st.columns([1.4, 2.6])
+                verdict = c1.radio("Was the recommendation sound?", ["agree", "disagree", "unsure"], horizontal=True,
+                                   index=["agree", "disagree", "unsure"].index(hv.get("verdict", "unsure")),
+                                   format_func={"agree": "👍 Agree", "disagree": "👎 Disagree", "unsure": "🤔 Unsure"}.get,
+                                   key=f"hv_{T_.key}", disabled=not ok_edit)
+                tags = c2.multiselect("What drove it, in your view?", ["Market direction", "Entry timing", "Stop placement",
+                                      "Target too far", "Window too short", "Window too long", "News / event", "Volume",
+                                      "Position size", "Good setup", "Bad setup", "Luck / noise"],
+                                      default=hv.get("tags", []), key=f"ht_{T_.key}", disabled=not ok_edit)
+                note = st.text_input("Note", value=hv.get("note", ""), key=f"hn_{T_.key}", disabled=not ok_edit,
+                                     placeholder="What should the agents learn from this one?")
+                if st.button("Save review", disabled=not ok_edit, key=f"hs_{T_.key}"):
+                    who = ss.get("reviewer", "Reviewer")
+                    STORE.paper_review(T_.key, dict(verdict=verdict, tags=tags, note=note, by=who, ts=now_ist().isoformat()))
+                    STORE.log("Reviewer", "trade-review", f"{who} reviewed {T_.symbol} {side_w} {T_.rec_time:%d %b %H:%M}: "
+                              f"{verdict}" + (f" · {', '.join(tags)}" if tags else "") + (f" — {note}" if note else ""),
+                              symbol=T_.symbol, dkey=f"hrev|{T_.key}|{now_ist():%Y%m%d%H%M%S}")
+                    st.toast("Review saved", icon="✅")
+                    st.rerun()
 
             # ---------------- drivers across the log
             section("What drives the results", "every closed trade's factors, averaged")
@@ -2142,7 +2217,7 @@ with tab_s:
                            if _fw.get("n") else "no trades have closed yet — give it 2–3 weeks.")
                         + '</div>', unsafe_allow_html=True)
             if st.button("↩️ Back to the default swing settings", key="sw_reset",
-                         disabled=bool(ADMIN_PIN) and not ss.get("admin_ok", False)):
+                         disabled=bool(ADMIN_PIN) and not IS_ADMIN):
                 v = save_cfg(STORE, CFG_STATE, ag.merged({**CFG, "swing": {}}), "Swing agent: back to default settings",
                              ss.get("reviewer", "Reviewer"), {"swing": {}})
                 swing_cached.clear(), swing_compare_cached.clear()
@@ -2174,7 +2249,7 @@ with tab_s:
                                                      else ""), subset=["Verdict"]),
                              hide_index=True, width="stretch")
                 good_ = CMP[CMP.verdict == "Holds up"].sort_values("exp_late", ascending=False)
-                _sw_edit = ((not ADMIN_PIN) or ss.get("admin_ok", False)) and not CFG_STATE.get("offline")
+                _sw_edit = ((not ADMIN_PIN) or IS_ADMIN) and not CFG_STATE.get("offline")
                 for _i, g2_ in good_.iterrows():
                     if st.button(f"✓ Switch the swing agent to: {g2_['name']} ({g2_.what})", key=f"swa_{_i}",
                                  disabled=not _sw_edit, type="primary", width="stretch"):
@@ -2366,217 +2441,218 @@ def _premarket_today(store, day):
     return next((e for e in _premarket_log(store) if str(e.get("day")) == str(day)), None)
 
 
-with tab_d:
-    cost_ = float(CFG["cost_pct"])
-    ss_ = st.session_state
-    section("Analyst desk", "research analysts · macro strategist · portfolio manager — shadow mode")
-    st.markdown('<div class="sl note">At 09:30 IST the desk meets with only what is known by then — the first 15 '
-                'minutes, earlier sessions and the Sentinel\'s pre-open notes. Each <b>research analyst</b> gives a '
-                'view on one stock for the rest of the day (long, short or no view) with a thesis and what would '
-                'prove it wrong; the <b>portfolio manager</b> turns the views, the market regime and the armed '
-                'strategy specialists into a plan. Every view is <b>scored like a real desk scores its analysts</b>: '
-                f'the stock\'s move from 09:30 to 15:15 in the called direction, minus {cost_:g}% costs. An LLM '
-                f'({html.escape(LLM_NAME)}) writes the views when its API key is set; a rule-based analyst runs alongside as the benchmark it '
-                'has to beat. <b>Shadow mode</b>: the desk never changes a live trade — its record decides whether '
-                'it should.</div>', unsafe_allow_html=True)
-    try:
-        H = desk_history(demo, symbols, f"{now_ist():%Y-%m-%d}", cost_)
-    except Exception as e:
-        H = None
-        STORE.log("Desk", "error", f"Desk history could not be built: {e}", dkey=f"desk-err|{now_ist():%Y%m%d%H}")
-    tok_ = f"{ss_.get('tok', 0)}-{int(ss_.get('tok_t', time.time()) // 60)}"
-    live_, _ = fetch_intraday(symbols, demo, 15, tok_)
-    lidx_ = fetch_index_cached(demo, 0 if demo else tok_)
-    focus_ = rs.focus_symbols(list(live_), int(CFG.get("focus_n") or 20) or 20)
-    LP = {s_: dk.prep(live_[s_]) for s_ in focus_ if s_ in live_}
-    ib_ = lidx_.get("intraday")
-    NP_ = dk.prep(ib_) if isinstance(ib_, pd.DataFrame) and len(ib_) else None
-    d_live = max((max(p_["days"]) for p_ in LP.values() if p_), default=now_ist().date())
-    if not demo:
-        d_live = min(d_live, now_ist().date())
-    briefs = {s_: dk.brief(p_, d_live) for s_, p_ in LP.items()}
-    sent_today = {}
-    try:
-        sl_ = STORE.sentinel_list(days=3)
-        for r_ in sl_[sl_.day == str(d_live)].itertuples():
-            sent_today[r_.symbol] = dict(level=r_.level, reasons=(r_.data or {}).get("reasons"))
-    except Exception:
-        pass
-    mac = dk.macro(NP_, briefs, lidx_.get("vix"), d_live)
-    met = sum(1 for b_ in briefs.values() if b_ and np.isfinite(b_["m15"])) >= max(3, len(briefs) // 2)
+if tab_d is not None:
+    with tab_d:
+        cost_ = float(CFG["cost_pct"])
+        ss_ = st.session_state
+        section("Analyst desk", "research analysts · macro strategist · portfolio manager — shadow mode")
+        st.markdown('<div class="sl note">At 09:30 IST the desk meets with only what is known by then — the first 15 '
+                    'minutes, earlier sessions and the Sentinel\'s pre-open notes. Each <b>research analyst</b> gives a '
+                    'view on one stock for the rest of the day (long, short or no view) with a thesis and what would '
+                    'prove it wrong; the <b>portfolio manager</b> turns the views, the market regime and the armed '
+                    'strategy specialists into a plan. Every view is <b>scored like a real desk scores its analysts</b>: '
+                    f'the stock\'s move from 09:30 to 15:15 in the called direction, minus {cost_:g}% costs. An LLM '
+                    f'({html.escape(LLM_NAME)}) writes the views when its API key is set; a rule-based analyst runs alongside as the benchmark it '
+                    'has to beat. <b>Shadow mode</b>: the desk never changes a live trade — its record decides whether '
+                    'it should.</div>', unsafe_allow_html=True)
+        try:
+            H = desk_history(demo, symbols, f"{now_ist():%Y-%m-%d}", cost_)
+        except Exception as e:
+            H = None
+            STORE.log("Desk", "error", f"Desk history could not be built: {e}", dkey=f"desk-err|{now_ist():%Y%m%d%H}")
+        tok_ = f"{ss_.get('tok', 0)}-{int(ss_.get('tok_t', time.time()) // 60)}"
+        live_, _ = fetch_intraday(symbols, demo, 15, tok_)
+        lidx_ = fetch_index_cached(demo, 0 if demo else tok_)
+        focus_ = rs.focus_symbols(list(live_), int(CFG.get("focus_n") or 20) or 20)
+        LP = {s_: dk.prep(live_[s_]) for s_ in focus_ if s_ in live_}
+        ib_ = lidx_.get("intraday")
+        NP_ = dk.prep(ib_) if isinstance(ib_, pd.DataFrame) and len(ib_) else None
+        d_live = max((max(p_["days"]) for p_ in LP.values() if p_), default=now_ist().date())
+        if not demo:
+            d_live = min(d_live, now_ist().date())
+        briefs = {s_: dk.brief(p_, d_live) for s_, p_ in LP.items()}
+        sent_today = {}
+        try:
+            sl_ = STORE.sentinel_list(days=3)
+            for r_ in sl_[sl_.day == str(d_live)].itertuples():
+                sent_today[r_.symbol] = dict(level=r_.level, reasons=(r_.data or {}).get("reasons"))
+        except Exception:
+            pass
+        mac = dk.macro(NP_, briefs, lidx_.get("vix"), d_live)
+        met = sum(1 for b_ in briefs.values() if b_ and np.isfinite(b_["m15"])) >= max(3, len(briefs) // 2)
 
-    # ---- records: rules over history; Claude from its stored notes
-    outs = dict(H["outs"]) if H else {}
-    for s_, p_ in LP.items():                                   # today's move, once 15:15 has passed
-        for d_, o_ in p_["out"].items():
-            outs.setdefault((d_, s_), o_)
-    R_ = dk.score(H["calls"], outs, cost_) if H else pd.DataFrame()
-    RP_ = dk.score(H["pm"], outs, cost_) if H else pd.DataFrame()
-    LOG = _desk_log(STORE)
-    C_ = dk.score(_desk_calls(LOG), outs, cost_)
-    CP_ = dk.score(_desk_calls(LOG, "pm"), outs, cost_)
-    sR, sRP, sC, sCP = dk.summary(R_), dk.summary(RP_), dk.summary(C_), dk.summary(CP_)
+        # ---- records: rules over history; Claude from its stored notes
+        outs = dict(H["outs"]) if H else {}
+        for s_, p_ in LP.items():                                   # today's move, once 15:15 has passed
+            for d_, o_ in p_["out"].items():
+                outs.setdefault((d_, s_), o_)
+        R_ = dk.score(H["calls"], outs, cost_) if H else pd.DataFrame()
+        RP_ = dk.score(H["pm"], outs, cost_) if H else pd.DataFrame()
+        LOG = _desk_log(STORE)
+        C_ = dk.score(_desk_calls(LOG), outs, cost_)
+        CP_ = dk.score(_desk_calls(LOG, "pm"), outs, cost_)
+        sR, sRP, sC, sCP = dk.summary(R_), dk.summary(RP_), dk.summary(C_), dk.summary(CP_)
 
-    # ---- today's Claude desk: once a day after 09:30 on market days, never in demo
-    entry = next((e for e in LOG if str(e.get("day")) == str(d_live)), None)
-    att = _desk_attempts()
-    can_llm = bool(API_KEY) and not demo and met and d_live == now_ist().date() and now_ist().weekday() < 5
-    if can_llm and entry is None and time.time() - att.get(str(d_live), 0) > 1800:
-        att[str(d_live)] = time.time()
-        armed_ = PANEL.get("armed") if PANEL else None
-        with st.spinner(f"The analyst desk is writing today's notes ({LLM_NAME})…"), cb.run("Analyst desk"):
-            xc_ = nse_desk_cached(tuple(focus_), str(d_live)) if nsemcp.CFG["enabled"] else {}
-            if xc_.get("macro"):
-                mac = dict(mac, exchange=xc_["macro"])
-            prior_ = pm.prior_text(_premarket_today(STORE, d_live))
-            vws, err1 = dk.llm_views(focus_, briefs, mac, sent_today, dk.record_text(sC), dk.lessons(C_), API_KEY, cost_,
-                                     exch=xc_.get("stocks"), prior=prior_)
-            pm_, err2 = dk.llm_pm(vws, mac, armed_, dk.record_text(sC), API_KEY, cost_, prior=prior_) if vws else (None, err1)
-        if vws:
-            entry = dict(day=str(d_live), ts=now_ist().isoformat(), provider=LLM_PROVIDER,
-                         analyst_model=ag.llm_model("fast"), pm_model=ag.llm_model("smart") if pm_ else None, macro=_nanfree(mac), views=vws,
-                         prior=bool(prior_),
-                         pm=pm_ or dk.rule_pm(vws, mac, armed_))
-            LOG = sorted([e for e in LOG if str(e.get("day")) != str(d_live)] + [entry], key=lambda e: e["day"])[-90:]
-            try:
-                STORE.kv_set("desk_llm_log", LOG)
-            except Exception:
-                pass
-            STORE.log("Desk", "notes", f"{LLM_NAME} desk ({ag.llm_model('fast')}): {sum(v['view'] != 'none' for v in vws)} views on {len(vws)} "
-                      f"stocks; PM stance {entry['pm'].get('stance')}" + ("" if pm_ else f" (PM fell back to rules: {err2})"),
-                      dkey=f"desk|{d_live}")
-        else:
-            STORE.log("Desk", "error", f"{LLM_NAME} desk did not answer ({err1}); rule desk used", dkey=f"desk-llm-err|{d_live}")
-
-    if entry:
-        views_today, pm_today = entry["views"], entry["pm"]
-        by_ = PROVIDER_NAMES.get(entry.get("provider", "anthropic"), "LLM")
-    else:
-        views_today = [dk.rule_view(s_, briefs.get(s_), mac, sent_today.get(s_)) for s_ in focus_ if s_ in briefs]
-        pm_today, by_ = dk.rule_pm(views_today, mac, PANEL.get("armed") if PANEL else None), "Rules"
-
-    # ---- today
-    kpis([("Desk", by_, ("writes today's views" if entry else "no LLM key" if not API_KEY else
-                         "LLM writes at 09:30 IST" if not met else "LLM unavailable today")),
-          ("Regime", dk.REGIME_TXT.get(pm_today.get("regime", mac["regime"]), "—"), f"rule read: {dk.REGIME_TXT[mac['regime']]}"),
-          ("Nifty first 15 min", f"{mac['n_m15']:+.2f}%" if np.isfinite(mac["n_m15"]) else "—",
-           f"gap {mac['n_gap']:+.2f}%" if np.isfinite(mac["n_gap"]) else ""),
-          ("Breadth", f"{mac['breadth'] * 100:.0f}%" if np.isfinite(mac["breadth"]) else "—", "focus stocks up"),
-          ("Stance", {"normal": "Normal", "cautious": "Cautious", "stand_aside": "Stand aside"}.get(pm_today.get("stance"), "—"),
-           f"session {d_live:%d %b}")])
-    if not met:
-        st.info("The desk meets at 09:30 IST, once the first 15 minutes are in. Its track record is below.")
-    else:
-        fc = pm_today.get("focus") or []
-        # the plan only counts as recommendations once the desk that wrote it has a proven record
-        DESK_OK, DESK_WHY = dk.trusted(CP_ if entry else RP_)
-        verdict_, why_ = dk.day_verdict(pm_today, DESK_OK, DESK_WHY)
-        if verdict_ == "skip":
-            st.markdown('<div class="sl warnbox"><b>No-trade day.</b> ' + html.escape(why_.capitalize())
-                        + ' — nothing here is worth real money today.</div>', unsafe_allow_html=True)
-        elif verdict_ == "practice":
-            st.markdown('<div class="sl warnbox"><b>Practice only — not trade recommendations.</b> These calls are '
-                        f'for paper trading because {html.escape(why_)}. They count as recommendations once the record '
-                        'is long enough and still positive after costs.</div>', unsafe_allow_html=True)
-        st.markdown('<div class="sl prop"><div class="t">Portfolio manager — today\'s plan</div><div>'
-                    + html.escape(pm_today.get("note", "")) + "</div>"
-                    + ("".join(f'<div>• <b>{html.escape(f_["symbol"])}</b> {"▲ long" if f_["side"] == "long" else "▼ short"} · '
-                               f'size {f_["size"]:.2f}× · {html.escape(f_.get("why", ""))}</div>' for f_ in fc)
-                       or "<div>• No focus trades.</div>")
-                    + f'<div class="note">Favour: {html.escape(", ".join(pm_today.get("favour") or []) or "—")} · '
-                      f'Avoid: {html.escape(", ".join(pm_today.get("avoid") or []) or "—")}</div></div>',
-                    unsafe_allow_html=True)
-        rows_ = []
-        for v in views_today:
-            b_ = briefs.get(v["symbol"]) or {}
-            last_ = float(live_[v["symbol"]].Close.iloc[-1]) if v["symbol"] in live_ else np.nan
-            side_ = {"long": 1, "short": -1}.get(v["view"], 0)
-            px_ = b_.get("price", np.nan)
-            mv = (last_ / px_ - 1) * 100 * side_ if side_ and px_ and np.isfinite(px_) else np.nan
-            rows_.append({"Stock": v["symbol"], "View": {"long": "▲ Long", "short": "▼ Short"}.get(v["view"], "— none"),
-                          "Conf.": v["confidence"], "Thesis": v["thesis"], "Wrong if": v.get("invalidation", ""),
-                          "Setup": v.get("setup", ""), "Since 09:30": mv})
-        st.dataframe(pd.DataFrame(rows_).style.format({"Conf.": "{:.2f}",
-                                                       "Since 09:30": lambda x: "" if pd.isna(x) else f"{x:+.2f}%"}),
-                     hide_index=True, width="stretch")
-
-    # ---- track record
-    section("Track record", f"after {cost_:g}% costs · views held 09:30 → 15:15 · 'no view' scores zero")
-
-    def _k(name, s_):
-        if not s_.get("calls"):
-            return (name, "—", "no scored calls yet")
-        return (name, f"{s_['avg']:+.2f}%", f"per call · {s_['calls']} calls · right {s_['hit'] * 100:.0f}% · {s_['days']} sessions")
-    kpis([_k("LLM analysts", sC), _k("LLM PM focus", sCP), _k("Rule analysts", sR), _k("Rule PM focus", sRP)])
-    if not API_KEY:
-        st.info("No LLM is connected, so the desk runs on its rule-based analysts. Free options: a Groq key "
-                "(console.groq.com) as `GROQ_API_KEY`, or a Gemini key (aistudio.google.com) as `GEMINI_API_KEY`, "
-                "in the Streamlit app's Settings → Secrets; `ANTHROPIC_API_KEY` uses Claude (paid). From the next "
-                "market day the LLM writes the views at 09:30 IST and builds its own record next to the rules — "
-                "two calls a day, well inside the free limits.")
-    elif LOG:
-        used_ = sorted({f"{PROVIDER_NAMES.get(e.get('provider', 'anthropic'), '?')} · {e.get('analyst_model', '?')}" for e in LOG})
-        st.caption("LLM desk notes written by: " + ", ".join(used_) + ". Compare records only across enough sessions.")
-    if not R_.empty and (R_.view != "none").any():
-        cur = R_[R_.view != "none"].groupby("day").net.sum().cumsum().rename("Rule analysts").to_frame()
-        if not C_.empty and (C_.view != "none").any():
-            cur = cur.join(C_[C_.view != "none"].groupby("day").net.sum().cumsum().rename("LLM analysts"),
-                           how="outer").ffill()
-        st.line_chart(cur, height=200)
-        st.caption("Cumulative % after costs, summed over each session's calls. Every point is a view written "
-                   "before the outcome — a desk earns its place only if this keeps rising.")
-    try:
-        hrows = history_cached(demo, symbols, f"{now_ist():%Y-%m-%d}", ARGS_KEY, A)[0]
-        vb = {(c["day"], c["symbol"]): c["view"] for c in (H["calls"] if H else [])}
-        vb.update({(c["day"], c["symbol"]): c["view"] for c in _desk_calls(LOG)})
-        F_ = dk.as_filter(hrows, vb)
-        if sum(v["n"] for v in F_.values()):
-            section("Desk as a filter", "the live engine's own signals after 09:30, grouped by the desk's view")
-            kpis([(k.capitalize() if k != "no view" else "No view", f"{v['avg']:+.2f}R" if v["n"] else "—",
-                   f"{v['n']} signals · won {v['win'] * 100:.0f}%" if v["n"] else "no signals") for k, v in F_.items()])
-            st.caption("If signals the desk agrees with clearly beat those it opposes, over enough signals, the desk is "
-                       "adding judgement the rules lack and can be promoted from shadow mode to a filter.")
-    except Exception:
-        pass
-    src_ = C_ if not C_.empty else R_
-    if not src_.empty:
-        with st.expander("Lessons the desk keeps (costliest recent calls)"):
-            st.text(dk.lessons(src_, 8) or "No losing calls yet.")
-
-    # ---- NSE research sub-agent: the LLM calls NSE's MCP tools (Bhavcopy + Live) itself to answer one question
-    section("NSE research agent", "ask about any NSE stock or index — answered from NSE's own MCP data")
-    if not nsemcp.CFG["enabled"]:
-        st.caption("NSE MCP is switched off (NSE_MCP = \"off\" in Secrets).")
-    elif demo:
-        st.caption("Switch Demo mode off to use the NSE research agent — it reads the real exchange data.")
-    else:
-        with st.form("nse_research"):
-            q_ = st.text_input("Question", placeholder="e.g. How has TCS done against Nifty IT over 6 months, and any ex-dates coming up?")
-            sym_ = st.text_input("Stock symbol (optional — used for the snapshot when no LLM key is set)", max_chars=20)
-            go_ = st.form_submit_button("Ask the NSE agent")
-        if go_ and (q_.strip() or sym_.strip()):
-            if API_KEY and q_.strip():
-                with st.spinner(f"{LLM_NAME} is calling NSE's tools…"), cb.run("NSE research agent"):
-                    res_ = nsemcp.research(q_.strip() + (f" (symbol: {sym_.strip().upper()})" if sym_.strip() else ""), API_KEY)
-                if res_["answer"]:
-                    st.markdown(res_["answer"])
-                else:
-                    st.warning(f"The NSE agent could not answer ({res_['error']}).")
-                if res_["steps"]:
-                    st.caption("Tools called: " + " → ".join(
-                        f"{s_['tool']}({', '.join(f'{k}={v}' for k, v in (s_['args'] or {}).items())})"
-                        + ("" if s_["ok"] else " ✗") for s_ in res_["steps"]))
-                STORE.log("Research", "question", f"{LLM_NAME} NSE agent: {q_.strip()[:120]} — "
-                          f"{len(res_['steps'])} tool call(s)" + (f", error {res_['error']}" if res_["error"] else ""),
-                          dkey=f"nse-research|{time.time():.0f}")
+        # ---- today's Claude desk: once a day after 09:30 on market days, never in demo
+        entry = next((e for e in LOG if str(e.get("day")) == str(d_live)), None)
+        att = _desk_attempts()
+        can_llm = bool(API_KEY) and not demo and met and d_live == now_ist().date() and now_ist().weekday() < 5
+        if can_llm and entry is None and time.time() - att.get(str(d_live), 0) > 1800:
+            att[str(d_live)] = time.time()
+            armed_ = PANEL.get("armed") if PANEL else None
+            with st.spinner(f"The analyst desk is writing today's notes ({LLM_NAME})…"), cb.run("Analyst desk"):
+                xc_ = nse_desk_cached(tuple(focus_), str(d_live)) if nsemcp.CFG["enabled"] else {}
+                if xc_.get("macro"):
+                    mac = dict(mac, exchange=xc_["macro"])
+                prior_ = pm.prior_text(_premarket_today(STORE, d_live))
+                vws, err1 = dk.llm_views(focus_, briefs, mac, sent_today, dk.record_text(sC), dk.lessons(C_), API_KEY, cost_,
+                                         exch=xc_.get("stocks"), prior=prior_)
+                pm_, err2 = dk.llm_pm(vws, mac, armed_, dk.record_text(sC), API_KEY, cost_, prior=prior_) if vws else (None, err1)
+            if vws:
+                entry = dict(day=str(d_live), ts=now_ist().isoformat(), provider=LLM_PROVIDER,
+                             analyst_model=ag.llm_model("fast"), pm_model=ag.llm_model("smart") if pm_ else None, macro=_nanfree(mac), views=vws,
+                             prior=bool(prior_),
+                             pm=pm_ or dk.rule_pm(vws, mac, armed_))
+                LOG = sorted([e for e in LOG if str(e.get("day")) != str(d_live)] + [entry], key=lambda e: e["day"])[-90:]
+                try:
+                    STORE.kv_set("desk_llm_log", LOG)
+                except Exception:
+                    pass
+                STORE.log("Desk", "notes", f"{LLM_NAME} desk ({ag.llm_model('fast')}): {sum(v['view'] != 'none' for v in vws)} views on {len(vws)} "
+                          f"stocks; PM stance {entry['pm'].get('stance')}" + ("" if pm_ else f" (PM fell back to rules: {err2})"),
+                          dkey=f"desk|{d_live}")
             else:
-                lines_ = nsemcp.research_fallback(sym_.strip().upper())
-                if not API_KEY and q_.strip():
-                    st.caption(f"No LLM key, so here is the rule-based NSE snapshot instead — {LLM_SETUP}."
-                               + ("" if sym_.strip() else " Add a stock symbol to include that stock; "
-                                  "without one the snapshot covers the market only."))
-                st.markdown("\n".join(f"- {x}" for x in lines_) or "NSE's MCP servers did not answer.")
-        st.caption(nsemcp.DISCLAIMER)
+                STORE.log("Desk", "error", f"{LLM_NAME} desk did not answer ({err1}); rule desk used", dkey=f"desk-llm-err|{d_live}")
+
+        if entry:
+            views_today, pm_today = entry["views"], entry["pm"]
+            by_ = PROVIDER_NAMES.get(entry.get("provider", "anthropic"), "LLM")
+        else:
+            views_today = [dk.rule_view(s_, briefs.get(s_), mac, sent_today.get(s_)) for s_ in focus_ if s_ in briefs]
+            pm_today, by_ = dk.rule_pm(views_today, mac, PANEL.get("armed") if PANEL else None), "Rules"
+
+        # ---- today
+        kpis([("Desk", by_, ("writes today's views" if entry else "no LLM key" if not API_KEY else
+                             "LLM writes at 09:30 IST" if not met else "LLM unavailable today")),
+              ("Regime", dk.REGIME_TXT.get(pm_today.get("regime", mac["regime"]), "—"), f"rule read: {dk.REGIME_TXT[mac['regime']]}"),
+              ("Nifty first 15 min", f"{mac['n_m15']:+.2f}%" if np.isfinite(mac["n_m15"]) else "—",
+               f"gap {mac['n_gap']:+.2f}%" if np.isfinite(mac["n_gap"]) else ""),
+              ("Breadth", f"{mac['breadth'] * 100:.0f}%" if np.isfinite(mac["breadth"]) else "—", "focus stocks up"),
+              ("Stance", {"normal": "Normal", "cautious": "Cautious", "stand_aside": "Stand aside"}.get(pm_today.get("stance"), "—"),
+               f"session {d_live:%d %b}")])
+        if not met:
+            st.info("The desk meets at 09:30 IST, once the first 15 minutes are in. Its track record is below.")
+        else:
+            fc = pm_today.get("focus") or []
+            # the plan only counts as recommendations once the desk that wrote it has a proven record
+            DESK_OK, DESK_WHY = dk.trusted(CP_ if entry else RP_)
+            verdict_, why_ = dk.day_verdict(pm_today, DESK_OK, DESK_WHY)
+            if verdict_ == "skip":
+                st.markdown('<div class="sl warnbox"><b>No-trade day.</b> ' + html.escape(why_.capitalize())
+                            + ' — nothing here is worth real money today.</div>', unsafe_allow_html=True)
+            elif verdict_ == "practice":
+                st.markdown('<div class="sl warnbox"><b>Practice only — not trade recommendations.</b> These calls are '
+                            f'for paper trading because {html.escape(why_)}. They count as recommendations once the record '
+                            'is long enough and still positive after costs.</div>', unsafe_allow_html=True)
+            st.markdown('<div class="sl prop"><div class="t">Portfolio manager — today\'s plan</div><div>'
+                        + html.escape(pm_today.get("note", "")) + "</div>"
+                        + ("".join(f'<div>• <b>{html.escape(f_["symbol"])}</b> {"▲ long" if f_["side"] == "long" else "▼ short"} · '
+                                   f'size {f_["size"]:.2f}× · {html.escape(f_.get("why", ""))}</div>' for f_ in fc)
+                           or "<div>• No focus trades.</div>")
+                        + f'<div class="note">Favour: {html.escape(", ".join(pm_today.get("favour") or []) or "—")} · '
+                          f'Avoid: {html.escape(", ".join(pm_today.get("avoid") or []) or "—")}</div></div>',
+                        unsafe_allow_html=True)
+            rows_ = []
+            for v in views_today:
+                b_ = briefs.get(v["symbol"]) or {}
+                last_ = float(live_[v["symbol"]].Close.iloc[-1]) if v["symbol"] in live_ else np.nan
+                side_ = {"long": 1, "short": -1}.get(v["view"], 0)
+                px_ = b_.get("price", np.nan)
+                mv = (last_ / px_ - 1) * 100 * side_ if side_ and px_ and np.isfinite(px_) else np.nan
+                rows_.append({"Stock": v["symbol"], "View": {"long": "▲ Long", "short": "▼ Short"}.get(v["view"], "— none"),
+                              "Conf.": v["confidence"], "Thesis": v["thesis"], "Wrong if": v.get("invalidation", ""),
+                              "Setup": v.get("setup", ""), "Since 09:30": mv})
+            st.dataframe(pd.DataFrame(rows_).style.format({"Conf.": "{:.2f}",
+                                                           "Since 09:30": lambda x: "" if pd.isna(x) else f"{x:+.2f}%"}),
+                         hide_index=True, width="stretch")
+
+        # ---- track record
+        section("Track record", f"after {cost_:g}% costs · views held 09:30 → 15:15 · 'no view' scores zero")
+
+        def _k(name, s_):
+            if not s_.get("calls"):
+                return (name, "—", "no scored calls yet")
+            return (name, f"{s_['avg']:+.2f}%", f"per call · {s_['calls']} calls · right {s_['hit'] * 100:.0f}% · {s_['days']} sessions")
+        kpis([_k("LLM analysts", sC), _k("LLM PM focus", sCP), _k("Rule analysts", sR), _k("Rule PM focus", sRP)])
+        if not API_KEY:
+            st.info("No LLM is connected, so the desk runs on its rule-based analysts. Free options: a Groq key "
+                    "(console.groq.com) as `GROQ_API_KEY`, or a Gemini key (aistudio.google.com) as `GEMINI_API_KEY`, "
+                    "in the Streamlit app's Settings → Secrets; `ANTHROPIC_API_KEY` uses Claude (paid). From the next "
+                    "market day the LLM writes the views at 09:30 IST and builds its own record next to the rules — "
+                    "two calls a day, well inside the free limits.")
+        elif LOG:
+            used_ = sorted({f"{PROVIDER_NAMES.get(e.get('provider', 'anthropic'), '?')} · {e.get('analyst_model', '?')}" for e in LOG})
+            st.caption("LLM desk notes written by: " + ", ".join(used_) + ". Compare records only across enough sessions.")
+        if not R_.empty and (R_.view != "none").any():
+            cur = R_[R_.view != "none"].groupby("day").net.sum().cumsum().rename("Rule analysts").to_frame()
+            if not C_.empty and (C_.view != "none").any():
+                cur = cur.join(C_[C_.view != "none"].groupby("day").net.sum().cumsum().rename("LLM analysts"),
+                               how="outer").ffill()
+            st.line_chart(cur, height=200)
+            st.caption("Cumulative % after costs, summed over each session's calls. Every point is a view written "
+                       "before the outcome — a desk earns its place only if this keeps rising.")
+        try:
+            hrows = history_cached(demo, symbols, f"{now_ist():%Y-%m-%d}", ARGS_KEY, A)[0]
+            vb = {(c["day"], c["symbol"]): c["view"] for c in (H["calls"] if H else [])}
+            vb.update({(c["day"], c["symbol"]): c["view"] for c in _desk_calls(LOG)})
+            F_ = dk.as_filter(hrows, vb)
+            if sum(v["n"] for v in F_.values()):
+                section("Desk as a filter", "the live engine's own signals after 09:30, grouped by the desk's view")
+                kpis([(k.capitalize() if k != "no view" else "No view", f"{v['avg']:+.2f}R" if v["n"] else "—",
+                       f"{v['n']} signals · won {v['win'] * 100:.0f}%" if v["n"] else "no signals") for k, v in F_.items()])
+                st.caption("If signals the desk agrees with clearly beat those it opposes, over enough signals, the desk is "
+                           "adding judgement the rules lack and can be promoted from shadow mode to a filter.")
+        except Exception:
+            pass
+        src_ = C_ if not C_.empty else R_
+        if not src_.empty:
+            with st.expander("Lessons the desk keeps (costliest recent calls)"):
+                st.text(dk.lessons(src_, 8) or "No losing calls yet.")
+
+        # ---- NSE research sub-agent: the LLM calls NSE's MCP tools (Bhavcopy + Live) itself to answer one question
+        section("NSE research agent", "ask about any NSE stock or index — answered from NSE's own MCP data")
+        if not nsemcp.CFG["enabled"]:
+            st.caption("NSE MCP is switched off (NSE_MCP = \"off\" in Secrets).")
+        elif demo:
+            st.caption("Switch Demo mode off to use the NSE research agent — it reads the real exchange data.")
+        else:
+            with st.form("nse_research"):
+                q_ = st.text_input("Question", placeholder="e.g. How has TCS done against Nifty IT over 6 months, and any ex-dates coming up?")
+                sym_ = st.text_input("Stock symbol (optional — used for the snapshot when no LLM key is set)", max_chars=20)
+                go_ = st.form_submit_button("Ask the NSE agent")
+            if go_ and (q_.strip() or sym_.strip()):
+                if API_KEY and q_.strip():
+                    with st.spinner(f"{LLM_NAME} is calling NSE's tools…"), cb.run("NSE research agent"):
+                        res_ = nsemcp.research(q_.strip() + (f" (symbol: {sym_.strip().upper()})" if sym_.strip() else ""), API_KEY)
+                    if res_["answer"]:
+                        st.markdown(res_["answer"])
+                    else:
+                        st.warning(f"The NSE agent could not answer ({res_['error']}).")
+                    if res_["steps"]:
+                        st.caption("Tools called: " + " → ".join(
+                            f"{s_['tool']}({', '.join(f'{k}={v}' for k, v in (s_['args'] or {}).items())})"
+                            + ("" if s_["ok"] else " ✗") for s_ in res_["steps"]))
+                    STORE.log("Research", "question", f"{LLM_NAME} NSE agent: {q_.strip()[:120]} — "
+                              f"{len(res_['steps'])} tool call(s)" + (f", error {res_['error']}" if res_["error"] else ""),
+                              dkey=f"nse-research|{time.time():.0f}")
+                else:
+                    lines_ = nsemcp.research_fallback(sym_.strip().upper())
+                    if not API_KEY and q_.strip():
+                        st.caption(f"No LLM key, so here is the rule-based NSE snapshot instead — {LLM_SETUP}."
+                                   + ("" if sym_.strip() else " Add a stock symbol to include that stock; "
+                                      "without one the snapshot covers the market only."))
+                    st.markdown("\n".join(f"- {x}" for x in lines_) or "NSE's MCP servers did not answer.")
+            st.caption(nsemcp.DISCLAIMER)
 
 # ============================================================================ pre-market desk (shadow mode)
 def _pm_score(calls, oo, cost, syms):
@@ -2585,414 +2661,417 @@ def _pm_score(calls, oo, cost, syms):
     return dk.score([c for c in calls if c["symbol"] in syms], mo, cost)
 
 
-with tab_p:
-    cost_p = float(CFG["cost_pct"])
-    section("Pre-market desk", "08:30 IST brief from global cues · open check · 09:30 revision — shadow mode")
-    st.markdown('<div class="sl note">By 09:30 most of the overnight global move is already in the opening gap. So at '
-                '<b>08:30 IST</b> the desk forms its own view from what moved while India was shut — the US close '
-                '(including US semiconductors for IT), Asia\'s morning, USD/INR, the dollar, the US 10-year yield, '
-                'crude, copper and the US-listed shares of Infosys, Wipro, HDFC Bank and ICICI Bank — plus the '
-                'Sentinel\'s overnight news. It writes a <b>regime prior</b>, <b>sector tilts</b> and a '
-                '<b>conditional plan</b> per focus stock. At the <b>09:15 open</b> it checks whether the gap has '
-                'already used the idea up. At <b>09:30</b> the Analyst desk starts from this view and revises it. '
-                f'All three are scored: the 08:30 bias from the 09:15 open to 15:15, minus {cost_p:g}% costs, and the '
-                '09:30 revision on whether changing the view helped. <b>Shadow mode</b>: nothing here changes a live '
-                'trade.</div>', unsafe_allow_html=True)
-    if demo:
-        st.info("The pre-market desk reads real global markets — switch Demo mode off to see it.")
-    else:
-        try:
-            PH = premarket_history(demo, symbols, f"{now_ist():%Y-%m-%d}")
-        except Exception as e:
-            PH = None
-            STORE.log("PreMarket", "error", f"Pre-market history could not be built: {e}", dkey=f"pm-err|{now_ist():%Y%m%d%H}")
-        PLOG = _premarket_log(STORE)
-        now_p = now_ist()
-        today_p = now_p.date()
-        pe = next((e for e in PLOG if str(e.get("day")) == str(today_p)), None)
-
-        # fallback: the scheduled job did not write today's brief — build it here (cues still cut at 08:30)
-        att_p = _desk_attempts()
-        if (pe is None and now_p.weekday() < 5 and dtime(8, 30) <= now_p.time() < dtime(15, 30)
-                and time.time() - att_p.get(f"pm|{today_p}", 0) > 1800):
-            att_p[f"pm|{today_p}"] = time.time()
-            ser_ = premarket_cues_cached(f"{now_p:%Y%m%d%H}-{now_p.minute // 15}")
-            dl_ = lidx_.get("daily") if isinstance(lidx_, dict) else None
-            prev_ = sorted({d_.date() for d_ in pd.to_datetime(dl_.index)} if dl_ is not None and len(dl_) else set())
-            prev_ = [d_ for d_ in prev_ if d_ < today_p]
-            if ser_ and prev_:
-                vx_ = lidx_.get("vix")
-                vx_ = float(vx_.iloc[-1]) if vx_ is not None and len(vx_) else None
-                use_llm_ = bool(API_KEY) and now_p.time() < dtime(9, 15)      # after the open an LLM would see too much
-                with st.spinner("Writing the 08:30 pre-market brief…"):
-                    pe, perr_ = pm.build(ser_, today_p, prev_[-1], focus_, ag.SECTOR, PH["moves"] if PH else [], vx_,
-                                         sent_today, (mac.get("exchange") if isinstance(mac, dict) else None),
-                                         "no scored briefs yet", API_KEY if use_llm_ else None, cost_p, LLM_PROVIDER,
-                                         ag.llm_model("smart"),
-                                         po.lessons_text(next((e for e in reversed(_postmarket_log(STORE))
-                                                               if str(e.get("day")) < str(today_p)), None)))
-                if pe:
-                    pe["source"] = "app (scheduled job had not run)"
-                    PLOG = sorted([e for e in PLOG if str(e.get("day")) != str(today_p)] + [pe], key=lambda e: e["day"])[-90:]
-                    try:
-                        STORE.kv_set("premarket_log", PLOG)
-                    except Exception:
-                        pass
-                    STORE.log("PreMarket", "brief", f"08:30 brief built in the app ({'LLM' if pe.get('llm') else 'rules'})"
-                              + (f"; LLM: {perr_}" if perr_ else ""), dkey=f"premarket|{today_p}")
-
-        # ---- today
-        oo_live = {}
-        for s_, df_ in live_.items():
-            for d_, v_ in pm.open_outcomes(df_).items():
-                oo_live[(d_, s_)] = v_
-        ni_ = lidx_.get("intraday") if isinstance(lidx_, dict) else None
-        n_oo = pm.open_outcomes(ni_) if isinstance(ni_, pd.DataFrame) and len(ni_) else {}
-        n_gap = n_oo.get(today_p, (np.nan,))[0]
-        if pe:
-            b_ = pe.get("llm") or pe["rules"]
-            by_p = PROVIDER_NAMES.get(pe.get("provider") or "", "LLM") if pe.get("llm") else "Rules"
-            nb_ = sum(p_["bias"] != "none" for p_ in b_["plans"])
-            kpis([("Brief", by_p, f"{pd.Timestamp(pe['ts']).tz_convert(ce.IST):%H:%M} IST · {pe.get('source', '')}"
-                   if str(pe.get("ts", "")).endswith("Z") else pe.get("source", "")),
-                  ("Regime prior", pm.REGIME_TXT.get(b_["regime"], "—"), f"rule read: {pm.REGIME_TXT[pe['rules']['regime']]}"),
-                  ("Implied Nifty open", f"{b_['implied_gap']:+.2f}%", "a rough guide from the cues"),
-                  ("Nifty opened", f"{n_gap:+.2f}%" if np.isfinite(n_gap) else "—", "at 09:15" if np.isfinite(n_gap) else "after 09:15"),
-                  ("Biases", nb_, f"of {len(b_['plans'])} focus stocks")])
-            st.markdown('<div class="sl prop"><div class="t">08:30 brief</div><div>' + html.escape(b_.get("note", ""))
-                        + f'</div><div class="note">Open check: {html.escape(pm.market_check(n_gap, b_["implied_gap"]))}</div></div>',
-                        unsafe_allow_html=True)
-            c1_, c2_ = st.columns([1, 1])
-            with c1_:
-                st.markdown("**What moved while India was shut**")
-                cr_ = [{"": pm.CUE[k]["group"], "Cue": pm.CUE[k]["label"],
-                        "Change": (f"{v['chg']:+.0f} bp" if k == "us10y" else f"{v['chg']:+.2f}%"), "As of (IST)": v["asof"]}
-                       for k, v in (pe.get("cues") or {}).items() if k in pm.CUE]
-                st.dataframe(pd.DataFrame(cr_), hide_index=True, width="stretch", height=min(35 * (len(cr_) + 1) + 3, 420))
-            with c2_:
-                st.markdown("**Sector tilts at the open**")
-                tl_ = {k: v for k, v in (b_.get("tilts") or {}).items() if k != "Insurance"}
-                if tl_:
-                    tk_ = sorted(tl_, key=lambda k: tl_[k])
-                    fig_ = go.Figure(go.Bar(x=[tl_[k] for k in tk_], y=tk_, orientation="h",
-                                            marker_color=[UP if tl_[k] > 0 else DOWN for k in tk_],
-                                            hovertemplate="%{y}: %{x:+.2f}σ<extra></extra>"))
-                    fig_.update_layout(height=360, margin=dict(l=8, r=8, t=8, b=8), template="plotly_white",
-                                       xaxis_title="tailwind (+) / headwind (−), in typical overnight moves",
-                                       font=dict(family="Libre Franklin, sans-serif"))
-                    st.plotly_chart(fig_, width="stretch", config={"displayModeBar": False})
-            dv_ = {v_["symbol"]: v_["view"] for v_ in (views_today or [])} if met else {}
-            prow = []
-            for p_ in b_["plans"]:
-                s_ = p_["symbol"]
-                g_, _, _ = oo_live.get((today_p, s_), (np.nan, np.nan, np.nan))
-                m15_ = (briefs.get(s_) or {}).get("m15", np.nan)
-                side_ = {"long": 1, "short": -1}.get(p_["bias"], 0)
-                so_ = np.nan
-                if side_ and s_ in live_:
-                    lt_ = live_[s_][live_[s_].index.date == today_p]
-                    lt_ = lt_[lt_.index.time >= dtime(9, 15)]
-                    if len(lt_):
-                        so_ = (float(lt_.Close.iloc[-1]) / float(lt_.Open.iloc[0]) - 1) * 100 * side_
-                dvw = dv_.get(s_)
-                rev_ = ("" if dvw is None else "kept" if dvw == p_["bias"] else "dropped" if dvw == "none"
-                        else "added" if p_["bias"] == "none" else "flipped")
-                prow.append({"Stock": s_, "08:30 bias": {"long": "▲ Long", "short": "▼ Short"}.get(p_["bias"], "— none"),
-                             "Conf.": p_["confidence"], "Condition at the open": p_.get("condition", ""),
-                             "Thesis": p_.get("thesis", ""), "Wrong if": p_.get("invalidation", ""),
-                             "Open check": pm.check(p_, g_, m15_), "Since open": so_,
-                             "09:30 desk": {"long": "▲ Long", "short": "▼ Short", "none": "— none"}.get(dvw, ""),
-                             "Revision": rev_})
-            PR_ = pd.DataFrame(prow)
-            PR_["_o"] = PR_["08:30 bias"].eq("— none")
-            st.dataframe(PR_.sort_values(["_o", "Conf."], ascending=[True, False]).drop(columns="_o")
-                         .style.format({"Conf.": "{:.2f}", "Since open": lambda x: "" if pd.isna(x) else f"{x:+.2f}%"}),
-                         hide_index=True, width="stretch")
-            st.caption("Open check: 'room left' = the gap has not used the idea up; 'stretched' = it has used much of "
-                       "it; 'priced in' = the gap is beyond twice the plan's limit, so the plan says stand aside; "
-                       "'opened against' = the open went the other way. The data feed has no NSE pre-open auction "
-                       "prices, so the check uses the 09:15 open. Since open = move in the bias direction.")
-            if pe.get("llm"):
-                with st.expander("Rule brief (the benchmark the LLM has to beat)"):
-                    rb_ = pe["rules"]
-                    st.markdown(html.escape(rb_["note"]))
-                    st.dataframe(pd.DataFrame([{"Stock": p_["symbol"], "Bias": p_["bias"], "Conf.": p_["confidence"],
-                                                "Thesis": p_["thesis"]} for p_ in rb_["plans"] if p_["bias"] != "none"]),
-                                 hide_index=True, width="stretch")
-        elif now_p.weekday() < 5 and now_p.time() < dtime(8, 30):
-            st.info("Today's brief is written at 08:30 IST. Its track record is below.")
+if tab_p is not None:
+    with tab_p:
+        cost_p = float(CFG["cost_pct"])
+        section("Pre-market desk", "08:30 IST brief from global cues · open check · 09:30 revision — shadow mode")
+        st.markdown('<div class="sl note">By 09:30 most of the overnight global move is already in the opening gap. So at '
+                    '<b>08:30 IST</b> the desk forms its own view from what moved while India was shut — the US close '
+                    '(including US semiconductors for IT), Asia\'s morning, USD/INR, the dollar, the US 10-year yield, '
+                    'crude, copper and the US-listed shares of Infosys, Wipro, HDFC Bank and ICICI Bank — plus the '
+                    'Sentinel\'s overnight news. It writes a <b>regime prior</b>, <b>sector tilts</b> and a '
+                    '<b>conditional plan</b> per focus stock. At the <b>09:15 open</b> it checks whether the gap has '
+                    'already used the idea up. At <b>09:30</b> the Analyst desk starts from this view and revises it. '
+                    f'All three are scored: the 08:30 bias from the 09:15 open to 15:15, minus {cost_p:g}% costs, and the '
+                    '09:30 revision on whether changing the view helped. <b>Shadow mode</b>: nothing here changes a live '
+                    'trade.</div>', unsafe_allow_html=True)
+        if demo:
+            st.info("The pre-market desk reads real global markets — switch Demo mode off to see it.")
         else:
-            st.info("No pre-market brief for today (market closed, or the global cues could not be read). "
-                    "The track record is below.")
+            try:
+                PH = premarket_history(demo, symbols, f"{now_ist():%Y-%m-%d}")
+            except Exception as e:
+                PH = None
+                STORE.log("PreMarket", "error", f"Pre-market history could not be built: {e}", dkey=f"pm-err|{now_ist():%Y%m%d%H}")
+            PLOG = _premarket_log(STORE)
+            now_p = now_ist()
+            today_p = now_p.date()
+            pe = next((e for e in PLOG if str(e.get("day")) == str(today_p)), None)
 
-        # ---- track record
-        section("Track record", f"after {cost_p:g}% costs · 08:30 biases held from the 09:15 open to 15:15 · focus stocks")
-        oo_all = dict(PH["oo"]) if PH else {}
-        oo_all.update(oo_live)
-        fs_ = set(focus_)
-        rule_days = {e["day"]: e for e in (PH["entries"] if PH else [])}
-        rule_days.update({e["day"]: e for e in PLOG if e.get("rules")})
-        rule_ents = [rule_days[k] for k in sorted(rule_days)]
-        gaps_ = {k: v[0] for k, v in oo_all.items()}
-        RP = _pm_score(pm.calls_from(rule_ents, "rules"), oo_all, cost_p, fs_)
-        RPg = _pm_score(pm.calls_from(rule_ents, "rules", gate=True, gaps=gaps_), oo_all, cost_p, fs_)
-        LP_ = _pm_score(pm.calls_from(PLOG, "llm"), oo_all, cost_p, fs_)
-        LPg = _pm_score(pm.calls_from(PLOG, "llm", gate=True, gaps=gaps_), oo_all, cost_p, fs_)
-        sRp, sRpg, sLp, sLpg = dk.summary(RP), dk.summary(RPg), dk.summary(LP_), dk.summary(LPg)
+            # fallback: the scheduled job did not write today's brief — build it here (cues still cut at 08:30)
+            att_p = _desk_attempts()
+            if (pe is None and now_p.weekday() < 5 and dtime(8, 30) <= now_p.time() < dtime(15, 30)
+                    and time.time() - att_p.get(f"pm|{today_p}", 0) > 1800):
+                att_p[f"pm|{today_p}"] = time.time()
+                ser_ = premarket_cues_cached(f"{now_p:%Y%m%d%H}-{now_p.minute // 15}")
+                dl_ = lidx_.get("daily") if isinstance(lidx_, dict) else None
+                prev_ = sorted({d_.date() for d_ in pd.to_datetime(dl_.index)} if dl_ is not None and len(dl_) else set())
+                prev_ = [d_ for d_ in prev_ if d_ < today_p]
+                if ser_ and prev_:
+                    vx_ = lidx_.get("vix")
+                    vx_ = float(vx_.iloc[-1]) if vx_ is not None and len(vx_) else None
+                    use_llm_ = bool(API_KEY) and now_p.time() < dtime(9, 15)      # after the open an LLM would see too much
+                    with st.spinner("Writing the 08:30 pre-market brief…"):
+                        pe, perr_ = pm.build(ser_, today_p, prev_[-1], focus_, ag.SECTOR, PH["moves"] if PH else [], vx_,
+                                             sent_today, (mac.get("exchange") if isinstance(mac, dict) else None),
+                                             "no scored briefs yet", API_KEY if use_llm_ else None, cost_p, LLM_PROVIDER,
+                                             ag.llm_model("smart"),
+                                             po.lessons_text(next((e for e in reversed(_postmarket_log(STORE))
+                                                                   if str(e.get("day")) < str(today_p)), None)))
+                    if pe:
+                        pe["source"] = "app (scheduled job had not run)"
+                        PLOG = sorted([e for e in PLOG if str(e.get("day")) != str(today_p)] + [pe], key=lambda e: e["day"])[-90:]
+                        try:
+                            STORE.kv_set("premarket_log", PLOG)
+                        except Exception:
+                            pass
+                        STORE.log("PreMarket", "brief", f"08:30 brief built in the app ({'LLM' if pe.get('llm') else 'rules'})"
+                                  + (f"; LLM: {perr_}" if perr_ else ""), dkey=f"premarket|{today_p}")
 
-        def _kp(name, s_):
-            if not s_.get("calls"):
-                return (name, "—", "no scored biases yet")
-            return (name, f"{s_['avg']:+.2f}%", f"per bias · {s_['calls']} · right {s_['hit'] * 100:.0f}% · {s_['days']} sessions")
-        kpis([_kp("LLM 08:30", sLp), _kp("LLM + open check", sLpg), _kp("Rule 08:30", sRp), _kp("Rule + open check", sRpg)])
-        _pok, _pwhy = dk.trusted(LPg if not LPg.empty else RPg)
-        if not _pok:
-            st.markdown('<div class="sl warnbox"><b>Practice only — the 08:30 biases are not trade recommendations.</b> '
-                        f'For the 08:30 brief: {html.escape(_pwhy)}.</div>', unsafe_allow_html=True)
+            # ---- today
+            oo_live = {}
+            for s_, df_ in live_.items():
+                for d_, v_ in pm.open_outcomes(df_).items():
+                    oo_live[(d_, s_)] = v_
+            ni_ = lidx_.get("intraday") if isinstance(lidx_, dict) else None
+            n_oo = pm.open_outcomes(ni_) if isinstance(ni_, pd.DataFrame) and len(ni_) else {}
+            n_gap = n_oo.get(today_p, (np.nan,))[0]
+            if pe:
+                b_ = pe.get("llm") or pe["rules"]
+                by_p = PROVIDER_NAMES.get(pe.get("provider") or "", "LLM") if pe.get("llm") else "Rules"
+                nb_ = sum(p_["bias"] != "none" for p_ in b_["plans"])
+                kpis([("Brief", by_p, f"{pd.Timestamp(pe['ts']).tz_convert(ce.IST):%H:%M} IST · {pe.get('source', '')}"
+                       if str(pe.get("ts", "")).endswith("Z") else pe.get("source", "")),
+                      ("Regime prior", pm.REGIME_TXT.get(b_["regime"], "—"), f"rule read: {pm.REGIME_TXT[pe['rules']['regime']]}"),
+                      ("Implied Nifty open", f"{b_['implied_gap']:+.2f}%", "a rough guide from the cues"),
+                      ("Nifty opened", f"{n_gap:+.2f}%" if np.isfinite(n_gap) else "—", "at 09:15" if np.isfinite(n_gap) else "after 09:15"),
+                      ("Biases", nb_, f"of {len(b_['plans'])} focus stocks")])
+                st.markdown('<div class="sl prop"><div class="t">08:30 brief</div><div>' + html.escape(b_.get("note", ""))
+                            + f'</div><div class="note">Open check: {html.escape(pm.market_check(n_gap, b_["implied_gap"]))}</div></div>',
+                            unsafe_allow_html=True)
+                c1_, c2_ = st.columns([1, 1])
+                with c1_:
+                    st.markdown("**What moved while India was shut**")
+                    cr_ = [{"": pm.CUE[k]["group"], "Cue": pm.CUE[k]["label"],
+                            "Change": (f"{v['chg']:+.0f} bp" if k == "us10y" else f"{v['chg']:+.2f}%"), "As of (IST)": v["asof"]}
+                           for k, v in (pe.get("cues") or {}).items() if k in pm.CUE]
+                    st.dataframe(pd.DataFrame(cr_), hide_index=True, width="stretch", height=min(35 * (len(cr_) + 1) + 3, 420))
+                with c2_:
+                    st.markdown("**Sector tilts at the open**")
+                    tl_ = {k: v for k, v in (b_.get("tilts") or {}).items() if k != "Insurance"}
+                    if tl_:
+                        tk_ = sorted(tl_, key=lambda k: tl_[k])
+                        fig_ = go.Figure(go.Bar(x=[tl_[k] for k in tk_], y=tk_, orientation="h",
+                                                marker_color=[UP if tl_[k] > 0 else DOWN for k in tk_],
+                                                hovertemplate="%{y}: %{x:+.2f}σ<extra></extra>"))
+                        fig_.update_layout(height=360, margin=dict(l=8, r=8, t=8, b=8), template="plotly_white",
+                                           xaxis_title="tailwind (+) / headwind (−), in typical overnight moves",
+                                           font=dict(family="Libre Franklin, sans-serif"))
+                        st.plotly_chart(fig_, width="stretch", config={"displayModeBar": False})
+                dv_ = {v_["symbol"]: v_["view"] for v_ in (views_today or [])} if met else {}
+                prow = []
+                for p_ in b_["plans"]:
+                    s_ = p_["symbol"]
+                    g_, _, _ = oo_live.get((today_p, s_), (np.nan, np.nan, np.nan))
+                    m15_ = (briefs.get(s_) or {}).get("m15", np.nan)
+                    side_ = {"long": 1, "short": -1}.get(p_["bias"], 0)
+                    so_ = np.nan
+                    if side_ and s_ in live_:
+                        lt_ = live_[s_][live_[s_].index.date == today_p]
+                        lt_ = lt_[lt_.index.time >= dtime(9, 15)]
+                        if len(lt_):
+                            so_ = (float(lt_.Close.iloc[-1]) / float(lt_.Open.iloc[0]) - 1) * 100 * side_
+                    dvw = dv_.get(s_)
+                    rev_ = ("" if dvw is None else "kept" if dvw == p_["bias"] else "dropped" if dvw == "none"
+                            else "added" if p_["bias"] == "none" else "flipped")
+                    prow.append({"Stock": s_, "08:30 bias": {"long": "▲ Long", "short": "▼ Short"}.get(p_["bias"], "— none"),
+                                 "Conf.": p_["confidence"], "Condition at the open": p_.get("condition", ""),
+                                 "Thesis": p_.get("thesis", ""), "Wrong if": p_.get("invalidation", ""),
+                                 "Open check": pm.check(p_, g_, m15_), "Since open": so_,
+                                 "09:30 desk": {"long": "▲ Long", "short": "▼ Short", "none": "— none"}.get(dvw, ""),
+                                 "Revision": rev_})
+                PR_ = pd.DataFrame(prow)
+                PR_["_o"] = PR_["08:30 bias"].eq("— none")
+                st.dataframe(PR_.sort_values(["_o", "Conf."], ascending=[True, False]).drop(columns="_o")
+                             .style.format({"Conf.": "{:.2f}", "Since open": lambda x: "" if pd.isna(x) else f"{x:+.2f}%"}),
+                             hide_index=True, width="stretch")
+                st.caption("Open check: 'room left' = the gap has not used the idea up; 'stretched' = it has used much of "
+                           "it; 'priced in' = the gap is beyond twice the plan's limit, so the plan says stand aside; "
+                           "'opened against' = the open went the other way. The data feed has no NSE pre-open auction "
+                           "prices, so the check uses the 09:15 open. Since open = move in the bias direction.")
+                if pe.get("llm"):
+                    with st.expander("Rule brief (the benchmark the LLM has to beat)"):
+                        rb_ = pe["rules"]
+                        st.markdown(html.escape(rb_["note"]))
+                        st.dataframe(pd.DataFrame([{"Stock": p_["symbol"], "Bias": p_["bias"], "Conf.": p_["confidence"],
+                                                    "Thesis": p_["thesis"]} for p_ in rb_["plans"] if p_["bias"] != "none"]),
+                                     hide_index=True, width="stretch")
+            elif now_p.weekday() < 5 and now_p.time() < dtime(8, 30):
+                st.info("Today's brief is written at 08:30 IST. Its track record is below.")
+            else:
+                st.info("No pre-market brief for today (market closed, or the global cues could not be read). "
+                        "The track record is below.")
 
-        # ---- revision value: did the 09:30 desk improve on the 08:30 view? (both scored 09:30 → 15:15)
-        o930 = dict(outs) if isinstance(outs, dict) else {}
-        rv_r, RVr = pm.revision([c for c in pm.calls_from(rule_ents, "rules") if c["symbol"] in fs_],
-                                (H["calls"] if H else []), o930, cost_p)
-        rv_l, RVl = pm.revision([c for c in pm.calls_from(PLOG, "llm") if c["symbol"] in fs_], _desk_calls(LOG), o930, cost_p)
+            # ---- track record
+            section("Track record", f"after {cost_p:g}% costs · 08:30 biases held from the 09:15 open to 15:15 · focus stocks")
+            oo_all = dict(PH["oo"]) if PH else {}
+            oo_all.update(oo_live)
+            fs_ = set(focus_)
+            rule_days = {e["day"]: e for e in (PH["entries"] if PH else [])}
+            rule_days.update({e["day"]: e for e in PLOG if e.get("rules")})
+            rule_ents = [rule_days[k] for k in sorted(rule_days)]
+            gaps_ = {k: v[0] for k, v in oo_all.items()}
+            RP = _pm_score(pm.calls_from(rule_ents, "rules"), oo_all, cost_p, fs_)
+            RPg = _pm_score(pm.calls_from(rule_ents, "rules", gate=True, gaps=gaps_), oo_all, cost_p, fs_)
+            LP_ = _pm_score(pm.calls_from(PLOG, "llm"), oo_all, cost_p, fs_)
+            LPg = _pm_score(pm.calls_from(PLOG, "llm", gate=True, gaps=gaps_), oo_all, cost_p, fs_)
+            sRp, sRpg, sLp, sLpg = dk.summary(RP), dk.summary(RPg), dk.summary(LP_), dk.summary(LPg)
 
-        def _kr(name, r_):
-            if not r_.get("n"):
-                return (name, "—", "nothing to compare yet")
-            return (name, f"{r_['avg']:+.2f}%", f"per stock · {r_['n']} views · {r_['changed']} changed at 09:30 · {r_['days']} sessions")
-        section("Revision value", "09:30 desk minus 08:30 view, both held 09:30 → 15:15 on the same stocks")
-        kpis([_kr("Rules: 09:30 vs 08:30", rv_r), _kr("LLM: 09:30 vs 08:30", rv_l)])
-        bk_ = rv_l if rv_l.get("n") else rv_r
-        if bk_.get("n"):
-            st.caption("By kind of revision (count, avg % per stock): "
-                       + " · ".join(f"{k} {n_} ({a_:+.2f}%)" for k, (n_, a_) in sorted(bk_["by_kind"].items()))
-                       + ". Positive means the 09:30 desk's change helped; if 'kept' views do best and 'flipped' worst, "
-                         "the desk should trust its 08:30 read more.")
-        if not RP.empty and (RP.view != "none").any():
-            cur_ = RP[RP.view != "none"].groupby("day").net.sum().cumsum().rename("Rule 08:30").to_frame()
-            for df_, nm_ in ((RPg, "Rule + open check"), (LP_, "LLM 08:30"), (LPg, "LLM + open check")):
-                if not df_.empty and (df_.view != "none").any():
-                    cur_ = cur_.join(df_[df_.view != "none"].groupby("day").net.sum().cumsum().rename(nm_), how="outer")
-            st.line_chart(cur_.ffill(), height=220)
-            st.caption("Cumulative % after costs, summed over each session's biases. Rule history is replayed point in "
-                       "time from hourly global data (about 60 sessions); the LLM's record starts from its first stored "
-                       "brief. If '+ open check' beats the plain line, the condition at the open is doing real work.")
-        st.caption("Practice and research only — not a prediction or a recommendation.")
+            def _kp(name, s_):
+                if not s_.get("calls"):
+                    return (name, "—", "no scored biases yet")
+                return (name, f"{s_['avg']:+.2f}%", f"per bias · {s_['calls']} · right {s_['hit'] * 100:.0f}% · {s_['days']} sessions")
+            kpis([_kp("LLM 08:30", sLp), _kp("LLM + open check", sLpg), _kp("Rule 08:30", sRp), _kp("Rule + open check", sRpg)])
+            _pok, _pwhy = dk.trusted(LPg if not LPg.empty else RPg)
+            if not _pok:
+                st.markdown('<div class="sl warnbox"><b>Practice only — the 08:30 biases are not trade recommendations.</b> '
+                            f'For the 08:30 brief: {html.escape(_pwhy)}.</div>', unsafe_allow_html=True)
+
+            # ---- revision value: did the 09:30 desk improve on the 08:30 view? (both scored 09:30 → 15:15)
+            o930 = dict(outs) if isinstance(outs, dict) else {}
+            rv_r, RVr = pm.revision([c for c in pm.calls_from(rule_ents, "rules") if c["symbol"] in fs_],
+                                    (H["calls"] if H else []), o930, cost_p)
+            rv_l, RVl = pm.revision([c for c in pm.calls_from(PLOG, "llm") if c["symbol"] in fs_], _desk_calls(LOG), o930, cost_p)
+
+            def _kr(name, r_):
+                if not r_.get("n"):
+                    return (name, "—", "nothing to compare yet")
+                return (name, f"{r_['avg']:+.2f}%", f"per stock · {r_['n']} views · {r_['changed']} changed at 09:30 · {r_['days']} sessions")
+            section("Revision value", "09:30 desk minus 08:30 view, both held 09:30 → 15:15 on the same stocks")
+            kpis([_kr("Rules: 09:30 vs 08:30", rv_r), _kr("LLM: 09:30 vs 08:30", rv_l)])
+            bk_ = rv_l if rv_l.get("n") else rv_r
+            if bk_.get("n"):
+                st.caption("By kind of revision (count, avg % per stock): "
+                           + " · ".join(f"{k} {n_} ({a_:+.2f}%)" for k, (n_, a_) in sorted(bk_["by_kind"].items()))
+                           + ". Positive means the 09:30 desk's change helped; if 'kept' views do best and 'flipped' worst, "
+                             "the desk should trust its 08:30 read more.")
+            if not RP.empty and (RP.view != "none").any():
+                cur_ = RP[RP.view != "none"].groupby("day").net.sum().cumsum().rename("Rule 08:30").to_frame()
+                for df_, nm_ in ((RPg, "Rule + open check"), (LP_, "LLM 08:30"), (LPg, "LLM + open check")):
+                    if not df_.empty and (df_.view != "none").any():
+                        cur_ = cur_.join(df_[df_.view != "none"].groupby("day").net.sum().cumsum().rename(nm_), how="outer")
+                st.line_chart(cur_.ffill(), height=220)
+                st.caption("Cumulative % after costs, summed over each session's biases. Rule history is replayed point in "
+                           "time from hourly global data (about 60 sessions); the LLM's record starts from its first stored "
+                           "brief. If '+ open check' beats the plain line, the condition at the open is doing real work.")
+            st.caption("Practice and research only — not a prediction or a recommendation.")
 
 # ============================================================================ post-market debrief (shadow mode)
 def _pct(x, nd=2):
     return "—" if x is None or not np.isfinite(x) else f"{x:+.{nd}f}%"
 
 
-with tab_q:
-    cost_q = float(CFG["cost_pct"])
-    section("Post-market debrief", "15:45 IST · the day vs the plan · why calls missed · lessons for tomorrow")
-    st.markdown('<div class="sl note">After the close the desk reviews the session against its own plan. It compares '
-                'the 08:30 regime prior and implied open with what Nifty did, and each 08:30 bias and 09:30 view with '
-                'the stock\'s move. Every losing call gets <b>one cause</b> — priced in by the gap, too small for costs, '
-                'regime miss, news, faded after the first hour, or wrong read — because each needs a different fix. '
-                'It shows which step added value (08:30 brief, open check, 09:30 revision, paper trades, Risk blocks), '
-                'then writes <b>lessons and a watchlist</b> that go into tomorrow\'s 08:30 brief. Shadow mode: nothing '
-                'here changes a live trade or a setting.</div>', unsafe_allow_html=True)
-    if demo:
-        st.info("The debrief reviews real sessions — switch Demo mode off to see it.")
-    else:
-        POLOG = _postmarket_log(STORE)
-        now_q = now_ist()
-        today_q = now_q.date()
-        E = next((e for e in POLOG if str(e.get("day")) == str(today_q)), None)
-        has_today = any(today_q in set(df_.index.date) for df_ in live_.values())
-
-        # fallback: the scheduled job has not written today's debrief yet
-        att_q = _desk_attempts()
-        if (E is None and has_today and now_q.weekday() < 5 and now_q.time() >= dtime(15, 40)
-                and time.time() - att_q.get(f"po|{today_q}", 0) > 1800):
-            att_q[f"po|{today_q}"] = time.time()
-            with st.spinner("Writing today's debrief…"):
-                pre_q = next((e for e in _premarket_log(STORE) if str(e.get("day")) == str(today_q)), None)
-                dv_q, by_q = (entry["views"], "llm") if entry else (views_today, "rules")
-                pp_ = STORE.paper_list(days=2)
-                pp_ = pp_[pp_.day.astype(str) == str(today_q)] if len(pp_) else pp_
-                E = po.build(today_q, {s_: live_[s_] for s_ in focus_ if s_ in live_}, lidx_.get("intraday"), pre_q,
-                             dv_q, by_q, pp_, {s_: v_["level"] for s_, v_ in sent_today.items()}, cost_q)
-                E, qerr_ = po.finish(E, live_, API_KEY)
-            E["source"] = "app (scheduled job had not run)"
-            if E.get("llm"):
-                E.update(provider=LLM_PROVIDER, model=ag.llm_model("smart"))
-            POLOG = sorted([e for e in POLOG if str(e.get("day")) != str(today_q)] + [E], key=lambda e: e["day"])[-120:]
-            try:
-                STORE.kv_set("postmarket_log", POLOG)
-            except Exception:
-                pass
-            STORE.log("PostMarket", "debrief", "Debrief built in the app" + (f"; LLM: {qerr_}" if qerr_ else ""),
-                      dkey=f"postmarket|{today_q}")
-        if E is None and POLOG:
-            E = POLOG[-1]
-            st.info(f"Today's debrief is written after 15:45 IST. Showing the latest one, for "
-                    f"{pd.Timestamp(E['day']):%a %d %b}.")
-
-        if E:
-            t_, nf_, pt_ = E["totals"], E["nifty"], E["paper"]
-            kpis([("Session", f"{pd.Timestamp(E['day']):%d %b}", "LLM debrief" if E.get("llm") else "rule debrief"),
-                  ("Nifty open → 15:15", _pct(nf_.get("mo")), f"gap {_pct(nf_.get('gap'))}"),
-                  ("Regime", f"{pm.REGIME_TXT.get(E.get('regime_prior'), '—')} → {pm.REGIME_TXT.get(E.get('regime_real'), '—')}",
-                   "08:30 prior → what it was"),
-                  ("08:30 biases", _pct(t_["pre"]), f"{t_['pre_n']} biases · open check {_pct(t_['gated'])}"),
-                  ("09:30 views", _pct(t_["desk"]), f"{t_['desk_n']} views · revision {_pct(t_['rev'])}"),
-                  ("Paper trades", f"{pt_['r']:+.1f}R", f"{pt_['n']} closed · Risk blocks {pt_['blocked']} ({pt_['saved']} saves)")])
-            lb_ = E.get("llm") or {}
-            st.markdown('<div class="sl prop"><div class="t">Debrief</div>'
-                        + (f"<div>{html.escape(lb_['summary'])}</div>" if lb_.get("summary") else "")
-                        + "".join(f"<div>• {html.escape(x)}</div>" for x in (lb_.get("lessons") or []) + E["lessons"])
-                        + "</div>", unsafe_allow_html=True)
-            c1_, c2_ = st.columns([1, 1])
-            with c1_:
-                st.markdown("**Which step added value today** (% after costs)")
-                sv_ = {"08:30 biases": t_["pre"], "+ open check": t_["gated"], "09:30 views": t_["desk"],
-                       "09:30 revision": t_["rev"]}
-                fig_ = go.Figure(go.Bar(x=list(sv_), y=list(sv_.values()),
-                                        marker_color=[UP if v_ >= 0 else DOWN for v_ in sv_.values()],
-                                        hovertemplate="%{x}: %{y:+.2f}%<extra></extra>"))
-                fig_.update_layout(height=280, margin=dict(l=8, r=8, t=8, b=8), template="plotly_white",
-                                   font=dict(family="Libre Franklin, sans-serif"))
-                st.plotly_chart(fig_, width="stretch", config={"displayModeBar": False})
-            with c2_:
-                st.markdown("**Why calls missed**")
-                cc_ = E.get("cause_counts") or {}
-                if cc_:
-                    ck_ = sorted(cc_, key=lambda k: cc_[k])
-                    fig2_ = go.Figure(go.Bar(x=[cc_[k] for k in ck_], y=[po.CAUSES[k] for k in ck_], orientation="h",
-                                             marker_color="#121212", hovertemplate="%{y}: %{x}<extra></extra>"))
-                    fig2_.update_layout(height=280, margin=dict(l=8, r=8, t=8, b=8), template="plotly_white",
-                                        font=dict(family="Libre Franklin, sans-serif"))
-                    st.plotly_chart(fig2_, width="stretch", config={"displayModeBar": False})
-                    st.caption("Fix for the top cause: " + po.FIXES[max(cc_, key=cc_.get)] + ".")
-                else:
-                    st.markdown('<div class="sl note">No losing calls to explain.</div>', unsafe_allow_html=True)
-            arrow_ = {"long": "▲ Long", "short": "▼ Short", "none": "— none", "": ""}
-            R_q = pd.DataFrame([{"Stock": r_["symbol"], "08:30": arrow_.get(r_["bias"], r_["bias"]), "Open check": r_["check"],
-                                 "09:30": arrow_.get(r_["view"], r_["view"]), "Gap": r_["gap"], "Open → 15:15": r_["mo"],
-                                 "09:30 → 15:15": r_["m30"], "08:30 net": r_["net_pre"], "09:30 net": r_["net_desk"],
-                                 "Why it missed": " / ".join(f"{k}: {po.CAUSES[c]}" for k, c in
-                                                            (("08:30", r_["cause_pre"]), ("09:30", r_["cause_desk"])) if c)}
-                                for r_ in E["rows"] if r_["bias"] != "none" or r_["view"] in ("long", "short")])
-            if not R_q.empty:
-                f_ = lambda x: "" if x is None or pd.isna(x) else f"{x:+.2f}%"   # noqa: E731
-                st.dataframe(R_q.style.format({c: f_ for c in ("Gap", "Open → 15:15", "09:30 → 15:15", "08:30 net", "09:30 net")}),
-                             hide_index=True, width="stretch")
-            if E.get("watch") or lb_.get("watch"):
-                section("Tomorrow's watchlist", "from today's completed session · goes into the 08:30 brief")
-                if lb_.get("watch"):
-                    st.markdown(html.escape(lb_["watch"]))
-                if E.get("watch"):
-                    st.dataframe(pd.DataFrame([{"Stock": w_["symbol"], "Why": w_["why"], "Close": f"{w_['close']:,.2f}",
-                                                "Day": f"{w_['chg']:+.2f}%"} for w_ in E["watch"]]),
-                                 hide_index=True, width="stretch")
+if tab_q is not None:
+    with tab_q:
+        cost_q = float(CFG["cost_pct"])
+        section("Post-market debrief", "15:45 IST · the day vs the plan · why calls missed · lessons for tomorrow")
+        st.markdown('<div class="sl note">After the close the desk reviews the session against its own plan. It compares '
+                    'the 08:30 regime prior and implied open with what Nifty did, and each 08:30 bias and 09:30 view with '
+                    'the stock\'s move. Every losing call gets <b>one cause</b> — priced in by the gap, too small for costs, '
+                    'regime miss, news, faded after the first hour, or wrong read — because each needs a different fix. '
+                    'It shows which step added value (08:30 brief, open check, 09:30 revision, paper trades, Risk blocks), '
+                    'then writes <b>lessons and a watchlist</b> that go into tomorrow\'s 08:30 brief. Shadow mode: nothing '
+                    'here changes a live trade or a setting.</div>', unsafe_allow_html=True)
+        if demo:
+            st.info("The debrief reviews real sessions — switch Demo mode off to see it.")
         else:
-            st.info("The first debrief is written after today's close (15:45 IST).")
+            POLOG = _postmarket_log(STORE)
+            now_q = now_ist()
+            today_q = now_q.date()
+            E = next((e for e in POLOG if str(e.get("day")) == str(today_q)), None)
+            has_today = any(today_q in set(df_.index.date) for df_ in live_.values())
 
-        # ---- roll-up: the last five sessions
-        RU = po.rollup(POLOG, 5)
-        if RU:
-            section("Last five sessions", f"{pd.Timestamp(RU['days'][0]):%d %b} → {pd.Timestamp(RU['days'][-1]):%d %b}")
-            tt_ = RU["totals"]
-            kpis([("08:30 biases", _pct(tt_["pre"]), f"{tt_['pre_n']} biases · with open check {_pct(tt_['gated'])}"),
-                  ("09:30 views", _pct(tt_["desk"]), f"{tt_['desk_n']} views"),
-                  ("09:30 revision", _pct(tt_["rev"]), "vs the 08:30 view"),
-                  ("Regime prior right", f"{RU['regime_hits']} of {RU['regime_n']}" if RU["regime_n"] else "—", "sessions"),
-                  ("Paper trades", f"{RU['paper_r']:+.1f}R", f"Risk blocks {RU['blocks']} · {RU['block_r']:+.1f}R saved")])
-            if RU["causes"]:
-                st.caption("Misses by cause: " + " · ".join(f"{po.CAUSES[k]} {v}" for k, v in
-                                                          sorted(RU["causes"].items(), key=lambda kv: -kv[1])))
-            if RU["setups"]:
-                st.dataframe(pd.DataFrame([{"Setup": k, "Trades": n_, "Total R": round(r_, 2), "Avg R": round(r_ / n_, 2)}
-                                           for k, (n_, r_) in RU["setups"].items()]).sort_values("Total R", ascending=False),
-                             hide_index=True, width="stretch")
+            # fallback: the scheduled job has not written today's debrief yet
+            att_q = _desk_attempts()
+            if (E is None and has_today and now_q.weekday() < 5 and now_q.time() >= dtime(15, 40)
+                    and time.time() - att_q.get(f"po|{today_q}", 0) > 1800):
+                att_q[f"po|{today_q}"] = time.time()
+                with st.spinner("Writing today's debrief…"):
+                    pre_q = next((e for e in _premarket_log(STORE) if str(e.get("day")) == str(today_q)), None)
+                    dv_q, by_q = (entry["views"], "llm") if entry else (views_today, "rules")
+                    pp_ = STORE.paper_list(days=2)
+                    pp_ = pp_[pp_.day.astype(str) == str(today_q)] if len(pp_) else pp_
+                    E = po.build(today_q, {s_: live_[s_] for s_ in focus_ if s_ in live_}, lidx_.get("intraday"), pre_q,
+                                 dv_q, by_q, pp_, {s_: v_["level"] for s_, v_ in sent_today.items()}, cost_q)
+                    E, qerr_ = po.finish(E, live_, API_KEY)
+                E["source"] = "app (scheduled job had not run)"
+                if E.get("llm"):
+                    E.update(provider=LLM_PROVIDER, model=ag.llm_model("smart"))
+                POLOG = sorted([e for e in POLOG if str(e.get("day")) != str(today_q)] + [E], key=lambda e: e["day"])[-120:]
+                try:
+                    STORE.kv_set("postmarket_log", POLOG)
+                except Exception:
+                    pass
+                STORE.log("PostMarket", "debrief", "Debrief built in the app" + (f"; LLM: {qerr_}" if qerr_ else ""),
+                          dkey=f"postmarket|{today_q}")
+            if E is None and POLOG:
+                E = POLOG[-1]
+                st.info(f"Today's debrief is written after 15:45 IST. Showing the latest one, for "
+                        f"{pd.Timestamp(E['day']):%a %d %b}.")
 
-        # ---- cue scoreboard: which global cues have called the Indian session
-        PHq = PH if isinstance(globals().get("PH"), dict) else None
-        if PHq and PHq.get("moves_by_day") and PHq.get("nifty_oo"):
-            CS = po.cue_scoreboard(PHq["moves_by_day"], PHq["nifty_oo"])
-            if not CS.empty:
-                section("Cue scoreboard", f"how often each overnight cue called the Nifty open and day · {int(CS.sessions.max())} sessions")
-                st.dataframe(CS.rename(columns={"cue": "Cue", "read": "Read", "sessions": "Sessions",
-                                                "gap_hit": "Called the gap", "day_hit": "Called open → 15:15"})
-                             .style.format({"Called the gap": "{:.0%}", "Called open → 15:15": "{:.0%}"}),
-                             hide_index=True, width="stretch")
-                st.caption("'Inverted' cues are read the other way round (a stronger dollar, rupee or oil is a headwind). "
-                           "50% is a coin toss; a cue that calls the gap but not the day is already priced in at the open.")
-        st.caption("Practice and research only — not a prediction or a recommendation.")
+            if E:
+                t_, nf_, pt_ = E["totals"], E["nifty"], E["paper"]
+                kpis([("Session", f"{pd.Timestamp(E['day']):%d %b}", "LLM debrief" if E.get("llm") else "rule debrief"),
+                      ("Nifty open → 15:15", _pct(nf_.get("mo")), f"gap {_pct(nf_.get('gap'))}"),
+                      ("Regime", f"{pm.REGIME_TXT.get(E.get('regime_prior'), '—')} → {pm.REGIME_TXT.get(E.get('regime_real'), '—')}",
+                       "08:30 prior → what it was"),
+                      ("08:30 biases", _pct(t_["pre"]), f"{t_['pre_n']} biases · open check {_pct(t_['gated'])}"),
+                      ("09:30 views", _pct(t_["desk"]), f"{t_['desk_n']} views · revision {_pct(t_['rev'])}"),
+                      ("Paper trades", f"{pt_['r']:+.1f}R", f"{pt_['n']} closed · Risk blocks {pt_['blocked']} ({pt_['saved']} saves)")])
+                lb_ = E.get("llm") or {}
+                st.markdown('<div class="sl prop"><div class="t">Debrief</div>'
+                            + (f"<div>{html.escape(lb_['summary'])}</div>" if lb_.get("summary") else "")
+                            + "".join(f"<div>• {html.escape(x)}</div>" for x in (lb_.get("lessons") or []) + E["lessons"])
+                            + "</div>", unsafe_allow_html=True)
+                c1_, c2_ = st.columns([1, 1])
+                with c1_:
+                    st.markdown("**Which step added value today** (% after costs)")
+                    sv_ = {"08:30 biases": t_["pre"], "+ open check": t_["gated"], "09:30 views": t_["desk"],
+                           "09:30 revision": t_["rev"]}
+                    fig_ = go.Figure(go.Bar(x=list(sv_), y=list(sv_.values()),
+                                            marker_color=[UP if v_ >= 0 else DOWN for v_ in sv_.values()],
+                                            hovertemplate="%{x}: %{y:+.2f}%<extra></extra>"))
+                    fig_.update_layout(height=280, margin=dict(l=8, r=8, t=8, b=8), template="plotly_white",
+                                       font=dict(family="Libre Franklin, sans-serif"))
+                    st.plotly_chart(fig_, width="stretch", config={"displayModeBar": False})
+                with c2_:
+                    st.markdown("**Why calls missed**")
+                    cc_ = E.get("cause_counts") or {}
+                    if cc_:
+                        ck_ = sorted(cc_, key=lambda k: cc_[k])
+                        fig2_ = go.Figure(go.Bar(x=[cc_[k] for k in ck_], y=[po.CAUSES[k] for k in ck_], orientation="h",
+                                                 marker_color="#121212", hovertemplate="%{y}: %{x}<extra></extra>"))
+                        fig2_.update_layout(height=280, margin=dict(l=8, r=8, t=8, b=8), template="plotly_white",
+                                            font=dict(family="Libre Franklin, sans-serif"))
+                        st.plotly_chart(fig2_, width="stretch", config={"displayModeBar": False})
+                        st.caption("Fix for the top cause: " + po.FIXES[max(cc_, key=cc_.get)] + ".")
+                    else:
+                        st.markdown('<div class="sl note">No losing calls to explain.</div>', unsafe_allow_html=True)
+                arrow_ = {"long": "▲ Long", "short": "▼ Short", "none": "— none", "": ""}
+                R_q = pd.DataFrame([{"Stock": r_["symbol"], "08:30": arrow_.get(r_["bias"], r_["bias"]), "Open check": r_["check"],
+                                     "09:30": arrow_.get(r_["view"], r_["view"]), "Gap": r_["gap"], "Open → 15:15": r_["mo"],
+                                     "09:30 → 15:15": r_["m30"], "08:30 net": r_["net_pre"], "09:30 net": r_["net_desk"],
+                                     "Why it missed": " / ".join(f"{k}: {po.CAUSES[c]}" for k, c in
+                                                                (("08:30", r_["cause_pre"]), ("09:30", r_["cause_desk"])) if c)}
+                                    for r_ in E["rows"] if r_["bias"] != "none" or r_["view"] in ("long", "short")])
+                if not R_q.empty:
+                    f_ = lambda x: "" if x is None or pd.isna(x) else f"{x:+.2f}%"   # noqa: E731
+                    st.dataframe(R_q.style.format({c: f_ for c in ("Gap", "Open → 15:15", "09:30 → 15:15", "08:30 net", "09:30 net")}),
+                                 hide_index=True, width="stretch")
+                if E.get("watch") or lb_.get("watch"):
+                    section("Tomorrow's watchlist", "from today's completed session · goes into the 08:30 brief")
+                    if lb_.get("watch"):
+                        st.markdown(html.escape(lb_["watch"]))
+                    if E.get("watch"):
+                        st.dataframe(pd.DataFrame([{"Stock": w_["symbol"], "Why": w_["why"], "Close": f"{w_['close']:,.2f}",
+                                                    "Day": f"{w_['chg']:+.2f}%"} for w_ in E["watch"]]),
+                                     hide_index=True, width="stretch")
+            else:
+                st.info("The first debrief is written after today's close (15:45 IST).")
+
+            # ---- roll-up: the last five sessions
+            RU = po.rollup(POLOG, 5)
+            if RU:
+                section("Last five sessions", f"{pd.Timestamp(RU['days'][0]):%d %b} → {pd.Timestamp(RU['days'][-1]):%d %b}")
+                tt_ = RU["totals"]
+                kpis([("08:30 biases", _pct(tt_["pre"]), f"{tt_['pre_n']} biases · with open check {_pct(tt_['gated'])}"),
+                      ("09:30 views", _pct(tt_["desk"]), f"{tt_['desk_n']} views"),
+                      ("09:30 revision", _pct(tt_["rev"]), "vs the 08:30 view"),
+                      ("Regime prior right", f"{RU['regime_hits']} of {RU['regime_n']}" if RU["regime_n"] else "—", "sessions"),
+                      ("Paper trades", f"{RU['paper_r']:+.1f}R", f"Risk blocks {RU['blocks']} · {RU['block_r']:+.1f}R saved")])
+                if RU["causes"]:
+                    st.caption("Misses by cause: " + " · ".join(f"{po.CAUSES[k]} {v}" for k, v in
+                                                              sorted(RU["causes"].items(), key=lambda kv: -kv[1])))
+                if RU["setups"]:
+                    st.dataframe(pd.DataFrame([{"Setup": k, "Trades": n_, "Total R": round(r_, 2), "Avg R": round(r_ / n_, 2)}
+                                               for k, (n_, r_) in RU["setups"].items()]).sort_values("Total R", ascending=False),
+                                 hide_index=True, width="stretch")
+
+            # ---- cue scoreboard: which global cues have called the Indian session
+            PHq = PH if isinstance(globals().get("PH"), dict) else None
+            if PHq and PHq.get("moves_by_day") and PHq.get("nifty_oo"):
+                CS = po.cue_scoreboard(PHq["moves_by_day"], PHq["nifty_oo"])
+                if not CS.empty:
+                    section("Cue scoreboard", f"how often each overnight cue called the Nifty open and day · {int(CS.sessions.max())} sessions")
+                    st.dataframe(CS.rename(columns={"cue": "Cue", "read": "Read", "sessions": "Sessions",
+                                                    "gap_hit": "Called the gap", "day_hit": "Called open → 15:15"})
+                                 .style.format({"Called the gap": "{:.0%}", "Called open → 15:15": "{:.0%}"}),
+                                 hide_index=True, width="stretch")
+                    st.caption("'Inverted' cues are read the other way round (a stronger dollar, rupee or oil is a headwind). "
+                               "50% is a coin toss; a cue that calls the gap but not the day is already priced in at the open.")
+            st.caption("Practice and research only — not a prediction or a recommendation.")
 
 # ============================================================================ backtest
-with tab_b:
-    st.markdown('<div class="sl note">Tests the intraday setups on recent 5-minute data with your Settings, costs and '
-                'daily limits. Yahoo provides about 60 days of 5-minute history.</div>', unsafe_allow_html=True)
-    days = st.slider("Days of history", 10, 59, 59)
-    if st.button("Run intraday backtest", type="primary"):
-        with st.spinner("Simulating trades…"):
-            data, fetched = fetch_intraday(symbols, demo, days, f"bt-{pd.Timestamp.now(tz=ce.IST):%Y%m%d%H}")
-            if A.strategy or A.race:
-                A.idx_bars = fetch_index_cached(demo, f"bt-{pd.Timestamp.now(tz=ce.IST):%Y%m%d%H}").get("intraday")
-            T, tab = ce.run_intraday_backtest(data, A)
-        if A.race or (A.strategy and CFG_BASE.get("panel")):
-            st.warning("⚠️ **Tested on the days it was chosen on.** This replays *today's* "
-                       + ("armed strategies" if A.race else "panel pick")
-                       + " over every past day, including the days they were picked on, so it flatters them. "
-                       "The honest test is the walk-forward record below, where each day only uses what was known "
-                       "before it.")
-        elif A.strategy:
-            st.info("This replays the approved Scout strategy. Scout chose it on the older sessions, so the older "
-                    "part of this test is not independent; its unseen-day record is in 🔭 Strategy lab.")
-        if T.empty:
-            st.warning("No trades triggered. Lower the relative-volume filter or add symbols.")
-        else:
-            net = T.pnl.sum()
-            gross, costs = T.gross.sum(), T.costs.sum()
-            wins = T.pnl[T.pnl > 0].sum()
-            loss = -T.pnl[T.pnl < 0].sum()
-
-            def _signed(v):
-                return f'<span class="{"up" if v > 0 else "down"}">{"▲" if v > 0 else "▼"} {inr(abs(v), 0)}</span>'
-            kpis([("Trades", len(T), f"{T.date.nunique()} days"),
-                  ("Win rate", f"{(T.pnl > 0).mean() * 100:.0f}%", f"avg {T.R.mean():+.2f}R"),
-                  ("Before costs", _signed(gross), "what the setups earned"),
-                  ("Costs paid", inr(costs, 0), f"≈ {inr(costs / len(T), 0)} per trade"),
-                  ("Net P&L", _signed(net), "after costs"),
-                  ("Profit factor", f"{wins / loss:.2f}" if loss else "—", f"data to {fetched:%d %b %H:%M}")])
-            eq = T.sort_values("exit_t").set_index("exit_t").pnl.cumsum()
-            fig = go.Figure(go.Scatter(x=eq.index, y=eq.values, mode="lines", line=dict(color="#121212", width=2),
-                                       fill="tozeroy", fillcolor="rgba(15,123,63,.08)" if net > 0 else "rgba(194,24,31,.08)"))
-            fig.update_layout(height=280, margin=dict(l=8, r=8, t=8, b=8), template="plotly_white",
-                              yaxis_title="Cumulative P&L (₹)", font=dict(family="Libre Franklin, sans-serif"))
-            st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
-            t2 = tab.reset_index()
-            t2["side"] = t2.side.map({1: "▲ Long", -1: "▼ Short", "": ""}).fillna(t2.side)
-            st.dataframe(t2.round(2), hide_index=True, width="stretch")
-            if len(T) < 200:
-                st.warning(f"Only {len(T)} trades — too few to trust. Paper trade before using real money.")
-            elif net <= 0 and gross > 0:
-                st.error(f"Profitable before costs ({inr(gross, 0)}) but costs ({inr(costs, 0)}) wipe it out — the "
-                         "edge per trade is too thin. Wider stops (≥0.8%) and fewer trades with bigger targets "
-                         "reduce the cost share. Don't trade it as-is.")
-            elif net <= 0:
-                st.error("Loses money after costs on this data. Don't trade it as-is.")
+if tab_b is not None:
+    with tab_b:
+        st.markdown('<div class="sl note">Tests the intraday setups on recent 5-minute data with your Settings, costs and '
+                    'daily limits. Yahoo provides about 60 days of 5-minute history.</div>', unsafe_allow_html=True)
+        days = st.slider("Days of history", 10, 59, 59)
+        if st.button("Run intraday backtest", type="primary"):
+            with st.spinner("Simulating trades…"):
+                data, fetched = fetch_intraday(symbols, demo, days, f"bt-{pd.Timestamp.now(tz=ce.IST):%Y%m%d%H}")
+                if A.strategy or A.race:
+                    A.idx_bars = fetch_index_cached(demo, f"bt-{pd.Timestamp.now(tz=ce.IST):%Y%m%d%H}").get("intraday")
+                T, tab = ce.run_intraday_backtest(data, A)
+            if A.race or (A.strategy and CFG_BASE.get("panel")):
+                st.warning("⚠️ **Tested on the days it was chosen on.** This replays *today's* "
+                           + ("armed strategies" if A.race else "panel pick")
+                           + " over every past day, including the days they were picked on, so it flatters them. "
+                           "The honest test is the walk-forward record below, where each day only uses what was known "
+                           "before it.")
+            elif A.strategy:
+                st.info("This replays the approved Scout strategy. Scout chose it on the older sessions, so the older "
+                        "part of this test is not independent; its unseen-day record is in 🔭 Strategy lab.")
+            if T.empty:
+                st.warning("No trades triggered. Lower the relative-volume filter or add symbols.")
             else:
-                st.success("Positive after costs on this sample. Paper trade for a few weeks to confirm.")
-            st.download_button("Download trade log", T.to_csv(index=False), "intraday_trades.csv", "text/csv")
-    if PANEL and PANEL.get("record"):
-        section("Walk-forward record", "each day decided only from earlier days · after costs")
-        _rows = [("Classic engine", PANEL.get("base")), ("Panel — Selector", PANEL.get("record")),
-                 ("Selector, live limits", PANEL.get("sel_capped")), ("First to fire, live limits", PANEL.get("race"))]
-        kpis([(n_, f'{r_["exp"]:+.2f}R' if r_ and r_.get("n") else "—",
-               (f'per trade · {r_["n"]} trades · won {r_["win"] * 100:.0f}%' if r_ and r_.get("n") else "no trades"))
-              for n_, r_ in _rows if r_ is not None])
-        _live = ("First to fire" if CFG.get("race") else "the panel's pick" if CFG_BASE.get("panel")
-                 else "the approved Scout strategy" if CFG.get("strategy") else "the classic engine")
-        st.caption(f"Live now: {_live}. Walk-forward over {PANEL['record'].get('days', '?')} sessions the panel never "
-                   "tuned on; 'live limits' means top Nifty focus stocks, one trade per stock and the daily trade cap. "
-                   "R = profit in units of the risk per trade. Switch engines in 🎯 Agent scores → Fine-tune.")
-    st.caption("Swing backtest (original vs enhanced vs score vs neural net) needs a dated fundamentals history file; "
-               "run it from the command line: python cheetah_engine.py backtest-swing --fundamentals history.csv --ml")
+                net = T.pnl.sum()
+                gross, costs = T.gross.sum(), T.costs.sum()
+                wins = T.pnl[T.pnl > 0].sum()
+                loss = -T.pnl[T.pnl < 0].sum()
+
+                def _signed(v):
+                    return f'<span class="{"up" if v > 0 else "down"}">{"▲" if v > 0 else "▼"} {inr(abs(v), 0)}</span>'
+                kpis([("Trades", len(T), f"{T.date.nunique()} days"),
+                      ("Win rate", f"{(T.pnl > 0).mean() * 100:.0f}%", f"avg {T.R.mean():+.2f}R"),
+                      ("Before costs", _signed(gross), "what the setups earned"),
+                      ("Costs paid", inr(costs, 0), f"≈ {inr(costs / len(T), 0)} per trade"),
+                      ("Net P&L", _signed(net), "after costs"),
+                      ("Profit factor", f"{wins / loss:.2f}" if loss else "—", f"data to {fetched:%d %b %H:%M}")])
+                eq = T.sort_values("exit_t").set_index("exit_t").pnl.cumsum()
+                fig = go.Figure(go.Scatter(x=eq.index, y=eq.values, mode="lines", line=dict(color="#121212", width=2),
+                                           fill="tozeroy", fillcolor="rgba(15,123,63,.08)" if net > 0 else "rgba(194,24,31,.08)"))
+                fig.update_layout(height=280, margin=dict(l=8, r=8, t=8, b=8), template="plotly_white",
+                                  yaxis_title="Cumulative P&L (₹)", font=dict(family="Libre Franklin, sans-serif"))
+                st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
+                t2 = tab.reset_index()
+                t2["side"] = t2.side.map({1: "▲ Long", -1: "▼ Short", "": ""}).fillna(t2.side)
+                st.dataframe(t2.round(2), hide_index=True, width="stretch")
+                if len(T) < 200:
+                    st.warning(f"Only {len(T)} trades — too few to trust. Paper trade before using real money.")
+                elif net <= 0 and gross > 0:
+                    st.error(f"Profitable before costs ({inr(gross, 0)}) but costs ({inr(costs, 0)}) wipe it out — the "
+                             "edge per trade is too thin. Wider stops (≥0.8%) and fewer trades with bigger targets "
+                             "reduce the cost share. Don't trade it as-is.")
+                elif net <= 0:
+                    st.error("Loses money after costs on this data. Don't trade it as-is.")
+                else:
+                    st.success("Positive after costs on this sample. Paper trade for a few weeks to confirm.")
+                st.download_button("Download trade log", T.to_csv(index=False), "intraday_trades.csv", "text/csv")
+        if PANEL and PANEL.get("record"):
+            section("Walk-forward record", "each day decided only from earlier days · after costs")
+            _rows = [("Classic engine", PANEL.get("base")), ("Panel — Selector", PANEL.get("record")),
+                     ("Selector, live limits", PANEL.get("sel_capped")), ("First to fire, live limits", PANEL.get("race"))]
+            kpis([(n_, f'{r_["exp"]:+.2f}R' if r_ and r_.get("n") else "—",
+                   (f'per trade · {r_["n"]} trades · won {r_["win"] * 100:.0f}%' if r_ and r_.get("n") else "no trades"))
+                  for n_, r_ in _rows if r_ is not None])
+            _live = ("First to fire" if CFG.get("race") else "the panel's pick" if CFG_BASE.get("panel")
+                     else "the approved Scout strategy" if CFG.get("strategy") else "the classic engine")
+            st.caption(f"Live now: {_live}. Walk-forward over {PANEL['record'].get('days', '?')} sessions the panel never "
+                       "tuned on; 'live limits' means top Nifty focus stocks, one trade per stock and the daily trade cap. "
+                       "R = profit in units of the risk per trade. Switch engines in 🎯 Agent scores → Fine-tune.")
+        st.caption("Swing backtest (original vs enhanced vs score vs neural net) needs a dated fundamentals history file; "
+                   "run it from the command line: python cheetah_engine.py backtest-swing --fundamentals history.csv --ml")
 
 # ============================================================================ agent scores + human-in-the-loop
 AG_ICON = {"Desk": "🧠", "Selector": "🏛️", "Reviewer": "👤", "Scout": "🔭", "Coach": "🎓", "Pulse": "🧭", "Exit": "🚪", "Risk": "⚖️", "Arbiter": "🤝", "Sentinel": "🛡️", "Narrator": "🗣️",
@@ -3019,7 +3098,7 @@ def score_card_html(name, a):
                   if pd.notna(a.get("rs_month")) else "") + '</div>')
     bar = (f'<div class="sbar"><div style="width:{sc_}%;background:{col}"></div><span style="left:50%"></span></div>'
            if sc_ is not None else '<div class="sbar dim"></div>')
-    return (f'<div class="scard"><div class="sh2"><span>{AG_ICON.get(name, "")} <b>{name}</b></span>'
+    return (f'<div class="scard"{ax.tip(ax.agent_tip(name, a))}><div class="sh2"><span>{AG_ICON.get(name, "")} <b>{name}</b></span>'
             f'<span class="sscore" style="color:{col}">{sc_ if sc_ is not None else "—"}<small>/100</small></span></div>'
             f'<div class="role">{html.escape(AG_ROLE.get(name, ""))}</div>{bar}'
             f'<div class="grade" style="color:{col}">{html.escape(a["grade"])}'
@@ -3059,196 +3138,200 @@ def sys_line(m):
 
 
 # ============================================================================ strategy lab (Scout)
-with tab_r:
-    ss = st.session_state
-    can_edit_r = (not ADMIN_PIN) or ss.get("admin_ok", False)
-    # ---------------- recommendation panel: specialist sub-agents + Selector
-    section("🏛️ Recommendation panel", f"{len(rs.FAMILIES)} specialist sub-agents · the Selector picks one each day")
-    st.markdown('<div class="sl note">Each <b>specialist</b> owns one setup family and every morning tunes itself on the '
-                f'last {rs.SPEC_WIN} sessions (side, market filter, volume bar, target), always with stops at least '
-                f'{rs.PANEL_MINSTOP:g}% away so costs stay small. The <b>Selector</b> compares the specialists on what their '
-                'picks actually earned on the following days and chooses the one with the best record after a confidence '
-                'haircut — or <b>stands aside</b> when none is reliably positive. Every decision only uses days before the '
-                'one it is made for, so the record below is out-of-sample end to end.</div>', unsafe_allow_html=True)
-    if not PANEL:
-        st.markdown('<div class="sl empty">Not enough sessions yet for the panel to tune and be tested.</div>',
+if tab_r is not None:
+    with tab_r:
+        ss = st.session_state
+        can_edit_r = (not ADMIN_PIN) or IS_ADMIN
+        # ---------------- recommendation panel: specialist sub-agents + Selector
+        section("🏛️ Recommendation panel", f"{len(rs.FAMILIES)} specialist sub-agents · the Selector picks one each day")
+        st.markdown('<div class="sl note">Each <b>specialist</b> owns one setup family and every morning tunes itself on the '
+                    f'last {rs.SPEC_WIN} sessions (side, market filter, volume bar, target), always with stops at least '
+                    f'{rs.PANEL_MINSTOP:g}% away so costs stay small. The <b>Selector</b> compares the specialists on what their '
+                    'picks actually earned on the following days and chooses the one with the best record after a confidence '
+                    'haircut — or <b>stands aside</b> when none is reliably positive. Every decision only uses days before the '
+                    'one it is made for, so the record below is out-of-sample end to end.</div>', unsafe_allow_html=True)
+        if not PANEL:
+            st.markdown('<div class="sl empty">Not enough sessions yet for the panel to tune and be tested.</div>',
+                        unsafe_allow_html=True)
+        else:
+            pr, pb, pk = PANEL["record"], PANEL["base"], PANEL["pick"]
+            kpis([("Today's pick", html.escape(pk["name"]) if pk else "Stand aside",
+                   (f"{pk['trail_n']} recent trades · {pk['trail_exp']:+.2f}R each" if pk else "no reliable edge right now")),
+                  ("Panel, unseen days", f"{pr['exp']:+.2f}R" if pr["n"] else "—",
+                   f"per trade · {pr['n']} trades · won {pr['win'] * 100:.0f}%" if pr["n"] else "no trades yet"),
+                  ("Classic, same days", f"{pb['exp']:+.2f}R" if pb["n"] else "—", f"per trade · {pb['n']} trades"),
+                  ("Stood aside", f"{pr['aside_days']} of {pr['days']}", "sessions"),
+                  ("Status", "ON" if CFG_BASE.get("panel") else "OFF",
+                   "picks today's strategy" if CFG_BASE.get("panel") else "approve in 🎯 Agent scores")])
+            rc_, sc_ = PANEL.get("race"), PANEL.get("sel_capped")
+            if rc_:
+                kpis([("Armed today", str(len(PANEL["armed"])), ", ".join(a_["name"] for a_ in PANEL["armed"]) or "none"),
+                      ("First to fire", f"{rc_['exp']:+.2f}R" if rc_["n"] else "—",
+                       f"per trade · {rc_['n']} trades · won {rc_['win'] * 100:.0f}%" if rc_["n"] else "no trades"),
+                      ("Selector, same limits", f"{sc_['exp']:+.2f}R" if sc_["n"] else "—",
+                       f"per trade · {sc_['n']} trades" if sc_["n"] else "no trades"),
+                      ("Limits", f"top {len(PANEL['focus']) if PANEL['focus'] else 'all'}",
+                       f"stocks · {PANEL['cap'] or 'no'} trade cap · 1 per stock"),
+                      ("Mode", "First to fire" if RACE else "Selector", "set in 🎯 Agent scores → Fine-tune")])
+                if rc_["by_fam"]:
+                    st.caption("Who fired first on unseen days: " + " · ".join(f"{k} {v}" for k, v in rc_["by_fam"].items()))
+            if pk:
+                st.markdown(f'<div class="sl prop"><div class="t">Today: {html.escape(pk["label"])}</div>'
+                            f'<div class="w">{html.escape(pk["rules"])}</div></div>', unsafe_allow_html=True)
+            stab = PANEL["specialists"]
+            st.dataframe(pd.DataFrame({
+                "": stab.selected.map(lambda x: "✓" if x else ""), "Specialist": stab["name"],
+                "Nominates today": stab.label,
+                f"Last {rs.CHIEF_WIN} sessions": [f"{e:+.2f}R × {n}" if n else "—" for e, n in zip(stab.trail_exp, stab.trail_n)],
+                "After haircut": stab.trail_lcb.round(2),
+                "Record on unseen days": [f"{e:+.2f}R × {n}" if n else "—" for e, n in zip(stab.rec_exp, stab.rec_n)],
+                "Days picked": stab.chosen_days}), hide_index=True, width="stretch")
+            if len(PANEL["curve"]):
+                st.line_chart(PANEL["curve"].set_index("day")[[c_ for c_ in ["First to fire", "Selector (capped)", "Panel",
+                                                                              "Classic engine"] if c_ in PANEL["curve"]]], height=220)
+            st.caption(f"Cumulative R per session, after {CFG['cost_pct']:g}% costs, every signal taken (before the Risk agent's "
+                       f"caps). {PANEL['n_candidates']:,} variants across the specialists, {PANEL['sessions']} sessions. "
+                       "A short record is weak evidence — the Selector can only pick the best of what is available, and "
+                       "if none of it has an edge the honest answer is to stand aside.")
+        st.markdown('<div class="sl note">🔭 <b>Scout</b> is the strategy-research agent. The other agents can only filter, '
+                    'size or exit the signals they are given; Scout looks for <b>better signals</b>. Every day it tests '
+                    f'thousands of intraday strategies — {len(rs.FAMILIES)} setup families with different timings, sides, market and volume '
+                    'filters, stop sizes and targets — using the same fills and costs as the live engine. It picks candidates on '
+                    'the <b>older</b> sessions and keeps only those that stayed profitable on the <b>newest sessions, which '
+                    'played no part in choosing them</b>. A strategy only goes live after a reviewer approves it.</div>',
                     unsafe_allow_html=True)
-    else:
-        pr, pb, pk = PANEL["record"], PANEL["base"], PANEL["pick"]
-        kpis([("Today's pick", html.escape(pk["name"]) if pk else "Stand aside",
-               (f"{pk['trail_n']} recent trades · {pk['trail_exp']:+.2f}R each" if pk else "no reliable edge right now")),
-              ("Panel, unseen days", f"{pr['exp']:+.2f}R" if pr["n"] else "—",
-               f"per trade · {pr['n']} trades · won {pr['win'] * 100:.0f}%" if pr["n"] else "no trades yet"),
-              ("Classic, same days", f"{pb['exp']:+.2f}R" if pb["n"] else "—", f"per trade · {pb['n']} trades"),
-              ("Stood aside", f"{pr['aside_days']} of {pr['days']}", "sessions"),
-              ("Status", "ON" if CFG_BASE.get("panel") else "OFF",
-               "picks today's strategy" if CFG_BASE.get("panel") else "approve in 🎯 Agent scores")])
-        rc_, sc_ = PANEL.get("race"), PANEL.get("sel_capped")
-        if rc_:
-            kpis([("Armed today", str(len(PANEL["armed"])), ", ".join(a_["name"] for a_ in PANEL["armed"]) or "none"),
-                  ("First to fire", f"{rc_['exp']:+.2f}R" if rc_["n"] else "—",
-                   f"per trade · {rc_['n']} trades · won {rc_['win'] * 100:.0f}%" if rc_["n"] else "no trades"),
-                  ("Selector, same limits", f"{sc_['exp']:+.2f}R" if sc_["n"] else "—",
-                   f"per trade · {sc_['n']} trades" if sc_["n"] else "no trades"),
-                  ("Limits", f"top {len(PANEL['focus']) if PANEL['focus'] else 'all'}",
-                   f"stocks · {PANEL['cap'] or 'no'} trade cap · 1 per stock"),
-                  ("Mode", "First to fire" if RACE else "Selector", "set in 🎯 Agent scores → Fine-tune")])
-            if rc_["by_fam"]:
-                st.caption("Who fired first on unseen days: " + " · ".join(f"{k} {v}" for k, v in rc_["by_fam"].items()))
-        if pk:
-            st.markdown(f'<div class="sl prop"><div class="t">Today: {html.escape(pk["label"])}</div>'
-                        f'<div class="w">{html.escape(pk["rules"])}</div></div>', unsafe_allow_html=True)
-        stab = PANEL["specialists"]
-        st.dataframe(pd.DataFrame({
-            "": stab.selected.map(lambda x: "✓" if x else ""), "Specialist": stab["name"],
-            "Nominates today": stab.label,
-            f"Last {rs.CHIEF_WIN} sessions": [f"{e:+.2f}R × {n}" if n else "—" for e, n in zip(stab.trail_exp, stab.trail_n)],
-            "After haircut": stab.trail_lcb.round(2),
-            "Record on unseen days": [f"{e:+.2f}R × {n}" if n else "—" for e, n in zip(stab.rec_exp, stab.rec_n)],
-            "Days picked": stab.chosen_days}), hide_index=True, width="stretch")
-        if len(PANEL["curve"]):
-            st.line_chart(PANEL["curve"].set_index("day")[[c_ for c_ in ["First to fire", "Selector (capped)", "Panel",
-                                                                          "Classic engine"] if c_ in PANEL["curve"]]], height=220)
-        st.caption(f"Cumulative R per session, after {CFG['cost_pct']:g}% costs, every signal taken (before the Risk agent's "
-                   f"caps). {PANEL['n_candidates']:,} variants across the specialists, {PANEL['sessions']} sessions. "
-                   "A short record is weak evidence — the Selector can only pick the best of what is available, and "
-                   "if none of it has an edge the honest answer is to stand aside.")
-    st.markdown('<div class="sl note">🔭 <b>Scout</b> is the strategy-research agent. The other agents can only filter, '
-                'size or exit the signals they are given; Scout looks for <b>better signals</b>. Every day it tests '
-                f'thousands of intraday strategies — {len(rs.FAMILIES)} setup families with different timings, sides, market and volume '
-                'filters, stop sizes and targets — using the same fills and costs as the live engine. It picks candidates on '
-                'the <b>older</b> sessions and keeps only those that stayed profitable on the <b>newest sessions, which '
-                'played no part in choosing them</b>. A strategy only goes live after a reviewer approves it.</div>',
-                unsafe_allow_html=True)
-    obj = st.radio("Scout is looking for", list(rs.OBJECTIVES), list(rs.OBJECTIVES).index(CFG["scout_objective"]),
-                   format_func=rs.OBJECTIVES.get, horizontal=True, key="scout_obj")
-    with st.spinner("Scout is testing strategies on recent sessions (once a day)…"):
-        RES = scout_for(CFG, demo, obj)
-    if RES is None:
-        st.markdown('<div class="sl empty">Not enough history yet (needs about 15 sessions of 5-minute data).</div>',
-                    unsafe_allow_html=True)
-    else:
-        sl, conf = RES["shortlist"], RES["confirmed"]
-        cur = RES["current"] if CFG.get("strategy") and RES["current"] else None
-        base = (cur or RES["classic"])
-        base_lbl = ("Approved strategy: " + cur["label"]) if cur else RES["classic"]["label"]
-        best = conf.iloc[0] if len(conf) else None
-        bc = base["c"]
-        kpis([("Strategies tested", f'{RES["tested"]:,}', f'{RES["days"]} sessions · {RES["n_raw"]:,} signals'),
-              ("Current engine", f'{bc["win"] * 100:.0f}% won' if bc["n"] else "—",
-               f'{bc["exp"]:+.2f}R per trade on unseen days' if bc["n"] else "no trades"),
-              ("Best that held up", f'<span class="up">{best.c_win * 100:.0f}% won</span>' if best is not None else "none",
-               f'{best.c_exp:+.2f}R per trade · ~{best.c_pm:.0f} signals/month' if best is not None else "nothing passed"),
-              ("Held up", f'{int(sl.held.sum())} of {len(sl)}', "shortlisted strategies, on unseen days")])
-        st.caption(f'Chosen on {RES["n_disc_days"]} older sessions ({RES["period"][0]} → before {RES["cut"]}); checked on '
-                   f'the newest {RES["n_conf_days"]} sessions ({RES["cut"]} → {RES["period"][1]}). Results are after '
-                   f'{CFG["cost_pct"]:g}% round-trip costs, one trade per stock per strategy per day.'
-                   + ("" if RES["has_idx"] else " Nifty bars were unavailable, so Nifty-based filters were skipped."))
-        if best is None:
-            st.markdown('<div class="sl warnbox"><b>No strategy held up on the unseen sessions.</b> Everything that looked '
-                        'good on the older days stopped working on the newest ones — which is what happens when there is no '
-                        'real edge. Scout will keep testing every day as new sessions arrive. Until something holds up, the '
-                        'safest choice is to paper trade only.</div>', unsafe_allow_html=True)
+        obj = st.radio("Scout is looking for", list(rs.OBJECTIVES), list(rs.OBJECTIVES).index(CFG["scout_objective"]),
+                       format_func=rs.OBJECTIVES.get, horizontal=True, key="scout_obj")
+        with st.spinner("Scout is testing strategies on recent sessions (once a day)…"):
+            RES = scout_for(CFG, demo, obj)
+        if RES is None:
+            st.markdown('<div class="sl empty">Not enough history yet (needs about 15 sessions of 5-minute data).</div>',
+                        unsafe_allow_html=True)
+        else:
+            sl, conf = RES["shortlist"], RES["confirmed"]
+            cur = RES["current"] if CFG.get("strategy") and RES["current"] else None
+            base = (cur or RES["classic"])
+            base_lbl = ("Approved strategy: " + cur["label"]) if cur else RES["classic"]["label"]
+            best = conf.iloc[0] if len(conf) else None
+            bc = base["c"]
+            kpis([("Strategies tested", f'{RES["tested"]:,}', f'{RES["days"]} sessions · {RES["n_raw"]:,} signals'),
+                  ("Current engine", f'{bc["win"] * 100:.0f}% won' if bc["n"] else "—",
+                   f'{bc["exp"]:+.2f}R per trade on unseen days' if bc["n"] else "no trades"),
+                  ("Best that held up", f'<span class="up">{best.c_win * 100:.0f}% won</span>' if best is not None else "none",
+                   f'{best.c_exp:+.2f}R per trade · ~{best.c_pm:.0f} signals/month' if best is not None else "nothing passed"),
+                  ("Held up", f'{int(sl.held.sum())} of {len(sl)}', "shortlisted strategies, on unseen days")])
+            st.caption(f'Chosen on {RES["n_disc_days"]} older sessions ({RES["period"][0]} → before {RES["cut"]}); checked on '
+                       f'the newest {RES["n_conf_days"]} sessions ({RES["cut"]} → {RES["period"][1]}). Results are after '
+                       f'{CFG["cost_pct"]:g}% round-trip costs, one trade per stock per strategy per day.'
+                       + ("" if RES["has_idx"] else " Nifty bars were unavailable, so Nifty-based filters were skipped."))
+            if best is None:
+                st.markdown('<div class="sl warnbox"><b>No strategy held up on the unseen sessions.</b> Everything that looked '
+                            'good on the older days stopped working on the newest ones — which is what happens when there is no '
+                            'real edge. Scout will keep testing every day as new sessions arrive. Until something holds up, the '
+                            'safest choice is to paper trade only.</div>', unsafe_allow_html=True)
 
-        section("Shortlist", "picked on older days → tested on unseen days")
-        tab_rows = [dict(Strategy="● " + base_lbl,
-                         **{"Won · older": base["d"]["win"] * 100 if base["d"]["n"] else np.nan,
-                            "Won · unseen": bc["win"] * 100 if bc["n"] else np.nan,
-                            "R/trade · older": base["d"]["exp"], "R/trade · unseen": bc["exp"],
-                            "Trades · unseen": bc["n"], "Signals / month": np.nan, "Held up": "current"})]
-        for r in sl.itertuples():
-            tab_rows.append({"Strategy": r.label, "Won · older": r.d_win * 100, "Won · unseen": r.c_win * 100,
-                             "R/trade · older": r.d_exp, "R/trade · unseen": r.c_exp, "Trades · unseen": r.c_n,
-                             "Signals / month": r.c_pm, "Held up": "✓ yes" if r.held else "✕ no"})
-        st.dataframe(pd.DataFrame(tab_rows).round({"Won · older": 0, "Won · unseen": 0, "R/trade · older": 2,
-                                                    "R/trade · unseen": 2, "Signals / month": 0}),
-                     hide_index=True, width="stretch")
-        st.caption("Win rate alone can mislead: a strategy with a small target wins often but may still lose money. "
-                   "Scout only shortlists strategies whose profit per trade was positive, and 'Held up' means it stayed "
-                   "profitable on the unseen days. Signals per month are before the Risk agent's daily caps.")
+            section("Shortlist", "picked on older days → tested on unseen days")
+            tab_rows = [dict(Strategy="● " + base_lbl,
+                             **{"Won · older": base["d"]["win"] * 100 if base["d"]["n"] else np.nan,
+                                "Won · unseen": bc["win"] * 100 if bc["n"] else np.nan,
+                                "R/trade · older": base["d"]["exp"], "R/trade · unseen": bc["exp"],
+                                "Trades · unseen": bc["n"], "Signals / month": np.nan, "Held up": "current"})]
+            for r in sl.itertuples():
+                tab_rows.append({"Strategy": r.label, "Won · older": r.d_win * 100, "Won · unseen": r.c_win * 100,
+                                 "R/trade · older": r.d_exp, "R/trade · unseen": r.c_exp, "Trades · unseen": r.c_n,
+                                 "Signals / month": r.c_pm, "Held up": "✓ yes" if r.held else "✕ no"})
+            st.dataframe(pd.DataFrame(tab_rows).round({"Won · older": 0, "Won · unseen": 0, "R/trade · older": 2,
+                                                        "R/trade · unseen": 2, "Signals / month": 0}),
+                         hide_index=True, width="stretch")
+            st.caption("Win rate alone can mislead: a strategy with a small target wins often but may still lose money. "
+                       "Scout only shortlists strategies whose profit per trade was positive, and 'Held up' means it stayed "
+                       "profitable on the unseen days. Signals per month are before the Risk agent's daily caps.")
 
-        section("Inspect a strategy", "rules, results by day, what-if with all agents")
-        ids = list(sl.id)
-        if ids:
-            labels_ = dict(zip(sl.id, sl.label))
-            default = ids.index(best.id) if best is not None and best.id in ids else 0
-            pick = st.selectbox("Strategy", ids, default, format_func=lambda i: labels_[i], key="scout_pick")
-            row = sl[sl.id == pick].iloc[0]
-            spec = row.spec
-            st.markdown(f'<div class="rules"><b>{html.escape(row.label)}</b><br>{html.escape(rs.describe(spec))}<br>'
-                        f'<span class="note">Older sessions: {int(row.d_n)} trades, won {row.d_win * 100:.0f}%, '
-                        f'{row.d_exp:+.2f}R each · Unseen sessions: {int(row.c_n)} trades, won {row.c_win * 100:.0f}%, '
-                        f'{row.c_exp:+.2f}R each</span></div>', unsafe_allow_html=True)
-            fig = go.Figure()
-            for key_, name_, col_ in [("classic", "Classic engine", "#9a9a94"), (pick, "This strategy", "#121212")]:
-                cvr = RES["curves"].get(key_)
-                if cvr is not None and len(cvr):
-                    fig.add_trace(go.Scatter(x=pd.to_datetime(cvr.index), y=cvr.cumsum().values, name=name_,
-                                             mode="lines", line=dict(color=col_, width=2)))
-            fig.add_vline(x=pd.Timestamp(RES["cut"]).timestamp() * 1000, line_dash="dash", line_color="#2b5797")
-            fig.add_annotation(x=pd.Timestamp(RES["cut"]), y=1, yref="paper", text="unseen →", showarrow=False,
-                               xanchor="left", font=dict(size=11, color="#2b5797"))
-            fig.update_layout(height=250, margin=dict(l=8, r=8, t=8, b=8), template="plotly_white",
-                              yaxis_title="Cumulative R (every signal)", legend=dict(orientation="h", y=1.14),
-                              font=dict(family="Libre Franklin, sans-serif", size=11))
-            st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
-            cand = ag.merged({**CFG, **rs.adopt_change(spec)})
-            if CFG.get("strategy") and rs.spec_id(CFG["strategy"]) == pick:
-                st.success("This is the signal engine in use now.")
-            elif st.toggle("What-if: run this strategy through all the agents (Coach, Risk, Exit, Trader)",
-                           key="scout_whatif"):
-                with st.spinner("Replaying recent sessions with this strategy and every agent…"):
-                    wi = score_for(cand, demo, ss.get("tok", 0) // 10)
-                now_sc = score_for(CFG, demo, ss.get("tok", 0) // 10)
-                st.markdown(f'<div class="sl prop"><div class="t">What-if on the same sessions</div>'
-                            f'<div class="wi">Now: {sys_line(now_sc["system"]) if now_sc else "—"}<br>'
-                            f'With this strategy: {sys_line(wi["system"]) if wi else "not enough trades to score"}</div></div>',
-                            unsafe_allow_html=True)
-                st.caption("The what-if holds each trade to its stop, target or 15:15 (as Scout tested it) and applies "
-                           "the Risk agent's caps, so it covers fewer trades than the raw numbers above.")
-                if ADMIN_PIN and not can_edit_r:
-                    st.caption("Unlock with the reviewer PIN in 🎯 Agent scores to adopt a strategy.")
-                note_r = st.text_input("Reason for adopting it (required)", key="scout_note", disabled=not can_edit_r)
-                if st.button("Adopt as the signal engine (new settings version)", type="primary",
-                             disabled=not (can_edit_r and note_r.strip()), key="scout_apply"):
-                    v = save_cfg(STORE, CFG_STATE, cand, f"Scout strategy adopted: {row.label} — {note_r}",
-                                 ss.get("reviewer", "Reviewer"), rs.adopt_change(spec))
-                    st.toast(f"Settings v{v} are live — new signals use this strategy", icon="✅")
+            section("Inspect a strategy", "rules, results by day, what-if with all agents")
+            ids = list(sl.id)
+            if ids:
+                labels_ = dict(zip(sl.id, sl.label))
+                default = ids.index(best.id) if best is not None and best.id in ids else 0
+                pick = st.selectbox("Strategy", ids, default, format_func=lambda i: labels_[i], key="scout_pick")
+                row = sl[sl.id == pick].iloc[0]
+                spec = row.spec
+                st.markdown(f'<div class="rules"><b>{html.escape(row.label)}</b><br>{html.escape(rs.describe(spec))}<br>'
+                            f'<span class="note">Older sessions: {int(row.d_n)} trades, won {row.d_win * 100:.0f}%, '
+                            f'{row.d_exp:+.2f}R each · Unseen sessions: {int(row.c_n)} trades, won {row.c_win * 100:.0f}%, '
+                            f'{row.c_exp:+.2f}R each</span></div>', unsafe_allow_html=True)
+                fig = go.Figure()
+                for key_, name_, col_ in [("classic", "Classic engine", "#9a9a94"), (pick, "This strategy", "#121212")]:
+                    cvr = RES["curves"].get(key_)
+                    if cvr is not None and len(cvr):
+                        fig.add_trace(go.Scatter(x=pd.to_datetime(cvr.index), y=cvr.cumsum().values, name=name_,
+                                                 mode="lines", line=dict(color=col_, width=2)))
+                fig.add_vline(x=pd.Timestamp(RES["cut"]).timestamp() * 1000, line_dash="dash", line_color="#2b5797")
+                fig.add_annotation(x=pd.Timestamp(RES["cut"]), y=1, yref="paper", text="unseen →", showarrow=False,
+                                   xanchor="left", font=dict(size=11, color="#2b5797"))
+                fig.update_layout(height=250, margin=dict(l=8, r=8, t=8, b=8), template="plotly_white",
+                                  yaxis_title="Cumulative R (every signal)", legend=dict(orientation="h", y=1.14),
+                                  font=dict(family="Libre Franklin, sans-serif", size=11))
+                st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
+                cand = ag.merged({**CFG, **rs.adopt_change(spec)})
+                if CFG.get("strategy") and rs.spec_id(CFG["strategy"]) == pick:
+                    st.success("This is the signal engine in use now.")
+                elif st.toggle("What-if: run this strategy through all the agents (Coach, Risk, Exit, Trader)",
+                               key="scout_whatif"):
+                    with st.spinner("Replaying recent sessions with this strategy and every agent…"):
+                        wi = score_for(cand, demo, ss.get("tok", 0) // 10)
+                    now_sc = score_for(CFG, demo, ss.get("tok", 0) // 10)
+                    st.markdown(f'<div class="sl prop"><div class="t">What-if on the same sessions</div>'
+                                f'<div class="wi">Now: {sys_line(now_sc["system"]) if now_sc else "—"}<br>'
+                                f'With this strategy: {sys_line(wi["system"]) if wi else "not enough trades to score"}</div></div>',
+                                unsafe_allow_html=True)
+                    st.caption("The what-if holds each trade to its stop, target or 15:15 (as Scout tested it) and applies "
+                               "the Risk agent's caps, so it covers fewer trades than the raw numbers above.")
+                    if ADMIN_PIN and not can_edit_r:
+                        st.caption("Unlock with the reviewer PIN in 🎯 Agent scores to adopt a strategy.")
+                    note_r = st.text_input("Reason for adopting it (required)", key="scout_note", disabled=not can_edit_r)
+                    if st.button("Adopt as the signal engine (new settings version)", type="primary",
+                                 disabled=not (can_edit_r and note_r.strip()), key="scout_apply"):
+                        v = save_cfg(STORE, CFG_STATE, cand, f"Scout strategy adopted: {row.label} — {note_r}",
+                                     ss.get("reviewer", "Reviewer"), rs.adopt_change(spec))
+                        st.toast(f"Settings v{v} are live — new signals use this strategy", icon="✅")
+                        st.rerun()
+            if CFG.get("strategy"):
+                if st.button("Return to the classic ORB + VWAP engine", disabled=not can_edit_r, key="scout_classic"):
+                    v = save_cfg(STORE, CFG_STATE, ag.merged({**CFG, "strategy": None}), "Returned to the classic engine",
+                                 ss.get("reviewer", "Reviewer"), {"strategy": None})
+                    st.toast(f"Settings v{v} — classic engine restored", icon="↩️")
                     st.rerun()
-        if CFG.get("strategy"):
-            if st.button("Return to the classic ORB + VWAP engine", disabled=not can_edit_r, key="scout_classic"):
-                v = save_cfg(STORE, CFG_STATE, ag.merged({**CFG, "strategy": None}), "Returned to the classic engine",
-                             ss.get("reviewer", "Reviewer"), {"strategy": None})
-                st.toast(f"Settings v{v} — classic engine restored", icon="↩️")
+            if obj != CFG["scout_objective"] and st.button(f"Make “{rs.OBJECTIVES[obj]}” Scout's goal for proposals",
+                                                           disabled=not can_edit_r, key="scout_goal"):
+                v = save_cfg(STORE, CFG_STATE, ag.merged({**CFG, "scout_objective": obj}), f"Scout goal: {rs.OBJECTIVES[obj]}",
+                             ss.get("reviewer", "Reviewer"), {"scout_objective": obj})
+                st.toast(f"Settings v{v}", icon="✅")
                 st.rerun()
-        if obj != CFG["scout_objective"] and st.button(f"Make “{rs.OBJECTIVES[obj]}” Scout's goal for proposals",
-                                                       disabled=not can_edit_r, key="scout_goal"):
-            v = save_cfg(STORE, CFG_STATE, ag.merged({**CFG, "scout_objective": obj}), f"Scout goal: {rs.OBJECTIVES[obj]}",
-                         ss.get("reviewer", "Reviewer"), {"scout_objective": obj})
-            st.toast(f"Settings v{v}", icon="✅")
-            st.rerun()
-        with st.expander("What Scout explores"):
-            st.markdown("".join(f'<div class="sl" style="font-size:13px;margin:4px 0"><b>{code}</b> — '
-                                f'{html.escape(desc.split(":")[0])}</div>'
-                                for code, desc, _ in rs.FAMILIES.values()), unsafe_allow_html=True)
-            st.caption("Each family is crossed with: longs / shorts / both · market filter: none, with Nifty, or strong Nifty trend (opening move ≥ 0.4% the same way) · opening volume ≥ 0, 1.2 "
-                       "or 1.5× · minimum stop 0, 0.4 or 0.8% (a wider stop keeps costs small relative to risk) · target "
-                       "1, 1.5, 2 or 3× risk.")
-        st.caption("Why the unseen-days check matters: with thousands of strategies, some always look great on past data "
-                   "by luck. The share that held up tells you how much luck was involved — if few hold up, treat the "
-                   "winners with suspicion. 59 sessions is still a short history; paper trade an adopted strategy for a "
-                   "few weeks before trusting it."
-                   + (" Demo data is synthetic, so these numbers only prove the machinery works." if demo else ""))
+            with st.expander("What Scout explores"):
+                st.markdown("".join(f'<div class="sl" style="font-size:13px;margin:4px 0"><b>{code}</b> — '
+                                    f'{html.escape(desc.split(":")[0])}</div>'
+                                    for code, desc, _ in rs.FAMILIES.values()), unsafe_allow_html=True)
+                st.caption("Each family is crossed with: longs / shorts / both · market filter: none, with Nifty, or strong Nifty trend (opening move ≥ 0.4% the same way) · opening volume ≥ 0, 1.2 "
+                           "or 1.5× · minimum stop 0, 0.4 or 0.8% (a wider stop keeps costs small relative to risk) · target "
+                           "1, 1.5, 2 or 3× risk.")
+            st.caption("Why the unseen-days check matters: with thousands of strategies, some always look great on past data "
+                       "by luck. The share that held up tells you how much luck was involved — if few hold up, treat the "
+                       "winners with suspicion. 59 sessions is still a short history; paper trade an adopted strategy for a "
+                       "few weeks before trusting it."
+                       + (" Demo data is synthetic, so these numbers only prove the machinery works." if demo else ""))
 
 
 with tab_g:
     ss = st.session_state
-    can_edit = (not ADMIN_PIN) or ss.get("admin_ok", False)
+    can_edit = (not ADMIN_PIN) or IS_ADMIN
     st.markdown('<div class="sl note">Every agent is tested <b>walk-forward</b>: each day\'s signals are judged by agents '
                 'that only learned from earlier days, so the scores show how they would really have done. '
-                'Agents can only <b>propose</b> changes — you approve, reject or fine-tune them here, and every '
-                'decision is versioned and logged.</div>', unsafe_allow_html=True)
-    carbon_section(demo)
+                + ('Agents can only <b>propose</b> changes — you approve, reject or fine-tune them here, and every '
+                   'decision is versioned and logged.' if IS_ADMIN else
+                   'Agents can only <b>propose</b> changes; each one is tested on new days before a reviewer can '
+                   'switch it on. Hover or tap any card or number for what it means.') + '</div>', unsafe_allow_html=True)
+    if IS_ADMIN:
+        carbon_section(demo)
     with st.spinner("Scoring the agents on recent sessions…"):
         SC = score_for(CFG, demo, ss.get("tok", 0) // 10, lab=True)
     if SC is None:
@@ -3260,8 +3343,9 @@ with tab_g:
         if SC.get("losing"):
             st.markdown('<div class="sl warnbox"><b>The signal engine itself is losing money on recent sessions</b> '
                         f'({b_["exp"]:+.2f}R per trade, {b_["win"] * 100:.0f}% won). The agents below can only cut losses — '
-                        'they cannot create an edge that the signals don\'t have. See <b>🔭 Strategy lab</b> for strategies '
-                        'that held up on unseen days.</div>', unsafe_allow_html=True)
+                        'they cannot create an edge that the signals don\'t have.'
+                        + (' See <b>🔭 Strategy lab</b> for strategies that held up on unseen days.' if IS_ADMIN else '')
+                        + '</div>', unsafe_allow_html=True)
         per_day = lambda m: m["total"] / SC["days"]
         kpis([("Test period", f'{SC["days"]} days', f'{SC["period"][0]} → {SC["period"][1]}'),
               ("Baseline", f'{b_["exp"]:+.2f}R', f'per trade · {b_["trades"]} trades, no agents'),
@@ -3299,163 +3383,167 @@ with tab_g:
         st.caption("Exit, Trader and Risk are scored against an alternative on the same trades (shown under each card) — "
                    "below 50 means the alternative did better, so the card tells you which setting to switch to. "
                    "Swing is scored on its own replayed 1–2 week trades (details in 📈 Swing picks).")
-        if SC.get("windows") is not None:
-            with st.expander("Execution windows compared on the same recommendations"):
-                wt = SC["windows"]
-                st.dataframe(pd.DataFrame({"Close after": wt.label, "R per trade": wt.exp.round(3),
-                                           "vs current": wt.vs_current.round(3), "Evidence z": wt.z.round(1),
-                                           "Win %": (wt.win * 100).round(0)}), hide_index=True, width="stretch")
-        with st.expander("Exit policies compared on the same trades"):
-            et = SC["exits"].copy()
-            st.dataframe(pd.DataFrame({"Policy": et.policy, "How it exits": et.desc, "R per trade": et.exp.round(3),
-                                       "vs fixed": et.vs_fixed.round(3), "Evidence z": et.z.round(1),
-                                       "Win %": (et.win * 100).round(0)}), hide_index=True, width="stretch")
+        if IS_ADMIN:
+            if SC.get("windows") is not None:
+                with st.expander("Execution windows compared on the same recommendations"):
+                    wt = SC["windows"]
+                    st.dataframe(pd.DataFrame({"Close after": wt.label, "R per trade": wt.exp.round(3),
+                                               "vs current": wt.vs_current.round(3), "Evidence z": wt.z.round(1),
+                                               "Win %": (wt.win * 100).round(0)}), hide_index=True, width="stretch")
+            with st.expander("Exit policies compared on the same trades"):
+                et = SC["exits"].copy()
+                st.dataframe(pd.DataFrame({"Policy": et.policy, "How it exits": et.desc, "R per trade": et.exp.round(3),
+                                           "vs fixed": et.vs_fixed.round(3), "Evidence z": et.z.round(1),
+                                           "Win %": (et.win * 100).round(0)}), hide_index=True, width="stretch")
 
-        # ---------------- model lab: which brain predicts winners best
-        LAB = SC.get("lab")
-        section("🧠 Model lab", "which brain gives the Coach the best win odds")
-        if not LAB or not len(LAB["table"]):
-            st.markdown('<div class="sl empty">Not enough finished signals yet to train the models '
-                        '(needs about 60 practice signals over 12+ sessions).</div>', unsafe_allow_html=True)
-        else:
-            lt = LAB["table"]
-            act = LAB["active"]
-            best = lt.sort_values("win_top30", ascending=False).iloc[0]
-            cur = lt[lt.kind == act].iloc[0]
-            st.markdown(
-                f'<div class="sl note">Every brain scores each signal with a win probability before the result is known; '
-                f'models are retrained as sessions are added and only ever tested on days they had not seen. '
-                f'All signals won <b>{cur.win_all * 100:.0f}%</b>. Taking only the top 30% by '
-                f'{html.escape(best.label.lower())} would have won <b>{best.win_top30 * 100:.0f}%</b> '
-                f'({best.r_top30:+.2f}R per trade vs {best.r_all:+.2f}R for all). '
-                f'Models learn from {LAB.get("n_study") or 0:,} practice signals (both directions, lower volume bar) '
-                f'so they have enough examples; they are judged on the signals the engine really gives.</div>',
-                unsafe_allow_html=True)
-            st.dataframe(pd.DataFrame({
-                "Brain": [("● " if k == act else "") + l for k, l in zip(lt.kind, lt.label)],
-                "Win % top 30%": (lt.win_top30 * 100).round(0),
-                "Win % top half": (lt.win_top50 * 100).round(0),
-                "Win % all": (lt.win_all * 100).round(0),
-                "R/trade top 30%": lt.r_top30.round(2),
-                "Skill (AUC)": lt.auc.round(2),
-                "Evidence z": lt.z.round(1),
-                "Skill on practice set": [("—" if pd.isna(v) else f"{v:.2f} (n={int(n_)})") for v, n_ in zip(lt.auc_wide, lt.n_wide)],
-                "Recent-half skill": lt.auc_recent.round(2)}), hide_index=True, width="stretch")
-            st.caption(f"● = brain in use · {int(cur.n)} real signals tested. Skill (AUC) is the chance a winner was scored "
-                       "above a loser: 0.50 is guessing, 0.55–0.60 is useful, above 0.65 is rare on real markets. "
-                       "A higher win rate only matters if R per trade rises with it.")
-            c1, c2 = st.columns([1, 2], vertical_alignment="bottom")
-            pick = c1.selectbox("How selective?", list(lt.kind), list(lt.kind).index(act),
-                                format_func=ag.BRAINS.get, key="lab_pick")
-            sel = LAB["selectivity"][pick]
-            st.dataframe(pd.DataFrame({
-                "Take": [f"Top {q * 100:.0f}%" if q < 1 else "All signals" for q in sel.share],
-                "Win-odds bar": [("—" if q == 1 else f"≥ {v * 100:.0f}%") for q, v in zip(sel.share, sel.min_p)],
-                "Model said": (sel.said * 100).round(0).map("{:.0f}%".format),
-                "Actually won": (sel.win * 100).round(0).map("{:.0f}%".format),
-                "R per trade": sel.exp.round(2), "Total R": sel.total.round(1),
-                "Trades / month": sel.per_month.round(0)}), hide_index=True, width="stretch")
-            c2.caption("Each row keeps only the signals this brain liked most. “Win-odds bar” is the value to put in "
-                       "“Skip if win odds below” (Fine-tune → Coach) to get that row. If “Model said” and “Actually won” "
-                       "are far apart, trust the ranking but not the percentage.")
-            if demo:
-                st.caption("Demo data is synthetic with trends planted in it, so models look better here than they will "
-                           "on the real market.")
-
-        with st.expander("🛡️ Sentinel — sources, today's flags and evidence"):
-            job = ensure_daily_scan(demo, symbols, STORE)
-            stat = {"running": "⏳ Today's watchlist scan is running in the background — refresh in a minute.",
-                    "done": "✓ Today's watchlist scan is complete.", "skipped": "Weekend — no scan today.",
-                    "failed": "✕ Today's scan failed: " + str(job.get("note", ""))}[job["status"]]
-            st.markdown(f'<div class="sl note">{html.escape(stat)}</div>', unsafe_allow_html=True)
-            res = job.get("results") or {}
-            if res:
-                src = {}
-                for v in res.values():
-                    for nm, stt in v["sources"].items():
-                        src.setdefault(nm, [0, 0])[0 if stt == "ok" else 1] += 1
-                st.markdown('<div class="sl" style="font-weight:700;margin-top:6px">Sources checked today</div>',
-                            unsafe_allow_html=True)
-                st.dataframe(pd.DataFrame([{"Source": n, "Reached": f"{ok_} of {ok_ + bad_} stocks",
-                                            "Status": "✓ working" if bad_ == 0 else "✕ unavailable" if ok_ == 0 else "⚠ partial"}
-                                           for n, (ok_, bad_) in src.items()]), hide_index=True, width="stretch")
-                fl = [v for v in res.values() if v["level"] in ("HIGH", "WATCH", "UNCHECKED")]
-                st.markdown(f'<div class="sl" style="font-weight:700;margin-top:6px">Flagged today · {len(fl)} of {len(res)}</div>',
-                            unsafe_allow_html=True)
-                if fl:
-                    order = {"HIGH": 0, "WATCH": 1, "UNCHECKED": 2}
-                    st.dataframe(pd.DataFrame([{"Symbol": v["symbol"], "Level": v["level"].title().replace("Unchecked", "Not checked"),
-                                                "Why": v["reasons"][0], "Read by": LLM_NAME if v.get("llm") else "rules"}
-                                               for v in sorted(fl, key=lambda v: order[v["level"]])]),
-                                 hide_index=True, width="stretch")
-                else:
-                    st.caption("Nothing flagged across the watchlist.")
-            _, _, stats_ = history_cached(demo, symbols, f"{now_ist():%Y-%m-%d}", ARGS_KEY, A)
-            ev = ag.sentinel_evidence(STORE.sentinel_list(), pd.DataFrame(stats_))
-            st.markdown('<div class="sl" style="font-weight:700;margin-top:6px">Do flagged days really move more?</div>',
-                        unsafe_allow_html=True)
-            if ev["n_flag"]:
-                st.markdown(f'<div class="sl note">{ev["n_flag"]} flagged stock-days moved <b>{ev["ratio_flag"]:.2f}×</b> their normal '
-                            f'daily range; {ev["n_base"]} other stock-days moved <b>{ev["ratio_base"]:.2f}×</b>. '
-                            f'1.00× is a normal day for that stock.</div>', unsafe_allow_html=True)
-                if len(ev["by_type"]):
-                    bt = ev["by_type"]
-                    st.dataframe(pd.DataFrame({"Event type": bt.label, "Stock-days": bt.n, "Range vs normal": bt.ratio.round(2),
-                                               "Evidence z": bt.z.round(1)}), hide_index=True, width="stretch")
+            # ---------------- model lab: which brain predicts winners best
+            LAB = SC.get("lab")
+            section("🧠 Model lab", "which brain gives the Coach the best win odds")
+            if not LAB or not len(LAB["table"]):
+                st.markdown('<div class="sl empty">Not enough finished signals yet to train the models '
+                            '(needs about 60 practice signals over 12+ sessions).</div>', unsafe_allow_html=True)
             else:
-                st.caption("No flagged stock-days in the price window yet. Each trading day adds the whole watchlist to the "
-                           "archive; past results days are added when the exchange calendar is reachable.")
-            st.caption(f"Archive: {ev['scanned']} stock-days scanned over {ev['days']} day(s). Sentinel is scored on market "
-                       "behaviour — whether stocks really move more on the days it flags — so it can be judged in weeks, "
-                       "without waiting for enough trades. Headlines are read by "
-                       + (f"{LLM_NAME}, with rules as a fallback." if API_KEY else f"rules; {LLM_SETUP} for an LLM to read them."))
+                lt = LAB["table"]
+                act = LAB["active"]
+                best = lt.sort_values("win_top30", ascending=False).iloc[0]
+                cur = lt[lt.kind == act].iloc[0]
+                st.markdown(
+                    f'<div class="sl note">Every brain scores each signal with a win probability before the result is known; '
+                    f'models are retrained as sessions are added and only ever tested on days they had not seen. '
+                    f'All signals won <b>{cur.win_all * 100:.0f}%</b>. Taking only the top 30% by '
+                    f'{html.escape(best.label.lower())} would have won <b>{best.win_top30 * 100:.0f}%</b> '
+                    f'({best.r_top30:+.2f}R per trade vs {best.r_all:+.2f}R for all). '
+                    f'Models learn from {LAB.get("n_study") or 0:,} practice signals (both directions, lower volume bar) '
+                    f'so they have enough examples; they are judged on the signals the engine really gives.</div>',
+                    unsafe_allow_html=True)
+                st.dataframe(pd.DataFrame({
+                    "Brain": [("● " if k == act else "") + l for k, l in zip(lt.kind, lt.label)],
+                    "Win % top 30%": (lt.win_top30 * 100).round(0),
+                    "Win % top half": (lt.win_top50 * 100).round(0),
+                    "Win % all": (lt.win_all * 100).round(0),
+                    "R/trade top 30%": lt.r_top30.round(2),
+                    "Skill (AUC)": lt.auc.round(2),
+                    "Evidence z": lt.z.round(1),
+                    "Skill on practice set": [("—" if pd.isna(v) else f"{v:.2f} (n={int(n_)})") for v, n_ in zip(lt.auc_wide, lt.n_wide)],
+                    "Recent-half skill": lt.auc_recent.round(2)}), hide_index=True, width="stretch")
+                st.caption(f"● = brain in use · {int(cur.n)} real signals tested. Skill (AUC) is the chance a winner was scored "
+                           "above a loser: 0.50 is guessing, 0.55–0.60 is useful, above 0.65 is rare on real markets. "
+                           "A higher win rate only matters if R per trade rises with it.")
+                c1, c2 = st.columns([1, 2], vertical_alignment="bottom")
+                pick = c1.selectbox("How selective?", list(lt.kind), list(lt.kind).index(act),
+                                    format_func=ag.BRAINS.get, key="lab_pick")
+                sel = LAB["selectivity"][pick]
+                st.dataframe(pd.DataFrame({
+                    "Take": [f"Top {q * 100:.0f}%" if q < 1 else "All signals" for q in sel.share],
+                    "Win-odds bar": [("—" if q == 1 else f"≥ {v * 100:.0f}%") for q, v in zip(sel.share, sel.min_p)],
+                    "Model said": (sel.said * 100).round(0).map("{:.0f}%".format),
+                    "Actually won": (sel.win * 100).round(0).map("{:.0f}%".format),
+                    "R per trade": sel.exp.round(2), "Total R": sel.total.round(1),
+                    "Trades / month": sel.per_month.round(0)}), hide_index=True, width="stretch")
+                c2.caption("Each row keeps only the signals this brain liked most. “Win-odds bar” is the value to put in "
+                           "“Skip if win odds below” (Fine-tune → Coach) to get that row. If “Model said” and “Actually won” "
+                           "are far apart, trust the ranking but not the percentage.")
+                if demo:
+                    st.caption("Demo data is synthetic with trends planted in it, so models look better here than they will "
+                               "on the real market.")
+
+            with st.expander("🛡️ Sentinel — sources, today's flags and evidence"):
+                job = ensure_daily_scan(demo, symbols, STORE)
+                stat = {"running": "⏳ Today's watchlist scan is running in the background — refresh in a minute.",
+                        "done": "✓ Today's watchlist scan is complete.", "skipped": "Weekend — no scan today.",
+                        "failed": "✕ Today's scan failed: " + str(job.get("note", ""))}[job["status"]]
+                st.markdown(f'<div class="sl note">{html.escape(stat)}</div>', unsafe_allow_html=True)
+                res = job.get("results") or {}
+                if res:
+                    src = {}
+                    for v in res.values():
+                        for nm, stt in v["sources"].items():
+                            src.setdefault(nm, [0, 0])[0 if stt == "ok" else 1] += 1
+                    st.markdown('<div class="sl" style="font-weight:700;margin-top:6px">Sources checked today</div>',
+                                unsafe_allow_html=True)
+                    st.dataframe(pd.DataFrame([{"Source": n, "Reached": f"{ok_} of {ok_ + bad_} stocks",
+                                                "Status": "✓ working" if bad_ == 0 else "✕ unavailable" if ok_ == 0 else "⚠ partial"}
+                                               for n, (ok_, bad_) in src.items()]), hide_index=True, width="stretch")
+                    fl = [v for v in res.values() if v["level"] in ("HIGH", "WATCH", "UNCHECKED")]
+                    st.markdown(f'<div class="sl" style="font-weight:700;margin-top:6px">Flagged today · {len(fl)} of {len(res)}</div>',
+                                unsafe_allow_html=True)
+                    if fl:
+                        order = {"HIGH": 0, "WATCH": 1, "UNCHECKED": 2}
+                        st.dataframe(pd.DataFrame([{"Symbol": v["symbol"], "Level": v["level"].title().replace("Unchecked", "Not checked"),
+                                                    "Why": v["reasons"][0], "Read by": LLM_NAME if v.get("llm") else "rules"}
+                                                   for v in sorted(fl, key=lambda v: order[v["level"]])]),
+                                     hide_index=True, width="stretch")
+                    else:
+                        st.caption("Nothing flagged across the watchlist.")
+                _, _, stats_ = history_cached(demo, symbols, f"{now_ist():%Y-%m-%d}", ARGS_KEY, A)
+                ev = ag.sentinel_evidence(STORE.sentinel_list(), pd.DataFrame(stats_))
+                st.markdown('<div class="sl" style="font-weight:700;margin-top:6px">Do flagged days really move more?</div>',
+                            unsafe_allow_html=True)
+                if ev["n_flag"]:
+                    st.markdown(f'<div class="sl note">{ev["n_flag"]} flagged stock-days moved <b>{ev["ratio_flag"]:.2f}×</b> their normal '
+                                f'daily range; {ev["n_base"]} other stock-days moved <b>{ev["ratio_base"]:.2f}×</b>. '
+                                f'1.00× is a normal day for that stock.</div>', unsafe_allow_html=True)
+                    if len(ev["by_type"]):
+                        bt = ev["by_type"]
+                        st.dataframe(pd.DataFrame({"Event type": bt.label, "Stock-days": bt.n, "Range vs normal": bt.ratio.round(2),
+                                                   "Evidence z": bt.z.round(1)}), hide_index=True, width="stretch")
+                else:
+                    st.caption("No flagged stock-days in the price window yet. Each trading day adds the whole watchlist to the "
+                               "archive; past results days are added when the exchange calendar is reachable.")
+                st.caption(f"Archive: {ev['scanned']} stock-days scanned over {ev['days']} day(s). Sentinel is scored on market "
+                           "behaviour — whether stocks really move more on the days it flags — so it can be judged in weeks, "
+                           "without waiting for enough trades. Headlines are read by "
+                           + (f"{LLM_NAME}, with rules as a fallback." if API_KEY else f"rules; {LLM_SETUP} for an LLM to read them."))
 
         # ---------------- human reviews: how each agent lines up with the reviewer
-        PL = paper_frame(STORE.paper_list())
-        HS = ln.hitl_scores(PL)
-        nrev = len(ln.reviewed(PL))
-        section("👤 Your reviews", f"{nrev} reviewed trades · how each agent agrees with you")
-        if not nrev:
-            st.markdown('<div class="sl empty">No reviews yet. In 📒 Trade log → Review a trade, mark recommendations '
-                        '👍 / 👎 and tag what drove them. Each agent is then scored on whether it had warned about the '
-                        'trades you disagreed with, and your tags can turn into proposals below.</div>', unsafe_allow_html=True)
+        PL = paper_frame(STORE.paper_list())      # also feeds the Reviewer's proposals below, for every visitor
+        if IS_ADMIN:
+            HS = ln.hitl_scores(PL)
+            nrev = len(ln.reviewed(PL))
+            section("👤 Your reviews", f"{nrev} reviewed trades · how each agent agrees with you")
+            if not nrev:
+                st.markdown('<div class="sl empty">No reviews yet. In 📒 Trade log → Review a trade, mark recommendations '
+                            '👍 / 👎 and tag what drove them. Each agent is then scored on whether it had warned about the '
+                            'trades you disagreed with, and your tags can turn into proposals below.</div>', unsafe_allow_html=True)
+            else:
+                def _hitl_card(name, h):
+                    a_ = dict(score=h["score"], tone=h.get("tone", "mid"), grade=h["grade"],
+                              detail=(f'Warned on {h["catch"] * 100:.0f}% of the {h["n_disagree"]} trades you disagreed with, '
+                                      f'and on {h["false_alarm"] * 100:.0f}% of the {h["n_agree"]} you agreed with '
+                                      f'({ln.AGENT_WARN_TEXT[name]}).') if pd.notna(h["catch"]) and pd.notna(h["false_alarm"])
+                              else f'{h["n_disagree"]} disagree · {h["n_agree"]} agree reviews so far.',
+                              setting="Score = 50 + 50 × (catch rate − false-alarm rate)")
+                    return score_card_html(name, a_)
+                st.markdown('<div class="sgrid">' + "".join(_hitl_card(n_, HS[n_]) for n_ in HS) + '</div>',
+                            unsafe_allow_html=True)
+                TT = ln.tag_table(PL)
+                if len(TT):
+                    with st.expander(f"What you said drove the trades · {int(TT.n.sum())} tags"):
+                        st.dataframe(pd.DataFrame({"Tag": TT.tag, "Times": TT.n, "On 👎 trades": TT.disagree,
+                                                   "Avg result (R)": TT.avg_r.round(2)}), hide_index=True, width="stretch")
+                        st.caption(f"A tag used on {ln.MIN_TAG_REVIEWS}+ trades becomes a Reviewer proposal when the trade "
+                                   "data backs it up (window, target, news blocking, mood sizing, pausing a setup).")
+                for n_ in ln.reviewer_notes(PL, 5):
+                    st.markdown(f'<div class="sl note">“{html.escape(n_["note"])}” — {html.escape(n_["by"] or "Reviewer")}, '
+                                f'{html.escape(n_["symbol"])} {n_["when"]:%d %b} ({n_["verdict"]})</div>', unsafe_allow_html=True)
+
+        if IS_ADMIN:
+            # ---------------- admin gate
+            section("Review & approve", "human-in-the-loop")
+            if ADMIN_PIN and not can_edit:
+                c1, c2 = st.columns([2, 1], vertical_alignment="bottom")
+                pin = c1.text_input("Reviewer PIN", type="password")
+                if c2.button("Unlock", width="stretch"):
+                    ss.admin_ok = pin == str(ADMIN_PIN)
+                    st.rerun()
+                st.caption("Scores are visible to everyone; approving or changing settings needs the reviewer PIN.")
+            elif not ADMIN_PIN:
+                st.caption("⚠️ No reviewer PIN set — anyone with the link can approve changes. Add ADMIN_PIN in Streamlit "
+                           "Secrets to lock this section.")
+            reviewer = st.text_input("Reviewer name", value=ss.get("reviewer", "Reviewer"), key="reviewer",
+                                     disabled=not can_edit)
         else:
-            def _hitl_card(name, h):
-                a_ = dict(score=h["score"], tone=h.get("tone", "mid"), grade=h["grade"],
-                          detail=(f'Warned on {h["catch"] * 100:.0f}% of the {h["n_disagree"]} trades you disagreed with, '
-                                  f'and on {h["false_alarm"] * 100:.0f}% of the {h["n_agree"]} you agreed with '
-                                  f'({ln.AGENT_WARN_TEXT[name]}).') if pd.notna(h["catch"]) and pd.notna(h["false_alarm"])
-                          else f'{h["n_disagree"]} disagree · {h["n_agree"]} agree reviews so far.',
-                          setting="Score = 50 + 50 × (catch rate − false-alarm rate)")
-                return score_card_html(name, a_)
-            st.markdown('<div class="sgrid">' + "".join(_hitl_card(n_, HS[n_]) for n_ in HS) + '</div>',
-                        unsafe_allow_html=True)
-            TT = ln.tag_table(PL)
-            if len(TT):
-                with st.expander(f"What you said drove the trades · {int(TT.n.sum())} tags"):
-                    st.dataframe(pd.DataFrame({"Tag": TT.tag, "Times": TT.n, "On 👎 trades": TT.disagree,
-                                               "Avg result (R)": TT.avg_r.round(2)}), hide_index=True, width="stretch")
-                    st.caption(f"A tag used on {ln.MIN_TAG_REVIEWS}+ trades becomes a Reviewer proposal when the trade "
-                               "data backs it up (window, target, news blocking, mood sizing, pausing a setup).")
-            for n_ in ln.reviewer_notes(PL, 5):
-                st.markdown(f'<div class="sl note">“{html.escape(n_["note"])}” — {html.escape(n_["by"] or "Reviewer")}, '
-                            f'{html.escape(n_["symbol"])} {n_["when"]:%d %b} ({n_["verdict"]})</div>', unsafe_allow_html=True)
-
-        # ---------------- admin gate
-        section("Review & approve", "human-in-the-loop")
-        if ADMIN_PIN and not can_edit:
-            c1, c2 = st.columns([2, 1], vertical_alignment="bottom")
-            pin = c1.text_input("Reviewer PIN", type="password")
-            if c2.button("Unlock", width="stretch"):
-                ss.admin_ok = pin == str(ADMIN_PIN)
-                st.rerun()
-            st.caption("Scores are visible to everyone; approving or changing settings needs the reviewer PIN.")
-        elif not ADMIN_PIN:
-            st.caption("⚠️ No reviewer PIN set — anyone with the link can approve changes. Add ADMIN_PIN in Streamlit "
-                       "Secrets to lock this section.")
-        reviewer = st.text_input("Reviewer name", value=ss.get("reviewer", "Reviewer"), key="reviewer",
-                                 disabled=not can_edit)
-
+            reviewer = ss.get("reviewer", "Reviewer")
         # ---------------- proposals
         try:
             decisions = STORE.kv_get("proposal_decisions", {}, strict=True) or {}
@@ -3507,10 +3595,14 @@ with tab_g:
                     'the later part), then <b>shadow-traded</b> on new sessions it has never seen, and only then offered '
                     'for approval. Every settings change is then <b>audited</b> against the version it replaced, with a '
                     'revert offered if it does worse. Nothing changes without a reviewer.</div>', unsafe_allow_html=True)
-        kpis([("Ideas tested", str(_M["tested"]), f"{_M['passed_gate']} passed the history check"),
-              ("Shadow trading", str(_M["shadow"]), f"needs {lp.SHADOW_MIN_DAYS}+ unseen sessions"),
-              ("Ready for you", str(_M["ready"]), "proven on unseen sessions"),
-              ("Changes confirmed", str(_M["confirmed"]), f"{_M['reverted']} reverted · {_M['watching']} under audit")])
+        kpis([("Ideas tested", str(_M["tested"]), f"{_M['passed_gate']} passed the history check",
+               ax.LOOP_KPI_HELP["Ideas tested"]),
+              ("Shadow trading", str(_M["shadow"]), f"needs {lp.SHADOW_MIN_DAYS}+ unseen sessions",
+               ax.LOOP_KPI_HELP["Shadow trading"]),
+              ("Ready for you" if IS_ADMIN else "Ready for review", str(_M["ready"]), "proven on unseen sessions",
+               ax.LOOP_KPI_HELP["Ready for you"]),
+              ("Changes confirmed", str(_M["confirmed"]), f"{_M['reverted']} reverted · {_M['watching']} under audit",
+               ax.LOOP_KPI_HELP["Changes confirmed"])])
         for pid_, t_ in [(k, t) for k, t in LOOP.get("trials", {}).items() if t["status"] == "ready"]:
             s_t = t_.get("stats") or {}
             st.markdown(f'<div class="sl prop"><div class="t">✅ Proven: {html.escape(t_["title"])}</div>'
@@ -3518,227 +3610,237 @@ with tab_g:
                         f'{lp.num(s_t.get("chall"), 0):+.3f}R per session vs {lp.num(s_t.get("champ"), 0):+.3f}R for the live settings '
                         f'(z={lp.num(s_t.get("z"), 0):.1f}). History check: {html.escape(t_["gate"].get("reason", ""))}.</div></div>',
                         unsafe_allow_html=True)
-            l1, l2 = st.columns(2)
-            if l1.button("✓ Approve", key=f"lpa_{pid_}", disabled=not can_decide, type="primary", width="stretch"):
-                v = save_cfg(STORE, CFG_STATE, ag.merged({**CFG, **t_["change"]}),
-                             f"Learning loop: {t_['title']} (proven over {s_t.get('days', 0)} shadow sessions)",
-                             reviewer, t_["change"])
-                STORE.kv_set("learning_loop", lp.mark(LOOP, pid_, "promoted", _today, v))
-                st.toast(f"Approved — settings v{v} are live and now under audit", icon="✅")
-                st.rerun()
-            if l2.button("✕ Reject", key=f"lpr_{pid_}", disabled=not can_decide, width="stretch"):
-                STORE.kv_set("learning_loop", lp.mark(LOOP, pid_, "rejected", _today))
-                st.rerun()
-        for k_a, a_ in [(k, a) for k, a in LOOP.get("audits", {}).items() if a["status"] == "revert_ready"]:
-            s_a = a_.get("stats") or {}
-            st.markdown(f'<div class="sl prop"><div class="t">↩️ Revert settings v{k_a} → v{a_["prev"]}?</div>'
-                        f'<div class="w">Since “{html.escape(a_.get("note", ""))}”, the live settings made '
-                        f'{lp.num(s_a.get("chall"), 0):+.3f}R per session; v{a_["prev"]} would have made {lp.num(s_a.get("champ"), 0):+.3f}R '
-                        f'on the same {s_a.get("days", 0)} sessions (z={-lp.num(s_a.get("z"), 0):.1f}).</div></div>',
-                        unsafe_allow_html=True)
-            l1, l2 = st.columns(2)
-            if l1.button(f"↩️ Revert to v{a_['prev']}", key=f"lra_{k_a}", disabled=not can_decide, type="primary",
-                         width="stretch"):
-                v = save_cfg(STORE, CFG_STATE, ag.merged(a_["prev_params"]),
-                             f"Learning loop audit: reverted v{k_a} to v{a_['prev']}", reviewer, {"revert_to": a_["prev"]})
-                a_["status"] = "reverted"
-                lp._log(LOOP, _today, f"Reviewer reverted v{k_a} → v{a_['prev']} (now v{v})")
-                STORE.kv_set("learning_loop", LOOP)
-                st.rerun()
-            if l2.button("Keep it", key=f"lrk_{k_a}", disabled=not can_decide, width="stretch"):
-                a_["status"] = "confirmed"
-                lp._log(LOOP, _today, f"Reviewer kept v{k_a} despite the audit")
-                STORE.kv_set("learning_loop", LOOP)
-                st.rerun()
+            if IS_ADMIN:
+                l1, l2 = st.columns(2)
+                if l1.button("✓ Approve", key=f"lpa_{pid_}", disabled=not can_decide, type="primary", width="stretch"):
+                    v = save_cfg(STORE, CFG_STATE, ag.merged({**CFG, **t_["change"]}),
+                                 f"Learning loop: {t_['title']} (proven over {s_t.get('days', 0)} shadow sessions)",
+                                 reviewer, t_["change"])
+                    STORE.kv_set("learning_loop", lp.mark(LOOP, pid_, "promoted", _today, v))
+                    st.toast(f"Approved — settings v{v} are live and now under audit", icon="✅")
+                    st.rerun()
+                if l2.button("✕ Reject", key=f"lpr_{pid_}", disabled=not can_decide, width="stretch"):
+                    STORE.kv_set("learning_loop", lp.mark(LOOP, pid_, "rejected", _today))
+                    st.rerun()
+        if IS_ADMIN:
+            for k_a, a_ in [(k, a) for k, a in LOOP.get("audits", {}).items() if a["status"] == "revert_ready"]:
+                s_a = a_.get("stats") or {}
+                st.markdown(f'<div class="sl prop"><div class="t">↩️ Revert settings v{k_a} → v{a_["prev"]}?</div>'
+                            f'<div class="w">Since “{html.escape(a_.get("note", ""))}”, the live settings made '
+                            f'{lp.num(s_a.get("chall"), 0):+.3f}R per session; v{a_["prev"]} would have made {lp.num(s_a.get("champ"), 0):+.3f}R '
+                            f'on the same {s_a.get("days", 0)} sessions (z={-lp.num(s_a.get("z"), 0):.1f}).</div></div>',
+                            unsafe_allow_html=True)
+                l1, l2 = st.columns(2)
+                if l1.button(f"↩️ Revert to v{a_['prev']}", key=f"lra_{k_a}", disabled=not can_decide, type="primary",
+                             width="stretch"):
+                    v = save_cfg(STORE, CFG_STATE, ag.merged(a_["prev_params"]),
+                                 f"Learning loop audit: reverted v{k_a} to v{a_['prev']}", reviewer, {"revert_to": a_["prev"]})
+                    a_["status"] = "reverted"
+                    lp._log(LOOP, _today, f"Reviewer reverted v{k_a} → v{a_['prev']} (now v{v})")
+                    STORE.kv_set("learning_loop", LOOP)
+                    st.rerun()
+                if l2.button("Keep it", key=f"lrk_{k_a}", disabled=not can_decide, width="stretch"):
+                    a_["status"] = "confirmed"
+                    lp._log(LOOP, _today, f"Reviewer kept v{k_a} despite the audit")
+                    STORE.kv_set("learning_loop", LOOP)
+                    st.rerun()
         _trials = [t for t in LOOP.get("trials", {}).values() if t["status"] in ("waiting", "queued", "shadow", "retired")]
-        with st.expander(f"Loop details · {len(_trials)} trials · journal", expanded=False):
-            if _trials:
+        if _trials:
+            st.markdown(f'<div class="sl" style="font-weight:700;margin:8px 0 2px">Ideas in the loop · {len(_trials)}'
+                        '<span style="font-weight:500;color:#666"> · hover or tap a row for details</span></div>',
+                        unsafe_allow_html=True)
+            _order = {"shadow": 0, "queued": 1, "waiting": 2, "retired": 3}
+            st.markdown(ax.trials_table_html(sorted(_trials, key=lambda t: _order.get(t.get("status"), 9))[:25],
+                                             lp.STAGES, lp.SHADOW_MIN_DAYS), unsafe_allow_html=True)
+        with st.expander("Loop journal · what the loop did each day", expanded=False):
+            if IS_ADMIN and _trials:
                 st.dataframe(pd.DataFrame(lp.trial_rows(_trials)) if hasattr(lp, "trial_rows") else
                              pd.DataFrame({"Idea": [t.get("title", "") for t in _trials]}), hide_index=True, width="stretch")
             for m_ in reversed((LOOP.get("log") or [])[-15:]):
                 st.caption(f"{m_['day']} · {m_['msg']}")
-        _stage = {t["id"]: t for t in LOOP.get("trials", {}).values()}
-        st.markdown(f'<div class="sl" style="font-weight:700;margin:4px 0">Proposals from agents · {len(props)}</div>',
-                    unsafe_allow_html=True)
-        if not props:
-            st.markdown('<div class="sl empty">No changes proposed — the evidence doesn\'t clearly favour any other '
-                        'setting right now. Rejected proposals stay hidden for 7 days (30 if rejected twice).</div>', unsafe_allow_html=True)
-        for k_, p in enumerate(props):
-            cand = ag.merged({**CFG, **p["change"]})
-            if p.get("whatif") is False:      # the panel's own walk-forward record is its what-if (see why)
-                wis = None
-            else:
-                wi = score_for(cand, demo, ss.get("tok", 0) // 10)
-                wis = wi["system"] if wi else None
-            _t = _stage.get(p["id"]) or {}
-            _lp = {"waiting": "waiting for enough history to test", "queued": "waiting to start shadow trading", "ready": "proven — approve it in the loop above",
-                   "retired": "retired by the loop — " + ((_t.get("gate") or {}).get("reason", "") if not _t.get("start")
-                                                         else "no better on unseen sessions"),
-                   "shadow": f"shadow trading, {(_t.get('stats') or {}).get('days', 0)}/{lp.SHADOW_MIN_DAYS} sessions"
-                   }.get(_t.get("status"))
-            st.markdown(f'<div class="sl prop"><div class="t">{AG_ICON.get(p["agent"], "")} {html.escape(p["title"])}</div>'
-                        f'<div class="w">{html.escape(p["why"])}</div>'
-                        + (f'<div class="wi">🔁 Learning loop: {html.escape(_lp)}</div>' if _lp else "")
-                        + (f'<div class="wi">What-if on the same days — now: {sys_line(s_)}<br>'
-                           f'after: {sys_line(wis)}</div>' if wis else "") + '</div>', unsafe_allow_html=True)
-            c1, c2, c3 = st.columns([3, 1, 1], vertical_alignment="bottom")
-            note = c1.text_input("Note (optional)", key=f"pn_{k_}", disabled=not can_decide,
-                                 placeholder="why you approve or reject")
-            if c2.button("✓ Approve", key=f"pa_{k_}", disabled=not can_decide, type="primary", width="stretch"):
-                v = save_cfg(STORE, CFG_STATE, cand, f"Approved: {p['title']}" + (f" — {note}" if note else ""),
-                             reviewer, p["change"])
-                decisions[p["id"]] = dict(status="approved", ts=now_ist().isoformat(), by=reviewer, note=note, version=v)
-                STORE.kv_set("proposal_decisions", decisions)
-                st.toast(f"Approved — settings v{v} are live", icon="✅")
-                st.rerun()
-            if c3.button("✕ Reject", key=f"pr_{k_}", disabled=not can_decide, width="stretch"):
-                decisions[p["id"]] = ln.record_rejection(decisions.get(p["id"]), reviewer, note, now_ist().isoformat())
-                STORE.kv_set("proposal_decisions", decisions)
-                STORE.log("Reviewer", "reject", f"{reviewer} rejected: {p['title']}" + (f" — {note}" if note else ""),
-                          dkey=f"rej|{p['id']}|{now_ist():%Y%m%d%H%M%S}")
-                st.toast(f"Rejected — hidden for {ln.rejection_window_days(decisions[p['id']])} days", icon="✕")
-                st.rerun()
-
-        # ---------------- manual fine-tuning with what-if
-        with st.expander("🛠 Fine-tune settings yourself (simulate before applying)", expanded=False):
-            with st.form("tune"):
-                st.markdown("**🎓 Coach**")
-                t1, t2, t3 = st.columns(3)
-                f_cf = t1.toggle("Filter weak signals", CFG["coach_filter"])
-                f_th = t2.slider("Skip if expected R below", -0.5, 0.5, float(CFG["coach_threshold"]), 0.05)
-                f_hl = t3.slider("Memory half-life (days)", 3, 40, int(CFG["half_life"]),
-                                 help="Lower = adapts faster to recent sessions, but noisier.")
-                t4, t5 = st.columns(2)
-                f_cm = t4.selectbox("Coach's brain (win-odds model)", list(ag.BRAINS),
-                                    list(ag.BRAINS).index(CFG["coach_model"] if CFG["coach_model"] in ag.BRAINS else "bucket"),
-                                    format_func=ag.BRAINS.get, help="Compare them in the Model lab above before switching.")
-                f_mw = t5.slider("Skip if win odds below (%)", 0, 90, int(round(float(CFG["coach_min_win"]) * 100)), 1,
-                                 help="0 = off. Only applies when 'Filter weak signals' is on.")
-                st.markdown("**🧭 Pulse**")
-                f_ps = st.toggle("Mood-based sizing", CFG["pulse_sizing"])
-                mc = st.columns(3)
-                f_m = {m: mc[i % 3].number_input(f"{m} ×", 0.0, 1.5, float(CFG["mults"][m]), 0.05, key=f"m_{m}")
-                       for i, m in enumerate(ag.DEFAULT_MULTS)}
-                st.markdown("**🚪 Exit**")
-                f_win = st.select_slider("Execution window (paper trader closes the trade at the end)", ag.WINDOWS,
-                                         int(CFG.get("paper_window_min", 0) or 0), format_func=ag.WINDOW_TEXT.get)
-                f_ex = st.selectbox("Exit policy", list(ag.EXIT_POLICIES), list(ag.EXIT_POLICIES).index(CFG["exit_policy"]),
-                                    format_func=lambda p: ag.EXIT_POLICIES[p])
-                st.markdown("**⚖️ Risk**")
-                r1, r2, r3 = st.columns(3)
-                f_re = r1.toggle("Risk rules on", CFG["risk_enabled"])
-                f_dl = r2.slider("Daily loss cap (R)", 0.5, 6.0, float(CFG["daily_loss_R"]), 0.5)
-                f_mt = r3.slider("Max trades / day", 1, 10, int(CFG["max_trades"]))
-                r4, r5, r6 = st.columns(3)
-                f_mo = r4.slider("Max open at once", 1, 8, int(CFG["max_open"]))
-                f_cl = r5.slider("Correlation limit", 0.4, 0.95, float(CFG["corr_limit"]), 0.05)
-                f_ps2 = r6.multiselect("Paused setups", sorted(set(ENGINE_SETUPS + ["ORB", "VWAP"] + list(CFG["paused_setups"]))),
-                                       CFG["paused_setups"])
-                r7, r8, r9 = st.columns(3)
-                f_es = r7.toggle("Edge-based sizing", CFG["edge_sizing"], help="Size up/down (0.5–1.5×) by Coach's expected R")
-                f_ek = r8.slider("Edge sizing strength", 0.5, 3.0, float(CFG["edge_k"]), 0.25)
-                f_sb = r9.toggle("Block Sentinel HIGH", CFG["sentinel_block"])
-                r10, r11, r12 = st.columns(3)
-                f_sec = r9.slider("Max open per sector", 0, 3, int(CFG.get("max_per_sector", 1) or 0),
-                                  help="Open positions allowed in one sector on the same side (0 = no limit). "
-                                       "Stops one sector move — say a bank pullback — from stopping out the whole day.")
-                f_nl = r11.toggle("📡 Fill late bars from NSE Live (approximate)", bool(CFG.get("nse_live_bars")),
-                                  help="Builds the 5-minute bars Yahoo has not delivered yet from NSE Live quotes taken each "
-                                       "refresh. Faster signals, but those bars are approximate until Yahoo's arrive.")
-                f_ar = r12.selectbox("09:30 arbiter", ["on", "strict", "off"], ["on", "strict", "off"].index(CFG.get("arbiter", "on")),
-                                     format_func={"on": "On — half size when Pulse and desk both oppose",
-                                                  "strict": "Strict — skip those trades", "off": "Off"}.get)
-                f_mx = r10.slider("Total exposure cap (× capital)", 1.0, 15.0, float(CFG["max_exposure_x"]), 0.5,
-                                  help="All open positions together may not exceed this multiple of capital.")
-                f_lev = r11.slider("Max single position (× capital)", 1.0, 5.0, float(CFG["leverage"]), 0.5)
-                st.markdown("**⚙️ Signal engine and paper account** — shared by everyone")
-                e1, e2, e3 = st.columns(3)
-                f_cap = e1.number_input("Paper capital (₹)", 10000, 100_000_000, int(CFG["capital"]), step=10000)
-                f_rp = e2.slider("Risk per trade (%)", 0.1, 2.0, float(CFG["risk_pct"]), 0.1)
-                f_cost = e3.number_input("Round-trip costs (%)", 0.0, 1.0, float(CFG["cost_pct"]), 0.01)
-                e4, e5, e6 = st.columns(3)
-                f_setup = e4.selectbox("Setups", ["both", "orb", "vwap"], ["both", "orb", "vwap"].index(CFG["setup"]),
-                                       format_func={"both": "ORB + VWAP pullback", "orb": "Opening range breakout",
-                                                    "vwap": "VWAP pullback"}.get)
-                f_rr = e5.slider("Target (× risk)", 1.0, 4.0, float(CFG["rr"]), 0.5)
-                f_rv = e6.slider("Min relative volume", 1.0, 3.0, float(CFG["min_relvol"]), 0.1)
-                f_sh = st.toggle("Include short trades", bool(CFG["shorts"]))
-                e7, e8 = st.columns(2)
-                f_ms = e7.slider("Minimum stop distance (%)", 0.0, 1.5, float(CFG.get("min_stop_pct", 0) or 0), 0.1,
-                                 help="Skip signals whose stop is closer than this. Costs ÷ stop distance = the share of "
-                                      "each trade's risk that goes to costs (0.1% costs on a 0.4% stop = 0.25R).")
-                f_pn = e8.toggle("🏛️ Recommendation panel picks the strategy each day", bool(CFG_BASE.get("panel")))
-                e9, e10 = st.columns(2)
-                f_pm = e9.selectbox("Panel mode", ["race", "selector"], ["race", "selector"].index(CFG.get("panel_mode", "race")),
-                                    format_func={"race": "First to fire — every armed specialist trades as it triggers",
-                                                 "selector": "Selector — one specialist a day"}.get)
-                f_fn = e10.slider("First to fire: top Nifty stocks (0 = whole watchlist)", 0, 20, int(CFG.get("focus_n", 20)))
-                e11, e12 = st.columns(2)
-                _az = {0.0: "Positive average after costs", 0.5: "Average − ½ standard error > 0",
-                       1.0: "Strict — average − 1 standard error > 0"}
-                _az_now = min(_az, key=lambda z: abs(z - float(CFG.get("arm_z", 0.0))))
-                f_az = e11.selectbox("First to fire: arming bar", list(_az), list(_az).index(_az_now), format_func=_az.get,
-                                     help="How good a specialist's recent unseen-day record must be before it may trade. "
-                                          "Looser = more strategies armed, more trades, more of them marginal.")
-                _fam_opts = [f for f in rs.FAMILIES if f not in rs.PANEL_EXCLUDE]
-                f_pf = e12.multiselect("Specialists allowed to arm (empty = all)", _fam_opts,
-                                       [f for f in (CFG.get("panel_fams") or []) if f in _fam_opts],
-                                       format_func=lambda f: rs.FAMILIES[f][0])
-                f_wl = st.text_area("Watchlist (NSE symbols, comma-separated)", ", ".join(CFG["watchlist"]), height=110)
-                sim = st.form_submit_button("Simulate on recent sessions")
-            if sim:
-                ss.tune_cand = ag.merged(dict(CFG, min_stop_pct=f_ms, panel=f_pn, panel_mode=f_pm, focus_n=f_fn, arm_z=f_az, panel_fams=f_pf, coach_filter=f_cf, coach_threshold=f_th, half_life=f_hl, coach_model=f_cm,
-                                              coach_min_win=f_mw / 100, pulse_sizing=f_ps,
-                                              mults=f_m, exit_policy=f_ex, risk_enabled=f_re, daily_loss_R=f_dl,
-                                              max_trades=f_mt, max_open=f_mo, corr_limit=f_cl, max_per_sector=f_sec, paused_setups=f_ps2,
-                                              edge_sizing=f_es, edge_k=f_ek, sentinel_block=f_sb, arbiter=f_ar, nse_live_bars=f_nl,
-                                              paper_window_min=int(f_win), max_exposure_x=f_mx, leverage=f_lev,
-                                              capital=float(f_cap), risk_pct=f_rp, cost_pct=f_cost, setup=f_setup,
-                                              rr=f_rr, min_relvol=f_rv, shorts=f_sh,
-                                              watchlist=sorted({x.strip().upper() for x in
-                                                                f_wl.replace("\n", ",").split(",") if x.strip()})))
-                if set(ss.tune_cand["watchlist"]) == set(CFG["watchlist"]):
-                    ss.tune_cand["watchlist"] = list(CFG["watchlist"])      # same stocks → not a change
-            cand = ss.get("tune_cand")
-            if cand:
-                diff = cfg_diff(CFG, cand)
-                if not diff:
-                    st.info("These are the current settings.")
+        if IS_ADMIN:
+            _stage = {t["id"]: t for t in LOOP.get("trials", {}).values()}
+            st.markdown(f'<div class="sl" style="font-weight:700;margin:4px 0">Proposals from agents · {len(props)}</div>',
+                        unsafe_allow_html=True)
+            if not props:
+                st.markdown('<div class="sl empty">No changes proposed — the evidence doesn\'t clearly favour any other '
+                            'setting right now. Rejected proposals stay hidden for 7 days (30 if rejected twice).</div>', unsafe_allow_html=True)
+            for k_, p in enumerate(props):
+                cand = ag.merged({**CFG, **p["change"]})
+                if p.get("whatif") is False:      # the panel's own walk-forward record is its what-if (see why)
+                    wis = None
                 else:
                     wi = score_for(cand, demo, ss.get("tok", 0) // 10)
-                    st.markdown(f'<div class="sl prop"><div class="t">What-if: {html.escape(", ".join(diff))}</div>'
-                                f'<div class="wi">Current v{CFG_STATE["version"]}: {sys_line(s_)}<br>'
-                                f'Your settings: {sys_line(wi["system"]) if wi else "—"}</div></div>',
-                                unsafe_allow_html=True)
-                    if wi:
-                        st.caption("Agent scores with your settings: " + " · ".join(
-                            f'{n_} {wi["agents"][n_]["score"] if wi["agents"][n_]["score"] is not None else "—"}'
-                            for n_ in ["Coach", "Exit", "Risk", "Pulse"]))
-                    note = st.text_input("Reason for this change (required)", key="tune_note", disabled=not can_edit)
-                    if st.button("Apply as new version", type="primary", disabled=not (can_edit and note.strip())):
-                        v = save_cfg(STORE, CFG_STATE, cand, f"Manual tune — {note}", reviewer, diff)
-                        ss.tune_cand = None
-                        st.toast(f"Settings v{v} are live", icon="✅")
-                        st.rerun()
-
-        # ---------------- history & rollback
-        with st.expander(f"🕘 Settings history · v{CFG_STATE['version']} active"):
-            hist = list(reversed(CFG_STATE.get("history") or []))
-            st.dataframe(pd.DataFrame({
-                "Version": [f"v{h['version']}" + (" (active)" if h["version"] == CFG_STATE["version"] else "") for h in hist],
-                "When": [pd.Timestamp(h["ts"]).tz_convert(ce.IST).strftime("%d %b %H:%M") for h in hist],
-                "By": [h.get("by", "") for h in hist], "What changed": [h.get("note", "") for h in hist]}),
-                hide_index=True, width="stretch")
-            older = [h for h in hist if h["version"] != CFG_STATE["version"] and h.get("params")]
-            if older:
-                c1, c2 = st.columns([2, 1], vertical_alignment="bottom")
-                pick = c1.selectbox("Roll back to", [f"v{h['version']} — {h.get('note', '')[:60]}" for h in older])
-                if c2.button("Roll back", disabled=not can_edit, width="stretch"):
-                    h = older[[f"v{x['version']} — {x.get('note', '')[:60]}" for x in older].index(pick)]
-                    v = save_cfg(STORE, CFG_STATE, h["params"], f"Rolled back to v{h['version']}", reviewer,
-                                 cfg_diff(CFG, ag.merged(h["params"])))
-                    st.toast(f"Rolled back — settings v{v} are live", icon="↩️")
+                    wis = wi["system"] if wi else None
+                _t = _stage.get(p["id"]) or {}
+                _lp = {"waiting": "waiting for enough history to test", "queued": "waiting to start shadow trading", "ready": "proven — approve it in the loop above",
+                       "retired": "retired by the loop — " + ((_t.get("gate") or {}).get("reason", "") if not _t.get("start")
+                                                             else "no better on unseen sessions"),
+                       "shadow": f"shadow trading, {(_t.get('stats') or {}).get('days', 0)}/{lp.SHADOW_MIN_DAYS} sessions"
+                       }.get(_t.get("status"))
+                st.markdown(f'<div class="sl prop"><div class="t">{AG_ICON.get(p["agent"], "")} {html.escape(p["title"])}</div>'
+                            f'<div class="w">{html.escape(p["why"])}</div>'
+                            + (f'<div class="wi">🔁 Learning loop: {html.escape(_lp)}</div>' if _lp else "")
+                            + (f'<div class="wi">What-if on the same days — now: {sys_line(s_)}<br>'
+                               f'after: {sys_line(wis)}</div>' if wis else "") + '</div>', unsafe_allow_html=True)
+                c1, c2, c3 = st.columns([3, 1, 1], vertical_alignment="bottom")
+                note = c1.text_input("Note (optional)", key=f"pn_{k_}", disabled=not can_decide,
+                                     placeholder="why you approve or reject")
+                if c2.button("✓ Approve", key=f"pa_{k_}", disabled=not can_decide, type="primary", width="stretch"):
+                    v = save_cfg(STORE, CFG_STATE, cand, f"Approved: {p['title']}" + (f" — {note}" if note else ""),
+                                 reviewer, p["change"])
+                    decisions[p["id"]] = dict(status="approved", ts=now_ist().isoformat(), by=reviewer, note=note, version=v)
+                    STORE.kv_set("proposal_decisions", decisions)
+                    st.toast(f"Approved — settings v{v} are live", icon="✅")
                     st.rerun()
+                if c3.button("✕ Reject", key=f"pr_{k_}", disabled=not can_decide, width="stretch"):
+                    decisions[p["id"]] = ln.record_rejection(decisions.get(p["id"]), reviewer, note, now_ist().isoformat())
+                    STORE.kv_set("proposal_decisions", decisions)
+                    STORE.log("Reviewer", "reject", f"{reviewer} rejected: {p['title']}" + (f" — {note}" if note else ""),
+                              dkey=f"rej|{p['id']}|{now_ist():%Y%m%d%H%M%S}")
+                    st.toast(f"Rejected — hidden for {ln.rejection_window_days(decisions[p['id']])} days", icon="✕")
+                    st.rerun()
+
+            # ---------------- manual fine-tuning with what-if
+            with st.expander("🛠 Fine-tune settings yourself (simulate before applying)", expanded=False):
+                with st.form("tune"):
+                    st.markdown("**🎓 Coach**")
+                    t1, t2, t3 = st.columns(3)
+                    f_cf = t1.toggle("Filter weak signals", CFG["coach_filter"])
+                    f_th = t2.slider("Skip if expected R below", -0.5, 0.5, float(CFG["coach_threshold"]), 0.05)
+                    f_hl = t3.slider("Memory half-life (days)", 3, 40, int(CFG["half_life"]),
+                                     help="Lower = adapts faster to recent sessions, but noisier.")
+                    t4, t5 = st.columns(2)
+                    f_cm = t4.selectbox("Coach's brain (win-odds model)", list(ag.BRAINS),
+                                        list(ag.BRAINS).index(CFG["coach_model"] if CFG["coach_model"] in ag.BRAINS else "bucket"),
+                                        format_func=ag.BRAINS.get, help="Compare them in the Model lab above before switching.")
+                    f_mw = t5.slider("Skip if win odds below (%)", 0, 90, int(round(float(CFG["coach_min_win"]) * 100)), 1,
+                                     help="0 = off. Only applies when 'Filter weak signals' is on.")
+                    st.markdown("**🧭 Pulse**")
+                    f_ps = st.toggle("Mood-based sizing", CFG["pulse_sizing"])
+                    mc = st.columns(3)
+                    f_m = {m: mc[i % 3].number_input(f"{m} ×", 0.0, 1.5, float(CFG["mults"][m]), 0.05, key=f"m_{m}")
+                           for i, m in enumerate(ag.DEFAULT_MULTS)}
+                    st.markdown("**🚪 Exit**")
+                    f_win = st.select_slider("Execution window (paper trader closes the trade at the end)", ag.WINDOWS,
+                                             int(CFG.get("paper_window_min", 0) or 0), format_func=ag.WINDOW_TEXT.get)
+                    f_ex = st.selectbox("Exit policy", list(ag.EXIT_POLICIES), list(ag.EXIT_POLICIES).index(CFG["exit_policy"]),
+                                        format_func=lambda p: ag.EXIT_POLICIES[p])
+                    st.markdown("**⚖️ Risk**")
+                    r1, r2, r3 = st.columns(3)
+                    f_re = r1.toggle("Risk rules on", CFG["risk_enabled"])
+                    f_dl = r2.slider("Daily loss cap (R)", 0.5, 6.0, float(CFG["daily_loss_R"]), 0.5)
+                    f_mt = r3.slider("Max trades / day", 1, 10, int(CFG["max_trades"]))
+                    r4, r5, r6 = st.columns(3)
+                    f_mo = r4.slider("Max open at once", 1, 8, int(CFG["max_open"]))
+                    f_cl = r5.slider("Correlation limit", 0.4, 0.95, float(CFG["corr_limit"]), 0.05)
+                    f_ps2 = r6.multiselect("Paused setups", sorted(set(ENGINE_SETUPS + ["ORB", "VWAP"] + list(CFG["paused_setups"]))),
+                                           CFG["paused_setups"])
+                    r7, r8, r9 = st.columns(3)
+                    f_es = r7.toggle("Edge-based sizing", CFG["edge_sizing"], help="Size up/down (0.5–1.5×) by Coach's expected R")
+                    f_ek = r8.slider("Edge sizing strength", 0.5, 3.0, float(CFG["edge_k"]), 0.25)
+                    f_sb = r9.toggle("Block Sentinel HIGH", CFG["sentinel_block"])
+                    r10, r11, r12 = st.columns(3)
+                    f_sec = r9.slider("Max open per sector", 0, 3, int(CFG.get("max_per_sector", 1) or 0),
+                                      help="Open positions allowed in one sector on the same side (0 = no limit). "
+                                           "Stops one sector move — say a bank pullback — from stopping out the whole day.")
+                    f_nl = r11.toggle("📡 Fill late bars from NSE Live (approximate)", bool(CFG.get("nse_live_bars")),
+                                      help="Builds the 5-minute bars Yahoo has not delivered yet from NSE Live quotes taken each "
+                                           "refresh. Faster signals, but those bars are approximate until Yahoo's arrive.")
+                    f_ar = r12.selectbox("09:30 arbiter", ["on", "strict", "off"], ["on", "strict", "off"].index(CFG.get("arbiter", "on")),
+                                         format_func={"on": "On — half size when Pulse and desk both oppose",
+                                                      "strict": "Strict — skip those trades", "off": "Off"}.get)
+                    f_mx = r10.slider("Total exposure cap (× capital)", 1.0, 15.0, float(CFG["max_exposure_x"]), 0.5,
+                                      help="All open positions together may not exceed this multiple of capital.")
+                    f_lev = r11.slider("Max single position (× capital)", 1.0, 5.0, float(CFG["leverage"]), 0.5)
+                    st.markdown("**⚙️ Signal engine and paper account** — shared by everyone")
+                    e1, e2, e3 = st.columns(3)
+                    f_cap = e1.number_input("Paper capital (₹)", 10000, 100_000_000, int(CFG["capital"]), step=10000)
+                    f_rp = e2.slider("Risk per trade (%)", 0.1, 2.0, float(CFG["risk_pct"]), 0.1)
+                    f_cost = e3.number_input("Round-trip costs (%)", 0.0, 1.0, float(CFG["cost_pct"]), 0.01)
+                    e4, e5, e6 = st.columns(3)
+                    f_setup = e4.selectbox("Setups", ["both", "orb", "vwap"], ["both", "orb", "vwap"].index(CFG["setup"]),
+                                           format_func={"both": "ORB + VWAP pullback", "orb": "Opening range breakout",
+                                                        "vwap": "VWAP pullback"}.get)
+                    f_rr = e5.slider("Target (× risk)", 1.0, 4.0, float(CFG["rr"]), 0.5)
+                    f_rv = e6.slider("Min relative volume", 1.0, 3.0, float(CFG["min_relvol"]), 0.1)
+                    f_sh = st.toggle("Include short trades", bool(CFG["shorts"]))
+                    e7, e8 = st.columns(2)
+                    f_ms = e7.slider("Minimum stop distance (%)", 0.0, 1.5, float(CFG.get("min_stop_pct", 0) or 0), 0.1,
+                                     help="Skip signals whose stop is closer than this. Costs ÷ stop distance = the share of "
+                                          "each trade's risk that goes to costs (0.1% costs on a 0.4% stop = 0.25R).")
+                    f_pn = e8.toggle("🏛️ Recommendation panel picks the strategy each day", bool(CFG_BASE.get("panel")))
+                    e9, e10 = st.columns(2)
+                    f_pm = e9.selectbox("Panel mode", ["race", "selector"], ["race", "selector"].index(CFG.get("panel_mode", "race")),
+                                        format_func={"race": "First to fire — every armed specialist trades as it triggers",
+                                                     "selector": "Selector — one specialist a day"}.get)
+                    f_fn = e10.slider("First to fire: top Nifty stocks (0 = whole watchlist)", 0, 20, int(CFG.get("focus_n", 20)))
+                    e11, e12 = st.columns(2)
+                    _az = {0.0: "Positive average after costs", 0.5: "Average − ½ standard error > 0",
+                           1.0: "Strict — average − 1 standard error > 0"}
+                    _az_now = min(_az, key=lambda z: abs(z - float(CFG.get("arm_z", 0.0))))
+                    f_az = e11.selectbox("First to fire: arming bar", list(_az), list(_az).index(_az_now), format_func=_az.get,
+                                         help="How good a specialist's recent unseen-day record must be before it may trade. "
+                                              "Looser = more strategies armed, more trades, more of them marginal.")
+                    _fam_opts = [f for f in rs.FAMILIES if f not in rs.PANEL_EXCLUDE]
+                    f_pf = e12.multiselect("Specialists allowed to arm (empty = all)", _fam_opts,
+                                           [f for f in (CFG.get("panel_fams") or []) if f in _fam_opts],
+                                           format_func=lambda f: rs.FAMILIES[f][0])
+                    f_wl = st.text_area("Watchlist (NSE symbols, comma-separated)", ", ".join(CFG["watchlist"]), height=110)
+                    sim = st.form_submit_button("Simulate on recent sessions")
+                if sim:
+                    ss.tune_cand = ag.merged(dict(CFG, min_stop_pct=f_ms, panel=f_pn, panel_mode=f_pm, focus_n=f_fn, arm_z=f_az, panel_fams=f_pf, coach_filter=f_cf, coach_threshold=f_th, half_life=f_hl, coach_model=f_cm,
+                                                  coach_min_win=f_mw / 100, pulse_sizing=f_ps,
+                                                  mults=f_m, exit_policy=f_ex, risk_enabled=f_re, daily_loss_R=f_dl,
+                                                  max_trades=f_mt, max_open=f_mo, corr_limit=f_cl, max_per_sector=f_sec, paused_setups=f_ps2,
+                                                  edge_sizing=f_es, edge_k=f_ek, sentinel_block=f_sb, arbiter=f_ar, nse_live_bars=f_nl,
+                                                  paper_window_min=int(f_win), max_exposure_x=f_mx, leverage=f_lev,
+                                                  capital=float(f_cap), risk_pct=f_rp, cost_pct=f_cost, setup=f_setup,
+                                                  rr=f_rr, min_relvol=f_rv, shorts=f_sh,
+                                                  watchlist=sorted({x.strip().upper() for x in
+                                                                    f_wl.replace("\n", ",").split(",") if x.strip()})))
+                    if set(ss.tune_cand["watchlist"]) == set(CFG["watchlist"]):
+                        ss.tune_cand["watchlist"] = list(CFG["watchlist"])      # same stocks → not a change
+                cand = ss.get("tune_cand")
+                if cand:
+                    diff = cfg_diff(CFG, cand)
+                    if not diff:
+                        st.info("These are the current settings.")
+                    else:
+                        wi = score_for(cand, demo, ss.get("tok", 0) // 10)
+                        st.markdown(f'<div class="sl prop"><div class="t">What-if: {html.escape(", ".join(diff))}</div>'
+                                    f'<div class="wi">Current v{CFG_STATE["version"]}: {sys_line(s_)}<br>'
+                                    f'Your settings: {sys_line(wi["system"]) if wi else "—"}</div></div>',
+                                    unsafe_allow_html=True)
+                        if wi:
+                            st.caption("Agent scores with your settings: " + " · ".join(
+                                f'{n_} {wi["agents"][n_]["score"] if wi["agents"][n_]["score"] is not None else "—"}'
+                                for n_ in ["Coach", "Exit", "Risk", "Pulse"]))
+                        note = st.text_input("Reason for this change (required)", key="tune_note", disabled=not can_edit)
+                        if st.button("Apply as new version", type="primary", disabled=not (can_edit and note.strip())):
+                            v = save_cfg(STORE, CFG_STATE, cand, f"Manual tune — {note}", reviewer, diff)
+                            ss.tune_cand = None
+                            st.toast(f"Settings v{v} are live", icon="✅")
+                            st.rerun()
+
+            # ---------------- history & rollback
+            with st.expander(f"🕘 Settings history · v{CFG_STATE['version']} active"):
+                hist = list(reversed(CFG_STATE.get("history") or []))
+                st.dataframe(pd.DataFrame({
+                    "Version": [f"v{h['version']}" + (" (active)" if h["version"] == CFG_STATE["version"] else "") for h in hist],
+                    "When": [pd.Timestamp(h["ts"]).tz_convert(ce.IST).strftime("%d %b %H:%M") for h in hist],
+                    "By": [h.get("by", "") for h in hist], "What changed": [h.get("note", "") for h in hist]}),
+                    hide_index=True, width="stretch")
+                older = [h for h in hist if h["version"] != CFG_STATE["version"] and h.get("params")]
+                if older:
+                    c1, c2 = st.columns([2, 1], vertical_alignment="bottom")
+                    pick = c1.selectbox("Roll back to", [f"v{h['version']} — {h.get('note', '')[:60]}" for h in older])
+                    if c2.button("Roll back", disabled=not can_edit, width="stretch"):
+                        h = older[[f"v{x['version']} — {x.get('note', '')[:60]}" for x in older].index(pick)]
+                        v = save_cfg(STORE, CFG_STATE, h["params"], f"Rolled back to v{h['version']}", reviewer,
+                                     cfg_diff(CFG, ag.merged(h["params"])))
+                        st.toast(f"Rolled back — settings v{v} are live", icon="↩️")
+                        st.rerun()
         _mi = MEMO.get("sig") or {}
         st.caption(f"Scores update daily from the last ~60 sessions Yahoo serves"
                    + (f" plus {_mi['memory_days']} older sessions remembered in the database" if _mi.get("memory_days") else
@@ -3747,215 +3849,216 @@ with tab_g:
                    "live signals as they build up.")
 
 # ============================================================================ audit log
-with tab_a:
-    store = STORE
-    HL = store.health()
-    if demo:
-        st.info("Demo mode: this log holds demo activity only and is kept separate from the live log.")
-    elif store.remote and HL["ok"]:
-        st.success("Storage: Supabase (persistent) — the log, trade journal, settings, Sentinel archive and the agents' "
-                   "learning memory survive restarts.")
-    elif store.remote:
-        st.error("Storage: Supabase is connected but not fully working — " + " ".join(HL["notes"] or
-                 ["see the table check below."]))
-        if HL.get("sql"):
-            st.code(HL["sql"], language="sql")
-    elif not store.remote:
-        st.warning("The log is currently temporary: it is wiped whenever the hosted app restarts or redeploys. "
-                   "Connect Supabase to keep a full week.")
-        with st.expander("How to connect Supabase (5 minutes)"):
-            st.markdown("1. In your Supabase project, open **SQL editor**, paste the SQL below and run it.\n"
-                        "2. In Streamlit (Manage app → Settings → Secrets) add:\n"
-                        "```\nSUPABASE_URL = \"https://<your-project>.supabase.co\"\nSUPABASE_KEY = \"<secret key (sb_secret_…) or legacy service_role key>\"\n"
-                        "# optional — an LLM for richer agents and the Analyst desk (any one):\n"
-                        "GROQ_API_KEY = \"<free, console.groq.com>\"\n"
-                        "# GEMINI_API_KEY = \"<free, aistudio.google.com>\"\n"
-                        "# ANTHROPIC_API_KEY = \"<Claude, paid>\"\n"
-                        "# LLM_PROVIDER = \"groq\"   # only needed when more than one key is set\n"
-                        "# NSE_MCP = \"off\"   # NSE Bhavcopy + NSE Live MCP servers are on by default (public, no key)\n```\n"
-                        "3. Save. The app restarts and the Audit log becomes permanent (events kept 7 days, "
-                        "trade journal 90 days).")
-            st.code(SUPABASE_SQL, language="sql")
-    with st.expander("📡 NSE data check (MCP: NSE Bhavcopy + NSE Live)"):
-        if not nsemcp.CFG["enabled"]:
-            st.caption("Switched off — remove NSE_MCP = \"off\" from Secrets to turn it on.")
-        elif st.button("Check NSE's MCP servers", key="nse_mcp_check"):
-            for k_, c_ in nsemcp.check().items():
-                (st.success if c_["ok"] else st.error)(
-                    f"{c_['name']} — {'OK, ' + str(len(c_['tools'])) + ' tools' if c_['ok'] else 'not reachable: ' + str(c_['error'])}"
-                    f" · {c_['url']}")
-        st.caption("Used by Sentinel (quote, volume, 52-week range, ex-dates), Pulse (NSE breadth, India VIX, live Nifty), "
-                   "the Analyst desk (previous-session context) and the NSE research agent. " + nsemcp.DISCLAIMER)
-    with st.expander("🔌 Storage check" + ("" if HL["ok"] else " · needs attention"), expanded=not HL["ok"] and not demo):
-        if store.remote:
-            st.markdown(f"Key: **{HL['key_kind']}** · URL: `{store.url}`")
-        st.dataframe(pd.DataFrame({"Table": list(HL["tables"]), "Holds": [TABLE_ROLE.get(t, "") for t in HL["tables"]],
-                                   "Status": [v["status"] for v in HL["tables"].values()],
-                                   "Rows": [v.get("rows") for v in HL["tables"].values()]}), hide_index=True, width="stretch")
-        st.caption(f"Writes this session: " + (", ".join(f"{t.replace('stocklab_', '')} {n:,}" for t, n in store.writes.items())
-                                               or "none yet") + f" · audit events waiting to be written: {store.pending}")
-        if store.errors:
-            st.caption("Recent storage errors (newest last):")
-            st.code("\n".join(f"{t[11:19]}Z  {m}" for t, m in list(store.errors)[-6:]), language=None)
-        if st.button("Re-check storage", key="hc_btn"):
-            store.health(force=True)
-            store_memory_stats.clear()
-            st.rerun()
+if tab_a is not None:
+    with tab_a:
+        store = STORE
+        HL = store.health()
+        if demo:
+            st.info("Demo mode: this log holds demo activity only and is kept separate from the live log.")
+        elif store.remote and HL["ok"]:
+            st.success("Storage: Supabase (persistent) — the log, trade journal, settings, Sentinel archive and the agents' "
+                       "learning memory survive restarts.")
+        elif store.remote:
+            st.error("Storage: Supabase is connected but not fully working — " + " ".join(HL["notes"] or
+                     ["see the table check below."]))
+            if HL.get("sql"):
+                st.code(HL["sql"], language="sql")
+        elif not store.remote:
+            st.warning("The log is currently temporary: it is wiped whenever the hosted app restarts or redeploys. "
+                       "Connect Supabase to keep a full week.")
+            with st.expander("How to connect Supabase (5 minutes)"):
+                st.markdown("1. In your Supabase project, open **SQL editor**, paste the SQL below and run it.\n"
+                            "2. In Streamlit (Manage app → Settings → Secrets) add:\n"
+                            "```\nSUPABASE_URL = \"https://<your-project>.supabase.co\"\nSUPABASE_KEY = \"<secret key (sb_secret_…) or legacy service_role key>\"\n"
+                            "# optional — an LLM for richer agents and the Analyst desk (any one):\n"
+                            "GROQ_API_KEY = \"<free, console.groq.com>\"\n"
+                            "# GEMINI_API_KEY = \"<free, aistudio.google.com>\"\n"
+                            "# ANTHROPIC_API_KEY = \"<Claude, paid>\"\n"
+                            "# LLM_PROVIDER = \"groq\"   # only needed when more than one key is set\n"
+                            "# NSE_MCP = \"off\"   # NSE Bhavcopy + NSE Live MCP servers are on by default (public, no key)\n```\n"
+                            "3. Save. The app restarts and the Audit log becomes permanent (events kept 7 days, "
+                            "trade journal 90 days).")
+                st.code(SUPABASE_SQL, language="sql")
+        with st.expander("📡 NSE data check (MCP: NSE Bhavcopy + NSE Live)"):
+            if not nsemcp.CFG["enabled"]:
+                st.caption("Switched off — remove NSE_MCP = \"off\" from Secrets to turn it on.")
+            elif st.button("Check NSE's MCP servers", key="nse_mcp_check"):
+                for k_, c_ in nsemcp.check().items():
+                    (st.success if c_["ok"] else st.error)(
+                        f"{c_['name']} — {'OK, ' + str(len(c_['tools'])) + ' tools' if c_['ok'] else 'not reachable: ' + str(c_['error'])}"
+                        f" · {c_['url']}")
+            st.caption("Used by Sentinel (quote, volume, 52-week range, ex-dates), Pulse (NSE breadth, India VIX, live Nifty), "
+                       "the Analyst desk (previous-session context) and the NSE research agent. " + nsemcp.DISCLAIMER)
+        with st.expander("🔌 Storage check" + ("" if HL["ok"] else " · needs attention"), expanded=not HL["ok"] and not demo):
+            if store.remote:
+                st.markdown(f"Key: **{HL['key_kind']}** · URL: `{store.url}`")
+            st.dataframe(pd.DataFrame({"Table": list(HL["tables"]), "Holds": [TABLE_ROLE.get(t, "") for t in HL["tables"]],
+                                       "Status": [v["status"] for v in HL["tables"].values()],
+                                       "Rows": [v.get("rows") for v in HL["tables"].values()]}), hide_index=True, width="stretch")
+            st.caption(f"Writes this session: " + (", ".join(f"{t.replace('stocklab_', '')} {n:,}" for t, n in store.writes.items())
+                                                   or "none yet") + f" · audit events waiting to be written: {store.pending}")
+            if store.errors:
+                st.caption("Recent storage errors (newest last):")
+                st.code("\n".join(f"{t[11:19]}Z  {m}" for t, m in list(store.errors)[-6:]), language=None)
+            if st.button("Re-check storage", key="hc_btn"):
+                store.health(force=True)
+                store_memory_stats.clear()
+                st.rerun()
 
-    ev = store.events()
-    tr = store.trades()
-    coach_all = ag.Coach(tr)
-    live = tr[tr.source == "live"] if not tr.empty else tr
-    kpis([("Events · 7 days", len(ev), f"{ev.agent.nunique() if len(ev) else 0} agents active"),
-          ("Alerts", int((ev.agent == "Alerts").sum()) if len(ev) else 0, "raised in 7 days"),
-          ("Live signals", len(live), "journaled"),
-          ("Post-mortems", int((ev.kind == "post-mortem").sum()) if len(ev) else 0, "losses diagnosed"),
-          ("Coach studied", coach_all.n, f"trades · {coach_all.p0 * 100:.0f}% win rate")])
+        ev = store.events()
+        tr = store.trades()
+        coach_all = ag.Coach(tr)
+        live = tr[tr.source == "live"] if not tr.empty else tr
+        kpis([("Events · 7 days", len(ev), f"{ev.agent.nunique() if len(ev) else 0} agents active"),
+              ("Alerts", int((ev.agent == "Alerts").sum()) if len(ev) else 0, "raised in 7 days"),
+              ("Live signals", len(live), "journaled"),
+              ("Post-mortems", int((ev.kind == "post-mortem").sum()) if len(ev) else 0, "losses diagnosed"),
+              ("Coach studied", coach_all.n, f"trades · {coach_all.p0 * 100:.0f}% win rate")])
 
-    section("Agent activity", "last 7 days · newest first")
-    if ev.empty:
-        st.markdown('<div class="sl empty">No activity yet. Open the Intraday tab — agents log what they check, '
-                    'flag and learn here.</div>', unsafe_allow_html=True)
-    else:
-        f1, f2, f3 = st.columns([2, 1.2, 1.6])
-        agents_sel = f1.multiselect("Agents", sorted(ev.agent.unique()), default=sorted(ev.agent.unique()))
-        days_avail = sorted({t.date() for t in ev.ts}, reverse=True)
-        day_sel = f2.selectbox("Day", ["All 7 days"] + [f"{d:%a %d %b}" for d in days_avail])
-        q = f3.text_input("Search", placeholder="symbol or word")
-        view = ev[ev.agent.isin(agents_sel)]
-        if day_sel != "All 7 days":
-            view = view[view.ts.map(lambda t: f"{t:%a %d %b}") == day_sel]
-        if q:
-            ql = q.lower()
-            view = view[view.message.str.lower().str.contains(ql, regex=False) |
-                        view.symbol.fillna("").str.lower().str.contains(ql, regex=False)]
-        icons = {"Pulse": "🧭", "Sentinel": "🛡️", "Narrator": "🗣️", "Coach": "🎓", "Alerts": "🔔", "Exit": "🚪", "Risk": "⚖️", "Reviewer": "👤",
-                 "Trader": "📝", "Analyst": "🔎"}
-        out = pd.DataFrame({"Time": view.ts.map(lambda t: f"{t:%d %b %H:%M}"), "Agent": view.agent,
-                            "Type": view.kind, "Symbol": view.symbol.fillna(""), "What happened": view.message})
-        show_n = st.select_slider("Show", [25, 50, 100, 250, 500], 50, key="audit_n") if len(out) > 25 else 25
-        rows_html = "".join(
-            f'<div class="alert"><span class="t">{html.escape(r.Time)}</span><span>{icons.get(r.Agent, "•")}</span>'
-            f'<span><b>{html.escape(r.Agent)}</b> <span class="note">{html.escape(r.Type)}</span>'
-            f'{f" · <b>{html.escape(r.Symbol)}</b>" if r.Symbol else ""}<br>{html.escape(r._5)}</span></div>'
-            for r in out.head(show_n).itertuples())
-        st.markdown(f'<div class="sl">{rows_html}</div>', unsafe_allow_html=True)
-        st.caption(f"Showing {min(show_n, len(out))} of {len(out)} events.")
-        st.download_button("Download log (CSV)", out.to_csv(index=False), "stocklab_audit_log.csv", "text/csv")
-
-    # ---------------- learning memory: what the database adds to the agents' training
-    section("🧠 Learning memory", f"what the database feeds back into training · kept {MEMORY_DAYS} days")
-    AT, AT_tot = distill_audit(demo, f"{now_ist():%Y%m%d%H}")
-    mi = MEMO.get("sig") or {}
-    mstat = store_memory_stats(demo, f"{now_ist():%Y%m%d%H}")
-    PL_a = paper_frame(store.paper_list())
-    kpis([("Sessions in history", (mi.get("fresh_days", 0) + mi.get("memory_days", 0)) if mi else "—",
-           f"{mi.get('memory_days', 0)} beyond Yahoo's ~60" if mi else "builds once a day"),
-          ("Signals studied", f"{mi.get('n', 0):,}" if mi else "—", f"since {mi.get('first_day') or '—'}"),
-          ("News filled in", mi.get("news_backfilled", "—") if mi else "—", "history rows tagged from the Sentinel archive"),
-          ("Audit days digested", AT_tot.get("days", 0) if AT_tot else 0, f"{AT_tot.get('post_mortems', 0) if AT_tot else 0} losses diagnosed"),
-          ("Your reviews", len(ln.reviewed(PL_a)), "scoring agents in 🎯 Agent scores")])
-    if not store.memory_ok:
-        st.warning("The learning-memory table is missing, so history still stops at ~60 sessions and audit digests are "
-                   "not kept. Run this once in Supabase → SQL editor:")
-        st.code(MIGRATION_SQL, language="sql")
-    st.markdown('<div class="sl note">How the stored logs train the agents: <b>(1)</b> every finished session\'s signals are '
-                'archived per signal engine, so the 🎓 Coach, the model lab and the agent scores keep learning from sessions '
-                'Yahoo no longer serves; <b>(2)</b> the 🛡️ Sentinel\'s pre-open archive fills in the news condition on those '
-                'signals — only where it was recorded before the signal fired; <b>(3)</b> the audit log is digested daily so '
-                'recurring loss causes outlive its 7-day window; <b>(4)</b> your reviews in the 📒 Trade log score each agent '
-                'and can become proposals. Nothing changes the live settings without a reviewer\'s approval.</div>',
-                unsafe_allow_html=True)
-    KIND_TXT = {"sig": "Live-engine signals", "study": "Practice signals (models)", "corr": "Daily correlations",
-                "dstat": "Daily movement per stock", "audit": "Audit-log digests"}
-    if mstat:
-        mrows = [dict(What=KIND_TXT.get(k, k), Engine=("current" if e in (ENG_ID, (MEMO.get("study") or {}).get("eng"))
-                                                         else "all" if e == "all" else f"older settings ({e[:6]})"),
-                      Rows=n, From=a, To=b) for k, by in mstat.items() for e, (n, a, b) in by.items()]
-        with st.expander(f"What is stored · {sum(r['Rows'] for r in mrows):,} rows"):
-            st.dataframe(pd.DataFrame(mrows), hide_index=True, width="stretch")
-            st.caption("Signals from older engine settings are kept but not mixed into training — they come back "
-                       "into use if those settings are restored.")
-    if AT is not None and len(AT):
-        st.markdown('<div class="sl" style="font-weight:700;margin:8px 0 2px">Recurring loss causes · last 30 days vs the 30 before</div>',
-                    unsafe_allow_html=True)
-        st.dataframe(pd.DataFrame({"Main reason (Coach post-mortems)": AT.text, "Last 30 days": AT.recent,
-                                   "30 days before": AT.before,
-                                   "Trend": AT.change.map(lambda c: f"▲ +{c}" if c > 0 else f"▼ {c}" if c < 0 else "•")}).head(10),
-                     hide_index=True, width="stretch")
-
-    section("Coach · what it has learned", f"from {coach_all.n} trades (recent history + live signals)")
-    lessons = coach_all.lessons()
-    if not lessons:
-        st.markdown('<div class="sl empty">Not enough trades yet for clear lessons. The Coach needs about 15 trades '
-                    'in a condition before it trusts a pattern.</div>', unsafe_allow_html=True)
-    else:
-        st.markdown("".join(
-            f'<div class="sl lesson {l["direction"]}"><b>{ {"avoid": "▼ Avoid", "weaker": "▼ Weaker", "favour": "▲ Favour"}[l["direction"]] }:</b> '
-            f'{html.escape(l["text"])} <small>— won {l["win_rate"] * 100:.0f}% of {l["n"]} trades, '
-            f'avg {l["avg_r"]:+.2f}R (all signals: {coach_all.r0:+.2f}R, {coach_all.p0 * 100:.0f}% won)</small></div>'
-            for l in lessons),
-            unsafe_allow_html=True)
-        st.caption("How it uses this: each new signal gets a win-odds score from these patterns (shown on the card), "
-                   "so conditions that keep failing lower the score of future signals.")
-    tbl = coach_all.table
-    if not tbl.empty:
-        t2 = tbl[tbl.n >= 8].copy()
-        t2["label"] = [ag.FEATURE_TEXT.get(f, {}).get(b, b) for f, b in zip(t2.feature, t2.bucket)]
-        t2 = t2.sort_values("win_rate")
-        fig = go.Figure(go.Bar(x=t2.win_rate * 100, y=t2.label, orientation="h",
-                               marker_color=[UP if e > 0 else DOWN for e in t2.edge],
-                               text=[f"{w * 100:.0f}% · n={n}" for w, n in zip(t2.win_rate, t2.n)],
-                               textposition="outside", cliponaxis=False))
-        fig.add_vline(x=coach_all.p0 * 100, line=dict(color="#121212", dash="dash"),
-                      annotation_text=f"all signals {coach_all.p0 * 100:.0f}%", annotation_position="top")
-        fig.update_layout(height=max(260, 26 * len(t2) + 60), margin=dict(l=8, r=60, t=28, b=8),
-                          template="plotly_white", xaxis_title="Win rate %", xaxis_range=[0, 100],
-                          font=dict(family="Libre Franklin, sans-serif", size=11))
-        with st.expander("Win rate by condition"):
-            st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
-
-    section("Why trades went wrong", "losing trades in the last 7 days, diagnosed by the Coach")
-    if tr.empty:
-        st.markdown('<div class="sl empty">No trades recorded yet.</div>', unsafe_allow_html=True)
-    else:
-        recent = tr.copy()
-        recent["day"] = pd.to_datetime(recent.day)
-        recent = recent[(recent.day >= pd.Timestamp.now() - pd.Timedelta(days=7)) & (recent.r < 0)]
-        if recent.empty:
-            st.markdown('<div class="sl empty">No losing trades in the last 7 days.</div>', unsafe_allow_html=True)
+        section("Agent activity", "last 7 days · newest first")
+        if ev.empty:
+            st.markdown('<div class="sl empty">No activity yet. Open the Intraday tab — agents log what they check, '
+                        'flag and learn here.</div>', unsafe_allow_html=True)
         else:
-            def _reason(row):
-                if isinstance(row.reason, str) and row.reason:
-                    return row.reason
-                pm = coach_all.postmortem(row.features if isinstance(row.features, dict) else json.loads(row.features or "{}"), row.r)
-                return pm["primary"] if pm else "—"
-            recent["why"] = recent.apply(_reason, axis=1)
-            counts = recent.why.map(lambda x: x.split(" — ")[0]).value_counts()
-            mx = counts.max()
-            st.markdown('<div class="sl">' + "".join(
-                f'<div style="margin:6px 0"><div style="font-size:13px">{html.escape(k)} '
-                f'<b class="num">{v}</b></div><div style="height:8px;background:var(--paper2);border-radius:4px">'
-                f'<div style="height:8px;width:{v / mx * 100:.0f}%;background:var(--down);border-radius:4px"></div></div></div>'
-                for k, v in counts.items()) + '</div>', unsafe_allow_html=True)
-            lt = pd.DataFrame({"Day": recent.day.dt.strftime("%d %b"), "Symbol": recent.symbol, "Setup": recent.setup,
-                               "Side": recent.side.map({1: "▲ Long", -1: "▼ Short"}), "Result": recent.r.map(lambda v: f"{v:+.2f}R"),
-                               "Source": recent.source, "Main reason": recent.why})
-            st.dataframe(lt, hide_index=True, width="stretch")
-    if st.button("Re-train Coach now"):
-        train_coach.clear()
-        coach_trades.clear()
-        scorecard_cached.clear()
-        with st.spinner("Coach is studying recent sessions…"):
-            history_cached.clear()
-            try:
-                n = train_coach(demo, symbols, f"{pd.Timestamp.now(tz=ce.IST):%Y-%m-%d}", ARGS_KEY, A)
-                st.success(f"Coach studied {n} signals.")
-            except StoreError:
-                st.error(f"The trade journal could not be read, so training was skipped: {store.last_error}")
-    st.caption("Agents: 🧭 Pulse market mood · 🛡️ Sentinel news & events · 🗣️ Narrator explanations · "
-               "🎓 Coach learning & post-mortems · 🚪 Exit · ⚖️ Risk · 🔔 Alerts · 👤 Reviewer decisions. "
-               "Events are kept 7 days (digested into learning memory for 180); the trade journal 90 days.")
+            f1, f2, f3 = st.columns([2, 1.2, 1.6])
+            agents_sel = f1.multiselect("Agents", sorted(ev.agent.unique()), default=sorted(ev.agent.unique()))
+            days_avail = sorted({t.date() for t in ev.ts}, reverse=True)
+            day_sel = f2.selectbox("Day", ["All 7 days"] + [f"{d:%a %d %b}" for d in days_avail])
+            q = f3.text_input("Search", placeholder="symbol or word")
+            view = ev[ev.agent.isin(agents_sel)]
+            if day_sel != "All 7 days":
+                view = view[view.ts.map(lambda t: f"{t:%a %d %b}") == day_sel]
+            if q:
+                ql = q.lower()
+                view = view[view.message.str.lower().str.contains(ql, regex=False) |
+                            view.symbol.fillna("").str.lower().str.contains(ql, regex=False)]
+            icons = {"Pulse": "🧭", "Sentinel": "🛡️", "Narrator": "🗣️", "Coach": "🎓", "Alerts": "🔔", "Exit": "🚪", "Risk": "⚖️", "Reviewer": "👤",
+                     "Trader": "📝", "Analyst": "🔎"}
+            out = pd.DataFrame({"Time": view.ts.map(lambda t: f"{t:%d %b %H:%M}"), "Agent": view.agent,
+                                "Type": view.kind, "Symbol": view.symbol.fillna(""), "What happened": view.message})
+            show_n = st.select_slider("Show", [25, 50, 100, 250, 500], 50, key="audit_n") if len(out) > 25 else 25
+            rows_html = "".join(
+                f'<div class="alert"><span class="t">{html.escape(r.Time)}</span><span>{icons.get(r.Agent, "•")}</span>'
+                f'<span><b>{html.escape(r.Agent)}</b> <span class="note">{html.escape(r.Type)}</span>'
+                f'{f" · <b>{html.escape(r.Symbol)}</b>" if r.Symbol else ""}<br>{html.escape(r._5)}</span></div>'
+                for r in out.head(show_n).itertuples())
+            st.markdown(f'<div class="sl">{rows_html}</div>', unsafe_allow_html=True)
+            st.caption(f"Showing {min(show_n, len(out))} of {len(out)} events.")
+            st.download_button("Download log (CSV)", out.to_csv(index=False), "stocklab_audit_log.csv", "text/csv")
+
+        # ---------------- learning memory: what the database adds to the agents' training
+        section("🧠 Learning memory", f"what the database feeds back into training · kept {MEMORY_DAYS} days")
+        AT, AT_tot = distill_audit(demo, f"{now_ist():%Y%m%d%H}")
+        mi = MEMO.get("sig") or {}
+        mstat = store_memory_stats(demo, f"{now_ist():%Y%m%d%H}")
+        PL_a = paper_frame(store.paper_list())
+        kpis([("Sessions in history", (mi.get("fresh_days", 0) + mi.get("memory_days", 0)) if mi else "—",
+               f"{mi.get('memory_days', 0)} beyond Yahoo's ~60" if mi else "builds once a day"),
+              ("Signals studied", f"{mi.get('n', 0):,}" if mi else "—", f"since {mi.get('first_day') or '—'}"),
+              ("News filled in", mi.get("news_backfilled", "—") if mi else "—", "history rows tagged from the Sentinel archive"),
+              ("Audit days digested", AT_tot.get("days", 0) if AT_tot else 0, f"{AT_tot.get('post_mortems', 0) if AT_tot else 0} losses diagnosed"),
+              ("Your reviews", len(ln.reviewed(PL_a)), "scoring agents in 🎯 Agent scores")])
+        if not store.memory_ok:
+            st.warning("The learning-memory table is missing, so history still stops at ~60 sessions and audit digests are "
+                       "not kept. Run this once in Supabase → SQL editor:")
+            st.code(MIGRATION_SQL, language="sql")
+        st.markdown('<div class="sl note">How the stored logs train the agents: <b>(1)</b> every finished session\'s signals are '
+                    'archived per signal engine, so the 🎓 Coach, the model lab and the agent scores keep learning from sessions '
+                    'Yahoo no longer serves; <b>(2)</b> the 🛡️ Sentinel\'s pre-open archive fills in the news condition on those '
+                    'signals — only where it was recorded before the signal fired; <b>(3)</b> the audit log is digested daily so '
+                    'recurring loss causes outlive its 7-day window; <b>(4)</b> your reviews in the 📒 Trade log score each agent '
+                    'and can become proposals. Nothing changes the live settings without a reviewer\'s approval.</div>',
+                    unsafe_allow_html=True)
+        KIND_TXT = {"sig": "Live-engine signals", "study": "Practice signals (models)", "corr": "Daily correlations",
+                    "dstat": "Daily movement per stock", "audit": "Audit-log digests"}
+        if mstat:
+            mrows = [dict(What=KIND_TXT.get(k, k), Engine=("current" if e in (ENG_ID, (MEMO.get("study") or {}).get("eng"))
+                                                             else "all" if e == "all" else f"older settings ({e[:6]})"),
+                          Rows=n, From=a, To=b) for k, by in mstat.items() for e, (n, a, b) in by.items()]
+            with st.expander(f"What is stored · {sum(r['Rows'] for r in mrows):,} rows"):
+                st.dataframe(pd.DataFrame(mrows), hide_index=True, width="stretch")
+                st.caption("Signals from older engine settings are kept but not mixed into training — they come back "
+                           "into use if those settings are restored.")
+        if AT is not None and len(AT):
+            st.markdown('<div class="sl" style="font-weight:700;margin:8px 0 2px">Recurring loss causes · last 30 days vs the 30 before</div>',
+                        unsafe_allow_html=True)
+            st.dataframe(pd.DataFrame({"Main reason (Coach post-mortems)": AT.text, "Last 30 days": AT.recent,
+                                       "30 days before": AT.before,
+                                       "Trend": AT.change.map(lambda c: f"▲ +{c}" if c > 0 else f"▼ {c}" if c < 0 else "•")}).head(10),
+                         hide_index=True, width="stretch")
+
+        section("Coach · what it has learned", f"from {coach_all.n} trades (recent history + live signals)")
+        lessons = coach_all.lessons()
+        if not lessons:
+            st.markdown('<div class="sl empty">Not enough trades yet for clear lessons. The Coach needs about 15 trades '
+                        'in a condition before it trusts a pattern.</div>', unsafe_allow_html=True)
+        else:
+            st.markdown("".join(
+                f'<div class="sl lesson {l["direction"]}"><b>{ {"avoid": "▼ Avoid", "weaker": "▼ Weaker", "favour": "▲ Favour"}[l["direction"]] }:</b> '
+                f'{html.escape(l["text"])} <small>— won {l["win_rate"] * 100:.0f}% of {l["n"]} trades, '
+                f'avg {l["avg_r"]:+.2f}R (all signals: {coach_all.r0:+.2f}R, {coach_all.p0 * 100:.0f}% won)</small></div>'
+                for l in lessons),
+                unsafe_allow_html=True)
+            st.caption("How it uses this: each new signal gets a win-odds score from these patterns (shown on the card), "
+                       "so conditions that keep failing lower the score of future signals.")
+        tbl = coach_all.table
+        if not tbl.empty:
+            t2 = tbl[tbl.n >= 8].copy()
+            t2["label"] = [ag.FEATURE_TEXT.get(f, {}).get(b, b) for f, b in zip(t2.feature, t2.bucket)]
+            t2 = t2.sort_values("win_rate")
+            fig = go.Figure(go.Bar(x=t2.win_rate * 100, y=t2.label, orientation="h",
+                                   marker_color=[UP if e > 0 else DOWN for e in t2.edge],
+                                   text=[f"{w * 100:.0f}% · n={n}" for w, n in zip(t2.win_rate, t2.n)],
+                                   textposition="outside", cliponaxis=False))
+            fig.add_vline(x=coach_all.p0 * 100, line=dict(color="#121212", dash="dash"),
+                          annotation_text=f"all signals {coach_all.p0 * 100:.0f}%", annotation_position="top")
+            fig.update_layout(height=max(260, 26 * len(t2) + 60), margin=dict(l=8, r=60, t=28, b=8),
+                              template="plotly_white", xaxis_title="Win rate %", xaxis_range=[0, 100],
+                              font=dict(family="Libre Franklin, sans-serif", size=11))
+            with st.expander("Win rate by condition"):
+                st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
+
+        section("Why trades went wrong", "losing trades in the last 7 days, diagnosed by the Coach")
+        if tr.empty:
+            st.markdown('<div class="sl empty">No trades recorded yet.</div>', unsafe_allow_html=True)
+        else:
+            recent = tr.copy()
+            recent["day"] = pd.to_datetime(recent.day)
+            recent = recent[(recent.day >= pd.Timestamp.now() - pd.Timedelta(days=7)) & (recent.r < 0)]
+            if recent.empty:
+                st.markdown('<div class="sl empty">No losing trades in the last 7 days.</div>', unsafe_allow_html=True)
+            else:
+                def _reason(row):
+                    if isinstance(row.reason, str) and row.reason:
+                        return row.reason
+                    pm = coach_all.postmortem(row.features if isinstance(row.features, dict) else json.loads(row.features or "{}"), row.r)
+                    return pm["primary"] if pm else "—"
+                recent["why"] = recent.apply(_reason, axis=1)
+                counts = recent.why.map(lambda x: x.split(" — ")[0]).value_counts()
+                mx = counts.max()
+                st.markdown('<div class="sl">' + "".join(
+                    f'<div style="margin:6px 0"><div style="font-size:13px">{html.escape(k)} '
+                    f'<b class="num">{v}</b></div><div style="height:8px;background:var(--paper2);border-radius:4px">'
+                    f'<div style="height:8px;width:{v / mx * 100:.0f}%;background:var(--down);border-radius:4px"></div></div></div>'
+                    for k, v in counts.items()) + '</div>', unsafe_allow_html=True)
+                lt = pd.DataFrame({"Day": recent.day.dt.strftime("%d %b"), "Symbol": recent.symbol, "Setup": recent.setup,
+                                   "Side": recent.side.map({1: "▲ Long", -1: "▼ Short"}), "Result": recent.r.map(lambda v: f"{v:+.2f}R"),
+                                   "Source": recent.source, "Main reason": recent.why})
+                st.dataframe(lt, hide_index=True, width="stretch")
+        if st.button("Re-train Coach now"):
+            train_coach.clear()
+            coach_trades.clear()
+            scorecard_cached.clear()
+            with st.spinner("Coach is studying recent sessions…"):
+                history_cached.clear()
+                try:
+                    n = train_coach(demo, symbols, f"{pd.Timestamp.now(tz=ce.IST):%Y-%m-%d}", ARGS_KEY, A)
+                    st.success(f"Coach studied {n} signals.")
+                except StoreError:
+                    st.error(f"The trade journal could not be read, so training was skipped: {store.last_error}")
+        st.caption("Agents: 🧭 Pulse market mood · 🛡️ Sentinel news & events · 🗣️ Narrator explanations · "
+                   "🎓 Coach learning & post-mortems · 🚪 Exit · ⚖️ Risk · 🔔 Alerts · 👤 Reviewer decisions. "
+                   "Events are kept 7 days (digested into learning memory for 180); the trade journal 90 days.")
 # ============================================================================ gold (city rate, prediction, deals)
 _GEO_JS = """
 export default function(component) {

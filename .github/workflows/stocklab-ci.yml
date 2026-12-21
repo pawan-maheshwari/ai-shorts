@@ -22,6 +22,8 @@ jobs:
         run: python -m py_compile apps/stock-lab/*.py tools/stocklab_*.py
       - name: Regression tests
         run: python apps/stock-lab/tests/test_regressions.py
+      - name: Views (general user vs admin) on demo data
+        run: python apps/stock-lab/tests/test_views.py
       - name: One full agent cycle on demo data
         env: {STOCKLAB_DEMO: "1"}
         run: python tools/stocklab_cycle.py

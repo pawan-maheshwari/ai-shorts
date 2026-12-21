@@ -71,11 +71,18 @@ def main():
     if not DEMO and now_ist() >= deadline():
         print(f"Started after {UNTIL} IST — nothing to run.")
         return
-    at = AppTest.from_file(APP, default_timeout=RUN_TIMEOUT)
-    for k, v in secrets.items():
-        at.secrets[k] = v
-    if DEMO:
-        at.query_params["demo"] = "1"
+    def new_session():
+        at_ = AppTest.from_file(APP, default_timeout=RUN_TIMEOUT)
+        for k, v in secrets.items():
+            at_.secrets[k] = v
+        if DEMO:
+            at_.query_params["demo"] = "1"
+        # The cycle runs as the reviewer (as if the PIN had been entered): the Analyst desk, the learning loop and
+        # the other admin-only tabs only run, and write their results, in an admin session.
+        at_.session_state["admin_ok"] = True
+        return at_
+
+    at = new_session()
     print(f"Headless agent cycle every {CYCLE_S}s until {UNTIL} IST" + (" (demo, one cycle)" if DEMO else ""), flush=True)
     fails = 0
     while True:
@@ -93,9 +100,7 @@ def main():
             print("FAILED — five cycles in a row did not complete")
             sys.exit(1)
         if fails:                                   # start a fresh session after a failure
-            at = AppTest.from_file(APP, default_timeout=RUN_TIMEOUT)
-            for k, v in secrets.items():
-                at.secrets[k] = v
+            at = new_session()
         if now_ist() >= deadline():
             print("Market window over — done.")
             return

@@ -660,6 +660,54 @@ def test_every_local_module_app_imports_is_reloaded_on_redeploy():
     assert not missing, f"add to _fresh_local_modules: {sorted(missing)}"
 
 
+def test_admin_view_needs_admin_email_or_pin():
+    # 21 Dec 2026: general users get the simple view; the full view needs the admin sign-in or the reviewer PIN
+    import access as ax
+    owner = ax.admin_hashes()
+    assert ax.OWNER_EMAIL_SHA256 in owner and "@" not in ax.OWNER_EMAIL_SHA256      # only the hash is in the repo
+    assert not ax.is_admin("someone@example.com", False, pin_set=True, auth_set=True, hashes=owner)
+    assert not ax.is_admin(None, False, pin_set=True, auth_set=False, hashes=owner)
+    assert ax.is_admin(None, True, pin_set=True, auth_set=False, hashes=owner)            # PIN unlocked
+    assert not ax.is_admin(None, True, pin_set=False, auth_set=True, hashes=owner)        # stray flag, no PIN set
+    assert ax.is_admin(None, False, pin_set=False, auth_set=False)                         # nothing configured: as before
+    hs = ax.admin_hashes("Boss@Example.com, second@example.com")
+    assert ax.is_admin(" boss@example.com ", False, True, True, hs) and ax.is_admin("SECOND@example.com", False, True, True, hs)
+    assert not ax.is_admin("x@example.com", False, True, True, hs)
+
+
+def test_general_users_get_the_short_tab_list():
+    import access as ax
+    user = [k for k, _ in ax.visible_tabs(False)]
+    admin = [k for k, _ in ax.visible_tabs(True)]
+    assert user == ["i", "t", "g", "s", "gold"]
+    assert set(admin) == {"i", "t", "r", "p", "q", "d", "g", "b", "s", "gold", "a"} and len(admin) == 11
+    src = open(os.path.join(HERE, "..", "app.py"), encoding="utf-8").read()
+    for k in set(admin) - set(user):          # every admin-only tab body is skipped when its tab is not built
+        assert re.search(rf"^if tab_{k} is not None:\n    with tab_{k}:", src, re.M), f"tab_{k} is not gated"
+
+
+def test_hover_notes_escape_text_and_survive_missing_values():
+    import access as ax
+    t = ax.tip('Says "hi" <b>\nline two')
+    assert '"hi"' not in t and "<b>" not in t and "&#10;" in t and 'tabindex="0"' in t
+    row = dict(rec_time=pd.Timestamp("2026-12-21 09:31"), symbol="TITAN", side=-1.0, strategy="GAP-FADE",
+               entry=3400.0, stop=3420.0, target=3360.0, qty=float("nan"), deadline=float("nan"),
+               exit_time="2026-12-21T10:05:00", exit_price=3360.0, reason="target", r=2.0, pnl=1950.0,
+               status="CLOSED", skip_reason=float("nan"), verdict="", last_price=None,
+               factors=[{"kind": "pos", "text": "Market fell"}, {"kind": "neg", "text": "<script>x</script>"}])
+    tip_ = ax.trade_tip(row, lambda x: pd.Timestamp(x).strftime("%H:%M"))
+    assert "TITAN · SELL · GAP-FADE" in tip_ and "hit the target" in tip_ and "+2.00R" in tip_ and "nan" not in tip_
+    assert "Helped: Market fell" in tip_ and "Close by the plan time" in tip_
+    tbl = ax.trade_table_html([row, dict(row, status="SKIPPED", r=None, pnl=None, side=1)])
+    assert tbl.count('class="rt"') == 2 and "<script>" not in tbl and "▼ SELL" in tbl and "Skipped" in tbl
+    tr = ax.trials_table_html([{"title": "Wider stop", "status": "shadow",
+                                "stats": {"days": 4, "champ": 0.1, "chall": None, "z": float("nan")}}],
+                              {"shadow": "Shadow trading"}, 10)
+    assert "Shadow trading" in tr and "4 of 10 needed" in tr and "nan" not in tr
+    card = ax.agent_tip("Coach", {"n": 120, "n_label": "trades", "z": 1.4, "vs": "no filter"})
+    assert "Coach:" in card and "120 trades" in card and "Compared with: no filter" in card
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):
