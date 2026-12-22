@@ -2247,11 +2247,11 @@ def requested_trials(cfg):
         add("Let the Coach skip weak signals and size the rest",
             "The Coach's ranking separated winners from losers on real data, but its filter and sizing were off, so it "
             "never changed a trade.", {"coach_filter": True, "edge_sizing": True})
-    m = dict(c["mults"])
+    m = c["mults"]
     if m.get("Risk-off", 1.0) > 0 or m.get("Volatile", 1.0) > 0 or not c["pulse_sizing"]:
         add("Skip trades in risk-off and volatile markets",
             "On real data, trades in risk-off markets averaged −1.16R and in volatile markets −0.73R; Pulse only trimmed "
-            "their size.", {"pulse_sizing": True, "mults": dict(m, **{"Risk-off": 0.0, "Volatile": 0.0})})
+            "their size.", {"pulse_sizing": True, "mults": {"Risk-off": 0.0, "Volatile": 0.0}})
     return P
 
 
