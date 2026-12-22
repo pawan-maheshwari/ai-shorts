@@ -3812,8 +3812,9 @@ with tab_g:
             _vp = rs.variant_proposals(None, PANEL, CFG_BASE, runner=lambda ch: panel_for({**CFG_BASE, **ch}, demo))
         except Exception:
             _vp = []
-        props = [p for p in ag.requested_trials(CFG_BASE) + [x for x in (_pp, _cp, _sp) if x] + _vp + ag.proposals(SC, CFG)
-                 + ln.reviewer_proposals(PL, CFG, SC, ag.WINDOWS) if not _hidden(p)]
+        props = lp.unique_changes([p for p in ag.requested_trials(CFG_BASE) + [x for x in (_pp, _cp, _sp) if x] + _vp
+                                   + ag.proposals(SC, CFG) + ln.reviewer_proposals(PL, CFG, SC, ag.WINDOWS)
+                                   if not _hidden(p)])
 
         # ---------------- learning loop: gate → shadow → ready → audit (a human still approves every change)
         _today = f"{now_ist():%Y-%m-%d}"

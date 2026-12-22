@@ -2383,7 +2383,7 @@ def cost_burden(rows, cfg):
 
 
 # Reviewer-requested paper trials (22 Dec 2026): the real-data review found costs on tight stops, a Coach whose
-# ranking never acts, and soft checks on risk-off / volatile days. Each is paper-traded beside the live settings by
+# ranking never acts, and soft checks on risk-off / volatile days; the reviewer then asked to test a breakeven exit. Each is paper-traded beside the live settings by
 # the learning loop, even if the history check would not pass it; nothing goes live without a reviewer's approval.
 REQUESTED_MIN_STOP = 0.5
 
@@ -2405,6 +2405,12 @@ def requested_trials(cfg):
         add("Let the Coach skip weak signals and size the rest",
             "The Coach's ranking separated winners from losers on real data, but its filter and sizing were off, so it "
             "never changed a trade.", {"coach_filter": True, "edge_sizing": True})
+    if c.get("exit_policy") != "breakeven":
+        add("Move the stop to entry once a trade is +1R (breakeven exit)",
+            "On the Agent scores page (22 Dec 2026) the fixed exit averaged −0.31R a trade and moving the stop to "
+            "entry at +1R beat it by about +0.05R on the same 370 trades. On a year of INDstocks bars with default "
+            "settings the two were about level (+0.002R a trade over 1,301 trades), so it is paper-traded on new "
+            "sessions to settle it.", {"exit_policy": "breakeven"})
     m = c["mults"]
     if m.get("Risk-off", 1.0) > 0 or m.get("Volatile", 1.0) > 0 or not c["pulse_sizing"]:
         add("Skip trades in risk-off and volatile markets",

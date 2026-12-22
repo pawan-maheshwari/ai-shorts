@@ -920,9 +920,43 @@ def test_requested_trials_cover_the_three_fixes_and_stop_once_live():
     after = ag.merged(lp.apply_change(live, mood))       # the other moods keep their live multipliers
     assert after["mults"]["Choppy"] == 0.5 and after["mults"]["Risk-off"] == 0 and after["mults"]["Risk-on"] == 1.0
     assert all(p["shadow"] and p["id"].startswith("Requested:") for p in P)
-    done = ag.merged({"min_stop_pct": 0.5, "coach_filter": True, "edge_sizing": True,
+    done = ag.merged({"min_stop_pct": 0.5, "coach_filter": True, "edge_sizing": True, "exit_policy": "breakeven",
                       "mults": dict(ag.DEFAULT_MULTS, **{"Risk-off": 0.0, "Volatile": 0.0})})
     assert ag.requested_trials(done) == []
+
+
+def test_breakeven_exit_is_a_requested_trial_until_it_is_the_live_exit():
+    # 22 Dec 2026: the reviewer asked to paper-test moving the stop to entry at +1R beside the Coach filter trial
+    P = ag.requested_trials(ag.merged({}))
+    be = [p for p in P if p["change"] == {"exit_policy": "breakeven"}]
+    assert len(be) == 1 and be[0]["shadow"] and be[0]["id"].startswith("Requested:")
+    assert {"coach_filter": True, "edge_sizing": True} in [p["change"] for p in P]     # runs beside the Coach trial
+    assert all("exit_policy" not in p["change"] for p in ag.requested_trials(ag.merged({"exit_policy": "breakeven"})))
+    assert any(p["change"] == {"exit_policy": "breakeven"}             # another single exit is still compared
+               for p in ag.requested_trials(ag.merged({"exit_policy": "trail"})))
+
+
+def test_breakeven_trial_is_scored_on_breakeven_results_and_paper_traded_even_if_history_disagrees():
+    import loop as lp
+    rows = _exit_rows(signal=0.0)                       # here breakeven makes 0.15R a trade less than the fixed exit
+    score = lambda prm: ag.scorecard(rows, ag.merged({**prm, "exit_per_trade": False}))
+    fixed, be = score({}), score({"exit_policy": "breakeven"})
+    assert be["system"]["exp"] < fixed["system"]["exp"] - 0.1
+    props = [p for p in ag.requested_trials(ag.merged({})) if p["change"] == {"exit_policy": "breakeven"}]
+    done = max(lp.daily_r(fixed).index)
+    S, _ = lp.step(None, props, fixed, score, {"version": 1, "active": {}}, done, done)
+    t = S["trials"][props[0]["id"]]
+    assert t["gate_ok"] is False and t["status"] == "shadow" and "paper-traded anyway" in t["gate"]["reason"]
+    assert t["change"] == {"exit_policy": "breakeven"}  # nothing in the live settings changes until a reviewer approves
+
+
+def test_one_trial_per_change_and_the_requested_one_wins():
+    import loop as lp
+    req = dict(id='Requested:{"exit_policy": "breakeven"}', agent="Reviewer", change={"exit_policy": "breakeven"}, shadow=True)
+    dup = dict(id='Exit:{"exit_policy": "breakeven"}', agent="Exit", change={"exit_policy": "breakeven"})
+    other = dict(id="Coach:x", agent="Coach", change={"coach_filter": True})
+    assert lp.unique_changes([req, dup, other]) == [req, other]
+    assert lp.unique_changes([]) == []
 
 
 def test_requested_trial_is_paper_traded_even_if_the_history_check_fails():
