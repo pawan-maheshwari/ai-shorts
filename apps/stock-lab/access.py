@@ -37,6 +37,19 @@ TABS = [
     ("a", "🗂 Audit log", "admin"),
 ]
 ADMIN_LABELS = {"i": "⚡ Intraday", "g": "🎯 Agent scores"}   # admins keep the names they know
+# Swing mode (the ⚡ Intraday / 📈 Swing switch at the top): its own tabs. Gold and the Audit log stay; the intraday
+# tabs are still built in Swing mode but hidden (so intraday behaviour does not change), the admin-only intraday tabs
+# are skipped.
+TABS_SWING = [
+    ("home", "🏠 Dashboard", "user"),
+    ("sw_desk", "📈 Swing desk", "all"),
+    ("sw_log", "📒 Swing trades", "all"),
+    ("sw_agents", "🎯 Swing agents", "all"),
+    ("gold", "🪙 Gold", "all"),
+    ("sw_lab", "🔭 Swing lab", "admin"),
+    ("a", "🗂 Audit log", "admin"),
+]
+INTRADAY_ONLY = ("i", "t", "g", "s", "r", "p", "q", "d", "b")
 
 
 def email_hash(email):
@@ -62,9 +75,10 @@ def is_admin(email=None, pin_ok=False, pin_set=False, auth_set=False, hashes=Non
     return not pin_set and not auth_set
 
 
-def visible_tabs(admin):
-    """[(key, label)] in tab order for this session."""
-    return [(k, (ADMIN_LABELS.get(k, lab) if admin else lab)) for k, lab, who in TABS
+def visible_tabs(admin, mode="intraday"):
+    """[(key, label)] in tab order for this session and trading mode ('intraday' or 'swing')."""
+    tabs = TABS_SWING if mode == "swing" else TABS
+    return [(k, (ADMIN_LABELS.get(k, lab) if admin and mode != "swing" else lab)) for k, lab, who in tabs
             if who == "all" or who == ("admin" if admin else "user")]
 
 
@@ -336,6 +350,27 @@ DASH_CSS = """<style>
 </style>"""
 
 
+def gold_tile(gold, labels, col):
+    """The 🪙 Gold card (shared by the Intraday and Swing dashboards)."""
+    g = gold or {}
+    if g:
+        big = [("22K today", _rs(g["rate22"]).replace(".00", "") if g.get("rate22") else "—")]
+        if g.get("next_val") is not None:
+            big.append((f'Predicted {_when(g.get("next_day"), "%d %b")}',
+                        col(g["next_pct"], _rs(g["next_val"]).replace(".00", ""))))
+        lines = []
+        if g.get("next_pct") is not None:
+            mv = g["next_pct"]
+            lines.append(col(mv, ("▲" if mv > 0 else "▼" if mv < 0 else "•") + f" {mv:+.2f}%") + " expected move")
+        if g.get("hit") is not None:
+            lines.append(f'Past predictions right {g["hit"]:.0f}% of days')
+        return _tile("gold", labels, "Gold", html.escape(str(g.get("city", ""))) + " · ₹/gram", big, lines, "",
+                     "Live 22K gold rate for your city and a next-day prediction with its track record. "
+                     "Rates are before GST and making charges.")
+    return _tile("gold", labels, "Gold", "", [("22K today", "—")], (), "The rate could not be read just now.",
+                 "Live gold rate for your city.")
+
+
 def _when(t, fmt="%d %b %H:%M"):
     return t.strftime(fmt) if hasattr(t, "strftime") else ""
 
@@ -431,25 +466,11 @@ def dashboard_html(today, trades, agents, swing, gold, labels, up="#0f7b3f", dow
     else:
         tiles.append(_tile("s", labels, "Swing picks", "", [("New picks", "—")], (),
                            "Daily prices could not be loaded just now.", "1–2 week positional picks."))
-    # gold
-    g = gold or {}
-    if g:
-        big = [("22K today", _rs(g["rate22"]).replace(".00", "") if g.get("rate22") else "—")]
-        if g.get("next_val") is not None:
-            big.append((f'Predicted {_when(g.get("next_day"), "%d %b")}',
-                        col(g["next_pct"], _rs(g["next_val"]).replace(".00", ""))))
-        lines = []
-        if g.get("next_pct") is not None:
-            mv = g["next_pct"]
-            lines.append(col(mv, ("▲" if mv > 0 else "▼" if mv < 0 else "•") + f" {mv:+.2f}%") + " expected move")
-        if g.get("hit") is not None:
-            lines.append(f'Past predictions right {g["hit"]:.0f}% of days')
-        tiles.append(_tile("gold", labels, "Gold", html.escape(str(g.get("city", ""))) + " · ₹/gram", big, lines, "",
-                           "Live 22K gold rate for your city and a next-day prediction with its track record. "
-                           "Rates are before GST and making charges."))
-    else:
-        tiles.append(_tile("gold", labels, "Gold", "", [("22K today", "—")], (), "The rate could not be read just now.",
-                           "Live gold rate for your city."))
-    return ('<div class="sl"><div class="dash-h">Your Stock Lab at a glance</div>'
+    tiles.append(gold_tile(gold, labels, col))
+    return dash_wrap(tiles)
+
+
+def dash_wrap(tiles, title="Your Stock Lab at a glance"):
+    return (f'<div class="sl"><div class="dash-h">{html.escape(title)}</div>'
             '<div class="dash-s">Tap a card to open its tab. Hover a card for what it shows.</div>'
             f'<div class="dash">{"".join(tiles)}</div></div>')

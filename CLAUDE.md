@@ -66,7 +66,18 @@ Owner: Pawan Maheshwari (planetAI LLP).
   only as SHA-256, `ADMIN_EMAILS` secret overrides) or the reviewer PIN (Settings → 🔐 Admin); `IS_ADMIN` in app.py.
   Admin-only tabs are wrapped in `if tab_x is not None:` so they are never built for others; the headless cycle runs as
   admin. Hover notes: `ax.tip()` (`data-tip`), `ax.trade_table_html` / `ax.trials_table_html` (row notes), CSS `TIP_CSS`.
-  `tests/test_views.py` (CI) renders the app as a general user and as admin.
+  `tests/test_views.py` (CI) renders the app as a general user and as admin, in both trading modes.
+  **Intraday / Swing switch** (`st.segmented_control` key `mode`, kept as `?mode=swing`; `MODE` in app.py):
+  Intraday = the app as before. Swing = tabs `ax.TABS_SWING` (📈 Swing desk, 📒 Swing trades, 🎯 Swing agents, 🪙 Gold,
+  admin 🔭 Swing lab + 🗂 Audit log); the intraday tabs i/t/g/s still run inside a hidden container
+  (`st-key-sl_hidden_intraday`) so intraday behaviour never changes, admin-only intraday tabs are skipped.
+  `swing_proof.py` = swing setups (pullback, breakout, RSI-2, 52-week high, 55-day trend, momentum top 10, results
+  drift, delivery surge) × exit/filter variants, next-open fills, gap-through stops, delivery costs 0.35%, quarterly
+  walk-forward → `research.proof` ladder. `swing_mode.py` = Nifty 200 list, swing agents (Scanner, Proof, Market,
+  Risk: size/8 positions/6% heat/3% gap, Sentinel: results due from NSE board meetings, Exit), desk, practice journal
+  (Supabase kv `swing_journal`), approvals (`swing_live` setting; kill switch = `rs.kill_check`). Data: Yahoo daily,
+  NSE bhavcopy fallback + results dates from the `stocklab-swing` branch (`stocklab-swing-data.yml`,
+  `tools/stocklab_swing_archive.py`); full study `tools/stocklab_swing_study.py` (22 Dec 2026: nothing passed).
   Theme in `.streamlit/config.toml`. Secrets via `st.secrets`/env (`_secret()` in app.py).
 - Brand: white paper `#ffffff`/`#f7f7f5`, ink `#121212`, serif type. Editorial tone,
   corrections logged in `corrections.json`, standards in `standards.html`.

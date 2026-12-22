@@ -24,7 +24,7 @@ def _fresh_local_modules():
     """Streamlit Cloud keeps imported helper modules in memory across redeploys, so an update can run new
     app.py against old store/agents code. Reload any local module whose file changed since it was loaded."""
     here = os.path.dirname(os.path.abspath(__file__))
-    for name in ("access", "carbon", "cheetah_engine", "store", "models", "exitpick", "research", "learning", "loop", "nse_mcp", "agents", "desk", "premarket", "postmarket", "morning", "swing", "indstocks", "gold"):  # dependency order; every local module app.py imports must be listed (tests check)
+    for name in ("access", "carbon", "cheetah_engine", "store", "models", "exitpick", "research", "learning", "loop", "nse_mcp", "agents", "desk", "premarket", "postmarket", "morning", "swing", "swing_proof", "swing_mode", "indstocks", "gold"):  # dependency order; every local module app.py imports must be listed (tests check)
         mod = sys.modules.get(name)
         path = os.path.join(here, name + ".py")
         if mod is None or not os.path.exists(path):
@@ -48,6 +48,8 @@ import cheetah_engine as ce  # noqa: E402
 import learning as ln  # noqa: E402
 import loop as lp  # noqa: E402
 import swing as sw  # noqa: E402
+import swing_proof as sp  # noqa: E402
+import swing_mode as smode  # noqa: E402
 import indstocks as ind  # noqa: E402
 import gold as gd  # noqa: E402
 import access as ax  # noqa: E402
@@ -310,6 +312,33 @@ def swing_for(cfg, demo):
     except Exception as e:                                   # never let the swing scan break the rest of the app
         st.session_state["swing_err"] = f"{type(e).__name__}: {e}"
         return None
+
+
+@st.cache_data(ttl=6 * 3600, show_spinner="Swing mode: reading daily prices for the Nifty 200…", max_entries=2)
+def swing_data_cached(demo, day):
+    """Daily OHLCV for Swing mode: Yahoo (adjusted, fresh each day) for the Nifty 200 and Nifty; if that fails, the
+    NSE bhavcopy copy on the stocklab-swing branch. `day` keys the cache so it refreshes once a session."""
+    if demo:
+        _, px, _ = ce.demo_swing(panel=False)
+        return sw.demo_ohlcv(px), "demo prices"
+    data, src = {}, "Yahoo Finance daily (adjusted for splits)"
+    try:
+        data = sw.yahoo_ohlcv(list(smode.NIFTY200), days=1150)
+    except Exception:
+        data = {}
+    if len(data) < 100 or sw.BENCH not in data:
+        nd = smode.nse_daily()
+        if nd:
+            data, src = nd, "NSE bhavcopy (stocklab-swing branch)"
+    return data, src
+
+
+@st.cache_data(ttl=6 * 3600, show_spinner="Swing proof: walk-forward on unseen quarters…", max_entries=2)
+def swing_study_cached(demo, day):
+    """The swing proof ladder (swing_proof.study) on Swing mode's prices, with NSE results dates when reachable."""
+    data, src = swing_data_cached(demo, day)
+    results = None if demo else smode.nse_results()
+    return sp.study(data, data.get(sw.BENCH), results), results, src
 
 
 def _secret(name):
@@ -1377,6 +1406,21 @@ if demo:
 st.markdown(ax.TIP_CSS, unsafe_allow_html=True)       # hover notes (data-tip) and the compact hover tables
 carbon_live_strip()
 
+# ============================================================================ Intraday / Swing switch
+# Each visitor picks a trading style; it is kept in the page address (?mode=swing), so a bookmark keeps it. Intraday is
+# today's app, unchanged. Swing shows daily-chart screens and runs the swing agents (swing_mode.py, swing_proof.py).
+_mq = st.query_params.get("mode", "intraday")
+if st.session_state.get("mode") not in smode.MODES:
+    st.session_state["mode"] = _mq if _mq in smode.MODES else "intraday"
+st.segmented_control("Trading style", list(smode.MODES), format_func=smode.MODES.get, key="mode",
+                     label_visibility="collapsed",
+                     help="Intraday: 5-minute setups opened and closed the same day. Swing: daily-chart setups held "
+                          "for days to weeks, entered at the next open.")
+MODE = st.session_state.get("mode") if st.session_state.get("mode") in smode.MODES else "intraday"
+if st.query_params.get("mode", "intraday") != MODE:
+    st.query_params["mode"] = MODE
+st.markdown('<style>.st-key-sl_hidden_intraday{display:none !important}</style>', unsafe_allow_html=True)
+
 
 
 def practice_status():
@@ -1428,9 +1472,15 @@ def practice_status():
 
 PRACTICE, PRACTICE_WHY = practice_status()
 
-_TABS = ax.visible_tabs(IS_ADMIN)
+_TABS = ax.visible_tabs(IS_ADMIN, MODE)
 _TAB = dict(zip([k for k, _ in _TABS], st.tabs([lab for _, lab in _TABS])))
 TAB_LABEL = dict(_TABS)
+if MODE == "swing":
+    # The intraday tabs still run, unseen, so the intraday engine, paper trades and learning behave exactly as before;
+    # the admin-only intraday tabs are skipped (they are already guarded).
+    _HIDDEN = st.container(key="sl_hidden_intraday")
+    for _k in ("i", "t", "g", "s"):
+        _TAB[_k] = _HIDDEN.container()
 tab_home = _TAB.get("home")      # simple view's landing dashboard; filled at the end, once every tab has run
 DASH = {}                        # each tab leaves a short summary here for the dashboard
 # Tabs this session may not see are None: their code below is skipped, so nothing of them reaches the browser.
@@ -4541,8 +4591,170 @@ with tab_gold:
     st.caption("Jewellers checked: " + ", ".join(gd.jewellers_for(city)[:8]))
 
 
+# ============================================================================ Swing mode tabs
+SWS = SWD = SWJ = None
+if MODE == "swing":
+    _sw_day = f"{now_ist():%Y-%m-%d}"
+    SW_LIVE = dict(CFG_BASE.get("swing_live") or {})
+    try:
+        SWS, SW_RES, SW_SRC = swing_study_cached(demo, _sw_day)
+        SW_DATA, _ = swing_data_cached(demo, _sw_day)
+        _jlog = (STORE.kv_get(smode.JOURNAL_KEY, []) or []) if not demo else []
+        SWJ = smode.journal_score(_jlog, SW_DATA)
+        # kill switch: an approved setup's own recommendations since approval (rs.kill_check, same as intraday)
+        SW_KILLED = {}
+        for _s, _since in SW_LIVE.items():
+            _jr = SWJ[(SWJ.setup == _s) & (SWJ.status == "closed") & (SWJ.action == "Recommendation")
+                      & (SWJ.day >= pd.Timestamp(_since))] if len(SWJ) else SWJ
+            _why = rs.kill_check(_jr.r.values) if len(_jr) else None
+            if _why:
+                SW_KILLED[_s] = _why
+        SWD = smode.desk(SWS, SW_DATA, SW_RES, A.capital, A.risk_pct, list(SW_LIVE), list(SW_KILLED))
+        _mday = SWD["market"].get("day")
+        if not demo and not CFG_STATE.get("offline") and _mday is not None:
+            _jnew, _added = smode.journal_add(_jlog, SWD, f"{pd.Timestamp(_mday):%Y-%m-%d}")
+            if _added:
+                STORE.kv_set(smode.JOURNAL_KEY, _jnew)
+                SWJ = smode.journal_score(_jnew, SW_DATA)
+    except Exception as e:                    # Swing mode must never take the app down
+        st.session_state["swing_err"] = f"{type(e).__name__}: {e}"
+        SWS = SWD = None
+        SW_KILLED, SW_SRC = {}, ""
+    _rsf = lambda v: inr(v, 2)  # noqa: E731
+    _lad = SWS["ladder"] if SWS else None
+    _why = smode.practice_reason(_lad, list(SW_LIVE))
+
+    with _TAB["sw_desk"]:
+        section("📈 Swing desk", "daily-chart setups across the Nifty 200 · entered at the next open · held days to weeks")
+        if not SWD:
+            st.markdown('<div class="sl empty">Daily prices could not be loaded for Swing mode'
+                        + (f' ({html.escape(st.session_state.get("swing_err", ""))})' if st.session_state.get("swing_err") else "")
+                        + '. Try again in a few minutes.</div>', unsafe_allow_html=True)
+        else:
+            _m = SWD["market"]
+            _P = SWD["picks"]
+            kpis([("Picks on the last close", f"{len(_P)}", f"{_m['day']:%d %b}" if _m.get("day") is not None else "",
+                   "Setups that triggered on the latest daily close, across the Nifty 200."),
+                  ("Recommendations", f"{SWD['n_live']}", "passed the proof and approved",
+                   "Only setups that passed the swing proof and that the admin approved give recommendations."),
+                  ("Nifty", "—" if _m.get("close") is None else f"{_m['close']:,.0f}",
+                   ("above" if _m.get("above200") else "below") + " its 200-day average",
+                   "The Market agent's trend filter reads the Nifty against its 50- and 200-day averages."),
+                  ("Open risk if all taken", _rsf(SWD["heat"]), f"cap {smode.HEAT_PCT:g}% of capital",
+                   "Total loss if every pick without a veto hit its stop, after costs.")])
+            if _why:
+                st.markdown(f'<div class="sl note"><b>Practice only.</b> These picks are not recommendations: {html.escape(_why)} '
+                            'Use them to learn and to follow the setups on paper.</div>', unsafe_allow_html=True)
+            st.markdown(smode.picks_html(_P, _rsf), unsafe_allow_html=True)
+            st.markdown('<div class="sl note"><b>How swing trades work here.</b> Signals are read after the close and entered '
+                        'at the next open. Stops are kept overnight as GTT orders (exchange stop orders last one day), and a '
+                        'stock can open below its stop, so each card shows that loss too. Delivery costs are about 0.35% a '
+                        'round trip. Long only: a cash-market short has to be closed the same day.</div>',
+                        unsafe_allow_html=True)
+            st.caption(f"Prices: {SW_SRC}. Results dates: NSE board meetings. Educational tool, not investment advice.")
+
+    with _TAB["sw_log"]:
+        section("📒 Swing trades", "every swing pick logged on its day and replayed on the prices since, after costs")
+        if SWJ is None or not len(SWJ):
+            st.markdown('<div class="sl empty">No swing picks logged yet. Picks are logged once a day when Swing mode is '
+                        'opened, then replayed here with the setup\'s own exit.</div>', unsafe_allow_html=True)
+        else:
+            _cl = SWJ[SWJ.status == "closed"]
+            kpis([("Logged", f"{len(SWJ)}", "picks", "Every pick the desk showed, practice or recommendation."),
+                  ("Closed", f"{len(_cl)}", "", "Trades that reached their stop, target, trailing exit or time stop."),
+                  ("Average", f"{_cl.r.mean():+.2f}R" if len(_cl) else "—", "per closed trade after costs",
+                   "1R = the amount risked on one trade."),
+                  ("Won", f"{(_cl.r > 0).mean() * 100:.0f}%" if len(_cl) else "—", "", "")])
+            _show = SWJ.sort_values("day", ascending=False).head(60).copy()
+            _show["day"] = _show.day.dt.strftime("%d %b %Y")
+            _show["R"] = _show.r.map(lambda v: "—" if pd.isna(v) else f"{v:+.2f}")
+            _show["setup"] = _show.setup.map(lambda k: sp.SETUPS.get(k, (k,))[0])
+            st.dataframe(_show[["day", "symbol", "setup", "action", "status", "entry", "exit", "R", "why"]],
+                         hide_index=True, width="stretch")
+        if SWS and len(SWS["oos"]):
+            section("What the proof saw", "the swing desk's trades on unseen quarters, after costs")
+            _o = SWS["oos"].sort_values("exit_day")
+            _fig = go.Figure(go.Scatter(x=_o.exit_day, y=_o.r.cumsum(), mode="lines", name="All setups"))
+            _fig.update_layout(height=260, margin=dict(l=10, r=10, t=10, b=10), template="plotly_white",
+                               yaxis_title="Cumulative R")
+            st.plotly_chart(_fig, width="stretch", config={"displayModeBar": False}, key="sw_eq")
+            st.caption(f"{len(_o)} trades from {_o.day.min():%d %b %Y}. Each setup's trades come from the variant it chose "
+                       "on earlier, already-closed trades.")
+
+    with _TAB["sw_agents"]:
+        section("🎯 Swing agents", "the same agents' jobs, done to swing-trading rules")
+        if SWD and SWS:
+            st.markdown(smode.agents_html(smode.agent_cards(SWS, SWD, list(SW_LIVE), list(SW_KILLED))),
+                        unsafe_allow_html=True)
+            section("Proof ladder", f"walk-forward on unseen quarters · {SWS['n_trials']} variants compared")
+            st.markdown(smode.ladder_html(_lad, list(SW_LIVE), list(SW_KILLED)), unsafe_allow_html=True)
+            st.caption("Research: fewer than 60 unseen trades. Paper: judged, but the edge is not likely real or does not "
+                       "earn twice its costs. Passed: waiting for the admin's approval. Live: gives recommendations.")
+        else:
+            st.markdown('<div class="sl empty">The swing agents need daily prices first.</div>', unsafe_allow_html=True)
+
+    if _TAB.get("sw_lab") is not None:
+        with _TAB["sw_lab"]:
+            section("🔭 Swing lab", "the proof in detail · approvals")
+            if not SWS:
+                st.markdown('<div class="sl empty">The swing proof has not run.</div>', unsafe_allow_html=True)
+            else:
+                st.markdown(smode.ladder_html(_lad, list(SW_LIVE), list(SW_KILLED)), unsafe_allow_html=True)
+                section("Today's swing agent on its own settings", "every tested session, no choosing (3 setups)")
+                st.markdown(smode.ladder_html(SWS["default"]), unsafe_allow_html=True)
+                _ov = sp.overlays(SWS["oos"])
+                if len(_ov):
+                    section("Vetoes on the unseen trades")
+                    st.dataframe(_ov, hide_index=True, width="stretch")
+                _yr = sp.by_year(SWS["oos"])
+                if len(_yr):
+                    section("By year", "unseen trades, R after costs")
+                    st.dataframe(_yr, hide_index=True, width="stretch")
+                _ch = smode.chosen_variants(SWS)
+                if _ch:
+                    section("Each setup's choice for this quarter")
+                    st.dataframe(pd.DataFrame([dict(setup=sp.SETUPS[k][0], variant=sp.vlabel(smode.parse_vkey(v)) if v
+                                                    else "standing aside") for k, v in _ch.items() if k in sp.SETUPS]),
+                                 hide_index=True, width="stretch")
+                for _s, _w in SW_KILLED.items():
+                    st.warning(f"{sp.SETUPS[_s][0]} is off: {_w}. Approving it again resets the kill switch.")
+                _passed = [r.setup for r in _lad.itertuples() if r.setup != "all" and r.status == "live"]
+                if _passed:
+                    section("Review & approve", "only setups that passed the proof can be approved")
+                    for _s in _passed:
+                        _on = _s in SW_LIVE and _s not in SW_KILLED
+                        if st.button(("✓ Approved — withdraw " if _on else "✓ Approve as live: ") + sp.SETUPS[_s][0],
+                                     key=f"swl_{_s}", disabled=not admin_gate("swing")):
+                            _new = {k: v for k, v in SW_LIVE.items() if k != _s}
+                            if not _on:
+                                _new[_s] = _sw_day
+                            v = save_cfg(STORE, CFG_STATE, ag.merged({**CFG_BASE, "swing_live": _new}),
+                                         f"Swing mode: {'withdrew' if _on else 'approved'} {sp.SETUPS[_s][0]}",
+                                         st.session_state.get("reviewer", "Reviewer"), {"swing_live": _new})
+                            st.toast(f"Saved as v{v}", icon="✅")
+                            st.rerun()
+                else:
+                    st.markdown('<div class="sl note">No swing setup has passed the proof, so there is nothing to approve. '
+                                'The full NSE study (195 stocks, 3 years) is reproduced by '
+                                '<code>tools/stocklab_swing_study.py</code> on the stocklab-swing branch.</div>',
+                                unsafe_allow_html=True)
+                st.caption(f"Prices: {SW_SRC}. Costs {sp.COST_PCT}% a round trip. Survivorship: today's Nifty 200 list, "
+                           "which flatters long setups a little.")
+
+
 # ============================================================================ dashboard (simple view's landing tab)
-if tab_home is not None:
+if tab_home is not None and MODE == "swing":
+    with tab_home:
+        st.markdown(ax.DASH_CSS, unsafe_allow_html=True)
+
+        def _col(v, txt):
+            return f'<span style="color:{UP if v > 0 else DOWN if v < 0 else "inherit"}">{txt}</span>' if v is not None else txt
+        _tiles = smode.dashboard_tiles(SWD, SWS, SWJ, TAB_LABEL, ax._tile, _col, lambda v: inr(v, 2))
+        _tiles.append(ax.gold_tile(DASH.get("gold"), TAB_LABEL, _col))
+        st.markdown(ax.dash_wrap(_tiles, "Your swing desk at a glance"), unsafe_allow_html=True)
+        st.caption("Educational tool, not investment advice. Paper trades only. Tap a card, or a tab above, for the "
+                   "full detail.")
+elif tab_home is not None:
     with tab_home:
         st.markdown(ax.DASH_CSS, unsafe_allow_html=True)
         st.markdown(ax.dashboard_html(st.session_state.get("dash_today"), DASH.get("trades"), DASH.get("agents"),

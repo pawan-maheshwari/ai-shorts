@@ -1,0 +1,35 @@
+name: Stock Lab swing data (research)
+
+# Downloads about three years of NSE's public end-of-day bhavcopy for the Nifty 200, Nifty 50 closes and results
+# dates to the stocklab-swing branch, for the swing study behind the Intraday / Swing switch
+# (tools/stocklab_swing_study.py). Swing mode reads results dates (Sentinel, results drift) from that branch, and its
+# prices when Yahoo fails, so it is refreshed every weekday evening (GitHub starts schedules late here; a late run still
+# lands before the next open). Read-only towards the app and its database; needs no secrets.
+on:
+  workflow_dispatch:
+    inputs:
+      days: {description: "Calendar days back from today", default: "1160"}
+  schedule:
+    - cron: "30 14 * * 1-5"      # 20:00 IST
+
+permissions:
+  contents: write
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r apps/stock-lab/requirements.txt
+      - run: python tools/stocklab_swing_archive.py
+        env:
+          STOCKLAB_SWING_DAYS: ${{ inputs.days || '1160' }}
+      - name: Publish to the stocklab-swing branch
+        run: |
+          mkdir -p /tmp/out && cp -r swing/. /tmp/out/ && gzip -9 /tmp/out/daily.csv
+          git config user.name "stocklab-bot" && git config user.email "actions@github.com"
+          git checkout --orphan stocklab-swing && git rm -rqf . && git clean -fdxq && cp -r /tmp/out/. . && git add -A
+          git commit -qm "swing data $(date -u +%FT%TZ)" && git push -qf origin stocklab-swing
