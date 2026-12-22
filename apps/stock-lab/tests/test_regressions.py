@@ -131,16 +131,18 @@ def test_arming_bar_is_a_setting():
     # 4 Dec 2026: first-to-fire armed only REL-STR for days (one check a day on 20 stocks) → no signals at all.
     # A specialist with a positive but thin record (ORB here, +0.1R) misses the strict 1-SE bar; arm_z=0 arms it.
     import research as rs
+    # (proof ladder off: one stock gives each specialist too few unseen-day trades to leave Research)
     raw = _raw({"rs": 0.4, "orb": 0.1}, days=45, syms=("HDFCBANK",))
-    strict = rs.panel(raw, focus_n=10, cap=3, arm_z=1.0)
-    loose = rs.panel(raw, focus_n=10, cap=3, arm_z=0.0)
+    strict = rs.panel(raw, focus_n=10, cap=3, arm_z=1.0, proof_on=False)
+    loose = rs.panel(raw, focus_n=10, cap=3, arm_z=0.0, proof_on=False)
     assert {a["fam"] for a in strict["armed"]} == {"rs"}, strict["armed"]
     assert {a["fam"] for a in loose["armed"]} == {"rs", "orb"}, loose["armed"]
     assert rs.panel(raw, focus_n=10, cap=3)["settings"]["arm_z"] == 1.0          # default = the Selector's bar
     assert ag.merged({})["arm_z"] == 0.0 and ag.merged({"arm_z": 1.0})["arm_z"] == 1.0
     assert ag.engine_key({}) == ag.engine_key({"arm_z": 1.0})          # not an engine key: history keeps its id
     # a family missing from the raw table, or a negative one, is never armed however loose the bar
-    neg = rs.panel(_raw({"rs": 0.4, "orb": -0.2}, days=45, syms=("HDFCBANK",)), focus_n=10, cap=3, arm_z=0.0)
+    neg = rs.panel(_raw({"rs": 0.4, "orb": -0.2}, days=45, syms=("HDFCBANK",)), focus_n=10, cap=3, arm_z=0.0,
+                   proof_on=False)
     assert {a["fam"] for a in neg["armed"]} == {"rs"}
 
 
@@ -1005,6 +1007,105 @@ def test_backfill_files_rows_under_the_apps_engine_ids_and_dry_run_writes_nothin
     assert len(st_.memory_list("sig", "e", days=10000)) == len(rows)
     sa = ag.study_args(ag.merged({}))
     assert ag.study_key(sa).startswith(str(ag.CACHE_VERSION))
+
+
+# ------------------------------------------------------------------ 22 Dec 2026: desk phase 1 (proof, kill switch, vetoes)
+def test_proof_ladder_research_paper_live():
+    import research as rs
+    # too few unseen-day trades → Research
+    assert rs.proof(30, 6.0, 30.0, 1.5, 7)[0] == "research"
+    # 200 trades at +0.30R (sd ≈ 0.5), costs 0.05R → Live
+    n, m, sd, c = 200, 0.30, 0.5, 0.05
+    st_, why, ps = rs.proof(n, n * m, n * (sd ** 2 + m ** 2), n * c, 7)
+    assert st_ == "live" and not why and ps["dsr"] > rs.PROOF_DSR, (st_, why, ps)
+    # a thin edge (+0.03R, sd 1R) is not likely real once 7 specialists are compared → Paper
+    m, sd = 0.03, 1.0
+    st_, why, ps = rs.proof(n, n * m, n * (sd ** 2 + m ** 2), n * c, 7)
+    assert st_ == "paper" and any("likely to be real" in w for w in why), why
+    # a solid record that earns under twice its costs before costs → Paper (INDstocks year: +0.02R vs 0.08R)
+    m, sd, c = 0.10, 0.3, 0.20
+    st_, why, ps = rs.proof(n, n * m, n * (sd ** 2 + m ** 2), n * c, 7)
+    assert st_ == "paper" and any("before costs" in w for w in why), why
+
+
+def test_deflated_sharpe_is_stricter_with_more_specialists_and_kinder_with_more_trades():
+    import research as rs
+    assert rs.deflated_sharpe(0.1, 300, 1) > rs.deflated_sharpe(0.1, 300, 7) > rs.deflated_sharpe(0.1, 300, 50)
+    assert rs.deflated_sharpe(0.1, 1000, 7) > rs.deflated_sharpe(0.1, 100, 7)
+    assert rs.deflated_sharpe(0.0, 500, 7) < 0.5
+
+
+def test_kill_switch_trips_on_losing_run_or_deep_drop_only():
+    import research as rs
+    assert rs.kill_check([0.2] * 80) is None
+    assert "last 60 trades" in rs.kill_check([0.5] * 20 + [-0.1] * 60)
+    assert "below its best point" in rs.kill_check([1.0] * 10 + [-1.0] * 9)
+    assert rs.kill_check([1.0] * 10 + [-1.0] * 7) is None
+
+
+def test_panel_arms_only_specialists_that_passed_the_proof():
+    import research as rs
+    raw = _raw({"rs": 0.5, "orb": 0.0}, days=60, syms=("HDFCBANK", "ICICIBANK", "RELIANCE", "INFY", "TCS"))
+    rng = np.random.default_rng(3)
+    m = raw.fam == "orb"
+    noise = pd.Series(rng.normal(0, 1.0, m.sum()), index=raw.index[m])
+    noise = noise - noise.groupby(raw.side[m]).transform("mean") + 0.02   # thin edge, noisy: must stay on paper
+    for c in [f"r{x:g}" for x in rs.RRS]:
+        raw.loc[m, c] = noise
+    on = rs.panel(raw, focus_n=10, cap=3, arm_z=0.0)
+    lad = dict(zip(on["specialists"].fam, on["specialists"].ladder))
+    assert lad["rs"] == "live" and lad["orb"] in ("paper", "research"), lad
+    assert {a["fam"] for a in on["armed"]} == {"rs"}, on["armed"]
+    assert on["proof_on"] and on["n_live"] == 1
+    # the classic engine is judged by the same proof
+    assert on["base"]["ladder"] in ("research", "paper", "live")
+
+
+def test_kill_switch_latches_until_admin_resets_it():
+    import research as rs
+    syms = ("HDFCBANK", "ICICIBANK", "RELIANCE", "INFY", "TCS")
+    raw = _raw({"rs": 0.6}, days=70, syms=syms, seed=2)
+    days = sorted(raw.day.unique())
+    late = raw.day.isin(days[-10:])
+    for c in [f"r{x:g}" for x in rs.RRS]:
+        raw.loc[late, c] = -1.0                                   # the edge vanishes: every trade a full loss
+    res = rs.panel(raw, focus_n=10, cap=3, arm_z=0.0)
+    assert "rs" in res["killed"]["race"], res["killed"]
+    assert not res["armed"]                                       # killed → not armed, whatever its record says
+    again = rs.panel(raw, focus_n=10, cap=3, arm_z=0.0, resets={"rs": "2099-01-01"})
+    assert "rs" not in again["killed"]["race"]                    # the admin switched it back on today
+
+
+def test_vetoes_block_risk_off_and_sentinel_high_until_released():
+    cfg = ag.merged({})
+    assert cfg["vetoes"] is True
+    t = pd.Timestamp("2026-12-01 10:00")
+    c = dict(symbol="INFY", side=1, setup="ORB", t=t, exp_r=None, value_x=1.0)
+    v, m, why = ag.risk_check(dict(c, mood="Risk-off"), [], cfg, {})
+    assert v == "BLOCK" and "Risk veto" in why[0]
+    v, m, why = ag.risk_check(dict(c, mood="Volatile"), [], cfg, {})
+    assert v == "BLOCK"
+    v, m, why = ag.risk_check(dict(c, sentinel="HIGH"), [], cfg, {})
+    assert v == "BLOCK" and "Sentinel veto" in why[0]
+    assert ag.risk_check(dict(c, mood="Risk-on"), [], cfg, {})[0] == "ALLOW"
+    assert ag.risk_check(dict(c, mood="Risk-off"), [], dict(cfg, veto_released=["Risk-off"]), {})[0] == "ALLOW"
+    assert ag.risk_check(dict(c, mood="Risk-off", sentinel="HIGH"), [], dict(cfg, vetoes=False), {})[0] == "ALLOW"
+    # a veto never adds size: whatever it does not block keeps the size the other rules gave it
+    assert ag.risk_check(dict(c, mood="Choppy"), [], cfg, {})[1] <= 1.0
+
+
+def test_veto_audit_releases_a_veto_whose_blocked_trades_did_not_lose():
+    def row(i, mood, r):
+        ex = {p: [r, "2026-12-01T11:00:00"] for p in ag.EXIT_POLICIES}
+        return dict(key=f"k{i}", day=f"2026-11-{1 + i % 28:02d}", ts="2026-12-01T10:00:00", symbol="INFY", setup="ORB",
+                    side=1, entry=100.0, stop=99.0, r=r, features=dict(mood=mood, _exits=ex))
+    rows = [row(i, "Risk-off", -0.5) for i in range(25)] + [row(100 + i, "Volatile", 0.3) for i in range(25)]
+    rows += [row(200 + i, "Risk-on", 0.1) for i in range(10)]
+    out = ag.veto_audit(rows, ag.merged({}))
+    assert out["checks"]["Risk-off"]["keep"] and "Volatile" in out["released"]
+    assert out["checks"]["Sentinel"]["keep"]                      # nothing to judge it on yet → kept
+    paper = pd.DataFrame({"data": [dict(status="SKIPPED", skip_reason="Sentinel veto: news risk rated HIGH", r=0.4)] * 20})
+    assert "Sentinel" in ag.veto_audit(rows, ag.merged({}), paper)["released"]
 
 
 if __name__ == "__main__":

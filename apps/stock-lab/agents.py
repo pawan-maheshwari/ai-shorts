@@ -1037,6 +1037,49 @@ def book_from_paper(paper, day, skip_keys, capital, risk_rs):
     return out
 
 
+# ---------------------------------------------------------------------------- vetoes (Dec 2026, desk phase 1)
+# "Conviction requests, risk disposes": Sentinel and Risk can block a trade outright, not only trim it, and a veto
+# only ever removes a trade (nothing it blocks is handed to another). Each veto keeps its place only while the trades
+# it would block have lost money: veto_audit releases one whose blocked trades averaged ≥ 0R over VETO_MIN_N or more.
+# Evidence when added (INDstocks year, 245 sessions, classic engine): Risk-off trades −0.50R, Volatile −0.34R each.
+VETO_REGIMES = ("Risk-off", "Volatile")
+VETO_MIN_N = 20
+
+
+def veto_audit(rows, cfg, paper=None, min_n=VETO_MIN_N):
+    """Does each veto earn its place? Market-mood vetoes are judged on the remembered history (every signal's R under
+    the executed plan, by the mood when it fired); the Sentinel veto on the paper log's skipped trades, whose result
+    is still tracked. Returns dict(checks={veto: dict(n, mean, keep, text)}, released=[vetoes switched off])."""
+    checks = {}
+    try:
+        T, _, _ = _prep(rows, merged(cfg)) if rows else (pd.DataFrame(), 0, False)
+    except Exception:
+        T = pd.DataFrame()
+    mood = T.features.map(lambda f: f.get("mood")) if len(T) else pd.Series(dtype=object)
+    for reg in VETO_REGIMES:
+        r = T.r[mood == reg].astype(float) if len(T) else pd.Series(dtype=float)
+        checks[reg] = dict(n=int(len(r)), mean=float(r.mean()) if len(r) else float("nan"))
+    sk = []
+    if paper is not None and len(paper):
+        for d_ in paper.get("data", pd.Series(dtype=object)):
+            d_ = d_ or {}
+            if d_.get("status") == "SKIPPED" and "Sentinel" in str(d_.get("skip_reason") or "") and d_.get("r") is not None:
+                sk.append(float(d_["r"]))
+    checks["Sentinel"] = dict(n=len(sk), mean=float(np.mean(sk)) if sk else float("nan"))
+    released = []
+    for k, v in checks.items():
+        v["keep"] = bool(v["n"] < min_n or not (v["mean"] >= 0))
+        what = f"{k.lower()} market" if k in VETO_REGIMES else "news rated HIGH"
+        if v["n"] < min_n:
+            v["text"] = f"Blocks trades in a {what}: {v['n']} trades to judge it on so far (needs {min_n}) — kept"
+        else:
+            v["text"] = (f"Blocks trades in a {what}: those trades averaged {v['mean']:+.2f}R over {v['n']} — "
+                         + ("kept" if v["keep"] else "released, they did not lose money"))
+        if not v["keep"]:
+            released.append(k)
+    return dict(checks=checks, released=released)
+
+
 def risk_check(c, book, cfg, corr):
     """c: candidate (symbol, side, setup, t, exp_r, sentinel, value_x). book: earlier ALLOWED trades today with
     symbol, side, t, t_exit (None while open), r and value_x. value_x = position value as a multiple of capital
@@ -1051,13 +1094,17 @@ def risk_check(c, book, cfg, corr):
         return "BLOCK", 0.0, [f"{c['setup']} setup is paused (approved by reviewer)"]
     if realized <= -cfg["daily_loss_R"]:
         return "BLOCK", 0.0, [f"Daily loss limit reached ({realized:+.1f}R vs −{cfg['daily_loss_R']:g}R cap)"]
+    released = cfg.get("veto_released") or []
+    if cfg.get("vetoes", True) and c.get("mood") in VETO_REGIMES and c["mood"] not in released:
+        return "BLOCK", 0.0, [f"Risk veto: no new trades in a {c['mood'].lower()} market"]
+    if ((cfg.get("vetoes", True) and "Sentinel" not in released) or cfg.get("sentinel_block")) \
+            and c.get("sentinel") == "HIGH":
+        return "BLOCK", 0.0, ["Sentinel veto: news risk rated HIGH"]
     taken = [b for b in book if b["t"] <= t]     # the book may hold trades logged later in the day (book_from_paper)
     if len(taken) >= cfg["max_trades"]:
         return "BLOCK", 0.0, [f"Already {len(taken)} trades today (cap {cfg['max_trades']})"]
     if len(open_now) >= cfg["max_open"]:
         return "BLOCK", 0.0, [f"{len(open_now)} positions already open (cap {cfg['max_open']})"]
-    if cfg.get("sentinel_block") and c.get("sentinel") == "HIGH":
-        return "BLOCK", 0.0, ["Sentinel rated news risk HIGH"]
     same = [b for b in open_now if b["symbol"] == c["symbol"]]
     if same:
         return "BLOCK", 0.0, [f"Already holding {c['symbol']} from {same[0]['t']:%H:%M} — no second position in the same stock"]
@@ -1321,6 +1368,8 @@ DEFAULT_CONFIG = dict(
     risk_enabled=True, daily_loss_R=2.0, max_open=3, max_trades=3, corr_limit=0.7,
     max_per_sector=1,       # open positions per sector on the same side (0 = off); added after 25 Nov 2026
     edge_sizing=False, edge_k=1.0, sentinel_block=False, paused_setups=[],
+    vetoes=True,            # Sentinel (news HIGH) and Risk (Risk-off / Volatile market) block trades outright, each only
+                            # while the trades it blocks keep losing (veto_audit); False = trim-only, as before Dec 2026
     nse_live_bars=False,    # fill bars Yahoo has not delivered yet from NSE Live snapshots (approximate; opt-in)
     arbiter="on",           # 09:30 arbiter: off · on (half size when Pulse and the desk both oppose a trade) · strict (skip it)
     paper_window_min=15,
@@ -1767,7 +1816,15 @@ def _apply(T, cfg, corr_by_day, use_coach, use_pulse, policy, use_risk):
     if use_risk:
         rc = dict(cfg, risk_enabled=True)
         pos = {ix: k for k, ix in enumerate(T.index)}
+        # market-mood vetoes are audited walk-forward: on each day, only the trades of earlier days count
+        mood_ = T.features.map(lambda f: f.get("mood")).values
+        seen = {m_: [0, 0.0] for m_ in VETO_REGIMES}
         for d, g in T.groupby("day"):
+            rc["veto_released"] = [m_ for m_, (n_, s_) in seen.items() if n_ >= VETO_MIN_N and s_ / n_ >= 0]
+            for k_ in (pos[i_] for i_ in g.index):
+                if mood_[k_] in seen:
+                    seen[mood_[k_]][0] += 1
+                    seen[mood_[k_]][1] += float(r[k_])
             corr = {tuple(k.split("|")): v for k, v in corr_by_day.get(str(d), {}).items()}
             book = []
             for row in g.sort_values("ts").itertuples():
@@ -1775,7 +1832,7 @@ def _apply(T, cfg, corr_by_day, use_coach, use_pulse, policy, use_risk):
                 if w[k] == 0:
                     continue
                 c = dict(symbol=row.symbol, side=row.side, setup=row.setup, t=row.ts, exp_r=row.exp_r,
-                         value_x=row.value_x * w[k])
+                         value_x=row.value_x * w[k], mood=row.features.get("mood"))
                 v, m, why = risk_check(c, book, rc, corr)
                 reasons[k] = why[0] if v == "BLOCK" else ""
                 w[k] *= m
