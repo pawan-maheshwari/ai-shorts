@@ -1,0 +1,53 @@
+# AI news on 22 December 2026 — AIShorts daily edition
+
+> On 22 December 2026, AIShorts tracked 26 artificial-intelligence news stories from 25 publishers. The lead story was “Opinion | Enough With the Artificial Intelligence Doomerism” (WSJ). The biggest topics were business (8), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-12-22.html  
+Updated: 2026-12-22T08:15:41.613Z
+
+## Business
+
+- [Opinion | Enough With the Artificial Intelligence Doomerism](https://www.wsj.com/opinion/enough-with-the-artificial-intelligence-doomerism-9fd63658) — WSJ
+- [Super Intelligence](https://news.google.com/rss/articles/CBMiUkFVX3lxTE1LNDdCUDJLUjJFbjJuNXNwbWgyMjFJRkg0a2MzR25XNFBWb1U2WUh6QWRNMXRWd1JqXy1RVzhhSTVIVlNCOWhCSGVzdFVOcUw1bnc?oc=5) — NASA (.gov)
+- [Dune is a warning about the dangers of artificial intelligence. We must pay attention](https://www.theguardian.com/film/2026/dec/22/dune-warning-artificial-intelligence-we-must-pay-attention) — The Guardian: Frank Herbert sounded the alarm over the perils of synthetic super-intelligence. We are now fighting for the ability to think for ourselves
+- [11 ways to use artificial intelligence on the farm](https://www.farmprogress.com/technology/11-ways-to-use-artificial-intelligence-on-the-farm) — Farm Progress
+- [OpenAI experiment raises rogue artificial intelligence concerns](https://www.fox2detroit.com/video/fmc-uoqdj7vd48cj1qya) — FOX 2 Detroit: Imagine giving AI an assignment only to put your work on hold for a wedding and have a child?
+- [How should NYC prep for an artificial intelligence boom or bust?](https://gothamist.com/news/how-should-nyc-prep-for-an-artificial-intelligence-boom-or-bust) — Gothamist: City Comptroller Mark Levine has some ideas for preparing for the future of AI.
+- [Cerebras Systems vs. Nebius: Here's the Artificial Intelligence Stock That's a Better Buy for 2027](https://www.nasdaq.com/articles/cerebras-systems-vs-nebius-heres-artificial-intelligence-stock-thats-better-buy-2027) — Nasdaq
+- [Pope Francis on Weaponizing Artificial Intelligence](https://wherepeteris.com/pope-francis-on-weaponizing-artificial-intelligence/) — Where Peter Is
+
+## Infrastructure
+
+- [$45 Billion Data Center Collapses in on Itself During High Winds](https://futurism.com/future-society/45-billion-data-center-collapses-anthropic) — Futurism: A massive building being constructed by Nvidia-backed AI infrastructure company Nscale for customer Anthropic succumbed to high winds
+- [CoreWeave plans multibillion-dollar AI data center in Ellisville - WDAM-TV](https://www.wdam.com/video/2026/12/22/coreweave-plans-multibillion-dollar-ai-data-center-ellisville/) — WDAM-TV: CoreWeave plans multibillion-dollar AI data center in Ellisville WDAM-TV
+- [ICYMI: How NY Gov. Hochul Can Protect New Yorkers from Data Centers](https://earthjustice.org/press/2026/icymi-how-ny-gov-hochul-can-protect-new-yorkers-from-data-centers) — Earthjustice: Daily News op-ed urges Gov Hochul to sign Data Center Moratorium and require data centers to bring their own new, renewable energy
+
+## Models
+
+- [Introducing Claude Opus 5.6 and Claude Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) — Anthropic: More thorough, more perceptive models for the work teams do most. Claude Opus 5.6 brings new depth to complex coding and 3D design, and Claude Sonnet 5.6 can bring higher quality to everyday reports, reviews, and bug fixes.
+- [OpenAI offers select firms access to powerful internal AI models days after agents go off-script](https://www.reuters.com/business/retail-consumer/openai-offers-select-firms-access-powerful-internal-ai-models-days-after-agents-2026-12-21/) — Reuters
+- [Introducing OpenAI Voyager](https://openai.com/index/voyager/) — OpenAI: OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.
+
+## Policy
+
+- [Ten Proposals for Policymakers to Address Artificial Intelligence in Health Care, Both the Promise and the Peril](https://www.familiesusa.org/resources/ten-proposals-for-policymakers-to-address-artificial-intelligence-in-health-care-both-the-promise-and-the-peril/) — Families USA: As artificial intelligence is rapidly reshaping health care in the United States, state and federal policymakers must respond to promote positive results.
+- [NYC AI policy has made little change in high schools, students say](https://www.chalkbeat.org/newyork/2026/12/21/high-school-students-respond-to-nyc-ai-policy/) — Chalkbeat: Despite strict new limits and required AI literacy modules from the NYC Department of Education, students say classroom enforcement is absent and daily AI habits remain.
+- [Sound AI Policy Requires More Than Crisis Management](https://www.cato.org/blog/sound-ai-policy-requires-more-crisis-management) — Cato Institute
+
+## Research
+
+- [UAH establishes Quantum and Artificial Intelligence Hub to expand research and collaboration - The University of Alabama in Huntsville (UAH)](https://www.uah.edu/news/items/uah-establishes-quantum-artificial-intelligence-hub-expand-research-and-collaboration) — The University of Alabama in Huntsville (UAH): UAH establishes Quantum and Artificial Intelligence Hub to expand research and collaboration The University of Alabama in Huntsville (UAH)
+- [How Can Anybody Be Against Artificial Intelligence When it Brings Us Gems Like "Wawa Stadium at Temple University"?](https://www.crossingbroad.com/news/temple/how-can-anybody-be-against-artificial-intelligence-when-it-brings-us-gems-like-wawa-stadium-at-temple-university/) — Crossing Broad: We're having a lot of fun with A.I. images that imagine what a football stadium on Temple's campus might look like.
+- [University of Indianapolis will participate in statewide initiative to help prepare future educators for the growing role of artificial intelligence](https://news.uindy.edu/2026/12/21/university-of-indianapolis-will-participate-in-statewide-initiative-to-help-prepare-future-educators-for-the-growing-role-of-artificial-intelligence/) — UIndy 360: The University of Indianapolis will participate in an initiative funded by Lilly Endowment Inc. to help prepare the next generation of K-12 teachers and other school leaders to navigate the challenges and opportunities presented by artificial intelligence in the classroom. UIndy is…
+
+## Robotics
+
+- [China may lose the lead in humanoid robot race against US, industry experts warn](https://news.google.com/rss/articles/CBMiygFBVV95cUxPWUQzRENvcHFaZDhGRmZXRWdkTHFndnh0N0xvZV9GSmxPYzM3RnkzTDJjaTVXa3VBTmRvOWxwbmxmVmdQeWFnWkV2ZGJtQU9sQUg4RjlMSW15UDMybjJ0UGRCdUllQXZ1M2pTdWpMeTF1QVJINkhXTC01Q2JuZk9LcE1pZW10VXRtb3dFdW0wTHdWVTd3RnB3c1l6QXdaQmU1THA1Yk9OcW9aZ1NRN25VMWdhVG5DcW1mN2hIRWNJVlRwMy1nenF0bGhR0gHKAUFVX3lxTE9UQUY5VTU4UEdXaldoZ3BSS0U4SmZGVUV1NFgzZ3I0SzFKRlpnX09aVENteDVLb1NoaG1paUE3WGt0bjE0bk1OeWVrcnBTaXdlT1ZlUXBtLXFJWXV5LXVpOE0zb3FvaVZOQjZ5aklUM1o2LXJGZG1FXzlYVWE5UUQzQW5kd0RrVTBDcFdiOW1NVG5fZXJTeEFuVlo4eVktZXR0ZFZqR1k2M096dTAwby1pbGx1VzJ0ei1mNk5ONTZqTnQwc0hSSnV6SEE?oc=5) — South China Morning Post
+- [Chinese Robot Invasion Looms— CEO Sees Software Opportunity - Global X Robotics & Artificial Intelligence](https://www.benzinga.com/markets/tech/26/12/64349871/chinese-robots-robotics-software) — Benzinga
+- [China has built an army of robot soldiers, US military is preparing with AI | On The Brink](https://news.google.com/rss/articles/CBMi2wFBVV95cUxPeEF2OUhlcDJjWkhEV1dOV0hTaE9LeTVZWl9TYlBYOVhMVGlkRWg1NWNJb2ZoaTd2NzFfeG9yVV91NEpMMXJzWXF0b1pUa3BTanNNbXpyb2dHdkJUbFpwSG1XRzk1OTZuTm05a09kWkZOZFF0LThZYlRfOFM0ZUpWQWJUTzV4SUh6VkdQQkNWVmNYbUxKaEJ3Zm1yaUs2ajBPZUpvemF2OWowMEFNVE1Xanc4dUpRbnlwZGI0ZDVyWHhCQmFCUV9hb2c5YkdVTWU4TDEzcnFXcDY4dzjSAeABQVVfeXFMTkdWbVNHdkgyQXhRWjBJblpLVGhNWGpHU0hSdUlFbWsyb19tN1lrcDI5SU1NaTI5SGg3bmZ4VnF0cUJXOFhGejNNVUpiNzhtUE9hMGVyZ1BiR0Y5cVhGdWtINXQtVEt2ZkhpXzdMWGxOTS1ncFJNd3RMSkxNeGRiSlcxWmQ3c01lYzlvRHN2anlhS0RlaXF5MENrVmJ0UXNOV0dGdEhRelU1aWpidGROME9nbVZhWEdZNVBCZmdCZ2FqaFZHRUFDazFFWnJJUE4tWHA3WUI3OGliUUpyTXQ3X3g?oc=5) — NewsNation
+
+## Safety
+
+- [OpenAI releases powerful GPT-6.2 Cyber as AI safety concerns mount](https://www.csoonline.com/article/4264156/openai-releases-powerful-gpt-6-2-cyber-as-ai-safety-concerns-mount.html) — CSO Online: OpenAI says its latest and most powerful cybersecurity model yet can find and exploit vulnerabilities with little human guidance, earning praise from prominent security researchers even as industry leaders warn of the growing risks of increasingly autonomous AI.
+- [Sharing our current approach to aligning Claude](https://www.anthropic.com/research/aligning-claude) — Anthropic: We’re publishing two technical reports on our process for alignment. One provides an overview of our alignment training methods, and the other describes our alignment evaluations.
+- [New AI safety group launches holiday ads to pressure lawmakers on strengthening guardrails](https://calmatters.org/economy/technology/2026/12/artificial-intelligence-safety-ads/) — CalMatters: A new artificial intelligence safety organization is urging the California Legislature to adopt new laws regulating AI. It's spending at least $1 million on ads.
