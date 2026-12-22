@@ -18,6 +18,7 @@ Pure functions: the app passes scorecards in and stores the returned state under
 Performance is measured as system R per session (sum of size-weighted R of that day's trades), which stays
 comparable when a change alters which trades are taken.
 """
+import json
 import math
 
 import numpy as np
@@ -132,6 +133,19 @@ def apply_change(base, change):
     out = {**(base or {}), **(change or {})}
     if isinstance((change or {}).get("mults"), dict) and isinstance((base or {}).get("mults"), dict):
         out["mults"] = {**base["mults"], **change["mults"]}
+    return out
+
+
+def unique_changes(props):
+    """Proposals with one trial per change: the first proposal for a change wins (reviewer-requested trials come
+    first), so an agent suggesting the same change again doesn't take a second shadow slot for it."""
+    seen, out = set(), []
+    for p in props:
+        k = json.dumps(p.get("change") or {}, sort_keys=True)
+        if k in seen:
+            continue
+        seen.add(k)
+        out.append(p)
     return out
 
 
