@@ -748,7 +748,7 @@ def _choice_frame(days=30, per_day=4, seed=3, **means):
 
 def test_exit_and_trader_are_no_longer_scored_against_their_own_setting():
     # 22 Dec 2026: Exit and Trader sat at 50 for good because each was compared with the very setting it had chosen
-    # (fixed exit vs fixed exit, holding vs holding). They are now compared with the average option.
+    # (fixed exit vs fixed exit, holding vs holding). They are now compared with the typical (median) option.
     T = _choice_frame(r_fixed=0.20, r_trail=-0.10, r_time=-0.20)
     cur, pick, avg, ok, share = ag._wf_choice(T, ["r_fixed", "r_trail", "r_time"], "r_fixed")
     ev, eff = ag._choice_evidence(cur, pick, avg, ok)
@@ -780,7 +780,7 @@ def test_choice_picks_never_peek_at_the_day_they_trade():
     assert not ok[:5 * 4].any() and ok[-4:].all()          # the first 5 sessions are history only
 
 
-def test_scorecard_exit_and_trader_compare_with_average_option():
+def test_scorecard_exit_and_trader_compare_with_typical_option():
     import cheetah_engine as ce
     data = ce.demo_intraday(days=45)
     rows, corr = ag.replay(data, ag.fetch_index(True, data), ag.engine_args(ag.merged({})))
@@ -788,8 +788,34 @@ def test_scorecard_exit_and_trader_compare_with_average_option():
     for name in ("Exit", "Trader"):
         a = sc["agents"][name]
         assert a["score"] is not None and a["z"] != 0.0, name
-        assert "average" in a["vs"] and "average" in a["effect_label"], name
+        assert "typical" in a["vs"] and "typical" in a["effect_label"], name
+        assert np.isnan(a["rs_month"]), name           # a gain over a typical option is not rupees earned
     assert "vs fixed" not in sc["agents"]["Exit"]["effect_label"]
+
+
+def test_one_very_bad_option_does_not_make_an_ordinary_choice_look_good():
+    # review: against a plain average, keeping the default scored high just because one option was terrible
+    # options are scored on the same trades, so their results move together; one is far worse than the rest
+    rng = np.random.default_rng(5)
+    T = _choice_frame(a=0.05)
+    for c in "bcd":
+        T[c] = T["a"] + rng.normal(0, 0.02, len(T))
+    T["e"] = T["a"] - 3.0
+    ev, eff = ag._choice_evidence(*ag._wf_choice(T, list("abcde"), "a")[:4])
+    assert ev["score"] == 50 and abs(eff) < ag.CHOICE_MIN_R
+
+
+def test_choice_score_skips_trades_with_a_missing_result():
+    T = _choice_frame(a=0.2, b=0.0)
+    T.loc[T.index[-1], "b"] = np.nan
+    cur, pick, mid, ok, share = ag._wf_choice(T, ["a", "b"], "a")
+    ev, eff = ag._choice_evidence(cur, pick, mid, ok)
+    assert not ok[-1] and ev["score"] is not None and np.isfinite(eff)
+
+
+def test_switch_back_warning_never_sits_under_a_high_score():
+    ev = ag.evidence(3.0, 100)
+    assert ag._cap_at(ev, -1.5)["score"] < 50
 
 
 if __name__ == "__main__":
