@@ -46,6 +46,8 @@ def main():
     txt = _texts(at)
     if "data-tip=" not in txt:
         fails.append("no hover notes on the page")
+    if txt.count('class="tipi"') < 3 or 'class="scard" data-tip' in txt:
+        fails.append("agent score cards have no ⓘ note buttons")
     n_cards = txt.count('class="tile"')
     if n_cards != 5 or "data-goto=" not in txt:
         fails.append(f"dashboard has {n_cards} cards, expected 5")

@@ -711,6 +711,23 @@ def test_hover_notes_escape_text_and_survive_missing_values():
     assert "Coach:" in card and "120 trades" in card and "Compared with: no filter" in card
 
 
+def test_agent_card_note_sits_on_its_icon_and_opens_under_the_header():
+    # 22 Dec 2026: the agent score note was on the whole card and hung off its bottom edge, so on a laptop it opened
+    # off screen and the ⓘ looked dead. Now the ⓘ is a focusable button carrying the note, and inside a card the
+    # bubble opens just under the header, across the card (test_browser.py checks it in a real browser).
+    import access as ax
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "app.py"), encoding="utf-8").read()
+    assert 'class="scard"{ax.tip(' not in src and "ax.tip_icon(ax.agent_tip(" in src
+    icon = ax.tip_icon('Exit: <b>"x"</b>\nmore', "What the Exit score means")
+    assert 'class="tipi"' in icon and 'tabindex="0"' in icon and 'role="button"' in icon
+    assert "<b>" not in icon and "&#10;" in icon and 'aria-label="What the Exit score means"' in icon
+    assert ax.tip_icon("") == ""
+    css = ax.TIP_CSS
+    assert ".scard .tipi{position:static}" in css and ".scard{position:relative}" in css
+    assert ".scard .tipi:hover::after,.scard .tipi:focus::after{left:10px;right:10px;top:46px" in css
+    assert ".scard[data-tip]" not in css
+
+
 def test_dashboard_has_a_card_per_tab_that_opens_it():
     # 21 Dec 2026: the simple view lands on a dashboard summing up every tab, each card opening its tab
     import access as ax

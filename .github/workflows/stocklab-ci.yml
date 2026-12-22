@@ -7,6 +7,11 @@ on:
   pull_request:
     paths: ["apps/stock-lab/**", "tools/stocklab_*.py", ".github/workflows/stocklab-ci.yml"]
   workflow_dispatch:
+    inputs:
+      shots_in_log:
+        description: "Also print the browser screenshots into the log (base64 JPEG), for reviewers without artifact access"
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -27,3 +32,14 @@ jobs:
       - name: One full agent cycle on demo data
         env: {STOCKLAB_DEMO: "1"}
         run: python tools/stocklab_cycle.py
+      - name: Layout and hover notes in a real browser (Chrome, laptop + phone)
+        if: ${{ !cancelled() }}
+        run: |
+          pip install playwright
+          python -m playwright install chromium || true
+          python apps/stock-lab/tests/test_browser.py
+        env: {SHOTS_IN_LOG: "${{ inputs.shots_in_log && '1' || '' }}"}
+      - name: Keep the browser screenshots
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with: {name: stocklab-browser-screenshots, path: apps/stock-lab/tests/out/, if-no-files-found: ignore}

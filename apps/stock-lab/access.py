@@ -90,6 +90,18 @@ def tip(text):
     return f' data-tip="{t}" tabindex="0"' if t else ""
 
 
+def tip_icon(text, label="What this means"):
+    """A small ⓘ button (an "i" in a circle drawn in CSS, so it shows whatever fonts the device has) that carries its own
+    hover note. Used where the note belongs to a big block (an agent score
+    card): a note on the whole block hangs under its bottom edge, often off screen, so it seemed not to work. Inside a
+    .scard the bubble opens just under the card's header, across the card's width. Tap or keyboard focus opens it on
+    phones."""
+    t = html.escape(str(text or "").strip(), quote=True).replace("\n", "&#10;")
+    lab = html.escape(str(label or ""), quote=True)
+    return (f'<span class="tipi" role="button" aria-label="{lab}" data-tip="{t}" tabindex="0">i</span>'
+            if t else "")
+
+
 TIP_CSS = """<style>
 [data-tip]{position:relative;cursor:help}
 [data-tip]:hover::after,[data-tip]:focus::after,[data-tip]:focus-within::after{content:attr(data-tip);position:absolute;
@@ -98,7 +110,16 @@ TIP_CSS = """<style>
  text-transform:none;text-align:left;padding:9px 11px;border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,.22);
  pointer-events:none}
 [data-tip]:focus{outline:none}
-.kpi[data-tip] label::after,.scard[data-tip] .sh2 b::after{content:" ⓘ";color:var(--meta);font-weight:500}
+.kpi[data-tip] label::after{content:" ⓘ";color:var(--meta);font-weight:500}
+.tipi{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;margin-left:5px;
+ box-sizing:border-box;border:1.5px solid currentColor;border-radius:50%;color:var(--meta);
+ font:italic 700 11px/1 Georgia,"Times New Roman",serif;vertical-align:2px;
+ cursor:help;user-select:none;-webkit-tap-highlight-color:transparent}
+.tipi:hover,.tipi:focus{color:var(--ink);background:var(--paper2)}
+@media (hover:none){.tipi{cursor:pointer}}
+.scard{position:relative}
+.scard .tipi{position:static}
+.scard .tipi:hover::after,.scard .tipi:focus::after{left:10px;right:10px;top:46px;width:auto;max-width:none}
 .hov{width:100%;border-collapse:collapse;font:13px/1.35 "Libre Franklin",system-ui,sans-serif;margin:2px 0 8px}
 .hov th{text-align:left;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--meta);
  border-bottom:2px solid var(--ink);padding:6px 8px;white-space:nowrap}
@@ -112,8 +133,7 @@ TIP_CSS = """<style>
  max-width:min(420px,86vw);white-space:pre-line;background:#121212;color:#fff;
  font:500 12.5px/1.5 "Libre Franklin",system-ui,sans-serif;padding:9px 11px;border-radius:6px;
  box-shadow:0 6px 20px rgba(0,0,0,.22);pointer-events:none}
-.kpi:nth-child(n+4)[data-tip]:hover::after,.kpi:nth-child(n+4)[data-tip]:focus::after,
-.scard:nth-child(3n)[data-tip]:hover::after,.scard:nth-child(3n)[data-tip]:focus::after{left:auto;right:0}
+.kpi:nth-child(n+4)[data-tip]:hover::after,.kpi:nth-child(n+4)[data-tip]:focus::after{left:auto;right:0}
 .hov .num{text-align:right}
 .hovwrap{margin-bottom:6px}
 @media (max-width:760px){.hov .opt{display:none}.hov td,.hov th{padding:6px 5px;font-size:12px}}
@@ -331,11 +351,17 @@ def trades_summary(L, days=7):
 DASH_CSS = """<style>
 .dash-h{font-family:"Newsreader",Georgia,serif;font-size:20px;font-weight:600;margin:4px 0 2px}
 .dash-s{font-size:13px;color:var(--meta);margin-bottom:10px}
-.dash{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 10px}
-@media (max-width:900px){.dash{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:620px){.dash{grid-template-columns:1fr}}
+.dash{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:0 0 10px}
+.dash>.tile{grid-column:span 2}
+/* no empty slots: a last row of two cards takes half the width each, a lone last card the full width */
+.dash>.tile:nth-last-child(2):nth-child(3n+1),.dash>.tile:last-child:nth-child(3n+2){grid-column:span 3}
+.dash>.tile:last-child:nth-child(3n+1){grid-column:1/-1}
+@media (max-width:900px){.dash{grid-template-columns:repeat(2,1fr)}
+ .dash>.tile,.dash>.tile:nth-last-child(2):nth-child(3n+1),.dash>.tile:last-child:nth-child(3n+2){grid-column:auto}
+ .dash>.tile:last-child:nth-child(odd){grid-column:1/-1}}
+@media (max-width:620px){.dash{grid-template-columns:1fr}.dash>.tile:last-child:nth-child(odd){grid-column:auto}}
 .tile{border:1px solid var(--rule);background:#fff;padding:13px 14px 11px;display:flex;flex-direction:column;
- cursor:pointer;transition:box-shadow .15s,border-color .15s;min-height:168px;font-family:"Libre Franklin",sans-serif}
+ cursor:pointer;transition:box-shadow .15s,border-color .15s;min-height:150px;font-family:"Libre Franklin",sans-serif}
 .tile:hover,.tile:focus{border-color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.08);outline:none}
 .tile .th{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:15px}
 .tile .th span{font-size:11px;font-weight:600;color:var(--meta);letter-spacing:.4px}

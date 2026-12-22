@@ -65,7 +65,9 @@ st.markdown("""<style>
 @import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=JetBrains+Mono:wght@500;700&display=swap');
 :root{--ink:#121212;--paper:#fff;--paper2:#f7f7f5;--rule:#dcdcd6;--meta:#666;--up:#0f7b3f;--down:#c2181f;
 --upbg:#e7f4ec;--downbg:#fcebeb;--amber:#9a6700;--amberbg:#fff6dc;--blue:#1f5f99}
-.block-container{padding-top:.6rem!important;padding-bottom:6rem!important;max-width:1180px}
+.block-container{padding-top:.6rem!important;padding-bottom:4rem!important;max-width:1480px;
+ padding-left:clamp(.75rem,2.2vw,2rem)!important;padding-right:clamp(.75rem,2.2vw,2rem)!important}
+[data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"]{gap:.6rem}
 header[data-testid="stHeader"]{background:transparent}
 [data-testid="stSidebarCollapsedControl"],[data-testid="stExpandSidebarButton"]{background:#fff;border:1px solid var(--rule);border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .sl *{box-sizing:border-box}
@@ -3298,7 +3300,8 @@ def score_card_html(name, a):
                   if pd.notna(a.get("rs_month")) else "") + '</div>')
     bar = (f'<div class="sbar"><div style="width:{sc_}%;background:{col}"></div><span style="left:50%"></span></div>'
            if sc_ is not None else '<div class="sbar dim"></div>')
-    return (f'<div class="scard"{ax.tip(ax.agent_tip(name, a))}><div class="sh2"><span>{AG_ICON.get(name, "")} <b>{name}</b></span>'
+    return (f'<div class="scard"><div class="sh2"><span>{AG_ICON.get(name, "")} <b>{name}</b>'
+            f'{ax.tip_icon(ax.agent_tip(name, a), f"What the {name} score means")}</span>'
             f'<span class="sscore" style="color:{col}">{sc_ if sc_ is not None else "—"}<small>/100</small></span></div>'
             f'<div class="role">{html.escape(AG_ROLE.get(name, ""))}</div>{bar}'
             f'<div class="grade" style="color:{col}">{html.escape(a["grade"])}'
