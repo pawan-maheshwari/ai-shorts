@@ -2,14 +2,15 @@ name: Stock Lab swing data (research)
 
 # Downloads about three years of NSE's public end-of-day bhavcopy for the Nifty 200, Nifty 50 closes and results
 # dates to the stocklab-swing branch, for the swing study behind the Intraday / Swing switch
-# (tools/stocklab_swing_study.py). Read-only towards the app and its database; needs no secrets.
+# (tools/stocklab_swing_study.py). Swing mode reads results dates (Sentinel, results drift) from that branch, and its
+# prices when Yahoo fails, so it is refreshed every weekday evening (GitHub starts schedules late here; a late run still
+# lands before the next open). Read-only towards the app and its database; needs no secrets.
 on:
   workflow_dispatch:
     inputs:
       days: {description: "Calendar days back from today", default: "1160"}
-  push:
-    branches: [stocklab-swing-mode]
-    paths: [tools/stocklab_swing_archive.py, .github/workflows/stocklab-swing-data.yml]
+  schedule:
+    - cron: "30 14 * * 1-5"      # 20:00 IST
 
 permissions:
   contents: write

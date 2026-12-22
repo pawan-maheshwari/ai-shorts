@@ -1108,6 +1108,140 @@ def test_veto_audit_releases_a_veto_whose_blocked_trades_did_not_lose():
     assert "Sentinel" in ag.veto_audit(rows, ag.merged({}), paper)["released"]
 
 
+# ============================================================================ Intraday / Swing switch (22 Dec 2026)
+def test_swing_trade_fills_next_open_and_a_gap_below_the_stop_fills_at_the_open():
+    import swing_proof as sp
+    o = np.array([100, 101, 95, 96.0]); h = np.array([101, 102, 96, 97.0]); l_ = np.array([99, 100, 94, 95.0])
+    c = np.array([100, 101.5, 95, 96.0])
+    entry, risk, px, j, why, cost = sp.simulate(o, h, l_, c, 0, 98.0, 2.0, 10, cost_pct=0.35)
+    assert entry == 101 and j == 2 and why == "gap" and px == 95.0          # stop 98, opened at 95: the gap is lost
+    assert abs(cost - 0.35 / 100 * 101 / 3) < 1e-9
+    assert sp.simulate(np.array([100, 97.0]), np.array([101, 98.0]), np.array([99, 96.0]), np.array([100, 97.0]),
+                       0, 98.0, 2.0, 10) is None                            # opened below the plan's stop: not entered
+
+
+def test_swing_trade_counts_the_stop_when_one_day_touches_both():
+    import swing_proof as sp
+    o = np.array([100, 100, 100.0]); h = np.array([100, 100.5, 110.0]); l_ = np.array([100, 99.5, 90.0])
+    c = np.array([100, 100, 100.0])
+    t = sp.simulate(o, h, l_, c, 0, 98.0, 2.0, 10)
+    assert t[4] == "stop" and t[2] == 98.0
+
+
+def test_swing_prices_are_adjusted_for_a_split_from_nse_prev_close():
+    import swing_proof as sp
+    n = sp.WARMUP + 30
+    days = pd.bdate_range("2024-01-01", periods=n)
+    close = np.r_[np.full(n // 2, 200.0), np.full(n - n // 2, 100.0)]          # 1:2 split halfway
+    prev = np.r_[np.nan, close[:-1]]
+    prev[n // 2] = 100.0                                                       # NSE's adjusted base price on the ex-date
+    d = pd.DataFrame(dict(date=days.strftime("%Y-%m-%d"), symbol="X", open=close, high=close, low=close, close=close,
+                          prev_close=prev, volume=1000.0))
+    g = sp.adjust(d)["X"]
+    assert np.allclose(g.Close.values, 100.0) and np.isclose(g.Volume.iloc[0], 2000.0)
+
+
+def test_swing_results_risk_is_judged_on_the_planned_hold_not_the_actual_one():
+    # 22 Dec 2026: flagging results only when a trade was still open on results day counted only the trades that had
+    # survived until then, which made holding through results look +0.5R better than it was
+    import swing_proof as sp
+    n = sp.WARMUP + 40
+    days = pd.bdate_range("2024-01-01", periods=n)
+    c = np.full(n, 100.0); c[sp.WARMUP] = 99.0
+    g = pd.DataFrame(dict(Open=c, High=c + 0.2, Low=c - 0.2, Close=c, Volume=1e6), index=days)
+    g.iloc[sp.WARMUP + 2, g.columns.get_loc("Low")] = 80.0                     # stopped out on day 2
+    res = pd.DataFrame([dict(symbol="X", date=str(days[sp.WARMUP + 6].date()), results=True)])
+    grid = {"rsi2": [dict(exit="fixed", hold=10, rr=2.0, mkt="any")]}
+    sig = np.zeros(n, bool); sig[sp.WARMUP] = True
+    import swing as sw
+    orig = sp.signals
+
+    def fake(g_, f, sym, mkt, ranks=None, res_dates=None):
+        s_, st_, ex, mk = orig(g_, f, sym, mkt, ranks, res_dates)
+        s_["rsi2"] = sig
+        return s_, {k: np.full(n, 95.0) for k in s_}, ex, mk
+    sp.signals = fake
+    try:
+        T = sp.replay({"X": g}, None, res, setups=["rsi2"], grid=grid)
+    finally:
+        sp.signals = orig
+    assert len(T) == 1 and T.why.iloc[0] in ("stop", "gap") and bool(T.results_in_hold.iloc[0])
+
+
+def test_swing_walk_forward_chooses_only_from_trades_closed_before_the_quarter():
+    import swing_proof as sp
+    ses = pd.bdate_range("2023-01-02", periods=sp.WARMUP + 8 * sp.QUARTER)
+    rows = []
+    for i in range(sp.WARMUP, len(ses) - 3, 2):
+        late = i >= sp.WARMUP + 6 * sp.QUARTER
+        rows.append(dict(setup="pullback", variant="A", day=ses[i], exit_day=ses[i + 2], r=0.1 if not late else -1.0,
+                         gross=0.2, cost=0.1, days=2, why="time", results_in_hold=False))
+        rows.append(dict(setup="pullback", variant="B", day=ses[i], exit_day=ses[i + 2], r=-0.2 if not late else 2.0,
+                         gross=0.0, cost=0.1, days=2, why="time", results_in_hold=False))
+    oos, picks = sp.walk_forward(pd.DataFrame(rows), ses)
+    q6 = ses[sp.WARMUP + 6 * sp.QUARTER]
+    assert (picks[picks.quarter <= q6].variant == "A").all()                   # B's future was never peeked at
+    assert oos.day.min() >= ses[sp.WARMUP + sp.TRAIN_Q * sp.QUARTER]
+
+
+def test_swing_mode_has_its_own_tabs_and_intraday_tabs_are_unchanged():
+    import access as ax
+    assert [k for k, _ in ax.visible_tabs(False)] == ["home", "i", "t", "g", "s", "gold"]
+    assert [k for k, _ in ax.visible_tabs(False, "swing")] == ["home", "sw_desk", "sw_log", "sw_agents", "gold"]
+    assert [k for k, _ in ax.visible_tabs(True, "swing")] == ["sw_desk", "sw_log", "sw_agents", "gold", "sw_lab", "a"]
+    assert dict(ax.visible_tabs(True))["i"] == "⚡ Intraday"
+
+
+def _swing_desk_case(status="paper", approved=(), n=12):
+    import swing_proof as sp
+    import swing_mode as smode
+    import swing as sw
+    days = pd.bdate_range("2025-01-01", periods=260)
+    nifty = pd.DataFrame(dict(Close=np.linspace(100, 130, 260)), index=days)
+    data = {sw.BENCH: nifty}
+    picks = pd.DataFrame([dict(symbol=f"S{i}", setup="rsi2", name="RSI-2 dip", close=100.0, stop=95.0, stop_pct=-0.05,
+                               atr=2.5, status=status) for i in range(n)])
+    lad = pd.DataFrame([dict(setup="rsi2", name="RSI-2 dip", n=80, net=0.2, gross=0.3, cost=0.07, win=0.5, dsr=0.95,
+                             days=5, status=status, why=""), dict(setup="all", name="All", n=80, net=0.2, gross=0.3,
+                                                                  cost=0.07, win=0.5, dsr=0.95, days=5, status=status, why="")])
+    study = dict(ladder=lad, picks=pd.DataFrame([dict(setup="rsi2", quarter=days[-1], variant="fixed/10/2/any",
+                                                      train_lcb=0.1, train_n=40)]), oos=pd.DataFrame())
+    orig = sp.current_picks
+    sp.current_picks = lambda *a, **k: picks
+    try:
+        return smode.desk(study, data, None, 200000.0, 0.5, approved)
+    finally:
+        sp.current_picks = orig
+
+
+def test_swing_desk_gives_recommendations_only_for_passed_and_approved_setups():
+    assert set(_swing_desk_case("paper")["picks"].action) <= {"Practice", "No room"}
+    assert "Recommendation" not in set(_swing_desk_case("live")["picks"].action)            # passed, not approved
+    assert "Recommendation" in set(_swing_desk_case("live", approved=("rsi2",))["picks"].action)
+
+
+def test_swing_risk_agent_caps_positions_and_total_risk():
+    import swing_mode as smode
+    D = _swing_desk_case("paper", n=12)
+    P = D["picks"]
+    taken = P[~P.portfolio_full & ~P.vetoes.map(bool)]
+    assert len(taken) <= smode.MAX_POS and D["heat"] <= 200000.0 * smode.HEAT_PCT / 100 + 1e-6
+    assert len(taken) < len(P) and (P.qty * 100.0 <= 200000.0 * smode.MAX_FRAC).all()
+
+
+def test_swing_dashboard_has_a_card_per_swing_tab():
+    import access as ax
+    import swing_mode as smode
+    labels = dict(ax.visible_tabs(False, "swing"))
+    D = _swing_desk_case("paper", n=3)
+    col = lambda v, t: t  # noqa: E731
+    tiles = smode.dashboard_tiles(D, dict(ladder=None), pd.DataFrame(), labels, ax._tile, col, str)
+    tiles.append(ax.gold_tile(None, labels, col))
+    h_ = ax.dash_wrap(tiles)
+    assert h_.count('class="tile"') == 4 and all(f'data-goto="{labels[k]}"' in h_ for k in ("sw_desk", "sw_log", "sw_agents", "gold"))
+    assert "\n" not in h_
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):

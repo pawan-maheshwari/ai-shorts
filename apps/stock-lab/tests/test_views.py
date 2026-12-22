@@ -71,6 +71,35 @@ def main():
         fails.append(f"admin tabs {tabs} != {want_a}")
     print(f"admin: {len(tabs)} tabs", flush=True)
 
+    # Swing mode (the switch at the top, kept in the address as ?mode=swing): its own tabs, intraday tabs hidden
+    sw_at = AppTest.from_file(APP, default_timeout=900)
+    sw_at.query_params["demo"] = "1"
+    sw_at.query_params["mode"] = "swing"
+    sw_at.secrets["ADMIN_PIN"] = PIN
+    sw_at.run()
+    if sw_at.exception:
+        fails.append("swing, general user: " + " | ".join(str(e.message)[:300] for e in sw_at.exception))
+    tabs = [t.label for t in sw_at.tabs]
+    want_s = [lab for _, lab in ax.visible_tabs(False, "swing")]
+    if tabs != want_s:
+        fails.append(f"swing general user tabs {tabs} != {want_s}")
+    txt = _texts(sw_at)
+    n_sw = txt.count('class="tile"')
+    if n_sw != 4:
+        fails.append(f"swing dashboard has {n_sw} cards, expected 4")
+    if "Swing desk" not in txt or "Scanner" not in txt:
+        fails.append("swing tabs did not render their content")
+    sw_at.text_input(key="pin_sidebar").input(PIN)
+    sw_at.button(key="unlock_sidebar").click()
+    sw_at.run()
+    if sw_at.exception:
+        fails.append("swing, admin: " + " | ".join(str(e.message)[:300] for e in sw_at.exception))
+    tabs = [t.label for t in sw_at.tabs]
+    want_sa = [lab for _, lab in ax.visible_tabs(True, "swing")]
+    if tabs != want_sa:
+        fails.append(f"swing admin tabs {tabs} != {want_sa}")
+    print(f"swing: {len(want_s)} tabs (general) · {len(tabs)} tabs (admin)", flush=True)
+
     for f in fails:
         print("FAIL ", f)
     print(f"{len(fails)} failed" if fails else "all passed")

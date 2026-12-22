@@ -57,6 +57,10 @@ def parse_bhav(raw, d):
         df[c] = df[c].astype(str).str.strip()
     df = df[df.SERIES == "EQ"]
     num = lambda c: pd.to_numeric(df[c].astype(str).str.strip(), errors="coerce")   # noqa: E731
+    if "DATE1" in df and len(df):                  # NSE republishes the last session's file on holidays: skip those
+        fd = pd.to_datetime(df.DATE1.astype(str).str.strip().iloc[0], errors="coerce", dayfirst=True)
+        if pd.notna(fd) and fd.date() != d:
+            return None
     out = pd.DataFrame(dict(date=d.isoformat(), symbol=df.SYMBOL, open=num("OPEN_PRICE"), high=num("HIGH_PRICE"),
                             low=num("LOW_PRICE"), close=num("CLOSE_PRICE"), prev_close=num("PREV_CLOSE"),
                             volume=num("TTL_TRD_QNTY"), turnover_lacs=num("TURNOVER_LACS"),
@@ -79,8 +83,10 @@ def main():
             b = fetch(s, url_delivery(d))
             if b:
                 try:
-                    frames.append(parse_bhav(b, d))
-                    got += 1
+                    fr = parse_bhav(b, d)
+                    if fr is not None:
+                        frames.append(fr)
+                        got += 1
                 except Exception as e:
                     print(f"bhav {d}: could not parse ({type(e).__name__}: {e})")
             bi = fetch(s, url_indices(d))
