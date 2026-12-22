@@ -1640,6 +1640,8 @@ with tab_i:
             caution = CFG["coach_filter"] and a["coach"].get("verdict") == "Caution"
             if av == "BLOCK":
                 verdict, rmul, why = "BLOCK", 0.0, ["Arbiter: " + awhy]
+            elif sm <= 0:              # Pulse sizes this mood at ×0: skip it rather than log a trade of 0 shares
+                verdict, rmul, why = "BLOCK", 0.0, [f"Pulse: no trades in a {a['m_at']['regime'].lower()} market"]
             elif caution:
                 verdict, rmul, why = "BLOCK", 0.0, ["Coach filter: " + (a["coach"].get("caution_why") or "weak signal")]
             else:
@@ -1771,8 +1773,9 @@ with tab_i:
         cls = {"Risk-on": "on", "Mildly positive": "on", "Risk-off": "off", "Mildly negative": "off",
                "Volatile": "vol"}.get(mood["regime"], "mid")
         st.markdown(f'<div class="sl pulse {cls}"><b class="rg">🧭 Pulse · {mood["regime"]}</b>'
-                    f'<span>New signals sized ×{size_mult:g}{"" if CFG["pulse_sizing"] else " (sizing off)"}</span>'
-                    f'<span>Nifty {arrow(mood["nifty_chg"])}</span>'
+                    + (f'<span>New signals skipped in a {mood["regime"].lower()} market</span>' if size_mult <= 0 else
+                       f'<span>New signals sized ×{size_mult:g}{"" if CFG["pulse_sizing"] else " (sizing off)"}</span>')
+                    + f'<span>Nifty {arrow(mood["nifty_chg"])}</span>'
                     f'<span>{" · ".join(html.escape(x) for x in mood["reasons"][:4])}</span></div>',
                     unsafe_allow_html=True)
         if CFG.get("arbiter", "on") != "off":
@@ -3642,7 +3645,7 @@ with tab_g:
             _vp = rs.variant_proposals(None, PANEL, CFG_BASE, runner=lambda ch: panel_for({**CFG_BASE, **ch}, demo))
         except Exception:
             _vp = []
-        props = [p for p in [x for x in (_pp, _cp, _sp) if x] + _vp + ag.proposals(SC, CFG)
+        props = [p for p in ag.requested_trials(CFG_BASE) + [x for x in (_pp, _cp, _sp) if x] + _vp + ag.proposals(SC, CFG)
                  + ln.reviewer_proposals(PL, CFG, SC, ag.WINDOWS) if not _hidden(p)]
 
         # ---------------- learning loop: gate → shadow → ready → audit (a human still approves every change)
@@ -3690,7 +3693,9 @@ with tab_g:
                ax.LOOP_KPI_HELP["Changes confirmed"])])
         for pid_, t_ in [(k, t) for k, t in LOOP.get("trials", {}).items() if t["status"] == "ready"]:
             s_t = t_.get("stats") or {}
-            st.markdown(f'<div class="sl prop"><div class="t">✅ Proven: {html.escape(t_["title"])}</div>'
+            st.markdown(f'<div class="sl prop"><div class="t">✅ Proven: {html.escape(t_["title"])}'
+                        + (' <small>· history check failed — paper-traded on request</small>' if t_.get("gate_ok") is False else "")
+                        + '</div>'
                         f'<div class="w">Shadow-traded on {s_t.get("days", 0)} sessions it had never seen: '
                         f'{lp.num(s_t.get("chall"), 0):+.3f}R per session vs {lp.num(s_t.get("champ"), 0):+.3f}R for the live settings '
                         f'(z={lp.num(s_t.get("z"), 0):.1f}). History check: {html.escape(t_["gate"].get("reason", ""))}.</div></div>',
@@ -3698,7 +3703,7 @@ with tab_g:
             if IS_ADMIN:
                 l1, l2 = st.columns(2)
                 if l1.button("✓ Approve", key=f"lpa_{pid_}", disabled=not can_decide, type="primary", width="stretch"):
-                    v = save_cfg(STORE, CFG_STATE, ag.merged({**CFG, **t_["change"]}),
+                    v = save_cfg(STORE, CFG_STATE, ag.merged(lp.apply_change(CFG, t_["change"])),
                                  f"Learning loop: {t_['title']} (proven over {s_t.get('days', 0)} shadow sessions)",
                                  reviewer, t_["change"])
                     STORE.kv_set("learning_loop", lp.mark(LOOP, pid_, "promoted", _today, v))

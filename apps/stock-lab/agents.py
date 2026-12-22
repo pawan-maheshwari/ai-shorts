@@ -2317,6 +2317,37 @@ def cost_burden(rows, cfg):
                 median_stop=float(t.stop_pct.median()))
 
 
+# Reviewer-requested paper trials (22 Dec 2026): the real-data review found costs on tight stops, a Coach whose
+# ranking never acts, and soft checks on risk-off / volatile days. Each is paper-traded beside the live settings by
+# the learning loop, even if the history check would not pass it; nothing goes live without a reviewer's approval.
+REQUESTED_MIN_STOP = 0.5
+
+
+def requested_trials(cfg):
+    """Learning-loop trials a reviewer asked for. Each is offered only while the live settings don't already have it."""
+    c = merged(cfg)
+    P = []
+
+    def add(title, why, change):
+        P.append(dict(id="Requested:" + json.dumps(change, sort_keys=True), agent="Reviewer", title=title, why=why,
+                      change=change, shadow=True))
+    if float(c.get("min_stop_pct", 0) or 0) < REQUESTED_MIN_STOP:
+        add(f"Skip signals with a stop closer than {REQUESTED_MIN_STOP:g}%",
+            f"Costs are {c['cost_pct']:g}% of the trade value, so on a tight stop they eat most of the risk: on 58 real "
+            "sessions, signals made about +0.04R a trade before costs and costs took about 0.22R.",
+            {"min_stop_pct": REQUESTED_MIN_STOP})
+    if not (c["coach_filter"] and c.get("edge_sizing")):
+        add("Let the Coach skip weak signals and size the rest",
+            "The Coach's ranking separated winners from losers on real data, but its filter and sizing were off, so it "
+            "never changed a trade.", {"coach_filter": True, "edge_sizing": True})
+    m = c["mults"]
+    if m.get("Risk-off", 1.0) > 0 or m.get("Volatile", 1.0) > 0 or not c["pulse_sizing"]:
+        add("Skip trades in risk-off and volatile markets",
+            "On real data, trades in risk-off markets averaged −1.16R and in volatile markets −0.73R; Pulse only trimmed "
+            "their size.", {"pulse_sizing": True, "mults": {"Risk-off": 0.0, "Volatile": 0.0}})
+    return P
+
+
 def cost_proposal(rows, cfg, level=0.8):
     """Propose a minimum stop distance when costs eat a large share of the risk on tight-stop signals."""
     c = merged(cfg)
