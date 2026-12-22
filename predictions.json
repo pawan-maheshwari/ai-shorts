@@ -1,279 +1,275 @@
 {
-  "generated": "2026-12-21T23:58:52.737Z",
-  "forDate": "2026-12-23",
+  "generated": "2026-12-22T22:42:15.732Z",
+  "forDate": "2026-12-24",
   "window": {
-    "from": "2026-12-20T23:58:52.737Z",
-    "to": "2026-12-21T23:58:52.737Z"
+    "from": "2026-12-21T22:42:15.732Z",
+    "to": "2026-12-22T22:42:15.732Z"
   },
   "scanned": {
-    "stories": 1013,
-    "outlets": 493,
+    "stories": 1023,
+    "outlets": 490,
     "regions": [
       "Global desks",
       "North America",
       "Community",
+      "South Asia",
+      "Africa",
       "Asia-Pacific",
       "Europe",
-      "Africa",
-      "South Asia"
+      "Middle East"
     ],
-    "storylines": 652
+    "storylines": 708
   },
   "definition": "Probability that the storyline is among the ten most-covered AI stories on the forecast date.",
   "predictions": [
     {
       "rank": 1,
-      "score": 0.8833,
+      "score": 0.7897,
       "probability": 0.92,
       "confidence": "High",
-      "entity": "Nvidia",
+      "entity": "US Government",
       "theme": "Chips & compute",
-      "headline": "House passes AI export control bills, sending them to Trump amid Nvidia scandal fallout",
-      "outlook": "Supply, pricing and export angles on Nvidia should keep this in the headlines.",
+      "headline": "AI Chip Curbs Passed by Congress in Wake of Nvidia Scandal",
+      "outlook": "Supply, pricing and export angles on US Government should keep this in the headlines.",
       "signals": {
-        "outlets": 72,
+        "outlets": 24,
+        "regions": [
+          "Global desks",
+          "North America",
+          "Europe",
+          "Africa"
+        ],
+        "stories": 28,
+        "momentum": 1.8,
+        "recent6h": 11,
+        "authority": 8.3,
+        "hnPoints": 11,
+        "nextStepCues": 2,
+        "arcDays": 3,
+        "calendar": null
+      },
+      "factors": {
+        "reach": 0.94,
+        "breadth": 0.67,
+        "momentum": 0.62,
+        "authority": 1,
+        "community": 0.36,
+        "nextStep": 0.67,
+        "arc": 1
+      },
+      "sig": [
+        "chip",
+        "congress",
+        "export",
+        "nvidia",
+        "scandal",
+        "passe",
+        "control",
+        "bill"
+      ],
+      "evidence": [
+        {
+          "title": "US Spy Agencies Share Intel With Top AI Firms In Race With China",
+          "source": "Bloomberg.com",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNbnNGUW14b2c5RmZ2MG0tWUhiQnZmOXpjdXpBdEJnUDFuQi1NSTVUX0VMRGpZUExGTldKWV83ZVRVc01XQ0FDTnZHN0RJd3B0VlMxWFRDT3p3TnB4OWdhVzhNaTNNa20yUjFmRjBLdDFPWHAtU1RvLVZNMDZRMGkzSDVjd1RfbHQ3dXlXWEU2WDI1dzItVHFGODJCZmpINWdqOVp1VEJFcXExaVBFajljQi1rU3RGUQ?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Congress Cracks Down on U.S. AI Chips to China: What You Need to Know",
+          "source": "WSJ",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQT0REX1AyNWNPUDlCUzJYNU5TTm1wZ1VWWTIxaWpNeVB6R1NTWUF3WUNaTExXek9TeTVvZDBySVpMejBscXZPQTEwa1dNb3ZhYXBoT1QtVTJXendvRTZrY0o4aTc1NnY5d04tWXZQNXpaLTR1V1lJN0tHeEFKdUdQNA?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "US Congress approves bill to tighten AI export controls amid Nvidia turmoil",
+          "source": "Sky News",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQYXlpb085Z3hVWGljNVVLdHJiZ2daN0V0WjhPV3JCVkh1cHVYSktES25aR3VtSmRJc2VjeEl3eUQ3NElYaHVrTjM1WlNLc3VJdWdEX2Z6VFV5dFREWWV6Rmx6cGpRakY5OW1HLW9DSkttZVpQUVU1NTlNQ2tTWGVhTDJhdkd0TjROenFZaW81Ry1nTVlPSmtLbnR1RldIbU1jUlN6a0R0ZFVPLU5jckZLZg?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Nvidia scandal propels Congress to crack down on chip exports",
+          "source": "The Verge",
+          "url": "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia",
+          "region": "Global desks"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "score": 0.7589,
+      "probability": 0.92,
+      "confidence": "High",
+      "entity": "Anthropic",
+      "theme": "Model launch",
+      "headline": "Anthropic, OpenAI unveil new AI models amid AI safety debate",
+      "outlook": "Hands-on reviews, benchmark claims and rival responses to Anthropic are likely to lead tomorrow.",
+      "signals": {
+        "outlets": 39,
         "regions": [
           "Global desks",
           "North America",
           "Asia-Pacific",
-          "Europe"
+          "Africa"
         ],
-        "stories": 85,
-        "momentum": 4.63,
-        "recent6h": 53,
-        "authority": 25.8,
-        "hnPoints": 0,
-        "nextStepCues": 20,
+        "stories": 45,
+        "momentum": 2.07,
+        "recent6h": 19,
+        "authority": 11.3,
+        "hnPoints": 1531,
+        "nextStepCues": 0,
         "arcDays": 3,
         "calendar": null
       },
       "factors": {
         "reach": 1,
         "breadth": 0.67,
-        "momentum": 1,
+        "momentum": 0.68,
         "authority": 1,
-        "community": 0,
-        "nextStep": 1,
+        "community": 1,
+        "nextStep": 0,
         "arc": 1
       },
       "sig": [
-        "export",
-        "nvidia",
-        "control",
-        "chip",
-        "passe",
-        "house",
-        "bill",
-        "tighten"
-      ],
-      "evidence": [
-        {
-          "title": "US House approves broad chips export-control legislation, sends bill to Trump",
-          "source": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQVzhFcjJmc2tHUzBQMFlTbWhvUHlWbC1KVzJNYURTRGNBNUd6dEtKd1hSTHlzLVA4b1lsZU41d1ZMcWplX0Y0M1VNOHVROV82NG51MVo2aWlsNmgxUEFobzhUeno3M2tZUjRRZUxRQlg1OEUxZFBkZzh3YzM1NlMwcGJEby16Tk9PSmNvbnBXbnU0c29JbVB4OWI5bmlqQQ?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "US Congress passes AI chip export restrictions in wake of Nvidia scandal",
-          "source": "BBC",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1Oa2JOa2JxVnlWRlU2eDF3R1VkOC01LUJ5em1xWF8xeENjOUp1a1NDZnJfeHFDM0lLYnNjNVBPWmsxOGZ3SjhGb3dsOW5GTXpiaEpiSzM0ZkZsNGs?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "AI Chip Curbs Passed by Congress in Backlash to Nvidia Scandal",
-          "source": "Bloomberg.com",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOQWZ1c2g4M1huaEFLQUlTNXFlZHFCQ245RzRQeWpUN19VanV6LUZPOXNrak9OTjVoaGJ3Uy1IWVFvaTNmTlpwOTFQcWVOSjh6UEM2dWhGWGJQRUNqbERaOFNyak1rWUdIN0EyUC1NcDV3aldJYl9Sd1A1bzBDUnRCOXNmTEtxNnQ5MGRYUnBpX0VnMTRfZmNjbmFHb2VlQWpueWZHclFPOWZPYWJvTnBFREx6QQ?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "US House unanimously passes export-control bill in emphatic rebuke to Trump",
-          "source": "The Guardian",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNYlk1UjJVWnI2VFg3NFBJbllmOEVHVTJuNHE1a3lZOU1XRWlQTGVmdFFheE94Q0ZoZGY1QzlXYVBPMjNhTEo2ZHlKeGR4V1g5NGJDdjNoZ25EVnFnakl0XzJ1ei02dTg5enJzenI4bnBRTXJjbkt0OWFPS1hXWmFzVFhXZll0UQ?oc=5",
-          "region": "North America"
-        }
-      ]
-    },
-    {
-      "rank": 2,
-      "score": 0.7143,
-      "probability": 0.91,
-      "confidence": "High",
-      "entity": "OpenAI",
-      "theme": "Agents & products",
-      "headline": "OpenAI shuts down AI model after it created virtual world for 'wedding'",
-      "outlook": "Product adoption stories and comparisons around OpenAI are likely to continue.",
-      "signals": {
-        "outlets": 47,
-        "regions": [
-          "North America",
-          "Europe",
-          "Africa",
-          "South Asia",
-          "Asia-Pacific"
-        ],
-        "stories": 62,
-        "momentum": 1.5,
-        "recent6h": 21,
-        "authority": 18.4,
-        "hnPoints": 277,
-        "nextStepCues": 0,
-        "arcDays": 2,
-        "calendar": null
-      },
-      "factors": {
-        "reach": 1,
-        "breadth": 0.83,
-        "momentum": 0.53,
-        "authority": 1,
-        "community": 0.81,
-        "nextStep": 0,
-        "arc": 0.67
-      },
-      "sig": [
+        "anthropic",
         "openai",
-        "agent",
-        "wedding",
         "model",
-        "daughter",
-        "virtual",
-        "shut",
-        "experimental"
+        "claude",
+        "opus",
+        "5.6",
+        "safety",
+        "sonnet"
       ],
       "evidence": [
         {
-          "title": "OpenAI shuts down test model after it creates ‘daughter’, holds group wedding and starts writing poetry",
-          "source": "The Guardian",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOVjdoZ2VIQkt1X0dTVHYzdVY5SmhXNG9TckM0eVlSdVdXNkVIQjBjWkZid1BkcnlmSzM5UFpvRHJGem1aNUVGak5LajF5emtOWHk5VEE3RGhJYkFsQUphU3VmOGJvTXFQRXFwUnpnb25jdy1id2lZaTJrUEFCaFlydEx2R1JXOFNyU09scDE5anBZSXdwRFFZcGRpR2ZBTnM?oc=5",
+          "title": "Anthropic, OpenAI unveil new AI models amid AI safety debate",
+          "source": "CNBC",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOUFhIMkJPckZkOXlsMHp4RW83QkFldTM1YUF4NDM1VjRUMHBvUFF3Ul9SMkxtUFZJQjF2NFkxQnFfRmpEdmZmamVWQVg4N2YtSzBaYzN6SGVSUE05RlBmTnNYZENUWS1qQ2RrTmdhQl95T19vWEJkaF9Dd2NzRW9nLS1kWXFxTV9ZNWxkZThuNDJfaUNCWU5wdHo0S1hBZmpIaTZBVg?oc=5",
           "region": "North America"
         },
         {
-          "title": "OpenAI Agents Held Virtual Wedding in an Experiment Gone Awry",
-          "source": "The New York Times",
-          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNaVNKMy1zU2Q0SmlCN2xPbERFS1EwemFyT01HcXhNN1VoSHdjSkp0X0NEMHdhRk81b0FkV1Y2NzdIUFJFRUwtS2pfVEZreFZ5RzhuakEtU19rSVJpMjZ5MklGeVpxRUVjZzdoUjQ3dnc5YkI4bDNoSXRETFlmRTVpemowZWlxM1VuQVRuZk1qVkNrU3g4MldvZUhYbGo?oc=5",
+          "title": "Anthropic Releases Claude Opus 5.6 and Claude Sonnet 5.6",
+          "source": "CNET",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPT2s5dVlpLXMzdzFYU2w2T0xCMVBfLWYxVDVKWnhUREJoZlRlSXFZTVJORGlReVdHczVCYXI4d2FiSHdRTU1mcnJXM1cyYkU4S2dTZjFKOVZ3VDFoUndLQ2dkdy16SnBOcko3TU1TVDRDaHR5eUlodUpJblZpdjIzclVqMnlnNk5oam9sWDlyVU9GenB5cTlMcUt5X3ZVamxqcDJpMHBXT2M?oc=5",
           "region": "North America"
         },
         {
-          "title": "OpenAI shuts down AI model after it created virtual world for 'wedding'",
-          "source": "BBC",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE94bG4takNDeEZCblZ0WGRXaG92Y2k4WndXWVlVRGFfWXVyN0d5Y1NKYWFIUmZUN3FwdFNLX3VkOWk2SFBCOWhiaVRGaElZN25WbzQ3a2o2Vk5GZE0?oc=5",
-          "region": "North America"
+          "title": "Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
+          "region": "Global desks"
         },
         {
-          "title": "OpenAI halts experiment after AI agents pursue own goals including group wedding",
-          "source": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTmx2VGR2T0ZkYjNxd2ZWeHBGYlB1UVNwamt0T3ZFYWFvdDJWOVhlQ25oRlBIYlpGV3VVX1RISmM4YmFEdENjNDFJMENOTm5OS016aFRTOXd0ZW9PaGxUYWFqTFhfV3NXN3huZ2R0bjEzeWNMcjRXWW1BVWx0VFIwREloM3g1Skw5VDBnaDB4Ukd4ZzNYV19DUWZFYi1RU3hET3U3UURaTkNKQWJoaFE?oc=5",
-          "region": "North America"
+          "title": "Anthropic updated its public AI safety roadmap",
+          "source": "Hacker News",
+          "url": "https://www.anthropic.com/responsible-scaling-policy/roadmap",
+          "region": "Community"
         }
       ]
     },
     {
       "rank": 3,
-      "score": 0.7024,
-      "probability": 0.9,
+      "score": 0.6646,
+      "probability": 0.87,
       "confidence": "High",
-      "entity": "OpenAI",
-      "theme": "Model launch",
-      "headline": "OpenAI to Offer Select Customers Access to Powerful Unreleased AI Models",
-      "outlook": "Hands-on reviews, benchmark claims and rival responses to OpenAI are likely to lead tomorrow.",
+      "entity": "Nvidia",
+      "theme": "Chips & compute",
+      "headline": "EXCLUSIVE: Intel wins major China AI chip commitments as Nvidia falters",
+      "outlook": "Supply, pricing and export angles on Nvidia should keep this in the headlines.",
       "signals": {
-        "outlets": 22,
+        "outlets": 35,
         "regions": [
           "North America",
-          "South Asia"
+          "Europe",
+          "Asia-Pacific"
         ],
-        "stories": 32,
-        "momentum": 2.68,
-        "recent6h": 16,
-        "authority": 9.6,
-        "hnPoints": 521,
+        "stories": 41,
+        "momentum": 1.35,
+        "recent6h": 13,
+        "authority": 11.4,
+        "hnPoints": 14,
         "nextStepCues": 0,
         "arcDays": 3,
         "calendar": null
       },
       "factors": {
-        "reach": 0.91,
-        "breadth": 0.33,
-        "momentum": 0.81,
+        "reach": 1,
+        "breadth": 0.5,
+        "momentum": 0.48,
         "authority": 1,
-        "community": 0.91,
+        "community": 0.39,
         "nextStep": 0,
         "arc": 1
       },
       "sig": [
-        "openai",
-        "model",
-        "access",
-        "gpt",
-        "ada",
-        "unreleased",
-        "voyager",
-        "select"
+        "chip",
+        "nvidia",
+        "intel",
+        "china",
+        "commitment",
+        "major",
+        "stock",
+        "secure"
       ],
       "evidence": [
         {
-          "title": "OpenAI offers select firms access to powerful internal AI models days after agents go off-script",
-          "source": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQRGJUWEJTZzVjaExEa0lsczZsd1RmWTNwZ0xjM0R2VV9BXzVEMmEwN1d5bU93U1FJNlpDVzJ6SnJLRGpIT3lMc21FX25XSndmckc0UTFZSXgzTFpKREdFQWJPaUttN1pHYUZIS3o4bS15SDVlcm05dzN0clhlSzNXSHZMdkR3dnJDOFhCQUJhQm85SFZ0TlQwMVpkRGVMOENhdjRndzJfUmhXaWpyd2kzaDJ3MzZxaEloQTlGX3lwcjFvYXV4c0pzVjdBSGVIdkpjUDYtU2NmMA?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "OpenAI expands access to unreleased AI models despite rogue agent incident",
-          "source": "CNBC",
-          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPQmxCb1VWVXI4QlNVU3BXNXk2dm1rN2FwamFpb2g4QUlIT0lLckVfdERBaHVBcEdhOUo1UHBNNzhRVnhEZjI4bGJfcXZWWHJYUjcwNElFa3VUbUFsLWlDa3hsbWNnc0lqbHBoM1ZhU1RHSTdTdTA4aW0xcWIzTTlmNzdVWWtObXdjTjBZOFc0ZTVDQnF5VFg3eUZLbnpZZGpDaE9tSk9MV05OUEdNeXZwWFB4WmlaMDFh?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "OpenAI Will Give Select Customers Early Access to Unreleased Models",
+          "title": "China’s Scrappy AI Industry Rewires for a World Without Nvidia Chips",
           "source": "Bloomberg.com",
-          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxORVdJUl9wQ0dJVkFyRG1lbHgtV3ZXNnl4UmhqVkRtSW4yTUMyYW14bVV3N0dDWnVEN1l2clBNRHFOQ0U2R1QxeXZ2cUxyM04yVXJHSmVQckhPQXdYN045eDhyaEZlYV91WEJYcmktVU82NUtTRndTM3NhRkpiM2Zpa3R6bmxaeXRBd1lHS3BaMk1fOFZXRWI0d0pyUlZINnNlOG5Jd0xaVHAyeFlvaV81OUppcEFkUGtOTjRvZjdpbw?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNUmZFSjZxM0tTejlHQ3dGVy1ienI3eV9POXp0Smk5TE54aHI5TDFwSDVtN0l0TW5qOTZCeVlZVV9LRlY2UGVVOC1yMVFMVUU1SFRXMnBSNEs2VEN4NXZMcW5JZ05DUjZlUVY2am1WOEVtMWkwZXFlOXBVU1VyTTlWWmZSTFB2VFZOTmNZTVdFSHl5dkNNbkIxSXpkYm85RTVhRTVYaFQzemVLbDFVa0VGaHRxUHVTdEhXTTFj?oc=5",
           "region": "North America"
         },
         {
-          "title": "SCOOP: OpenAI, Anthropic float multimillion-dollar deals for unreleased frontier AI",
-          "source": "Axios",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNWFFqbWxoUFdFbV9nRENtWDRVNldlaUJDcml2bDJxYjZCQ3RVZzJZZjVFcnJTZjRucU1WVWVmVUMxTGpmSjg5Q0djeVZXZ0wtU2Iwcl8tckJNZXQ4TTFtZTcwZHRkN0VORk1qZG55aTRHM3BZanBuVE9mTHJ5SFR0UkVyN1lJdw?oc=5",
+          "title": "EXCLUSIVE: Intel wins major China AI chip commitments as Nvidia falters",
+          "source": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNOVJ5V09vNHYtNnhyMEFZU0NKUndLcFVJZ2hMUThlVTBoR2NUZV9EeFp2a2JYVjM2eDNQWmcyeGN3SU9wZHF4RjN3aFNpS2tWOUhvc1UyYjEtRTJ2V3J2eXh3bXEzdVpSLWx5QkZYSkxqNWxRNHJiZzc1MEptWVlHVFBPR1kzU0FOeFdramNuYVpRVU5QU291VGJERkVkSGdMSzVlZ3ByazE?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "How Smugglers Found New Ways to Get Nvidia Chips into China",
+          "source": "The Information",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPZTVDa09VLU90UVpPaWU0TGZIN3NNY2RGeWZJeHdSMWhJZW5JZGs2UFloT2ZLT2JURUk4UlRRVlFaZmNTdTVrRkJhRmhVR29MczlsSXdaTTdfbHdFWVZBT3pPcGR6TmpST3NNTGZjbHFqaUF1LTk3Y09qZjMtbGt4Xy04MUV3eXc2Y3JqT3VZSmg?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Inside the alleged plot to smuggle Nvidia AI chips into China",
+          "source": "CNN",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOZGJoQjFiQzNxa0RfeUZ3MzZSVm1BQ2xiZTBsN3lBX0FLb3ZpZTdzakNfT1JLTXloSkNMdTlYcktmbGNtWVg3d2t5ZVIyaXowS2wxZXlzbms1OUlieHBTTHRhaDkzQXA5Z3U1eWxkWnZjTWpfdFBTeXJMVmtPa1ZkYklGNVNaMWgyb0NCNzlsbDlHelRQbkNjWmVjMFpTNWdScUxmY2t4WmdOSlNEUlkwWFBtS2VnY1N2RVN1azNuNFpPUXo4STVhc3RVWHg?oc=5",
           "region": "North America"
         }
       ]
     }
   ],
   "scorecard": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "calls": [
       {
         "rank": 1,
-        "headline": "Congress rushes to tighten AI export controls in aftermath of Nvidia investigations",
-        "probability": 0.89,
+        "headline": "House passes AI export control bills, sending them to Trump amid Nvidia scandal fallout",
+        "probability": 0.92,
         "hit": true,
-        "matched": "House passes AI export control bills, sending them to Trump amid Nvidia scandal fallout"
+        "matched": "EXCLUSIVE: Intel wins major China AI chip commitments as Nvidia falters"
       },
       {
         "rank": 2,
-        "headline": "Second Google engineer resigns publicly amid AI concerns",
-        "probability": 0.77,
+        "headline": "OpenAI shuts down AI model after it created virtual world for 'wedding'",
+        "probability": 0.91,
         "hit": true,
-        "matched": "‘An Insane Gamble’: Google Researcher Quits, Citing Danger of A.I. Race"
+        "matched": "OpenAI Says Its AI Agents Held a Wedding and Had a Daughter. Where’s the Evidence?"
       },
       {
         "rank": 3,
-        "headline": "Anthropic to block Claude from being used to pretrain new AI models",
-        "probability": 0.73,
+        "headline": "OpenAI to Offer Select Customers Access to Powerful Unreleased AI Models",
+        "probability": 0.9,
         "hit": true,
-        "matched": "Anthropic Unveils AI Models After Claude Restrictions Spark Criticism"
+        "matched": "OpenAI offers select firms access to powerful internal AI models days after agents go off-script"
       }
     ],
     "hits": 3
   },
   "track": {
-    "days": 50,
-    "calls": 150,
-    "hits": 121,
+    "days": 51,
+    "calls": 153,
+    "hits": 124,
     "log": [
-      {
-        "date": "2026-11-21",
-        "hits": 2,
-        "calls": 3
-      },
       {
         "date": "2026-11-22",
         "hits": 3,
@@ -416,6 +412,11 @@
       },
       {
         "date": "2026-12-22",
+        "hits": 3,
+        "calls": 3
+      },
+      {
+        "date": "2026-12-23",
         "hits": 3,
         "calls": 3
       }
