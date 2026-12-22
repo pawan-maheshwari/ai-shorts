@@ -818,6 +818,41 @@ def test_switch_back_warning_never_sits_under_a_high_score():
     assert ag._cap_at(ev, -1.5)["score"] < 50
 
 
+def _curve_sc(day_r):
+    """A minimal scorecard whose system curve gives these R per session."""
+    days = sorted(day_r)
+    ts = pd.to_datetime(days) + pd.Timedelta(hours=10)
+    return {"curves": pd.DataFrame({"ts": ts, "With agents (active config)": np.cumsum([day_r[d] for d in days])})}
+
+
+def test_requested_trials_cover_the_three_fixes_and_stop_once_live():
+    # 22 Dec 2026: the reviewer asked to paper-test a minimum stop, the Coach acting on trades, and skipping
+    # risk-off / volatile markets
+    P = ag.requested_trials(ag.merged({}))
+    changes = [p["change"] for p in P]
+    assert {"min_stop_pct": 0.5} in changes and {"coach_filter": True, "edge_sizing": True} in changes
+    mood = next(c for c in changes if "mults" in c)
+    assert mood["mults"]["Risk-off"] == 0 and mood["mults"]["Volatile"] == 0 and mood["mults"]["Risk-on"] == 1.0
+    assert all(p["shadow"] and p["id"].startswith("Requested:") for p in P)
+    done = ag.merged({"min_stop_pct": 0.5, "coach_filter": True, "edge_sizing": True,
+                      "mults": dict(ag.DEFAULT_MULTS, **{"Risk-off": 0.0, "Volatile": 0.0})})
+    assert ag.requested_trials(done) == []
+
+
+def test_requested_trial_is_paper_traded_even_if_the_history_check_fails():
+    import loop as lp
+    days = [str(d.date()) for d in pd.bdate_range("2026-10-01", periods=30)]
+    champ = _curve_sc({d: 0.1 for d in days})
+    worse = _curve_sc({d: 0.0 for d in days})
+    props = [dict(id="Requested:x", title="asked for", change={"x": 1}, shadow=True),
+             dict(id="Agent:y", title="found by an agent", change={"y": 1})]
+    S, changed = lp.step(None, props, champ, lambda prm: worse, {"version": 1, "active": {}}, days[-1], days[-1])
+    assert changed
+    assert S["trials"]["Requested:x"]["status"] == "shadow"
+    assert "paper-traded anyway" in S["trials"]["Requested:x"]["gate"]["reason"]
+    assert S["trials"]["Agent:y"]["status"] == "retired"
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):

@@ -1618,6 +1618,8 @@ with tab_i:
             caution = CFG["coach_filter"] and a["coach"].get("verdict") == "Caution"
             if av == "BLOCK":
                 verdict, rmul, why = "BLOCK", 0.0, ["Arbiter: " + awhy]
+            elif sm <= 0:              # Pulse sizes this mood at ×0: skip it rather than log a trade of 0 shares
+                verdict, rmul, why = "BLOCK", 0.0, [f"Pulse: no trades in a {a['m_at']['regime'].lower()} market"]
             elif caution:
                 verdict, rmul, why = "BLOCK", 0.0, ["Coach filter: " + (a["coach"].get("caution_why") or "weak signal")]
             else:
@@ -3610,7 +3612,7 @@ with tab_g:
             _vp = rs.variant_proposals(None, PANEL, CFG_BASE, runner=lambda ch: panel_for({**CFG_BASE, **ch}, demo))
         except Exception:
             _vp = []
-        props = [p for p in [x for x in (_pp, _cp, _sp) if x] + _vp + ag.proposals(SC, CFG)
+        props = [p for p in ag.requested_trials(CFG) + [x for x in (_pp, _cp, _sp) if x] + _vp + ag.proposals(SC, CFG)
                  + ln.reviewer_proposals(PL, CFG, SC, ag.WINDOWS) if not _hidden(p)]
 
         # ---------------- learning loop: gate → shadow → ready → audit (a human still approves every change)

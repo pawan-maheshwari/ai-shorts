@@ -190,8 +190,10 @@ def step(S, props, champ_sc, score, cfg_state, today, completed):
         cand = {**active, **(p.get("change") or {})}
         r = daily_r(score(cand))
         ok, g = gate(champ, r, completed)
+        if ok is False and p.get("shadow"):           # a reviewer asked for it: paper-trade it anyway, keep the verdict
+            ok, g = True, dict(g, reason=g["reason"] + " — paper-traded anyway, as a reviewer asked")
         T[pid] = dict(id=pid, agent=p.get("agent", ""), title=p.get("title", ""), why=p.get("why", ""),
-                      change=p.get("change") or {}, admitted=today, gate=g, stats=None,
+                      change=p.get("change") or {}, admitted=today, gate=g, stats=None, requested=bool(p.get("shadow")),
                       status="waiting" if ok is None else "queued" if ok else "retired",
                       until=None if ok in (None, True) else str((pd.Timestamp(today) + pd.Timedelta(days=COOLDOWN_DAYS)).date()))
         if not (old and old["status"] == "waiting" and ok is None):
@@ -201,7 +203,7 @@ def step(S, props, champ_sc, score, cfg_state, today, completed):
     # -- shadow: start queued trials (max MAX_SHADOWS at once), update running ones
     running = [t for t in T.values() if t["status"] == "shadow"]
     for t in sorted((t for t in T.values() if t["status"] == "queued"),
-                    key=lambda t: -((t["gate"].get("late") or {}).get("diff") or 0)):
+                    key=lambda t: (not t.get("requested"), -((t["gate"].get("late") or {}).get("diff") or 0))):
         if len(running) >= MAX_SHADOWS:
             break
         t["status"], t["start"] = "shadow", completed
