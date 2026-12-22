@@ -42,6 +42,12 @@ MEASURE = """el => {
 }"""
 
 
+def shot(page, name):
+    page.screenshot(path=os.path.join(OUT, f"{name}.png"))
+    if os.environ.get("SHOTS_IN_LOG"):
+        page.screenshot(path=os.path.join(OUT, f"{name}.jpg"), type="jpeg", quality=55)
+
+
 def free_port():
     s = socket.socket()
     s.bind(("127.0.0.1", 0))
@@ -110,7 +116,7 @@ def check_layout(page, who, fails, laptop):
     page.locator(".dash .tile").first.wait_for(timeout=WAIT)
     page.wait_for_timeout(500)
     d = page.evaluate(DASH)
-    page.screenshot(path=os.path.join(OUT, f"{who}-dashboard.png"))
+    shot(page, f"{who}-dashboard")
     if not d:
         fails.append(f"{who}: no dashboard")
         return
@@ -178,7 +184,7 @@ def hover_cards(page, fails):
         (head if el is card else el).hover()
         page.wait_for_timeout(250)
         m = el.evaluate(MEASURE)
-        page.screenshot(path=os.path.join(OUT, f"desktop-{name.lower()}.png"))
+        shot(page, f"desktop-{name.lower()}")
         check_box(m, f"desktop {name}", fails)
         print(f"desktop {name}: note top {m['top']:.0f} (ⓘ bottom {m['iconBottom']:.0f}), "
               f"height {m['height']:.0f}, screen {m['vh']}", flush=True)
@@ -191,7 +197,7 @@ def tap_card(page, fails):
     el.tap()
     page.wait_for_timeout(250)
     m = el.evaluate(MEASURE)
-    page.screenshot(path=os.path.join(OUT, "phone-exit.png"))
+    shot(page, "phone-exit")
     check_box(m, "phone Exit", fails)
     page.locator(".scard .role").first.tap()          # plain text on the Coach card
     page.wait_for_timeout(250)
@@ -235,6 +241,11 @@ def main():
             proc.wait(10)
         except subprocess.TimeoutExpired:
             proc.kill()
+    if os.environ.get("SHOTS_IN_LOG"):
+        import base64
+        for f in sorted(os.listdir(OUT)):
+            if f.endswith(".jpg"):
+                print(f"SHOT {f} " + base64.b64encode(open(os.path.join(OUT, f), "rb").read()).decode(), flush=True)
     if fails:
         print("FAIL\n  " + "\n  ".join(fails))
         sys.exit(1)
