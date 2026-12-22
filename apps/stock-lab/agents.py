@@ -36,6 +36,7 @@ import requests
 
 import carbon as cb
 import cheetah_engine as ce
+import exitpick as xpk
 import models as ml
 import nse_mcp as nm
 import research as rs
@@ -1315,6 +1316,8 @@ DEFAULT_CONFIG = dict(
     coach_model="bucket", coach_min_win=0.0,     # which brain predicts win odds; skip signals below these odds (0 = off)
     pulse_sizing=True, mults=dict(DEFAULT_MULTS),
     exit_policy="fixed",
+    exit_per_trade=True,    # Exit agent's model picks the exit for each trade — used only while it beats the single
+                            # exit above on days it had not seen (exit_model); otherwise every trade keeps exit_policy
     risk_enabled=True, daily_loss_R=2.0, max_open=3, max_trades=3, corr_limit=0.7,
     max_per_sector=1,       # open positions per sector on the same side (0 = off); added after 25 Nov 2026
     edge_sizing=False, edge_k=1.0, sentinel_block=False, paused_setups=[],
@@ -1480,6 +1483,73 @@ def _choice_evidence(r_cur, r_pick, r_mid, ok):
     z_cur, z_pick = (_paired(x) if len(x) and abs(x.mean()) >= CHOICE_MIN_R else 0.0 for x in (d_cur, d_pick))
     d = d_cur if z_cur <= z_pick else d_pick
     return evidence(min(z_cur, z_pick), int(ok.sum())), (float(d.mean()) if len(d) else np.nan)
+
+
+EXIT_MODEL_MIN_N = 40   # unseen-day trades the per-trade exit model needs before it may go live
+
+
+def exit_model(df, cfg, warmup=10):
+    """The Exit agent's per-trade choice, tested walk-forward against the single exit policy (cfg['exit_policy']).
+    df = _prep(...) frame. Each trade's exit is picked by a model trained on earlier days only; trades before the
+    first model keep the single exit. It may go live only if, on unseen days, it beat the single exit by at least
+    CHOICE_MIN_R per trade with z >= 1 over EXIT_MODEL_MIN_N+ trades AND gained in both halves of those days.
+    Returns None when the rows carry no model inputs."""
+    cfg = merged(cfg)
+    if df is None or not len(df) or not df.features.map(lambda f: isinstance(f.get("_x"), dict)).all():
+        return None
+    pols, single = list(EXIT_POLICIES), cfg["exit_policy"]
+    R = df[["r_" + p for p in pols]].to_numpy(float)
+    X = ml.matrix([f.get("_x") for f in df.features])
+    picks = xpk.walk_forward(X, R, df.day.values, pols, single, warmup)
+    ok = np.array([p is not None for p in picks]) & np.isfinite(R).all(axis=1)
+    chosen = np.array([p if p is not None else single for p in picks], dtype=object)
+    ix = {p: j for j, p in enumerate(pols)}
+    r_single = df["r_" + single].to_numpy(float)
+    r_model = np.where(ok, R[np.arange(len(df)), [ix[p] for p in chosen]], r_single)
+    t_model = [df["t_" + p].iat[k] for k, p in enumerate(chosen)]
+    d = (r_model - r_single)[ok]
+    n = int(ok.sum())
+    gain = float(d.mean()) if n else np.nan
+    z = _paired(d) if n and abs(gain) >= CHOICE_MIN_R else 0.0
+    jd = np.asarray(df.day.values)[ok]
+    halves = []
+    if n:
+        u = sorted(set(jd.tolist()))
+        mid = u[len(u) // 2] if len(u) > 1 else None
+        halves = [float(d[jd < mid].mean()) if mid is not None and (jd < mid).any() else np.nan,
+                  float(d[jd >= mid].mean()) if mid is not None and (jd >= mid).any() else np.nan]
+    live = bool(n >= EXIT_MODEL_MIN_N and gain >= CHOICE_MIN_R and z >= 1.0
+                and len(halves) == 2 and all(np.isfinite(h) and h > 0 for h in halves))
+    if n < EXIT_MODEL_MIN_N:
+        why = f"needs {EXIT_MODEL_MIN_N} trades on unseen days to judge it ({n} so far)"
+    elif live:
+        why = (f"beat {single} by {gain:+.2f}R per trade on {n} unseen-day trades (z={z:.1f}), "
+               f"in both halves of the period")
+    elif gain < CHOICE_MIN_R or z < 1.0:
+        why = f"didn't clearly beat {single} on {n} unseen-day trades ({gain:+.2f}R per trade, z={z:.1f})"
+    else:
+        why = f"beat {single} overall ({gain:+.2f}R, z={z:.1f}) but not in both halves of the period"
+    share = (pd.Series(chosen[ok]).value_counts(normalize=True).reindex(pols, fill_value=0.0)
+             if n else pd.Series(0.0, index=pols))
+    return dict(r_model=r_model, t_model=t_model, chosen=chosen, ok=ok, n=n, gain=gain, z=z, halves=halves,
+                live=live, why=why, share=share, single=single, r_single_mean=float(r_single[ok].mean()) if n else np.nan,
+                r_model_mean=float(r_model[ok].mean()) if n else np.nan)
+
+
+def fit_exit_picker(rows, cfg, warmup=10):
+    """For live trading: the walk-forward test (exit_model) plus a picker fitted on every finished trade so far.
+    Returns dict(live, why, picker, test) — picker is None when there are too few trades."""
+    cfg = merged(cfg)
+    if not rows:
+        return dict(live=False, why="no finished trades yet", picker=None, test=None)
+    df, _, _ = _prep(rows, cfg)
+    test = exit_model(df, cfg, warmup) if len(df) else None
+    if test is None:
+        return dict(live=False, why="trades carry no model inputs yet", picker=None, test=None)
+    pk = xpk.ExitPicker(list(EXIT_POLICIES), cfg["exit_policy"]).fit(
+        ml.matrix([f.get("_x") for f in df.features]), df[["r_" + p for p in EXIT_POLICIES]].to_numpy(float))
+    live = test["live"] and pk.ok
+    return dict(live=live, why=test["why"], picker=pk if pk.ok else None, test=test)
 
 
 def _cap_at(ev, z):
@@ -1723,6 +1793,11 @@ def scorecard(rows, cfg, live=None, corr_by_day=None, risk_rs=1000.0, warmup=10,
     T = walk_forward(df, cfg["half_life"], cfg["coach_threshold"], warmup)
     if T.empty:
         return None
+    em = exit_model(df, cfg, warmup)            # Exit agent's per-trade choice, walk-forward (df has a 0..n-1 index)
+    if em is not None:
+        T["r_pertrade"] = em["r_model"][T.index.values]
+        T["t_pertrade"] = [em["t_model"][i] for i in T.index.values]
+    per_trade = bool(cfg.get("exit_per_trade") and em is not None and em["live"])
     T["p_bucket"], T["er_bucket"] = T.conf, T.exp_r
     brain = cfg["coach_model"] if cfg["coach_model"] in BRAINS else "bucket"
     if mp is None and brain != "bucket":
@@ -1795,8 +1870,11 @@ def scorecard(rows, cfg, live=None, corr_by_day=None, risk_rs=1000.0, warmup=10,
     # are both compared with the typical (median) policy on the same trades; the weaker counts.
     # (Comparing the fixed exit with itself always gave 0, so a good choice could never show.)
     xc, xp, xa, xok, x_first = _wf_choice(T, ["r_" + p for p in EXIT_POLICIES], "r_" + cfg["exit_policy"])
+    traded = cfg["exit_policy"]
+    if per_trade:                       # what is really traded: the model's per-trade picks (single exit before it)
+        xc, traded = T["r_pertrade"].to_numpy(float), "per-trade picks"
     ev_x, eff_x = _choice_evidence(xc, xp, xa, xok)
-    det = (f"On {int(xok.sum())} trades: {cfg['exit_policy']} averaged {xc[xok].mean():+.2f}R per trade and its own "
+    det = (f"On {int(xok.sum())} trades: {traded} averaged {xc[xok].mean():+.2f}R per trade and its own "
            f"day-by-day picks (from earlier days only) {xp[xok].mean():+.2f}R, vs {xa[xok].mean():+.2f}R for a typical "
            f"policy; the picks matched {cfg['exit_policy']} on {x_first * 100:.0f}% of them. " if xok.any() else "")
     if cfg["exit_policy"] != "fixed":
@@ -1808,9 +1886,22 @@ def scorecard(rows, cfg, live=None, corr_by_day=None, risk_rs=1000.0, warmup=10,
                 f"{alts.iloc[-1].vs_fixed:+.2f}R per trade), so it keeps the fixed exit.")
     else:
         det += f"{alts.iloc[0].policy} beats fixed by {alts.iloc[0].vs_fixed:+.2f}R per trade — see proposals."
-    agents["Exit"] = dict(ev_x, on=True, setting=f"Policy: {cfg['exit_policy']}",
+    pt_txt = ""
+    if em is not None:
+        pt_txt = (f" Per-trade model (exit chosen for each trade by a model trained on earlier days only): "
+                  f"{em['why']}" + (f"; it averaged {em['r_model_mean']:+.2f}R vs {em['r_single_mean']:+.2f}R for "
+                                    f"{em['single']} on those trades" if em["n"] else "") + ". "
+                  + ("It is live." if per_trade else "It is switched off in settings." if not cfg.get("exit_per_trade")
+                     else f"Until it does, every trade uses {em['single']}."))
+    det += pt_txt
+    setting_x = (f"Policy: per trade (model) · falls back to {cfg['exit_policy']}" if per_trade else
+                 f"Policy: {cfg['exit_policy']}" + (" · per-trade model waiting to prove itself"
+                                                     if cfg.get("exit_per_trade") and em is not None else ""))
+    agents["Exit"] = dict(ev_x, on=True, setting=setting_x,
                           effect=eff_x, effect_label="per trade vs a typical exit policy", detail=det,
-                          current_vs_fixed=float(cur.vs_fixed), no_rs=True)
+                          current_vs_fixed=float(cur.vs_fixed), no_rs=True, per_trade_live=per_trade,
+                          per_trade=None if em is None else {k: em[k] for k in ("n", "gain", "z", "halves", "live",
+                                                                                "why", "share", "single")})
     if cfg["exit_policy"] != "fixed" and cur.z <= -1:
         _cap_at(agents["Exit"], cur.z).update(tone="bad", grade=f"Fixed exit does better — {cfg['exit_policy']} costs "
                                                 f"{abs(cur.vs_fixed):.2f}R per trade; switch back to fixed")
@@ -1923,7 +2014,8 @@ def scorecard(rows, cfg, live=None, corr_by_day=None, risk_rs=1000.0, warmup=10,
                           if pd.notna(a_.get("effect")) else np.nan)
 
     # Combined system with the active configuration
-    r_s, w_s, _ = _apply(T, cfg, corr_by_day, cfg["coach_filter"], cfg["pulse_sizing"], cfg["exit_policy"], cfg["risk_enabled"])
+    r_s, w_s, _ = _apply(T, cfg, corr_by_day, cfg["coach_filter"], cfg["pulse_sizing"],
+                         "pertrade" if per_trade else cfg["exit_policy"], cfg["risk_enabled"])
     system = _metrics(r_s, w_s, ts)
     curves = pd.DataFrame({"ts": T.ts.values, "Baseline (no agents)": T.r_fixed.values,
                            "With agents (active config)": r_s * w_s}).sort_values("ts")
@@ -1934,7 +2026,8 @@ def scorecard(rows, cfg, live=None, corr_by_day=None, risk_rs=1000.0, warmup=10,
         rest = T[T.setup != s_].r_fixed
         last = g.tail(20).r_fixed
         by_setup[s_] = dict(n=len(g), exp=g.r_fixed.mean(), last20=last.mean(), z_last=_welch(last, T.r_fixed))
-    return dict(cfg=cfg, base=base, system=system, agents=agents, exits=ex_tab, windows=win_tab, curves=curves, days=n_days,
+    return dict(cfg=cfg, base=base, system=system, agents=agents, exits=ex_tab, exit_model=em, windows=win_tab,
+                curves=curves, days=n_days,
                 trades=len(T), per_month=per_month, risk_rs=risk_rs, by_setup=by_setup, lab=lab,
                 losing=bool(base["exp"] < 0 and system["exp"] < 0),
                 period=(str(T.day.min()), str(T.day.max())), warmup=warmup)
