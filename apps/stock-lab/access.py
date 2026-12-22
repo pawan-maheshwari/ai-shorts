@@ -91,13 +91,14 @@ def tip(text):
 
 
 def tip_icon(text, label="What this means"):
-    """A small ⓘ button that carries its own hover note. Used where the note belongs to a big block (an agent score
+    """A small ⓘ button (an "i" in a circle drawn in CSS, so it shows whatever fonts the device has) that carries its own
+    hover note. Used where the note belongs to a big block (an agent score
     card): a note on the whole block hangs under its bottom edge, often off screen, so it seemed not to work. Inside a
     .scard the bubble opens just under the card's header, across the card's width. Tap or keyboard focus opens it on
     phones."""
     t = html.escape(str(text or "").strip(), quote=True).replace("\n", "&#10;")
     lab = html.escape(str(label or ""), quote=True)
-    return (f'<span class="tipi" role="button" aria-label="{lab}" data-tip="{t}" tabindex="0">ⓘ</span>'
+    return (f'<span class="tipi" role="button" aria-label="{lab}" data-tip="{t}" tabindex="0">i</span>'
             if t else "")
 
 
@@ -110,8 +111,9 @@ TIP_CSS = """<style>
  pointer-events:none}
 [data-tip]:focus{outline:none}
 .kpi[data-tip] label::after{content:" ⓘ";color:var(--meta);font-weight:500}
-.tipi{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-left:3px;
- border-radius:50%;color:var(--meta);font:500 14px/1 "Libre Franklin",system-ui,sans-serif;vertical-align:1px;
+.tipi{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;margin-left:5px;
+ box-sizing:border-box;border:1.5px solid currentColor;border-radius:50%;color:var(--meta);
+ font:italic 700 11px/1 Georgia,"Times New Roman",serif;vertical-align:2px;
  cursor:help;user-select:none;-webkit-tap-highlight-color:transparent}
 .tipi:hover,.tipi:focus{color:var(--ink);background:var(--paper2)}
 @media (hover:none){.tipi{cursor:pointer}}
