@@ -634,13 +634,13 @@ def raw_cached(demo, symbols, day, cost_pct, data_v=ag.CACHE_VERSION):
 
 @st.cache_data(ttl=86400, show_spinner=False, max_entries=4)
 @cb.track("Panel · specialists")
-def panel_cached(demo, symbols, day, cost_pct, focus_n=None, cap=None, fams=(), sides=(), arm_z=None,
+def panel_cached(demo, symbols, day, cost_pct, focus_n=None, cap=None, fams=(), sides=(), arm_z=None, resets=(),
                  data_v=ag.CACHE_VERSION):
     """Recommendation panel: the specialist sub-agents nominate, the Selector picks one (or none) for today.
     Also scores the first-to-fire mode (top-N Nifty stocks, earliest signal per stock, daily cap)."""
     raw = raw_cached(demo, symbols, day, cost_pct)
     res = (rs.panel(raw, today=day, focus_n=focus_n, cap=cap, fams=list(fams) or None, sides=list(sides) or None,
-                    arm_z=arm_z)
+                    arm_z=arm_z, cost_pct=cost_pct, resets=dict(resets))
            if raw is not None else None)
     if fams or sides:              # a learning-loop trial's panel: scored, never logged as today's decision
         return res
@@ -663,12 +663,35 @@ def panel_cached(demo, symbols, day, cost_pct, focus_n=None, cap=None, fams=(), 
     return res
 
 
+def panel_resets(demo):
+    """Kill-switch resets the admin made: {family: day switched back on} (Supabase kv 'panel_resets')."""
+    try:
+        return dict(get_store(demo).kv_get("panel_resets", {}) or {})
+    except Exception:
+        return {}
+
+
 def panel_for(cfg, demo):
     sy = tuple(sorted({str(x).strip().upper() for x in cfg["watchlist"] if str(x).strip()}))
     cap = int(cfg["max_trades"]) if cfg.get("risk_enabled", True) else None
     return panel_cached(demo, sy, f"{now_ist():%Y-%m-%d}", float(cfg["cost_pct"]), int(cfg.get("focus_n") or 0), cap,
                         tuple(cfg.get("panel_fams") or ()), tuple(cfg.get("panel_sides") or ()),
-                        float(ag.merged(cfg).get("arm_z", 0.0)))
+                        float(ag.merged(cfg).get("arm_z", 0.0)), tuple(sorted(panel_resets(demo).items())))
+
+
+@st.cache_data(ttl=3600, show_spinner=False, max_entries=4)
+def veto_cached(demo, symbols, day, args_key, cfg_json, _a):
+    """Do the Sentinel and Risk vetoes still earn their place? (history by market mood + skipped paper trades)"""
+    rows, _, _ = history_cached(demo, symbols, day, args_key, _a)
+    try:
+        paper = get_store(demo).paper_list()
+    except Exception:
+        paper = None
+    out = ag.veto_audit(rows, json.loads(cfg_json), paper)
+    if out["released"]:
+        get_store(demo).log("Risk", "veto-released", "Veto released, the trades it blocked did not lose money: "
+                            + ", ".join(out["released"]), detail=out, dkey=f"veto|{day}|{','.join(out['released'])}")
+    return out
 
 
 def with_panel(cfg, demo):
@@ -1232,6 +1255,13 @@ RISK_RS = A.capital * A.risk_pct / 100
 ARGS_KEY = ag.engine_key(CFG)               # exact engine settings — keys today's caches
 ENG_ID = ln.eng_id(ag.learning_key(CFG, CFG_BASE))   # stable across the panel's daily re-tuning — keys memory
 PLAN = ag.plan_key(CFG)
+VETO = None
+if CFG.get("vetoes", True):
+    try:
+        VETO = veto_cached(demo, symbols, f"{now_ist():%Y-%m-%d}", ARGS_KEY, json.dumps(CFG, sort_keys=True, default=str), A)
+    except Exception as e:             # the audit must never take the app down; the vetoes then simply stay on
+        STORE.log("Risk", "error", f"Veto audit could not run: {e}", dkey=f"veto-err|{now_ist():%Y%m%d%H}")
+VETO_RELEASED = list((VETO or {}).get("released", []))
 
 
 @st.cache_data(ttl=86400, show_spinner=False, max_entries=4)
@@ -1356,6 +1386,9 @@ def practice_status():
             if not PANEL:
                 return True, "the recommendation panel needs more sessions before specialists can be armed"
             if not PANEL.get("armed"):
+                if PANEL.get("proof_on") and not PANEL.get("n_live"):
+                    return True, ("no specialist has passed the proof yet (an edge on unseen days that is likely real "
+                                  "and at least twice its costs), so none is armed today")
                 return True, "no specialist has a reliably positive recent record, so none is armed today"
             r_ = PANEL["race"]
             if not rs.race_trusted(PANEL):
@@ -1377,6 +1410,10 @@ def practice_status():
                                   f"({r_['exp']:+.2f}R each) — it needs 20 before its picks count as recommendations")
                 return True, f"the panel's walk-forward record is negative ({r_['n']} trades, {r_['exp']:+.2f}R each)"
             return False, ""
+        b_ = (PANEL or {}).get("base") or {}
+        if b_.get("ladder") and b_["ladder"] != "live":
+            return True, ("the classic engine has not passed the proof on unseen days: "
+                          + "; ".join(b_.get("ladder_why") or []))
         sc_ = score_for(CFG, demo, st.session_state.get("tok", 0) // 10, lab=True)
         if not sc_:
             return True, "there is not enough history to test the signal engine yet"
@@ -1689,7 +1726,8 @@ with tab_i:
             else:
                 verdict, rmul, why = ag.risk_check(dict(symbol=r.symbol, side=int(r.side), setup=r.setup,
                                                         t=r.signal_time, exp_r=a["exp_r"], sentinel=a["sentinel"],
-                                                        value_x=value_x), book, CFG, corr)
+                                                        value_x=value_x, mood=a["m_at"]["regime"]), book,
+                                                   dict(CFG, veto_released=VETO_RELEASED), corr)
             qty_final = int(base_q * sm * rmul)
             a.update(risk_verdict=verdict, risk_why=why, risk_mult=rmul, qty_final=qty_final, caution=caution,
                      size_mult=sm)
@@ -3291,13 +3329,50 @@ if tab_r is not None:
                 st.markdown(f'<div class="sl prop"><div class="t">Today: {html.escape(pk["label"])}</div>'
                             f'<div class="w">{html.escape(pk["rules"])}</div></div>', unsafe_allow_html=True)
             stab = PANEL["specialists"]
+            kcol = "killed_race" if RACE else "killed_sel"
+            has_ladder = "ladder" in stab
+            if has_ladder:
+                lad = [("Off" if k_ else rs.LADDER.get(l_, l_)) for l_, k_ in zip(stab.ladder, stab[kcol])]
+                n_lad = {x_: lad.count(x_) for x_ in ("Live", "Paper", "Research", "Off")}
+                st.markdown('<div class="sl note">🪜 <b>Proof ladder</b> — how a desk decides what may trade. '
+                            f'<b>Research</b>: under {rs.PROOF_MIN_N} trades on unseen days. <b>Paper</b>: enough trades, but '
+                            f'the record is under {rs.PROOF_DSR * 100:.0f}% likely to be real once {len(stab)} specialists are '
+                            f'compared, or it earns less than {rs.PROOF_COST_X:g}× its costs before costs — shadow trades only. '
+                            '<b>Live</b>: passed, may be armed. <b>Off</b>: the kill switch tripped on the trades it actually '
+                            f'took (last {rs.KILL_WIN} trades lost money, or {rs.KILL_DD_R:g}R below its best point); only the '
+                            'admin can switch it back on. Today: ' + " · ".join(f"{k_} {v_}" for k_, v_ in n_lad.items())
+                            + '.</div>', unsafe_allow_html=True)
             st.dataframe(pd.DataFrame({
                 "": stab.selected.map(lambda x: "✓" if x else ""), "Specialist": stab["name"],
+                **({"Ladder": lad, "Why": [k_ or w_ or "Passed the proof" for w_, k_ in zip(stab.ladder_why, stab[kcol])]}
+                   if has_ladder else {}),
                 "Nominates today": stab.label,
                 f"Last {rs.CHIEF_WIN} sessions": [f"{e:+.2f}R × {n}" if n else "—" for e, n in zip(stab.trail_exp, stab.trail_n)],
                 "After haircut": stab.trail_lcb.round(2),
                 "Record on unseen days": [f"{e:+.2f}R × {n}" if n else "—" for e, n in zip(stab.rec_exp, stab.rec_n)],
                 "Days picked": stab.chosen_days}), hide_index=True, width="stretch")
+            killed_ = (PANEL.get("killed") or {}).get("race" if RACE else "selector") or {}
+            if killed_ and IS_ADMIN:
+                st.caption("🔴 Kill switch — switching a specialist back on restarts its kill-switch record from today. "
+                           "It still has to pass the proof before it can be armed.")
+                kc_ = st.columns(min(len(killed_), 4))
+                for i_, (fam_, (day_, why_)) in enumerate(sorted(killed_.items())):
+                    if kc_[i_ % len(kc_)].button(f"Switch {rs.FAMILIES[fam_][0]} back on", key=f"kreset_{fam_}"):
+                        rz_ = panel_resets(demo)
+                        rz_[fam_] = f"{now_ist():%Y-%m-%d}"
+                        STORE.kv_set("panel_resets", rz_)
+                        STORE.log("Selector", "kill-reset", f"Admin switched {rs.FAMILIES[fam_][0]} back on (was off since "
+                                  f"{day_}: {why_})", dkey=f"kreset|{fam_}|{now_ist():%Y%m%d}")
+                        panel_cached.clear()
+                        st.rerun()
+            elif killed_:
+                st.caption("🔴 Kill switch is off for: " + ", ".join(rs.FAMILIES[f_][0] for f_ in killed_)
+                           + " — only the admin can switch it back on.")
+            if VETO:
+                st.markdown('<div class="sl note">⛔ <b>Vetoes</b> — Sentinel and Risk block a trade outright, and keep '
+                            'that power only while the trades they block keep losing.<br>'
+                            + "<br>".join(html.escape(v_["text"]) for v_ in VETO["checks"].values()) + '</div>',
+                            unsafe_allow_html=True)
             if len(PANEL["curve"]):
                 st.line_chart(PANEL["curve"].set_index("day")[[c_ for c_ in ["First to fire", "Selector (capped)", "Panel",
                                                                               "Classic engine"] if c_ in PANEL["curve"]]], height=220)
@@ -3875,7 +3950,9 @@ with tab_g:
                     r7, r8, r9 = st.columns(3)
                     f_es = r7.toggle("Edge-based sizing", CFG["edge_sizing"], help="Size up/down (0.5–1.5×) by Coach's expected R")
                     f_ek = r8.slider("Edge sizing strength", 0.5, 3.0, float(CFG["edge_k"]), 0.25)
-                    f_sb = r9.toggle("Block Sentinel HIGH", CFG["sentinel_block"])
+                    f_sb = r9.toggle("Sentinel and Risk vetoes", bool(CFG.get("vetoes", True)),
+                                     help="Block trades on news rated HIGH and in a Risk-off or Volatile market. Each veto "
+                                          "is released by itself if the trades it blocks stop losing money.")
                     r10, r11, r12 = st.columns(3)
                     f_sec = r9.slider("Max open per sector", 0, 3, int(CFG.get("max_per_sector", 1) or 0),
                                       help="Open positions allowed in one sector on the same side (0 = no limit). "
@@ -3929,7 +4006,7 @@ with tab_g:
                                                   coach_min_win=f_mw / 100, pulse_sizing=f_ps,
                                                   mults=f_m, exit_policy=f_ex, exit_per_trade=f_ept, risk_enabled=f_re, daily_loss_R=f_dl,
                                                   max_trades=f_mt, max_open=f_mo, corr_limit=f_cl, max_per_sector=f_sec, paused_setups=f_ps2,
-                                                  edge_sizing=f_es, edge_k=f_ek, sentinel_block=f_sb, arbiter=f_ar, nse_live_bars=f_nl,
+                                                  edge_sizing=f_es, edge_k=f_ek, vetoes=f_sb, sentinel_block=False, arbiter=f_ar, nse_live_bars=f_nl,
                                                   paper_window_min=int(f_win), max_exposure_x=f_mx, leverage=f_lev,
                                                   capital=float(f_cap), risk_pct=f_rp, cost_pct=f_cost, setup=f_setup,
                                                   rr=f_rr, min_relvol=f_rv, shorts=f_sh,

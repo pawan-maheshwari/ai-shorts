@@ -741,16 +741,94 @@ def _lcb(n, s, q, z=Z_LCB):
     return np.where(n >= 2, out, -np.inf)
 
 
+# ---------------------------------------------------------------------- proof gate and kill switch (Dec 2026)
+# How a trading desk keeps a strategy on (ML4T: walk-forward, deflated Sharpe, cost feasibility, kill switch).
+# Each specialist moves along a ladder:
+#   Research — fewer than PROOF_MIN_N trades on days it was not tuned on: too little to judge
+#   Paper    — enough trades, but the record fails the proof: its signals are shadow-traded only
+#   Live     — the record passes the proof: it may be armed (it still needs the usual positive recent record)
+#   Off      — the kill switch tripped on the trades it actually took; only the admin can switch it back on
+# A year of INDstocks data (245 sessions, 22 Dec 2026): every family earned +0.02R to +0.04R before costs against
+# ≈ 0.08R of costs at stops ≥ 0.8%, and the first-to-fire record (+0.04R on 57 trades) swung between −0.25R and
+# +0.13R with small changes to the panel's windows — the gate exists so that kind of record cannot go live.
+PROOF_MIN_N = 60         # unseen-day trades before a specialist leaves Research
+PROOF_DSR = 0.90         # deflated Sharpe: probability the record beats the best of N specialists with no skill
+PROOF_COST_X = 2.0       # R earned before costs must be at least this many times the R paid in costs
+KILL_WIN = 60            # the kill switch looks at the last KILL_WIN trades actually taken…
+KILL_DD_R = 8.0          # …and at the drop from the best point of everything taken since the last reset
+LADDER = {"research": "Research", "paper": "Paper", "live": "Live", "off": "Off"}
+
+
+def deflated_sharpe(sr, n_obs, n_trials, skew=0.0, kurt=3.0):
+    """Probability that a per-trade Sharpe ratio `sr` over `n_obs` trades reflects real skill after picking the best of
+    `n_trials` (Bailey & López de Prado; the ML4T deflated-Sharpe skill). Under no skill the spread of the trials'
+    Sharpe ratios is about 1/√(n−1), which is what the expected maximum is scaled by."""
+    from statistics import NormalDist
+    nd = NormalDist()
+    n_obs = int(n_obs)
+    if n_obs < 3 or not np.isfinite(sr):
+        return 0.0
+    sr_std = 1.0 / math.sqrt(n_obs - 1)
+    N = max(int(n_trials), 1)
+    if N > 1:
+        g = 0.5772156649
+        e_max = sr_std * ((1 - g) * nd.inv_cdf(1 - 1 / N) + g * nd.inv_cdf(1 - 1 / (N * math.e)))
+    else:
+        e_max = 0.0
+    se = math.sqrt(max(1 - skew * sr + (kurt - 1) / 4 * sr ** 2, 1e-9) / (n_obs - 1))
+    return float(nd.cdf((sr - e_max) / se))
+
+
+def proof(n, s, q, c, n_trials):
+    """Ladder step from an unseen-day record: n trades, s = sum of R after costs, q = sum of R², c = sum of the cost
+    in R. Returns (status, reasons, stats) with status 'research', 'paper' or 'live'."""
+    n = int(n)
+    if n < PROOF_MIN_N:
+        return "research", [f"{n} trades on unseen days — needs {PROOF_MIN_N} before it can be judged"], dict(n=n)
+    mean = s / n
+    sd = math.sqrt(max(q / n - mean ** 2, 0) * n / (n - 1))
+    sr = mean / sd if sd > 0 else 0.0
+    dsr = deflated_sharpe(sr, n, n_trials)
+    cost = c / n
+    gross = mean + cost
+    st = dict(n=n, net=mean, gross=gross, cost=cost, dsr=dsr, trials=int(n_trials))
+    why = []
+    if dsr < PROOF_DSR:
+        why.append(f"{dsr * 100:.0f}% likely to be real"
+                   + (f" after comparing {int(n_trials)} specialists" if n_trials > 1 else "")
+                   + f" (needs {PROOF_DSR * 100:.0f}%)")
+    if gross < PROOF_COST_X * cost:
+        why.append(f"earns {gross:+.2f}R before costs against {cost:.2f}R of costs (needs {PROOF_COST_X:g}× its costs)")
+    return ("paper" if why else "live"), why, st
+
+
+def kill_check(r):
+    """Kill switch on the trades a specialist actually took (since its last reset): the reason it trips, or None."""
+    r = np.asarray(r, float)
+    if len(r) >= KILL_WIN and r[-KILL_WIN:].sum() < 0:
+        return f"its last {KILL_WIN} trades lost {r[-KILL_WIN:].sum():+.1f}R after costs"
+    if len(r):
+        cum = np.concatenate([[0.0], np.cumsum(r)])
+        drop = float(cum.max() - cum[-1])
+        if drop >= KILL_DD_R:
+            return f"it is {drop:.1f}R below its best point (limit {KILL_DD_R:g}R)"
+    return None
+
+
 def panel(raw, today=None, minstop=PANEL_MINSTOP, has_idx=None, focus_n=None, cap=None, spec_win=None,
           chief_win=None, z_spec=None, z_sel=None, long_min=None, min_n_chief=None, fams=None, sides=None,
-          exclude=PANEL_EXCLUDE, arm_z=None):
+          exclude=PANEL_EXCLUDE, arm_z=None, cost_pct=0.10, proof_on=True, resets=None):
     """Run the panel over every session. Returns today's decision, each specialist's state and the walk-forward
     record of the panel vs the classic engine, or None if there are too few sessions.
     fams / sides narrow which specialists and which trade directions may be armed (learning-loop trials);
     `exclude` lists families that are never armed.
     arm_z is the haircut for arming in first-to-fire mode (None = Z_SEL, the Selector's own bar): a specialist is
     armed when mean − arm_z × standard error of its recent unseen-day R is above 0. 0 = a positive average after
-    costs is enough. The recent-trades and long-run-record guards apply either way."""
+    costs is enough. The recent-trades and long-run-record guards apply either way.
+    proof_on: a specialist may be picked or armed only while its whole unseen-day record passes `proof` (Live), and
+    the kill switch watches what it actually traded. cost_pct (the engine's round-trip cost, % of price) splits each R
+    into before-cost and cost parts. resets: {family: 'YYYY-MM-DD'} — the day the admin switched a killed specialist
+    back on; its kill-switch record starts again from that day."""
     if raw is None or raw.empty:
         return None
     SPEC_WIN_ = int(spec_win or SPEC_WIN)
@@ -770,12 +848,17 @@ def panel(raw, today=None, minstop=PANEL_MINSTOP, has_idx=None, focus_n=None, ca
     raw = raw[keep].reset_index(drop=True)
     dix = raw.day.map(di).astype(int).values
     has_idx = raw.nwith.notna().any() if has_idx is None else has_idx
+    sp_all = raw.stop_pct.values.astype(float)
+    cost_all = np.where(sp_all > 0, float(cost_pct) / np.where(sp_all > 0, sp_all, 1.0), 0.0)   # cost of a trade in R
 
     def daily(ix, rr):
         r = raw[f"r{rr:g}"].values[ix]
         d = dix[ix]
         return (np.bincount(d, minlength=D).astype(float), np.bincount(d, r, D), np.bincount(d, r * r, D),
                 np.bincount(d, (r > 0).astype(float), D))
+
+    def dcost(ix):
+        return np.bincount(dix[ix], cost_all[ix], D)
 
     def cum(a):
         return np.concatenate([np.zeros(a.shape[:-1] + (1,)), np.cumsum(a, axis=-1)], axis=-1)
@@ -785,7 +868,7 @@ def panel(raw, today=None, minstop=PANEL_MINSTOP, has_idx=None, focus_n=None, ca
     for fam, sub in raw.groupby("fam", sort=False):
         if fam in (exclude or ()) or (fams and fam not in fams):
             continue
-        cand, cvi, N, S, Q, W = [], [], [], [], [], []
+        cand, cvi, N, S, Q, W, C = [], [], [], [], [], [], []
         for vi, s2 in sub.groupby("vi"):
             prm = FAMILIES[fam][2][vi]
             side, rv, nw, sp = s2.side.values, np.nan_to_num(s2.relvol.values, nan=0), s2.nwith.values, s2.stop_pct.values
@@ -802,20 +885,22 @@ def panel(raw, today=None, minstop=PANEL_MINSTOP, has_idx=None, focus_n=None, ca
                 ix = s2.index.values[m]
                 if len(ix) < MIN_N_SPEC:
                     continue
+                cc = dcost(ix)
                 for rr in PANEL_RRS:
                     n, s_, q, w = daily(ix, rr)
                     cand.append(dict(fam=fam, prm=prm, side=sd, nifty=nf, relvol=rl, minstop=minstop, rr=rr))
                     cvi.append(int(vi))
-                    N.append(n), S.append(s_), Q.append(q), W.append(w)
+                    N.append(n), S.append(s_), Q.append(q), W.append(w), C.append(cc)
         if cand:
-            specs[fam] = dict(cand=cand, vi=cvi, N=np.array(N), S=np.array(S), Q=np.array(Q), W=np.array(W))
+            specs[fam] = dict(cand=cand, vi=cvi, N=np.array(N), S=np.array(S), Q=np.array(Q), W=np.array(W),
+                              C=np.array(C))
     if not specs:
         return None
 
     # specialists: tune on the trailing SPEC_WIN_ sessions, act on the next one
     fams = list(specs)
     F = len(fams)
-    rec = {k: np.zeros((F, D)) for k in "nsqw"}
+    rec = {k: np.zeros((F, D)) for k in "nsqwc"}
     pick_ix = np.full((F, D + 1), -1)
     for f, fam in enumerate(fams):
         sp_ = specs[fam]
@@ -831,6 +916,7 @@ def panel(raw, today=None, minstop=PANEL_MINSTOP, has_idx=None, focus_n=None, ca
             if d < D:
                 rec["n"][f, d], rec["s"][f, d] = sp_["N"][k, d], sp_["S"][k, d]
                 rec["q"][f, d], rec["w"][f, d] = sp_["Q"][k, d], sp_["W"][k, d]
+                rec["c"][f, d] = sp_["C"][k, d]
 
     # Selector: compare specialists on their own out-of-sample records, pick one or stand aside
     cn, cs, cq = cum(rec["n"]), cum(rec["s"]), cum(rec["q"])
@@ -841,6 +927,18 @@ def panel(raw, today=None, minstop=PANEL_MINSTOP, has_idx=None, focus_n=None, ca
     ZS = z_select(F) if zs_ == "auto" else float(zs_)
     ZA = ZS if arm_z is None else float(arm_z)
     trail_arm = np.full((F, D + 1), -np.inf)
+    # proof ladder, decided each morning from the whole unseen-day record before that morning
+    cc_ = cum(rec["c"])
+    ladder = np.full((F, D + 1), "research", dtype=object)
+    ladder_why = {}
+    for d in range(start, D + 1):
+        for f in range(F):
+            st_, why_, ps_ = proof(cn[f, d] - cn[f, SPEC_WIN_], cs[f, d] - cs[f, SPEC_WIN_], cq[f, d] - cq[f, SPEC_WIN_],
+                                   cc_[f, d] - cc_[f, SPEC_WIN_], F)
+            ladder[f, d] = st_
+            if d == D:
+                ladder_why[f] = (why_, ps_)
+    live_ok = ladder == "live"
     for d in range(start, D + 1):
         a = max(SPEC_WIN_, d - CHIEF_WIN_)
         n, s_, q = cn[:, d] - cn[:, a], cs[:, d] - cs[:, a], cq[:, d] - cq[:, a]
@@ -849,6 +947,8 @@ def panel(raw, today=None, minstop=PANEL_MINSTOP, has_idx=None, focus_n=None, ca
             ln_ = cn[:, d] - cn[:, SPEC_WIN_]
             ls_ = cs[:, d] - cs[:, SPEC_WIN_]
             ok &= (ln_ >= LONG_MIN_) & (ls_ > 0)
+        if proof_on:
+            ok &= live_ok[:, d]
         sc = np.where(ok, _lcb(n, s_, q, ZS), -np.inf)
         trail[:, d] = sc
         trail_arm[:, d] = np.where(ok, _lcb(n, s_, q, ZA), -np.inf)
@@ -872,8 +972,11 @@ def panel(raw, today=None, minstop=PANEL_MINSTOP, has_idx=None, focus_n=None, ca
     cm = ((raw.fam == "orb") & (raw.vi == 0)) | ((raw.fam == "vwap") & (raw.vi == 0))
     cm &= (raw.side == 1) & (np.nan_to_num(raw.relvol.values, nan=0) >= 1.5)
     cix = np.where(cm.values)[0]
-    bn, bs, _, bw = daily(cix, 2.0)
+    bn, bs, bq, bw = daily(cix, 2.0)
     base = summ(bn[start:D], bs[start:D], bw[start:D])
+    # the classic engine is held to the same proof (one engine, so nothing to deflate for)
+    c_st, c_why, c_ps = proof(bn[start:D].sum(), bs[start:D].sum(), bq[start:D].sum(), dcost(cix)[start:D].sum(), 1)
+    base.update(ladder=c_st, ladder_why=c_why, proof=c_ps)
     curve = pd.DataFrame({"day": [str(days[d]) for d in test], "Panel": np.cumsum(ps), "Classic engine": np.cumsum(bs[start:D]),
                           "picked": [FAMILIES[fams[choice[d]]][0] if choice[d] >= 0 else "stand aside" for d in test]})
 
@@ -921,10 +1024,23 @@ def panel(raw, today=None, minstop=PANEL_MINSTOP, has_idx=None, focus_n=None, ca
         ix = ix[m]
         return [(sym_a[j], int(i_a[j]), float(trail_arm[f, d]), float(raw[f"r{c['rr']:g}"].values[j]), fams[f]) for j in ix]
 
+    fidx = {fam: f for f, fam in enumerate(fams)}
+    reset_ix = {}
+    for fam, day_ in (resets or {}).items():
+        if fam in fidx:
+            reset_ix[fidx[fam]] = next((d for d in range(D) if str(days[d]) >= str(day_)), D)
+
     def executed(armed_by_day):
+        """Trades the live book would have taken, day by day, with each specialist's kill switch watching only the
+        trades it actually took. Returns (record, cumulative R, kill state at today's open {f: (day, reason)})."""
         n_, s_, w_, daily_r, used = [], [], [], [], {}
+        hist, off = {f: [] for f in range(F)}, {}
         for d in test:
-            cands = [x for f in armed_by_day(d) for x in rows_for(f, d)]
+            for f, ri in reset_ix.items():
+                if ri == d:
+                    hist[f], _ = [], off.pop(f, None)
+            armed_d = [f for f in armed_by_day(d) if not (proof_on and f in off)]
+            cands = [x for f in armed_d for x in rows_for(f, d)]
             cands.sort(key=lambda x: (x[1], -x[2]))
             seen, took = set(), []
             for x in cands:
@@ -937,28 +1053,46 @@ def panel(raw, today=None, minstop=PANEL_MINSTOP, has_idx=None, focus_n=None, ca
             rr_ = [x[3] for x in took]
             for x in took:
                 used[x[4]] = used.get(x[4], 0) + 1
+                hist[fidx[x[4]]].append(x[3])
+            for f in {fidx[x[4]] for x in took}:
+                why_k = kill_check(hist[f])
+                if why_k and f not in off:
+                    off[f] = (str(days[d]), why_k)
             n_.append(len(rr_)), s_.append(sum(rr_)), w_.append(sum(r > 0 for r in rr_)), daily_r.append(sum(rr_))
+        for f, ri in reset_ix.items():
+            if ri >= D:                       # switched back on today, after the last session in the record
+                off.pop(f, None)
         out = summ(np.array(n_), np.array(s_), np.array(w_))
         out.update(days=len(test), idle_days=int(sum(1 for n in n_ if n == 0)),
                    by_fam={FAMILIES[k][0]: v for k, v in sorted(used.items(), key=lambda kv: -kv[1])})
-        return out, np.cumsum(daily_r) if daily_r else np.array([])
+        return out, (np.cumsum(daily_r) if daily_r else np.array([])), off
 
     def armed_at(d):
         return [f for f in range(F) if pick_ix[f, d] >= 0 and np.isfinite(trail_arm[f, d]) and trail_arm[f, d] > 0]
-    race, race_cum = executed(armed_at)
-    sel_cap, sel_cum = executed(lambda d: [choice[d]] if choice[d] >= 0 else [])
+    race, race_cum, race_off = executed(armed_at)
+    sel_cap, sel_cum, sel_off = executed(lambda d: [choice[d]] if choice[d] >= 0 else [])
     if len(curve):
         curve["First to fire"] = race_cum
         curve["Selector (capped)"] = sel_cum
+    def kill_txt(off, f):
+        return f"since {off[f][0]}: {off[f][1]}" if f in off else ""
+    by_fam = {fams[f]: f for f in range(F)}
+    spec_tab["ladder"] = spec_tab.fam.map(lambda x: ladder[by_fam[x], D])
+    spec_tab["ladder_why"] = spec_tab.fam.map(lambda x: "; ".join(ladder_why.get(by_fam[x], ([], {}))[0]))
+    spec_tab["proof"] = spec_tab.fam.map(lambda x: ladder_why.get(by_fam[x], ([], {}))[1])
+    spec_tab["killed_race"] = spec_tab.fam.map(lambda x: kill_txt(race_off, by_fam[x]))
+    spec_tab["killed_sel"] = spec_tab.fam.map(lambda x: kill_txt(sel_off, by_fam[x]))
     armed = []
     for f in sorted(armed_at(D), key=lambda f: -trail_arm[f, D]):
+        if proof_on and f in race_off:        # kill switch: no longer armed until the admin switches it back on
+            continue
         c = specs[fams[f]]["cand"][pick_ix[f, D]]
         a = max(SPEC_WIN_, D - CHIEF_WIN_)
         tn, ts_ = cn[f, D] - cn[f, a], cs[f, D] - cs[f, a]
         armed.append(dict(fam=fams[f], name=FAMILIES[fams[f]][0], spec=c, label=label(c), lcb=float(trail_arm[f, D]),
                           trail_exp=float(ts_ / tn) if tn else np.nan, trail_n=int(tn)))
     pick = None
-    if choice[D] >= 0:
+    if choice[D] >= 0 and not (proof_on and choice[D] in sel_off):
         r0 = spec_tab.iloc[0]
         pick = dict(fam=r0.fam, name=r0["name"], spec=r0.spec, label=r0.label, lcb=r0.trail_lcb, trail_exp=r0.trail_exp,
                     trail_n=int(r0.trail_n), rules=describe(r0.spec))
@@ -966,6 +1100,8 @@ def panel(raw, today=None, minstop=PANEL_MINSTOP, has_idx=None, focus_n=None, ca
     return dict(pick=pick, specialists=spec_tab, record=record, base=base, curve=curve, sessions=D,
                 today=str(today), minstop=minstop, n_candidates=int(sum(len(v["cand"]) for v in specs.values())),
                 armed=armed, race=race, sel_capped=sel_cap, focus=sorted(fset) if fset else None, cap=cap,
+                proof_on=bool(proof_on), n_live=int(sum(live_ok[:, D])),
+                killed=dict(race={fams[f]: v for f, v in race_off.items()}, selector={fams[f]: v for f, v in sel_off.items()}),
                 settings=dict(spec_win=SPEC_WIN_, chief_win=CHIEF_WIN_, z_spec=Z_SPEC_, z_sel=round(ZS, 2),
                               long_min=LONG_MIN_, min_n_chief=MIN_N_CHIEF_, arm_z=round(ZA, 2)))
 
