@@ -1608,6 +1608,13 @@ def _prep(rows, cfg):
     return df, W, has_pw
 
 
+def study_key(sa):
+    """Key of the wider practice-signal set (memory kind 'study') for these study args — shared by the app and the
+    history backfill so both file practice signals under the same id."""
+    return (f"{CACHE_VERSION}|{sa.min_relvol}|{sa.rr}|{sa.cost_pct}|{json.dumps(sa.strategy, sort_keys=True)}"
+            + (f"|{json.dumps(sa.race, sort_keys=True)}" if getattr(sa, "race", None) else ""))
+
+
 def study_args(cfg):
     """A wider version of the signal engine used only to give the models more examples to learn from:
     both setups, both directions and a lower volume bar. Trades are still only taken on the real settings."""

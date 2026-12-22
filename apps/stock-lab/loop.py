@@ -99,7 +99,10 @@ def versus(champ, chall, days=None):
 
 def gate(champ, chall, completed):
     """History check: better by MARGIN in both the earlier two-thirds and the last third of the stored sessions."""
-    days = [d for d in sorted(set(champ.index) | set(chall.index)) if d <= completed]
+    # only sessions both histories can cover: a trial filed under a new engine starts with fresh history only,
+    # and the days before it would otherwise count as 0R for it against the live settings' remembered year
+    first = max(min(champ.index, default=""), min(chall.index, default="")) if len(champ) and len(chall) else ""
+    days = [d for d in sorted(set(champ.index) | set(chall.index)) if first <= d <= completed]
     if len(days) < 3 * GATE_MIN_DAYS:
         return None, dict(reason=f"waiting for history — needs {3 * GATE_MIN_DAYS} sessions, has {len(days)}")
     cut = days[int(len(days) * GATE_SPLIT)]

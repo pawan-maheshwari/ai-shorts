@@ -59,23 +59,8 @@ def ind_token():
 
 
 def nifty_intraday(yahoo_bars, proxy, daily):
-    """Real Nifty 5-min bars where Yahoo has them; before that the proxy ETF scaled to each day's Nifty close."""
-    parts = []
-    have = set(yahoo_bars.index.date) if yahoo_bars is not None and len(yahoo_bars) else set()
-    if proxy is not None and len(proxy) and daily is not None and len(daily):
-        close = pd.Series(daily.values, index=pd.to_datetime(daily.index).date)
-        for d, g in proxy.groupby(proxy.index.date):
-            if d in have or d not in close.index or not g.Close.iloc[-1]:
-                continue
-            k = float(close[d]) / float(g.Close.iloc[-1])
-            parts.append(g[["Open", "High", "Low", "Close"]] * k)
-    if have:
-        parts.append(yahoo_bars[["Open", "High", "Low", "Close"]])
-    if not parts:
-        return pd.DataFrame(columns=["Open", "High", "Low", "Close", "Volume"])
-    out = pd.concat(parts).sort_index()
-    out["Volume"] = 0.0
-    return out[~out.index.duplicated(keep="last")]
+    import indstocks as ind
+    return ind.nifty_intraday(yahoo_bars, proxy, daily)
 
 
 def main():

@@ -34,7 +34,7 @@ import requests
 EVENT_DAYS = 7
 TRADE_DAYS = 90
 SENTINEL_DAYS = 180
-MEMORY_DAYS = 180
+MEMORY_DAYS = 370           # a year of remembered signals for the agents to learn from (backfilled from INDstocks)
 PAGE = 1000                 # Supabase caps every REST response at "Max rows" (1000 by default) — always page
 SCHEMA_VERSION = 2
 

@@ -500,8 +500,24 @@ def narrate_cached(key, status, row_json, mood_json, sent_json, score_json, use_
 
 @st.cache_data(ttl=86400, show_spinner=False, max_entries=3)
 def intraday_history(demo, symbols, day):
-    """~59 sessions of 5-minute bars plus the index, downloaded once a day and shared by every study."""
-    data = ce.demo_intraday(days=45) if demo else ce.yahoo_intraday(list(symbols), 59)
+    """~59 sessions of 5-minute bars plus the index, downloaded once a day and shared by every study. Bars come
+    from INDstocks (INDmoney) when today's token is valid — the same feed the live tab trades on — else Yahoo;
+    any stock INDstocks misses is filled from Yahoo. Older sessions come from the learning memory."""
+    if demo:
+        data = ce.demo_intraday(days=45)
+    else:
+        data = {}
+        if ind_token():
+            try:
+                data = ind.merge(ind_past(tuple(symbols), 59, day),
+                                 ind.intraday(ind_token(), list(symbols), days=1, instr=ind_instruments(day)))
+            except Exception as e:
+                data = {}
+                get_store(False).log("Data", "error", f"INDstocks history failed, using Yahoo: {str(e)[:160]}",
+                                     dkey=f"ind-hist-err|{day}")
+        missing = [s_ for s_ in symbols if s_ not in data]
+        if missing:
+            data.update(ce.yahoo_intraday(missing, 59))
     if not data:
         return {}, {}
     return data, (ag.fetch_index(demo, data) if demo else fetch_index_cached(False, f"train-{day}"))
@@ -526,7 +542,8 @@ def history_cached(demo, symbols, day, args_key, _a):
     nb = ln.backfill_news(rows, store.sentinel_list(days=MEMORY_DAYS))
     MEMO.update(sig=dict(info, news_backfilled=nb, eng=eng, day=day))
     if info["memory_days"] or nb:
-        store.log("Coach", "memory", f"History: {info['fresh_days']} sessions from Yahoo + {info['memory_days']} "
+        _src = "INDstocks" if any(getattr(d_, "attrs", {}).get("source") == "indstocks" for d_ in data.values()) else "Yahoo"
+        store.log("Coach", "memory", f"History: {info['fresh_days']} sessions from {_src} + {info['memory_days']} "
                   f"remembered from the database ({info['n']} signals since {info['first_day']}); "
                   f"news filled in from the Sentinel archive on {nb}", detail=info, dkey=f"memory|{day}|{eng}")
     return rows, corr, stats
@@ -589,8 +606,7 @@ def study_cached(demo, symbols, day, study_key, _a):
 
 
 def _study_key(sa):
-    return (f"{ag.CACHE_VERSION}|{sa.min_relvol}|{sa.rr}|{sa.cost_pct}|{json.dumps(sa.strategy, sort_keys=True)}"
-            + (f"|{json.dumps(sa.race, sort_keys=True)}" if getattr(sa, "race", None) else ""))
+    return ag.study_key(sa)
 
 
 def _study(demo, symbols, day, cfg):

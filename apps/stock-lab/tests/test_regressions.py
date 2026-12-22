@@ -976,6 +976,33 @@ def test_export_nifty_uses_yahoo_where_it_can_and_scaled_proxy_before():
     assert (out[out.index.date == t2[0].date()].Close == 26005.0).all()     # Yahoo's real bars win
 
 
+def test_loop_gate_compares_only_sessions_both_histories_cover():
+    # 22 Dec 2026: the live settings now remember a year of sessions, while a trial under a new engine starts with
+    # ~59 fresh sessions; the days before it must not count as 0R for the trial
+    import loop as lp
+    days = [str(d.date()) for d in pd.bdate_range("2026-01-01", periods=120)]
+    champ = pd.Series(0.0, index=days)
+    chall = pd.Series(0.1, index=days[-40:])
+    ok, g = lp.gate(champ, chall, days[-1])
+    assert ok, g
+
+
+def test_backfill_files_rows_under_the_apps_engine_ids_and_dry_run_writes_nothing():
+    import stocklab_backfill as bf
+    import learning as ln
+    from store import Store
+    import tempfile
+    st_ = Store(path=os.path.join(tempfile.mkdtemp(), "t.db"))
+    dry = bf.Chunked(st_, dry=True)
+    assert dry.memory_upsert("sig", "e", [dict(key="k", day="2026-01-02", data={})]) and dry.wrote == 0
+    wet = bf.Chunked(st_, dry=False)
+    rows = [dict(key=f"k{i}", day="2026-01-02", data={"x": i}) for i in range(bf.CHUNK + 5)]
+    assert wet.memory_upsert("sig", "e", rows) and wet.wrote == len(rows)
+    assert len(st_.memory_list("sig", "e", days=10000)) == len(rows)
+    sa = ag.study_args(ag.merged({}))
+    assert ag.study_key(sa).startswith(str(ag.CACHE_VERSION))
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):
