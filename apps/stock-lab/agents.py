@@ -1407,7 +1407,7 @@ def _welch(a, b):
 
 def _paired(d):
     d = np.asarray(d, float)
-    if len(d) < 2 or d.std(ddof=1) == 0:
+    if len(d) < 2 or d.std(ddof=1) < 1e-9:           # rounding noise between equal results is not evidence
         return 0.0
     return float(d.mean() / (d.std(ddof=1) / math.sqrt(len(d))))
 
@@ -1439,6 +1439,55 @@ def _risk_z(with_, without, block=5, reps=400, seed=7):
         diffs[i] = _ret_dd(a[ix]) - _ret_dd(b[ix])
     sd = diffs.std(ddof=1)
     return float(obs / sd) if sd > 0 else 0.0
+
+
+def _wf_choice(T, cols, first, min_days=5):
+    """How well does an agent CHOOSE among its options (exit policies, execution windows)?
+    Each day it takes the option with the best average R over EARLIER days only (no peeking); until it has
+    `min_days` sessions of history it keeps `first`, the current setting, and those trades aren't judged.
+    The reference on each trade is the typical option: the middle (median) result of all options on that same
+    trade, so one very bad option can't make an ordinary choice look good. Returns
+    (current-setting R, picked R, typical-option R, mask of judged trades, share of judged trades on `first`)."""
+    cols = [first] + [c for c in cols if c != first]           # ties go to the current setting
+    vals = T[cols].to_numpy(float)
+    finite = np.isfinite(vals).all(axis=1)                     # a trade missing any option's result isn't judged
+    D = pd.DataFrame(vals[finite], columns=cols).assign(day=T.day.values[finite])   # plain frame: no attrs
+    order = sorted(T.day.unique())
+    g = D.groupby("day")
+    past_mean = (g[cols].sum().reindex(order, fill_value=0.0).cumsum().shift(1)
+                 .div(g.size().reindex(order, fill_value=0).cumsum().shift(1).replace(0, np.nan), axis=0))
+    n_before = pd.Series(range(len(order)), index=order)
+    pick = past_mean.apply(lambda r: r.idxmax() if r.notna().any() else first, axis=1)
+    pick[n_before < min_days] = first
+    picked = T.day.map(pick).values
+    ok = (T.day.map(n_before) >= min_days).values & finite
+    col_ix = {c: i for i, c in enumerate(cols)}
+    r_pick = vals[np.arange(len(T)), [col_ix[c] for c in picked]]
+    r_mid = np.full(len(T), np.nan)
+    r_mid[finite] = np.median(vals[finite], axis=1)
+    on_first = float((picked[ok] == first).mean()) if ok.any() else np.nan
+    return vals[:, 0], r_pick, r_mid, ok, on_first
+
+
+CHOICE_MIN_R = 0.02     # a gain or loss smaller than this per trade is too small to matter, however steady
+
+
+def _choice_evidence(r_cur, r_pick, r_mid, ok):
+    """Score a chooser on the setting that is really traded and on its own day-by-day picks, both against the
+    typical option. The weaker of the two sets the score and the effect shown, so a setting chosen with
+    hindsight can't score high. A difference under CHOICE_MIN_R per trade counts as none."""
+    d_cur, d_pick = (r_cur - r_mid)[ok], (r_pick - r_mid)[ok]
+    z_cur, z_pick = (_paired(x) if len(x) and abs(x.mean()) >= CHOICE_MIN_R else 0.0 for x in (d_cur, d_pick))
+    d = d_cur if z_cur <= z_pick else d_pick
+    return evidence(min(z_cur, z_pick), int(ok.sum())), (float(d.mean()) if len(d) else np.nan)
+
+
+def _cap_at(ev, z):
+    """A warning that the plain default does better must not sit under a high score: cap at that comparison."""
+    lim = evidence(z, ev.get("n") or 0)
+    if ev.get("score") is not None and lim.get("score") is not None and lim["score"] < ev["score"]:
+        ev.update(score=lim["score"], z=z)
+    return ev
 
 
 def evidence(z, n, min_n=20):
@@ -1742,23 +1791,31 @@ def scorecard(rows, cfg, live=None, corr_by_day=None, risk_rs=1000.0, warmup=10,
     cur = ex_tab[ex_tab.policy == cfg["exit_policy"]].iloc[0]
     best = ex_tab.sort_values("exp", ascending=False).iloc[0]
     alts = ex_tab[ex_tab.policy != "fixed"].sort_values("exp", ascending=False)
+    # Score: does the Exit agent choose well? The traded policy and its own day-by-day picks (earlier days only)
+    # are both compared with the typical (median) policy on the same trades; the weaker counts.
+    # (Comparing the fixed exit with itself always gave 0, so a good choice could never show.)
+    xc, xp, xa, xok, x_first = _wf_choice(T, ["r_" + p for p in EXIT_POLICIES], "r_" + cfg["exit_policy"])
+    ev_x, eff_x = _choice_evidence(xc, xp, xa, xok)
+    det = (f"On {int(xok.sum())} trades: {cfg['exit_policy']} averaged {xc[xok].mean():+.2f}R per trade and its own "
+           f"day-by-day picks (from earlier days only) {xp[xok].mean():+.2f}R, vs {xa[xok].mean():+.2f}R for a typical "
+           f"policy; the picks matched {cfg['exit_policy']} on {x_first * 100:.0f}% of them. " if xok.any() else "")
     if cfg["exit_policy"] != "fixed":
-        ev_x = evidence(cur.z, len(T))
-        det = f"Active policy averages {cur.exp:+.2f}R per trade vs fixed {T.r_fixed.mean():+.2f}R on the same trades."
+        det += f"Active policy averages {cur.exp:+.2f}R per trade vs fixed {T.r_fixed.mean():+.2f}R on the same trades."
     elif alts.iloc[0].z < 1:
-        ev_x = dict(evidence(0.0, len(T)), grade="Fixed exit is best so far", tone="good")
-        det = (f"Every alternative did worse on the same trades (from {alts.iloc[0].vs_fixed:+.2f}R to "
-               f"{alts.iloc[-1].vs_fixed:+.2f}R per trade), so the Exit agent keeps the fixed exit.")
+        if ev_x.get("score") is not None and ev_x["score"] >= 50:
+            ev_x["grade"] = "Fixed exit is best so far — " + ev_x["grade"].lower()
+        det += (f"Every alternative did worse than fixed (from {alts.iloc[0].vs_fixed:+.2f}R to "
+                f"{alts.iloc[-1].vs_fixed:+.2f}R per trade), so it keeps the fixed exit.")
     else:
-        ev_x = evidence(alts.iloc[0].z, len(T))
-        det = f"{alts.iloc[0].policy} beats fixed by {alts.iloc[0].vs_fixed:+.2f}R per trade — see proposals."
-    agents["Exit"] = dict(ev_x, on=True, setting=f"Policy: {cfg['exit_policy']}", effect=cur.vs_fixed,
-                          effect_label="per trade vs fixed exit", detail=det)
-    if cfg["exit_policy"] != "fixed" and ev_x.get("score") is not None and ev_x["score"] < 50:
-        agents["Exit"]["grade"] = (f"Fixed exit does better — {cfg['exit_policy']} costs "
-                                   f"{abs(cur.vs_fixed):.2f}R per trade; switch back to fixed")
-    agents["Exit"]["vs"] = ("the fixed exit (stop, target or 15:15) on the same trades" if cfg["exit_policy"] != "fixed"
-                            else "every other exit policy on the same trades")
+        det += f"{alts.iloc[0].policy} beats fixed by {alts.iloc[0].vs_fixed:+.2f}R per trade — see proposals."
+    agents["Exit"] = dict(ev_x, on=True, setting=f"Policy: {cfg['exit_policy']}",
+                          effect=eff_x, effect_label="per trade vs a typical exit policy", detail=det,
+                          current_vs_fixed=float(cur.vs_fixed), no_rs=True)
+    if cfg["exit_policy"] != "fixed" and cur.z <= -1:
+        _cap_at(agents["Exit"], cur.z).update(tone="bad", grade=f"Fixed exit does better — {cfg['exit_policy']} costs "
+                                                f"{abs(cur.vs_fixed):.2f}R per trade; switch back to fixed")
+    agents["Exit"]["vs"] = ("a typical exit policy (the middle result of all policies on the same trades); the traded "
+                            "policy and its own picks made from earlier days only must both beat it")
     # Risk — daily P&L and drawdown with and without the rules
     r_r, w_r, why_r = _apply(T, cfg, corr_by_day, False, False, "fixed", True)
     m_r = _metrics(r_r, w_r, ts)
@@ -1811,18 +1868,31 @@ def scorecard(rows, cfg, live=None, corr_by_day=None, risk_rs=1000.0, warmup=10,
                                z=_paired(d), win=(T[f"w_{w}"] > 0).mean(), n=len(T)))
         win_tab = pd.DataFrame(rows_w)
         hold = T["w_0"]
-        dz = _paired(cur_w - hold) if W else 0.0
-        ev_t = evidence(dz, len(T)) if W else dict(evidence(0.0, len(T)), grade="Holding to the plan")
-        if W and ev_t.get("score") is not None and ev_t["score"] < 50:
-            ev_t["grade"] = (f"Holding to the plan does better — closing after {WINDOW_TEXT[W].lower()} cuts winners "
-                             f"by {abs((cur_w - hold).mean()):.2f}R per trade")
-        agents["Trader"] = dict(ev_t, vs="holding each trade to its stop, target or 15:15 on the same recommendations",
+        # Score: does the Trader choose its execution window well? Same rule as Exit, against the typical window.
+        tc, tp, ta, tok, t_first = _wf_choice(T, [f"w_{w}" for w in WINDOWS], f"w_{W}")
+        ev_t, eff_t = _choice_evidence(tc, tp, ta, tok)
+        if W and _paired(cur_w - hold) <= -1:
+            _cap_at(ev_t, _paired(cur_w - hold)).update(tone="bad", grade=f"Holding to the plan does better — closing after {WINDOW_TEXT[W].lower()} "
+                                          f"cuts winners by {abs((cur_w - hold).mean()):.2f}R per trade")
+        elif not W and ev_t.get("score") is not None and ev_t["score"] >= 50:
+            ev_t["grade"] = "Holding to the plan — " + ev_t["grade"].lower()
+        agents["Trader"] = dict(ev_t, vs="a typical execution window (the middle result of all windows on the same "
+                                         "recommendations); the traded window and its own picks made from earlier days "
+                                         "only must both beat it",
                                 on=True, setting=f"Execution window: {WINDOW_TEXT[W]} · exit policy {cfg['exit_policy']}",
-                                effect=(cur_w - hold).mean() if W else 0.0, effect_label="per trade vs holding to the plan",
-                                detail=f"Closing at the window averaged {cur_w.mean():+.2f}R per trade vs {hold.mean():+.2f}R "
-                                       f"if held to stop/target/15:15. Best window tested: "
-                                       f"{win_tab.sort_values('exp', ascending=False).iloc[0].label} "
-                                       f"({win_tab.exp.max():+.2f}R).")
+                                effect=eff_t,
+                                effect_label="per trade vs a typical execution window", no_rs=True,
+                                current_vs_hold=float((cur_w - hold).mean()) if W else 0.0,
+                                detail=(f"On {int(tok.sum())} trades: {WINDOW_TEXT[W].lower()} averaged "
+                                        f"{tc[tok].mean():+.2f}R per trade and its own day-by-day picks (from earlier days "
+                                        f"only) {tp[tok].mean():+.2f}R, vs {ta[tok].mean():+.2f}R for a typical window; "
+                                        f"the picks matched the current window on {t_first * 100:.0f}% of them. "
+                                        if tok.any() else "")
+                                       + (f"Closing at the current window averaged {cur_w.mean():+.2f}R per trade vs "
+                                          f"{hold.mean():+.2f}R if held to stop/target/15:15. " if W else "")
+                                       + f"Best window tested: "
+                                         f"{win_tab.sort_values('exp', ascending=False).iloc[0].label} "
+                                         f"({win_tab.exp.max():+.2f}R).")
     agents["Narrator"] = dict(score=None, grade="Informational — doesn't change trades", tone="mid", n=None, z=None,
                               on=True, setting="Explains each signal", effect=np.nan, effect_label="", detail=
                               "Measured by whether you find it useful, not by profit.")
