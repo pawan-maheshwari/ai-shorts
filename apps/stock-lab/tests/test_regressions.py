@@ -818,6 +818,67 @@ def test_switch_back_warning_never_sits_under_a_high_score():
     assert ag._cap_at(ev, -1.5)["score"] < 50
 
 
+def _curve_sc(day_r):
+    """A minimal scorecard whose system curve gives these R per session."""
+    days = sorted(day_r)
+    ts = pd.to_datetime(days) + pd.Timedelta(hours=10)
+    return {"curves": pd.DataFrame({"ts": ts, "With agents (active config)": np.cumsum([day_r[d] for d in days])})}
+
+
+def test_requested_trials_cover_the_three_fixes_and_stop_once_live():
+    # 22 Dec 2026: the reviewer asked to paper-test a minimum stop, the Coach acting on trades, and skipping
+    # risk-off / volatile markets
+    P = ag.requested_trials(ag.merged({}))
+    changes = [p["change"] for p in P]
+    assert {"min_stop_pct": 0.5} in changes and {"coach_filter": True, "edge_sizing": True} in changes
+    mood = next(c for c in changes if "mults" in c)
+    assert mood["mults"] == {"Risk-off": 0.0, "Volatile": 0.0}
+    import loop as lp
+    live = ag.merged({"mults": dict(ag.DEFAULT_MULTS, Choppy=0.5)})
+    after = ag.merged(lp.apply_change(live, mood))       # the other moods keep their live multipliers
+    assert after["mults"]["Choppy"] == 0.5 and after["mults"]["Risk-off"] == 0 and after["mults"]["Risk-on"] == 1.0
+    assert all(p["shadow"] and p["id"].startswith("Requested:") for p in P)
+    done = ag.merged({"min_stop_pct": 0.5, "coach_filter": True, "edge_sizing": True,
+                      "mults": dict(ag.DEFAULT_MULTS, **{"Risk-off": 0.0, "Volatile": 0.0})})
+    assert ag.requested_trials(done) == []
+
+
+def test_requested_trial_is_paper_traded_even_if_the_history_check_fails():
+    import loop as lp
+    days = [str(d.date()) for d in pd.bdate_range("2026-10-01", periods=30)]
+    champ = _curve_sc({d: 0.1 for d in days})
+    worse = _curve_sc({d: 0.0 for d in days})
+    props = [dict(id="Requested:x", title="asked for", change={"x": 1}, shadow=True),
+             dict(id="Agent:y", title="found by an agent", change={"y": 1})]
+    S, changed = lp.step(None, props, champ, lambda prm: worse, {"version": 1, "active": {}}, days[-1], days[-1])
+    assert changed
+    assert S["trials"]["Requested:x"]["status"] == "shadow"
+    assert "paper-traded anyway" in S["trials"]["Requested:x"]["gate"]["reason"]
+    assert S["trials"]["Agent:y"]["status"] == "retired"
+    assert lp.maturity(S)["passed_gate"] == 0             # paper-traded on request is not a pass
+
+
+def test_requested_trials_do_not_take_the_agents_shadow_slots_or_come_back_forced():
+    import loop as lp
+    days = [str(d.date()) for d in pd.bdate_range("2026-10-01", periods=30)]
+    champ = _curve_sc({d: 0.0 for d in days})
+    better = _curve_sc({d: 0.1 for d in days})
+    worse = _curve_sc({d: -0.1 for d in days})
+    props = [dict(id=f"Requested:{i}", title=f"asked {i}", change={"r": i}, shadow=True) for i in range(3)]
+    props += [dict(id=f"Agent:{i}", title=f"idea {i}", change={"a": i}) for i in range(lp.MAX_SHADOWS)]
+    score = lambda prm: better if "a" in prm else worse
+    S, _ = lp.step(None, props, champ, score, {"version": 1, "active": {}}, days[-1], days[-1])
+    st = {k: t["status"] for k, t in S["trials"].items()}
+    assert all(st[f"Agent:{i}"] == "shadow" for i in range(lp.MAX_SHADOWS)), st
+    assert all(st[f"Requested:{i}"] == "shadow" for i in range(3)), st
+    # after a failed shadow run and the cooldown, a requested trial goes through the normal history check
+    t = S["trials"]["Requested:0"]
+    t.update(status="retired", until="2000-01-01")
+    S["last_day"] = None
+    S, _ = lp.step(S, props[:1], champ, score, {"version": 1, "active": {}}, days[-1], days[-1])
+    assert S["trials"]["Requested:0"]["status"] == "retired"
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):

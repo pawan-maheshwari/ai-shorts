@@ -118,6 +118,15 @@ def gate(champ, chall, completed):
 
 
 # ----------------------------------------------------------------------------- state machine
+def apply_change(base, change):
+    """Settings with a proposed change applied. Mood multipliers merge into the current ones, so a change that
+    names two moods leaves the others as they are."""
+    out = {**(base or {}), **(change or {})}
+    if isinstance((change or {}).get("mults"), dict) and isinstance((base or {}).get("mults"), dict):
+        out["mults"] = {**base["mults"], **change["mults"]}
+    return out
+
+
 def empty_state():
     return dict(trials={}, audits={}, seen_version=None, last_day=None, log=[])
 
@@ -187,11 +196,16 @@ def step(S, props, champ_sc, score, cfg_state, today, completed):
         old = T.get(pid)
         if old and old["status"] != "waiting" and not (old["status"] == "retired" and old.get("until", "") < today):
             continue
-        cand = {**active, **(p.get("change") or {})}
+        cand = apply_change(active, p.get("change"))
         r = daily_r(score(cand))
         ok, g = gate(champ, r, completed)
+        gate_ok = ok
+        forced = bool(ok is False and p.get("shadow") and not (old and old.get("start")))
+        if forced:                    # a reviewer asked for it: paper-trade it once anyway, and keep the verdict
+            ok, g = True, dict(g, reason=g["reason"] + " — paper-traded anyway, as a reviewer asked")
         T[pid] = dict(id=pid, agent=p.get("agent", ""), title=p.get("title", ""), why=p.get("why", ""),
-                      change=p.get("change") or {}, admitted=today, gate=g, stats=None,
+                      change=p.get("change") or {}, admitted=today, gate=g, gate_ok=gate_ok, stats=None,
+                      requested=forced or bool(p.get("shadow") and ok),
                       status="waiting" if ok is None else "queued" if ok else "retired",
                       until=None if ok in (None, True) else str((pd.Timestamp(today) + pd.Timedelta(days=COOLDOWN_DAYS)).date()))
         if not (old and old["status"] == "waiting" and ok is None):
@@ -199,16 +213,20 @@ def step(S, props, champ_sc, score, cfg_state, today, completed):
                                                           f"gate {'passed' if ok else 'failed'} — {g['reason']}"))
 
     # -- shadow: start queued trials (max MAX_SHADOWS at once), update running ones
+    # trials a reviewer asked for run on top of the MAX_SHADOWS slots, so they never hold the agents' own ideas back
     running = [t for t in T.values() if t["status"] == "shadow"]
+    n_own = sum(not t.get("requested") for t in running)
     for t in sorted((t for t in T.values() if t["status"] == "queued"),
                     key=lambda t: -((t["gate"].get("late") or {}).get("diff") or 0)):
-        if len(running) >= MAX_SHADOWS:
-            break
+        if not t.get("requested"):
+            if n_own >= MAX_SHADOWS:
+                continue
+            n_own += 1
         t["status"], t["start"] = "shadow", completed
         running.append(t)
         _log(S, today, f"Shadow trading started: {t['title']}")
     for t in running:
-        r = daily_r(score({**active, **t["change"]}))
+        r = daily_r(score(apply_change(active, t["change"])))
         days = _days_after([champ, r], t["start"], completed)
         st_ = versus(champ, r, days)
         t["stats"] = st_
@@ -248,7 +266,8 @@ def maturity(S):
     T = list((S or {}).get("trials", {}).values())
     A = list((S or {}).get("audits", {}).values())
     gated = [t for t in T if t.get("gate")]
-    passed = [t for t in gated if t["status"] != "retired" or t.get("start")]
+    passed = [t for t in gated if (t["gate_ok"] is True if t.get("gate_ok") is not None
+                                   else t["status"] != "retired" or t.get("start"))]
     return dict(tested=len(gated), passed_gate=len(passed),
                 shadow=sum(t["status"] == "shadow" for t in T), ready=sum(t["status"] == "ready" for t in T),
                 promoted=sum(t["status"] == "promoted" for t in T),
