@@ -959,6 +959,23 @@ def test_requested_trials_do_not_take_the_agents_shadow_slots_or_come_back_force
     assert S["trials"]["Requested:0"]["status"] == "retired"
 
 
+def test_export_nifty_uses_yahoo_where_it_can_and_scaled_proxy_before():
+    # 22 Dec 2026: the study export can now reach back a year on INDstocks, but Yahoo's Nifty 5-min bars stop at
+    # ~59 sessions, so earlier days use NIFTYBEES bars scaled to that day's Nifty close
+    import stocklab_export as ex
+    t1 = pd.date_range("2026-06-01 09:15", periods=3, freq="5min")
+    t2 = pd.date_range("2026-06-02 09:15", periods=3, freq="5min")
+    proxy = pd.DataFrame({"Open": [250, 251, 252, 260, 261, 262.0], "High": 0, "Low": 0, "Close": [250, 251, 250, 260, 262, 261.0],
+                          "Volume": 1}, index=t1.append(t2))
+    proxy[["High", "Low"]] = proxy[["Close", "Close"]].values
+    yahoo = pd.DataFrame({"Open": 26000.0, "High": 26010.0, "Low": 25990.0, "Close": 26005.0, "Volume": 0.0}, index=t2)
+    daily = pd.Series([25000.0, 26005.0], index=pd.to_datetime(["2026-06-01", "2026-06-02"]))
+    out = ex.nifty_intraday(yahoo, proxy, daily)
+    d1 = out[out.index.date == t1[0].date()]
+    assert abs(d1.Close.iloc[-1] - 25000.0) < 1e-6 and abs(d1.Close.iloc[0] - 25000.0) < 1e-6
+    assert (out[out.index.date == t2[0].date()].Close == 26005.0).all()     # Yahoo's real bars win
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):
