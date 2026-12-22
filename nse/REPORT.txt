@@ -1,0 +1,6 @@
+weekdays tried=265 symbols=35
+fo_oi: 249 days, 8715 rows
+delivery: 265 days, 9275 rows
+participant: 249 days, 1245 rows
+indices: 249 days, 38774 rows
+results: ok (375 meetings, 0 stocks refused)
