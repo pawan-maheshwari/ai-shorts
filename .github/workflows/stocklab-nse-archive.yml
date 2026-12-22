@@ -2,14 +2,11 @@ name: Stock Lab NSE archive (research)
 
 # Downloads a year of NSE's public end-of-day archives (F&O open interest, delivery %, participant-wise open
 # interest, index closes, results dates) to the stocklab-nse branch for offline research (desk redesign, phase 2).
-# Read-only towards the app and its database; needs no secrets.
+# Read-only towards the app and its database; needs no secrets. Study it with tools/stocklab_phase2_study.py.
 on:
   workflow_dispatch:
     inputs:
       days: {description: "Calendar days back from today", default: "370"}
-  push:
-    branches: [stocklab-desk-phase2]
-    paths: ["tools/stocklab_nse_archive.py", ".github/workflows/stocklab-nse-archive.yml"]
 
 permissions:
   contents: write
@@ -30,5 +27,5 @@ jobs:
         run: |
           mkdir -p /tmp/out && cp -r nse/. /tmp/out/
           git config user.name "stocklab-bot" && git config user.email "actions@github.com"
-          git checkout --orphan stocklab-nse && git rm -rqf . && cp -r /tmp/out/. . && git add -A
+          git checkout --orphan stocklab-nse && git rm -rqf . && git clean -fdxq && cp -r /tmp/out/. . && git add -A
           git commit -qm "NSE archive $(date -u +%FT%TZ)" && git push -qf origin stocklab-nse
