@@ -983,8 +983,12 @@ def test_loop_gate_compares_only_sessions_both_histories_cover():
     days = [str(d.date()) for d in pd.bdate_range("2026-01-01", periods=120)]
     champ = pd.Series(0.0, index=days)
     chall = pd.Series(0.1, index=days[-40:])
-    ok, g = lp.gate(champ, chall, days[-1])
+    assert not lp.gate(champ, chall, days[-1])[0]                      # whole year: trial looks worse
+    ok, g = lp.gate(champ, chall, days[-1], start=days[-40])           # only what both cover
     assert ok, g
+    # a trial that simply sits out early sessions keeps them: coverage comes from the history, not from trades
+    sc = {"period": (days[0], days[-1])}
+    assert lp.covers_from(sc) == days[0] and lp.covers_from(None) == ""
 
 
 def test_backfill_files_rows_under_the_apps_engine_ids_and_dry_run_writes_nothing():

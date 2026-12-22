@@ -33,8 +33,9 @@ import requests
 
 EVENT_DAYS = 7
 TRADE_DAYS = 90
-SENTINEL_DAYS = 180
+SENTINEL_DAYS = 370         # as long as the learning memory, so remembered signals keep their news label
 MEMORY_DAYS = 370           # a year of remembered signals for the agents to learn from (backfilled from INDstocks)
+MEMORY_MAX_ROWS = 300_000   # rows read back per memory kind (a year of practice signals stays well under)
 PAGE = 1000                 # Supabase caps every REST response at "Max rows" (1000 by default) — always page
 SCHEMA_VERSION = 2
 
@@ -667,10 +668,14 @@ class Store:
                 p = {"select": "key,day,symbol,data", "kind": f"eq.{kind}", "day": f"gte.{since}"}
                 if eng is not None:
                     p["eng"] = f"eq.{eng}"
-                rows = self._get("stocklab_memory", p, "day.asc,key.asc", max_rows=100_000)
+                # newest first, so if the cap is ever reached it is the oldest sessions that are left out
+                rows = self._get("stocklab_memory", p, "day.desc,key.desc", max_rows=MEMORY_MAX_ROWS)
                 if rows is None:
                     self._fail(strict)
                     return []
+                if len(rows) >= MEMORY_MAX_ROWS:
+                    self._err(RuntimeError(f"learning memory '{kind}' hit {MEMORY_MAX_ROWS:,} rows; oldest left out"))
+                rows = rows[::-1]
             else:
                 q = "select key,day,symbol,data from stocklab_memory where kind = ? and day >= ?"
                 args = [kind, since]

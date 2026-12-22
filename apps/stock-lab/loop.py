@@ -97,12 +97,17 @@ def versus(champ, chall, days=None):
                 z=_paired_z(d), champ_total=float(a.sum()), chall_total=float(b.sum()))
 
 
-def gate(champ, chall, completed):
-    """History check: better by MARGIN in both the earlier two-thirds and the last third of the stored sessions."""
-    # only sessions both histories can cover: a trial filed under a new engine starts with fresh history only,
-    # and the days before it would otherwise count as 0R for it against the live settings' remembered year
-    first = max(min(champ.index, default=""), min(chall.index, default="")) if len(champ) and len(chall) else ""
-    days = [d for d in sorted(set(champ.index) | set(chall.index)) if first <= d <= completed]
+def covers_from(sc):
+    """First session a scorecard's history covers (traded or not), 'YYYY-MM-DD', or '' when unknown."""
+    p = (sc or {}).get("period") or ("",)
+    return str(p[0])[:10]
+
+
+def gate(champ, chall, completed, start=""):
+    """History check: better by MARGIN in both the earlier two-thirds and the last third of the stored sessions.
+    start = first session both histories cover: a trial filed under a new engine starts with fresh history only,
+    and the remembered days before it would otherwise count as 0R for it against the live settings."""
+    days = [d for d in sorted(set(champ.index) | set(chall.index)) if (start or "") <= d <= completed]
     if len(days) < 3 * GATE_MIN_DAYS:
         return None, dict(reason=f"waiting for history — needs {3 * GATE_MIN_DAYS} sessions, has {len(days)}")
     cut = days[int(len(days) * GATE_SPLIT)]
@@ -200,8 +205,9 @@ def step(S, props, champ_sc, score, cfg_state, today, completed):
         if old and old["status"] != "waiting" and not (old["status"] == "retired" and old.get("until", "") < today):
             continue
         cand = apply_change(active, p.get("change"))
-        r = daily_r(score(cand))
-        ok, g = gate(champ, r, completed)
+        r_sc = score(cand)
+        r = daily_r(r_sc)
+        ok, g = gate(champ, r, completed, max(covers_from(champ_sc), covers_from(r_sc)))
         gate_ok = ok
         forced = bool(ok is False and p.get("shadow") and not (old and old.get("start")))
         if forced:                    # a reviewer asked for it: paper-trade it once anyway, and keep the verdict

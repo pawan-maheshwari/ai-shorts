@@ -240,6 +240,13 @@ def ind_past(symbols, days, day):
     return ind.intraday(ind_token(), list(symbols), days=days, instr=ind_instruments(day), end=end)
 
 
+def ind_gaps(data, symbols, day):
+    """Stocks to fill from Yahoo: missing from INDstocks, or with no bars before today (the history call missed
+    them while today's call did not), so a stock is never left with one session of history."""
+    d0 = pd.Timestamp(day).date()
+    return [s_ for s_ in symbols if s_ not in data or not len(data[s_]) or data[s_].index.min().date() >= d0]
+
+
 @st.cache_data(ttl=3600, show_spinner=False, max_entries=12)
 def fetch_intraday(symbols, demo, days, token):
     """token changes whenever a refresh is due, so a new token = a fresh download.
@@ -257,7 +264,7 @@ def fetch_intraday(symbols, demo, days, token):
             data = {}
             get_store(False).log("Data", "error", f"INDstocks bars failed, using Yahoo: {str(e)[:160]}",
                                  dkey=f"ind-err|{now_ist():%Y%m%d%H}")
-    missing = [s_ for s_ in symbols if s_ not in data]
+    missing = ind_gaps(data, symbols, f"{now_ist():%Y-%m-%d}") if days > 1 else [s_ for s_ in symbols if s_ not in data]
     if missing:
         data.update(ce.yahoo_intraday(missing, days))
     return data, pd.Timestamp.now(tz=ce.IST)
@@ -515,7 +522,7 @@ def intraday_history(demo, symbols, day):
                 data = {}
                 get_store(False).log("Data", "error", f"INDstocks history failed, using Yahoo: {str(e)[:160]}",
                                      dkey=f"ind-hist-err|{day}")
-        missing = [s_ for s_ in symbols if s_ not in data]
+        missing = ind_gaps(data, symbols, day)
         if missing:
             data.update(ce.yahoo_intraday(missing, 59))
     if not data:
@@ -530,6 +537,9 @@ def history_cached(demo, symbols, day, args_key, _a):
     if not data:
         return [], {}, []
     rows, corr = ag.replay(data, idx, _a)
+    _srcs = {s_: getattr(df_, "attrs", {}).get("source", "demo" if demo else "yahoo") for s_, df_ in data.items()}
+    for r_ in rows:            # which feed each remembered signal was replayed from (INDstocks or Yahoo)
+        r_["features"] = dict(r_["features"], _src=_srcs.get(r_["symbol"]))
     store = get_store(demo)
     eng = ENG_ID if args_key == ARGS_KEY else ln.eng_id(args_key)
     ln.tag_engine(rows, eng)
@@ -542,7 +552,8 @@ def history_cached(demo, symbols, day, args_key, _a):
     nb = ln.backfill_news(rows, store.sentinel_list(days=MEMORY_DAYS))
     MEMO.update(sig=dict(info, news_backfilled=nb, eng=eng, day=day))
     if info["memory_days"] or nb:
-        _src = "INDstocks" if any(getattr(d_, "attrs", {}).get("source") == "indstocks" for d_ in data.values()) else "Yahoo"
+        _n_ind = sum(v_ == "indstocks" for v_ in _srcs.values())
+        _src = f"INDstocks ({_n_ind} stocks) / Yahoo ({len(_srcs) - _n_ind})" if _n_ind else "Yahoo"
         store.log("Coach", "memory", f"History: {info['fresh_days']} sessions from {_src} + {info['memory_days']} "
                   f"remembered from the database ({info['n']} signals since {info['first_day']}); "
                   f"news filled in from the Sentinel archive on {nb}", detail=info, dkey=f"memory|{day}|{eng}")
@@ -1221,6 +1232,21 @@ RISK_RS = A.capital * A.risk_pct / 100
 ARGS_KEY = ag.engine_key(CFG)               # exact engine settings — keys today's caches
 ENG_ID = ln.eng_id(ag.learning_key(CFG, CFG_BASE))   # stable across the panel's daily re-tuning — keys memory
 PLAN = ag.plan_key(CFG)
+
+
+@st.cache_data(ttl=86400, show_spinner=False, max_entries=4)
+def record_engines(sig, study, cfg_json, day):
+    """Once a day (or when they change): tell the history backfill (tools/stocklab_backfill.py) exactly which
+    settings and engine ids the agents read their memory under."""
+    try:
+        return bool(STORE.kv_set("learning_engines", dict(sig=sig, study=study, cfg=json.loads(cfg_json), day=day)))
+    except Exception:
+        return False
+
+
+if not demo and not CFG_STATE.get("offline"):
+    record_engines(ENG_ID, ln.eng_id("study|" + ag.study_key(ag.study_args(CFG))), json.dumps(CFG, sort_keys=True),
+                   f"{now_ist():%Y-%m-%d}")
 ENGINE_SETUPS = ([a_["name"] for a_ in CFG["race"]] if CFG.get("race") else
                  [rs.FAMILIES[CFG["strategy"]["fam"]][0]] if CFG.get("strategy") else ["ORB", "VWAP"])
 FOCUS_N = int(CFG.get("focus_n") or 0) if CFG.get("race") else 0
