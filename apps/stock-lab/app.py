@@ -24,7 +24,7 @@ def _fresh_local_modules():
     """Streamlit Cloud keeps imported helper modules in memory across redeploys, so an update can run new
     app.py against old store/agents code. Reload any local module whose file changed since it was loaded."""
     here = os.path.dirname(os.path.abspath(__file__))
-    for name in ("access", "carbon", "cheetah_engine", "store", "models", "research", "learning", "loop", "nse_mcp", "agents", "desk", "premarket", "postmarket", "morning", "swing", "indstocks", "gold"):  # dependency order; every local module app.py imports must be listed (tests check)
+    for name in ("access", "carbon", "cheetah_engine", "store", "models", "exitpick", "research", "learning", "loop", "nse_mcp", "agents", "desk", "premarket", "postmarket", "morning", "swing", "indstocks", "gold"):  # dependency order; every local module app.py imports must be listed (tests check)
         mod = sys.modules.get(name)
         path = os.path.join(here, name + ".py")
         if mod is None or not os.path.exists(path):
@@ -701,6 +701,18 @@ def brain_cached(demo, symbols, day, study_key, plan, kind, _cfg):
         get_store(demo).log("Coach", "training", f"{ag.BRAINS[kind]} refitted on {b.n} practice signals "
                             f"(base win rate {b.p0 * 100:.0f}%)", dkey=f"brain|{day}|{kind}|{plan}|{study_key}")
     return b
+
+
+@st.cache_resource(ttl=86400, show_spinner=False, max_entries=4)
+def exit_picker_cached(demo, symbols, day, args_key, plan, _cfg, _a):
+    """The Exit agent's per-trade model: tested walk-forward on earlier days, then refitted once a day on every
+    finished trade. Used live only while the test shows it beats the single exit policy."""
+    rows, _, _ = history_cached(demo, symbols, day, args_key, _a)
+    xp_ = ag.fit_exit_picker(rows, _cfg)
+    get_store(demo).log("Exit", "training", ("Per-trade exit model is live: " if xp_["live"] else
+                                             "Per-trade exit model not used yet: ") + xp_["why"],
+                        dkey=f"exitmodel|{day}|{plan}|{args_key}|{xp_['live']}")
+    return xp_
 
 
 @st.cache_data(ttl=3600, show_spinner=False, max_entries=24)
@@ -1545,6 +1557,10 @@ with tab_i:
         WIN = int(CFG.get("paper_window_min", 0) or 0)
         idd = ag.index_day(idx, day)
         policy = CFG["exit_policy"]
+        XP = None                                           # Exit agent's per-trade model (only if it has proven itself)
+        if CFG.get("exit_per_trade") and len(sig):
+            with st.spinner("Exit agent is checking its per-trade model (once a day)…"):
+                XP = exit_picker_cached(demo, symbols, day_s, ARGS_KEY, PLAN, CFG, A)
         sig["key"] = [ag.trade_key(day, a_, b_, c_) for a_, b_, c_ in zip(sig.symbol, sig.setup, sig.side)]
         sig["qty_base"] = sig.qty
         for ix, r in sig.iterrows():
@@ -1555,7 +1571,15 @@ with tab_i:
             dl = r.signal_time + pd.Timedelta(minutes=WIN) if WIN else None
             sims = {p: ag.simulate_exit(g, sd, p, A, dl) for p in ag.EXIT_POLICIES}
             plain = ag.simulate_exit(g, sd, "fixed", A)      # Coach learns from the plain plan, as in the replay
-            act = sims[policy]
+            info = dict(relvol=r.relvol, gap_pct=r.gap_pct, or_pct=(r.or_high - r.or_low) / g.Open.iloc[0] * 100)
+            m_at = ag.pulse(idx, day, asof=r.signal_time, mults=CFG["mults"])
+            x_now = ag.model_features(g, sd, info, idd, m_at)
+            pol, pol_gain = (XP["picker"].pick(x_now) if XP and XP["live"] and XP["picker"] is not None
+                             else (policy, 0.0))
+            if pol != policy:
+                store.log("Exit", "choose", f"{r.symbol} {r.setup}: {pol} exit for this trade instead of {policy} "
+                          f"(model expects {pol_gain:+.2f}R better)", symbol=r.symbol, dkey=f"exitpick|{key}|{pol}")
+            act = sims[pol]
             status = ag.exit_status(act)
             closed = status != "OPEN"
             sig.at[ix, "status"] = status
@@ -1563,10 +1587,8 @@ with tab_i:
             sv = sents.get(r.symbol)
             news = ("unknown" if sv is None or sv["level"] == "UNCHECKED" else
                     "event" if sv["level"] in ("WATCH", "HIGH") else "clear")
-            info = dict(relvol=r.relvol, gap_pct=r.gap_pct, or_pct=(r.or_high - r.or_low) / g.Open.iloc[0] * 100)
-            m_at = ag.pulse(idx, day, asof=r.signal_time, mults=CFG["mults"])
             feats = ag.signal_features(g, sd, info, idd, news, mood=m_at["regime"])
-            feats["_x"] = ag.model_features(g, sd, info, idd, m_at)
+            feats["_x"] = x_now
             sc = ag.score_signal(coach, brain, feats, CFG)
             pm = coach.postmortem(feats, act["r"]) if closed else None
             if plain["reason"] != "close":
@@ -1585,7 +1607,7 @@ with tab_i:
                 store.log("Coach", "post-mortem", f"{r.symbol} {r.setup} lost {act['r']:+.2f}R. Main reason: {pm['primary']}",
                           symbol=r.symbol, detail=dict(pm, features=feats), dkey=f"pm|{key}")
             if act["note"]:
-                store.log("Exit", "manage", f"{r.symbol} ({policy}): {act['note']}", symbol=r.symbol,
+                store.log("Exit", "manage", f"{r.symbol} ({pol}): {act['note']}", symbol=r.symbol,
                           dkey=f"exit|{key}|{act['note']}")
             align = "with" if m_at["bias"] == r.side else "against" if m_at["bias"] == -r.side else "neutral"
             row_min = dict(symbol=r.symbol, side=int(r.side), setup=r.setup, entry=float(r.entry),
@@ -1594,7 +1616,7 @@ with tab_i:
                                   json.dumps(sv or {}, default=str), json.dumps(sc, default=float), bool(API_KEY))
             store.log("Narrator", "explain", narr, symbol=r.symbol, dkey=f"narr|{key}")
             agt[key] = dict(align=align, sentinel=sv["level"] if sv else None, sent=sv, coach=sc, pm=pm, narr=narr,
-                            feats=feats, exp_r=sc.get("exp_r"), risk_rs=RISK_RS, exit=act, sims=sims, policy=policy,
+                            feats=feats, exp_r=sc.get("exp_r"), risk_rs=RISK_RS, exit=act, sims=sims, policy=pol,
                             status=status, is_open=not closed, exit_r=act["r"] if closed else None,
                             m_at=m_at, deadline=dl, sd=sd)
         store.upsert_trades(journal)
@@ -1648,7 +1670,7 @@ with tab_i:
             skipped = a["risk_verdict"] == "BLOCK"
             base_q = 0 if pd.isna(r.qty_base) else int(r.qty_base)
             qty = int(base_q * a["size_mult"]) if skipped else a["qty_final"]
-            pt = ag.paper_trade(bars[r.symbol], a["sd"], A, policy, WIN, qty, idd)
+            pt = ag.paper_trade(bars[r.symbol], a["sd"], A, a["policy"], WIN, qty, idd)
             status = "SKIPPED" if skipped else pt["status"]
             if skipped and pt["status"] == "OPEN":
                 status = "SKIPPED"
@@ -1661,7 +1683,7 @@ with tab_i:
                         size_mult=a["size_mult"], risk_mult=a["risk_mult"],
                         arbiter=a.get("arb_verdict"), arbiter_why=a.get("arb_why"))
             rec = dict(pt, symbol=r.symbol, setup=r.setup, strategy=r.strategy, side=int(r.side), entry=float(r.entry), stop=float(r.stop),
-                       target=float(r.target), qty=qty, window_min=WIN, policy=policy, snapshot=snap, status=status,
+                       target=float(r.target), qty=qty, window_min=WIN, policy=a["policy"], snapshot=snap, status=status,
                        skip_reason=a["risk_why"][0] if skipped else None, cfg_version=CFG_STATE["version"])
             done = status == "CLOSED" or (status == "SKIPPED" and pt["status"] == "CLOSED")
             rec["factors"] = ag.review_factors(rec) if done else []
@@ -3440,6 +3462,16 @@ with tab_g:
                 st.dataframe(pd.DataFrame({"Policy": et.policy, "How it exits": et.desc, "R per trade": et.exp.round(3),
                                            "vs fixed": et.vs_fixed.round(3), "Evidence z": et.z.round(1),
                                            "Win %": (et.win * 100).round(0)}), hide_index=True, width="stretch")
+                em_ = SC.get("exit_model")
+                if em_ is not None:
+                    st.markdown(f'<div class="sl note"><b>Per-trade model</b> — '
+                                f'{"live" if SC["agents"]["Exit"].get("per_trade_live") else "not used yet"}: '
+                                f'{html.escape(em_["why"])}. It is tested the way it would trade: each day\'s exits are '
+                                f'chosen by a model trained on earlier days only.</div>', unsafe_allow_html=True)
+                    if em_["n"]:
+                        sh_ = em_["share"]
+                        st.dataframe(pd.DataFrame({"Policy": sh_.index, "How often the model picked it (%)":
+                                                   (sh_.values * 100).round(0)}), hide_index=True, width="stretch")
 
             # ---------------- model lab: which brain predicts winners best
             LAB = SC.get("lab")
@@ -3779,6 +3811,10 @@ with tab_g:
                                              int(CFG.get("paper_window_min", 0) or 0), format_func=ag.WINDOW_TEXT.get)
                     f_ex = st.selectbox("Exit policy", list(ag.EXIT_POLICIES), list(ag.EXIT_POLICIES).index(CFG["exit_policy"]),
                                         format_func=lambda p: ag.EXIT_POLICIES[p])
+                    f_ept = st.toggle("Per-trade exits", bool(CFG.get("exit_per_trade", True)),
+                                      help="A model picks the exit for each trade from what was known when the signal "
+                                           "fired. It is used only while it beats the policy above on days it had not "
+                                           "seen; otherwise every trade uses the policy above.")
                     st.markdown("**⚖️ Risk**")
                     r1, r2, r3 = st.columns(3)
                     f_re = r1.toggle("Risk rules on", CFG["risk_enabled"])
@@ -3844,7 +3880,7 @@ with tab_g:
                 if sim:
                     ss.tune_cand = ag.merged(dict(CFG, min_stop_pct=f_ms, panel=f_pn, panel_mode=f_pm, focus_n=f_fn, arm_z=f_az, panel_fams=f_pf, coach_filter=f_cf, coach_threshold=f_th, half_life=f_hl, coach_model=f_cm,
                                                   coach_min_win=f_mw / 100, pulse_sizing=f_ps,
-                                                  mults=f_m, exit_policy=f_ex, risk_enabled=f_re, daily_loss_R=f_dl,
+                                                  mults=f_m, exit_policy=f_ex, exit_per_trade=f_ept, risk_enabled=f_re, daily_loss_R=f_dl,
                                                   max_trades=f_mt, max_open=f_mo, corr_limit=f_cl, max_per_sector=f_sec, paused_setups=f_ps2,
                                                   edge_sizing=f_es, edge_k=f_ek, sentinel_block=f_sb, arbiter=f_ar, nse_live_bars=f_nl,
                                                   paper_window_min=int(f_win), max_exposure_x=f_mx, leverage=f_lev,

@@ -49,6 +49,9 @@ Owner: Pawan Maheshwari (planetAI LLP).
   `research.py`, `store.py`, `learning.py`, `morning.py`, `desk.py`, `premarket.py`, `postmarket.py`, `models.py`).
   `loop.py` = learning loop (proposal → history gate → shadow trading on unseen sessions → human approval →
   audit/revert offer), state in Supabase kv `learning_loop`, run once a day from the 🎯 Agent scores page.
+  `exitpick.py` = Exit agent's per-trade exit model: boosted trees predict each exit policy's R gain over the single
+  `exit_policy` from the Coach's 23 inputs, walk-forward (earlier days only); `agents.exit_model` tests it and it is
+  used live (setting `exit_per_trade`, default on) only while it beats the single exit on unseen days, in both halves.
   `carbon.py` = carbon meter: CodeCarbon per agent run (`@cb.track` under `@st.cache_data`, `cb.run(...)`) plus a
   token-based estimate for remote LLM calls (GREEN-LLM Index coefficients) → live 🌱 Carbon Index strip + section in
   🎯 Agent scores; daily totals in Supabase kv `carbon_log` (app + pre/post-market jobs).

@@ -818,6 +818,86 @@ def test_switch_back_warning_never_sits_under_a_high_score():
     assert ag._cap_at(ev, -1.5)["score"] < 50
 
 
+# ---------------------------------------------------------------- per-trade exits (22 Dec 2026)
+def _exit_rows(days=40, per_day=6, signal=0.5, seed=3):
+    """Replay-shaped rows. With signal > 0 the trailing exit adds `signal` R on trades with a positive gap and
+    loses it on the others; the other policies trail the fixed exit. With signal = 0 nothing tells them apart."""
+    rng = np.random.default_rng(seed)
+    out = []
+    for k, d in enumerate(pd.bdate_range("2026-09-01", periods=days).date):
+        for j in range(per_day):
+            gap = float(rng.choice([-1.0, 1.0]))
+            base = float(rng.normal(0.1, 0.8))
+            r = {"fixed": base, "breakeven": base - 0.15, "partial": base - 0.2, "time": base - 0.1,
+                 "trail": base + (signal * gap if signal else float(rng.normal(0, 0.3)))}
+            ts = pd.Timestamp(f"{d} 10:{j:02d}")
+            pw = {f"{p}|{w}": [round(v, 4), ts.isoformat()] for p, v in r.items() for w in ag.WINDOWS}
+            x = {f: float(rng.normal()) for f in ag.ml.FEATURES}
+            x["gap"] = gap
+            out.append(dict(key=f"{d}|S{j}|ORB|L", ts=ts, day=d, source="backtest", symbol=f"S{j}", setup="ORB", side=1,
+                            entry=100.0, stop=99.0, target=102.0, exit=100.0, r=r["fixed"], status="stop",
+                            features={"_x": x, "_pw": pw, "_exits": {p: pw[f"{p}|0"] for p in r}}))
+    return out
+
+
+def test_per_trade_exit_learns_which_exit_fits_each_trade():
+    xp_ = ag.fit_exit_picker(_exit_rows(), ag.merged({}))
+    t = xp_["test"]
+    assert xp_["live"] and t["gain"] > 0.2 and t["z"] >= 1, t["why"]
+    assert xp_["picker"].pick({"gap": 1.0})[0] == "trail"
+    assert xp_["picker"].pick({"gap": -1.0})[0] == "fixed"          # below the margin it keeps the single exit
+
+
+def test_per_trade_exit_stays_off_when_it_cannot_beat_the_single_exit():
+    xp_ = ag.fit_exit_picker(_exit_rows(signal=0.0), ag.merged({}))
+    assert not xp_["live"] and "didn't clearly beat" in xp_["why"]
+
+
+def test_per_trade_exit_needs_enough_unseen_trades():
+    xp_ = ag.fit_exit_picker(_exit_rows(days=14), ag.merged({}))
+    assert not xp_["live"] and "needs" in xp_["why"]
+
+
+def test_per_trade_exit_never_peeks_at_the_day_it_chooses_for():
+    import exitpick as xpk
+    rows = _exit_rows()
+    df, _, _ = ag._prep(rows, ag.merged({}))
+    pols = list(ag.EXIT_POLICIES)
+    X = ag.ml.matrix([f["_x"] for f in df.features])
+    R = df[["r_" + p for p in pols]].to_numpy(float)
+    a = xpk.walk_forward(X, R, df.day.values, pols, "fixed")
+    last = (df.day == df.day.max()).values
+    R2 = R.copy()
+    R2[last, pols.index("breakeven")] += 50.0                 # a huge result on the last day only
+    b = xpk.walk_forward(X, R2, df.day.values, pols, "fixed")
+    assert (a[last] == b[last]).all()
+    first = (df.day < sorted(df.day.unique())[10]).values
+    assert all(v is None for v in a[first])                   # the first 10 sessions are history only
+
+
+def test_scorecard_trades_per_trade_picks_only_when_live_and_switched_on():
+    import cheetah_engine as ce
+    data = ce.demo_intraday(days=45)
+    rows, corr = ag.replay(data, ag.fetch_index(True, data), ag.engine_args(ag.merged({})))
+    on = ag.scorecard(rows, ag.merged({}), None, corr)
+    off = ag.scorecard(rows, ag.merged({"exit_per_trade": False}), None, corr)
+    em = on["exit_model"]
+    assert em is not None and on["agents"]["Exit"]["per_trade_live"] == em["live"]
+    assert not off["agents"]["Exit"]["per_trade_live"] and "Per-trade" in off["agents"]["Exit"]["detail"]
+    if not em["live"]:                                         # not proven: the system trades the single exit
+        assert on["system"] == off["system"]
+
+
+def test_modules_imported_by_agents_are_reloaded_too():
+    # exitpick is imported by agents.py, not app.py: a stale copy after a redeploy would run new agents on old picks
+    src = open(os.path.join(HERE, "..", "app.py"), encoding="utf-8").read()
+    listed = re.findall(r'"(\w+)"', re.search(r"for name in \(([^)]*)\)", src).group(1))
+    ag_src = open(os.path.join(HERE, "..", "agents.py"), encoding="utf-8").read()
+    local = {f[:-3] for f in os.listdir(os.path.join(HERE, "..")) if f.endswith(".py")}
+    for m in (set(re.findall(r"^import (\w+)", ag_src, re.M)) & local):
+        assert m in listed and listed.index(m) < listed.index("agents"), m
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):
