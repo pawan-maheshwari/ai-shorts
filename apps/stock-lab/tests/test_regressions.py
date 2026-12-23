@@ -474,6 +474,47 @@ def test_learning_loop_state_saves_on_the_day_a_shadow_trial_starts():
     assert _jsonable({"a": float("nan"), "b": [float("inf"), 1.5]}) == {"a": None, "b": [None, 1.5]}
 
 
+def test_health_retries_a_slow_table_before_calling_the_database_unreachable():
+    # 22 and 23 Dec 2026: the health check said "Database · unreachable" while every other check read the database
+    # fine. Each table was probed once, with an exact row count and no retry, so one slow answer failed the day.
+    import requests
+    import store as stm
+    calls = {"n": 0}
+
+    class R:
+        def __init__(self, code, rng="0-0/12"):
+            self.status_code, self.text, self.headers = code, "", {"Content-Range": rng}
+
+    def fake_get(url, headers=None, params=None, timeout=None):
+        calls["n"] += 1
+        assert headers["Prefer"] == "count=estimated"
+        if url.endswith("/stocklab_memory") and calls.setdefault("mem", 0) < 2:
+            calls["mem"] += 1
+            raise requests.Timeout("slow")
+        if url.endswith("/stocklab_events") and not calls.get("ev"):
+            calls["ev"] = 1
+            return R(504)
+        return R(206)
+
+    real = stm.requests.get
+    stm.requests.get = fake_get
+    try:
+        S = stm.Store("https://x.supabase.co", "sb_secret_test")
+        S._probe_sleep = False
+        h = S.health(force=True)
+        assert h["ok"], h
+        assert all(v["status"] == "ok" for v in h["tables"].values())
+
+        # still down after the retries: named per table, the rest skipped, and the report says which and why
+        stm.requests.get = lambda *a, **k: (_ for _ in ()).throw(requests.ConnectionError("down"))
+        S2 = stm.Store("https://x.supabase.co", "sb_secret_test")
+        S2._probe_sleep = False
+        h2 = S2.health(force=True)
+        assert not h2["ok"] and "unreachable: ConnectionError (after 3 tries)" in h2["tables"]["stocklab_events"]["note"]
+    finally:
+        stm.requests.get = real
+
+
 # ---------------------------------------------------------------------------- 🪙 Gold tab (gold.py), offline
 class _Resp:
     def __init__(self, text="", status=200, js=None):
