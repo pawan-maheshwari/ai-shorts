@@ -3,6 +3,31 @@
   "note": "Newest strip first is fine but not required. Put images in daily-wire/ and set \"image\" to e.g. \"daily-wire/2026-11-06.png\". Leave \"image\" empty to show the text edition.",
   "strips": [
     {
+      "date": "2026-12-23",
+      "title": "The Launch to End All Launches",
+      "headline": "ChatGPT Voice use in India jumps 7-fold; AI agents to go mainstream in 2027",
+      "source": "Business Standard",
+      "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOZHpwdWEwUEJOVVd6b09vZ1MyTG1kcGJ0dUZ0ZEc3cTc2azVVdkY0YmN3UEExQnhUcFB2Y1Y0VlVsQ0c0SEhhRm5hbFozMUt2RWhUaUxDUVMzTzZWdWI4UzFfV05pRHVkUkV0b2d2MHZhZ1UwMmt4cnF0RHhUcE9UcGJrcDBnaEVmV3o5MFFjb3ZZNGF0dXFkQ3pXRG1adnR6THg5c0NaLUd2b0NXWkFyQVk4LUFZRnhYNkxpNzZhNXVTbmNBYV9tYUdIb1NJQ0VycUo0TVJWV0sxcXd5cHJ0R0tDTmM4Vnl5ZzUxWnhWaTVna3FHa0HSAfsBQVVfeXFMT0NZemFxaVNKTFhkLVhaTWlDZWhRZjg1VXdUYjNXZjRVTmxnWG9IdFN0LTEwU3l4QzduUXB0eWgwR1kzWGJJTllrQlRhRFBaU2YtQzVnOEZPRUFKVWNDQUZpRVp2WnhHZmVWM3p2WEo5eXAtbWtyY0xRMDNvOEo0ampsc0hNQTQwdEd5bnhGbmtxSmo4MV9nQTRHMHduVEtzTHhlblFDcDUzbmUwSzZ6Q3ZkcFVzRHBwMk5EaGR6OEpGd0M0T0lkLVo1dUVUYnlxeWJnUE9UNXBQYzR5Vmo1WnVJcmxsT0RSQmtna3ZaeFhBd3lnbmQxSE9tQVk?oc=5",
+      "image": "",
+      "alt": "",
+      "theme": "launch",
+      "auto": true,
+      "panels": [
+        {
+          "speaker": "Pinocchio",
+          "line": "This new AI feature changes everything!"
+        },
+        {
+          "speaker": "Pinocchio",
+          "line": "It also changes itself. Every hour. Without telling anyone."
+        },
+        {
+          "speaker": "Gandalf",
+          "line": "You shall not pass that launch without release notes."
+        }
+      ]
+    },
+    {
       "date": "2026-12-22",
       "title": "100x Before Breakfast",
       "headline": "EXCLUSIVE: Intel wins major China AI chip commitments as Nvidia falters",
