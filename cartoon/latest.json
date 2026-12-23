@@ -1,18 +1,18 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "auto": true,
   "writer": "theme:generic",
   "scene": "office",
   "speaker": "right",
   "line": "Every morning it’s either the end of the world or the next big thing. Today, both by lunch.",
   "alt": "An office: Ada the analyst stands by a desk where the boss sits behind a laptop. The boss says: “Every morning it’s either the end of the world or the next big thing. Today, both by lunch.”",
-  "image": "cartoon/2026-12-22.svg",
-  "raster": "cartoon/2026-12-22.webp",
+  "image": "cartoon/2026-12-23.svg",
+  "raster": "cartoon/2026-12-23.webp",
   "width": 720,
   "height": 660,
   "story": {
-    "headline": "Opinion | Enough With the Artificial Intelligence Doomerism",
-    "url": "https://www.wsj.com/opinion/enough-with-the-artificial-intelligence-doomerism-9fd63658",
-    "source": "WSJ"
+    "headline": "Artificial intelligence and the restructuring of news: JR in conversation with Gina Chua",
+    "url": "https://journalistsresource.org/media/artificial-intelligence-and-the-restructuring-of-news-gina-chua/",
+    "source": "The Journalist's Resource"
   }
 }

@@ -1,62 +1,74 @@
 # AIShorts — full text for language models
 
-> Generated 2026-12-22T08:15:41.613Z from the same data as https://aishorts.biz/. AIShorts is a daily wire of artificial-intelligence news published by planetAI LLP. Every story links to its original publisher; cite that publisher for the story itself.
+> Generated 2026-12-23T08:05:19.882Z from the same data as https://aishorts.biz/. AIShorts is a daily wire of artificial-intelligence news published by planetAI LLP. Every story links to its original publisher; cite that publisher for the story itself.
 
-## AI news on 22 December 2026 — AIShorts daily edition
+## AI news on 23 December 2026 — AIShorts daily edition
 
-> On 22 December 2026, AIShorts tracked 26 artificial-intelligence news stories from 25 publishers. The lead story was “Opinion | Enough With the Artificial Intelligence Doomerism” (WSJ). The biggest topics were business (8), infrastructure (3), models (3). Every story links to its original publisher.
+> On 23 December 2026, AIShorts tracked 25 artificial-intelligence news stories from 24 publishers. The lead story was “Artificial intelligence and the restructuring of news: JR in conversation with Gina Chua” (The Journalist's Resource). The biggest topics were business (7), infrastructure (3), models (3). Every story links to its original publisher.
 
-Source page: https://aishorts.biz/editions/2026-12-22.html  
-Updated: 2026-12-22T08:15:41.613Z
+Source page: https://aishorts.biz/editions/2026-12-23.html  
+Updated: 2026-12-23T08:05:19.882Z
 
 ### Business
 
-- [Opinion | Enough With the Artificial Intelligence Doomerism](https://www.wsj.com/opinion/enough-with-the-artificial-intelligence-doomerism-9fd63658) — WSJ
-- [Super Intelligence](https://news.google.com/rss/articles/CBMiUkFVX3lxTE1LNDdCUDJLUjJFbjJuNXNwbWgyMjFJRkg0a2MzR25XNFBWb1U2WUh6QWRNMXRWd1JqXy1RVzhhSTVIVlNCOWhCSGVzdFVOcUw1bnc?oc=5) — NASA (.gov)
-- [Dune is a warning about the dangers of artificial intelligence. We must pay attention](https://www.theguardian.com/film/2026/dec/22/dune-warning-artificial-intelligence-we-must-pay-attention) — The Guardian: Frank Herbert sounded the alarm over the perils of synthetic super-intelligence. We are now fighting for the ability to think for ourselves
-- [11 ways to use artificial intelligence on the farm](https://www.farmprogress.com/technology/11-ways-to-use-artificial-intelligence-on-the-farm) — Farm Progress
-- [OpenAI experiment raises rogue artificial intelligence concerns](https://www.fox2detroit.com/video/fmc-uoqdj7vd48cj1qya) — FOX 2 Detroit: Imagine giving AI an assignment only to put your work on hold for a wedding and have a child?
-- [How should NYC prep for an artificial intelligence boom or bust?](https://gothamist.com/news/how-should-nyc-prep-for-an-artificial-intelligence-boom-or-bust) — Gothamist: City Comptroller Mark Levine has some ideas for preparing for the future of AI.
-- [Cerebras Systems vs. Nebius: Here's the Artificial Intelligence Stock That's a Better Buy for 2027](https://www.nasdaq.com/articles/cerebras-systems-vs-nebius-heres-artificial-intelligence-stock-thats-better-buy-2027) — Nasdaq
-- [Pope Francis on Weaponizing Artificial Intelligence](https://wherepeteris.com/pope-francis-on-weaponizing-artificial-intelligence/) — Where Peter Is
+- [Artificial intelligence and the restructuring of news: JR in conversation with Gina Chua](https://journalistsresource.org/media/artificial-intelligence-and-the-restructuring-of-news-gina-chua/) — The Journalist's Resource: Read the Q&A and watch the video of our conversation with the Tow-Knight Center's Gina Chua on how news orgs are using agentic AI.
+- [Video How artificial intelligence shaped 2026 - ABC News](https://abcnews.com/video/139130389/) — ABC News - Breaking News, Latest News and Videos: Video How artificial intelligence shaped 2026 ABC News - Breaking News, Latest News and Videos
+- [Dune is a warning about the dangers of artificial intelligence. We must pay attention | Movies](https://www.theguardian.com/film/2026/dec/22/dune-warning-artificial-intelligence-we-must-pay-attention) — The Guardian: Frank Herbert sounded the alarm over the perils of synthetic super-intelligence. We are now fighting for the ability to think for ourselves
+- [Stratimus: Making artificial intelligence accessible](https://www.wate.com/video/stratimus-making-artificial-intelligence-accessible/12487533/) — WATE 6 On Your Side
+- [A.I.: Artificial Intelligence 4K UHD - film-authority.com](https://film-authority.com/2026/12/22/a-i-artificial-intelligence-4k-uhd/) — film-authority.com: A.I.: Artificial Intelligence 4K UHD film-authority.com
+- [Super Intelligence](https://www.nasa.gov/super-intelligence/) — NASA (.gov): Per the Sept. 29, 2026, Executive Order 14434: Inaugurating the Era of Super Intelligence, NASA is working to update its communications to incorporate the
+- [Artificial intelligence is catching hidden lung cancers in South Florida](https://www.thedailynewsonline.com/lifestyles/artificial-intelligence-is-catching-hidden-lung-cancers-in-south-florida/article_8065f5bf-1bc7-4ee1-8272-a1d629ece751.html) — TheDailyNewsOnline.com: FORT LAUDERDALE, Fla. — When Luz Salgado went to Memorial Hospital West in November 2025 for a calcium CT scan of her heart, she wasn’t expecting a problem in her
 
 ### Infrastructure
 
-- [$45 Billion Data Center Collapses in on Itself During High Winds](https://futurism.com/future-society/45-billion-data-center-collapses-anthropic) — Futurism: A massive building being constructed by Nvidia-backed AI infrastructure company Nscale for customer Anthropic succumbed to high winds
-- [CoreWeave plans multibillion-dollar AI data center in Ellisville - WDAM-TV](https://www.wdam.com/video/2026/12/22/coreweave-plans-multibillion-dollar-ai-data-center-ellisville/) — WDAM-TV: CoreWeave plans multibillion-dollar AI data center in Ellisville WDAM-TV
-- [ICYMI: How NY Gov. Hochul Can Protect New Yorkers from Data Centers](https://earthjustice.org/press/2026/icymi-how-ny-gov-hochul-can-protect-new-yorkers-from-data-centers) — Earthjustice: Daily News op-ed urges Gov Hochul to sign Data Center Moratorium and require data centers to bring their own new, renewable energy
+- [Nvidia vs. Broadcom: Which Artificial Intelligence (AI) Chip Stock Is the Better Buy Into 2027?](https://www.nasdaq.com/articles/nvidia-vs-broadcom-which-artificial-intelligence-ai-chip-stock-better-buy-2027) — Nasdaq
+- [Across the World at the Speed of Light–How AI is Reshaping Global Data Center Interconnect](https://www.delloro.com/ai-global-data-center-interconnect/) — Dell'Oro Group: AI is reshaping global Data Center Interconnect, driving demand for high-capacity, low-latency, flexible, and resilient optical transport networks.
+- [Chastened by the US midterms, data center industry tries to win over wary Americans](https://www.reuters.com/world/us/chastened-by-us-midterms-data-center-industry-tries-win-over-wary-americans-2026-12-22/) — Reuters
 
 ### Models
 
+- [Anthropic and OpenAI Launch New AI Models With Stronger Offensive Cyber Capabilities](https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html) — The Hacker News: OpenAI and Anthropic release advanced AI models as GPT-6.2 Cyber uncovers serious firewall and mobile vulnerabilities.
+- [Anthropic and OpenAI Launch Powerful New AI Models With Advanced Offensive Cyber Capabilities](https://www.linkedin.com/pulse/anthropic-openai-launch-powerful-new-ai-models-sawie) — LinkedIn
 - [Introducing Claude Opus 5.6 and Claude Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) — Anthropic: More thorough, more perceptive models for the work teams do most. Claude Opus 5.6 brings new depth to complex coding and 3D design, and Claude Sonnet 5.6 can bring higher quality to everyday reports, reviews, and bug fixes.
-- [OpenAI offers select firms access to powerful internal AI models days after agents go off-script](https://www.reuters.com/business/retail-consumer/openai-offers-select-firms-access-powerful-internal-ai-models-days-after-agents-2026-12-21/) — Reuters
-- [Introducing OpenAI Voyager](https://openai.com/index/voyager/) — OpenAI: OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.
 
 ### Policy
 
-- [Ten Proposals for Policymakers to Address Artificial Intelligence in Health Care, Both the Promise and the Peril](https://www.familiesusa.org/resources/ten-proposals-for-policymakers-to-address-artificial-intelligence-in-health-care-both-the-promise-and-the-peril/) — Families USA: As artificial intelligence is rapidly reshaping health care in the United States, state and federal policymakers must respond to promote positive results.
-- [NYC AI policy has made little change in high schools, students say](https://www.chalkbeat.org/newyork/2026/12/21/high-school-students-respond-to-nyc-ai-policy/) — Chalkbeat: Despite strict new limits and required AI literacy modules from the NYC Department of Education, students say classroom enforcement is absent and daily AI habits remain.
-- [Sound AI Policy Requires More Than Crisis Management](https://www.cato.org/blog/sound-ai-policy-requires-more-crisis-management) — Cato Institute
+- [Artificial intelligence and immigration law – it’s going to be wild](https://www.arlnow.com/2026/12/22/artificial-intelligence-and-immigration-law-its-going-to-be-wild-mon1/) — ARLnow: This sponsored column is by Law Office of James Montana PLLC. All questions about it should be directed to James Montana, Esq., Janice Chen, Esq., and Victoria Khaydar, Esq., practicing attorneys at The Law Office of James Montana PLLC, an immigration-focused law…
+- [US and China Compete for Leadership in Artificial Intelligence (AI) (Technology Policy Brief #177)](https://www.usresistnews.org/2026/12/22/us-and-china-compete-for-leadership-in-artificial-intelligence-ai-technology-policy-brief-177/) — USRESIST NEWS: Our AI race with China is often described as a race for dominance. Dominance in technology, dominance in influence and, perhaps most important, financial dominance. The winner of this race will capture the largest share of the global artificial intelligence market, maximizing…
+- [White House tells agencies to enforce existing laws on AI](https://www.nextgov.com/artificial-intelligence/2026/12/white-house-tells-agencies-enforce-existing-laws-ai/417961/) — Nextgov/FCW: A Trump administration memo highlights four broad AI risks, including cyberattacks and threats to national security.
 
 ### Research
 
-- [UAH establishes Quantum and Artificial Intelligence Hub to expand research and collaboration - The University of Alabama in Huntsville (UAH)](https://www.uah.edu/news/items/uah-establishes-quantum-artificial-intelligence-hub-expand-research-and-collaboration) — The University of Alabama in Huntsville (UAH): UAH establishes Quantum and Artificial Intelligence Hub to expand research and collaboration The University of Alabama in Huntsville (UAH)
-- [How Can Anybody Be Against Artificial Intelligence When it Brings Us Gems Like "Wawa Stadium at Temple University"?](https://www.crossingbroad.com/news/temple/how-can-anybody-be-against-artificial-intelligence-when-it-brings-us-gems-like-wawa-stadium-at-temple-university/) — Crossing Broad: We're having a lot of fun with A.I. images that imagine what a football stadium on Temple's campus might look like.
-- [University of Indianapolis will participate in statewide initiative to help prepare future educators for the growing role of artificial intelligence](https://news.uindy.edu/2026/12/21/university-of-indianapolis-will-participate-in-statewide-initiative-to-help-prepare-future-educators-for-the-growing-role-of-artificial-intelligence/) — UIndy 360: The University of Indianapolis will participate in an initiative funded by Lilly Endowment Inc. to help prepare the next generation of K-12 teachers and other school leaders to navigate the challenges and opportunities presented by artificial intelligence in the classroom. UIndy is…
+- [UAH Launches Quantum And Artificial Intelligence Hub To Advance Research And Innovation](https://huntsvillebusinessjournal.com/news/2026/12/22/uah-launches-quantum-and-artificial-intelligence-hub-to-advance-research-and-innovation/) — Huntsville Business Journal: As artificial intelligence and quantum computing continue to expand opportunities for scientific discovery and engineering innovation, The University of
+- [Beyond the bottleneck: Rapid AI prototyping with Model Specializer](https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/) — Google Research
+- [Routine errors can trigger AI agent ‘meltdowns,’ Cornell study finds](https://news.cornell.edu/stories/2026/12/routine-errors-can-trigger-ai-agent-meltdowns-cornell-study-finds) — Cornell Chronicle
 
 ### Robotics
 
-- [China may lose the lead in humanoid robot race against US, industry experts warn](https://news.google.com/rss/articles/CBMiygFBVV95cUxPWUQzRENvcHFaZDhGRmZXRWdkTHFndnh0N0xvZV9GSmxPYzM3RnkzTDJjaTVXa3VBTmRvOWxwbmxmVmdQeWFnWkV2ZGJtQU9sQUg4RjlMSW15UDMybjJ0UGRCdUllQXZ1M2pTdWpMeTF1QVJINkhXTC01Q2JuZk9LcE1pZW10VXRtb3dFdW0wTHdWVTd3RnB3c1l6QXdaQmU1THA1Yk9OcW9aZ1NRN25VMWdhVG5DcW1mN2hIRWNJVlRwMy1nenF0bGhR0gHKAUFVX3lxTE9UQUY5VTU4UEdXaldoZ3BSS0U4SmZGVUV1NFgzZ3I0SzFKRlpnX09aVENteDVLb1NoaG1paUE3WGt0bjE0bk1OeWVrcnBTaXdlT1ZlUXBtLXFJWXV5LXVpOE0zb3FvaVZOQjZ5aklUM1o2LXJGZG1FXzlYVWE5UUQzQW5kd0RrVTBDcFdiOW1NVG5fZXJTeEFuVlo4eVktZXR0ZFZqR1k2M096dTAwby1pbGx1VzJ0ei1mNk5ONTZqTnQwc0hSSnV6SEE?oc=5) — South China Morning Post
-- [Chinese Robot Invasion Looms— CEO Sees Software Opportunity - Global X Robotics & Artificial Intelligence](https://www.benzinga.com/markets/tech/26/12/64349871/chinese-robots-robotics-software) — Benzinga
-- [China has built an army of robot soldiers, US military is preparing with AI | On The Brink](https://news.google.com/rss/articles/CBMi2wFBVV95cUxPeEF2OUhlcDJjWkhEV1dOV0hTaE9LeTVZWl9TYlBYOVhMVGlkRWg1NWNJb2ZoaTd2NzFfeG9yVV91NEpMMXJzWXF0b1pUa3BTanNNbXpyb2dHdkJUbFpwSG1XRzk1OTZuTm05a09kWkZOZFF0LThZYlRfOFM0ZUpWQWJUTzV4SUh6VkdQQkNWVmNYbUxKaEJ3Zm1yaUs2ajBPZUpvemF2OWowMEFNVE1Xanc4dUpRbnlwZGI0ZDVyWHhCQmFCUV9hb2c5YkdVTWU4TDEzcnFXcDY4dzjSAeABQVVfeXFMTkdWbVNHdkgyQXhRWjBJblpLVGhNWGpHU0hSdUlFbWsyb19tN1lrcDI5SU1NaTI5SGg3bmZ4VnF0cUJXOFhGejNNVUpiNzhtUE9hMGVyZ1BiR0Y5cVhGdWtINXQtVEt2ZkhpXzdMWGxOTS1ncFJNd3RMSkxNeGRiSlcxWmQ3c01lYzlvRHN2anlhS0RlaXF5MENrVmJ0UXNOV0dGdEhRelU1aWpidGROME9nbVZhWEdZNVBCZmdCZ2FqaFZHRUFDazFFWnJJUE4tWHA3WUI3OGliUUpyTXQ3X3g?oc=5) — NewsNation
+- [Europe bets on factory know-how in AI robot race against US, China](https://www.reuters.com/world/china/europe-bets-factory-know-how-ai-robot-race-against-us-china-2026-12-23/) — Reuters
+- [Why scaling robotics in 2027 requires more than AI](https://www.therobotreport.com/why-scaling-robotics-in-2027-requires-more-than-ai/) — The Robot Report
+- [AI Robot Maker Ultra Robotics Expands to 31K SF at Brooklyn’s Industry City](https://commercialobserver.com/2026/12/ultra-robotics-lease-brooklyn-industry-city/) — Commercial Observer: The larger space will serve as a headquarters for Ultra, which relocated to Industry City in 2024 after being founded in California.
 
 ### Safety
 
-- [OpenAI releases powerful GPT-6.2 Cyber as AI safety concerns mount](https://www.csoonline.com/article/4264156/openai-releases-powerful-gpt-6-2-cyber-as-ai-safety-concerns-mount.html) — CSO Online: OpenAI says its latest and most powerful cybersecurity model yet can find and exploit vulnerabilities with little human guidance, earning praise from prominent security researchers even as industry leaders warn of the growing risks of increasingly autonomous AI.
-- [Sharing our current approach to aligning Claude](https://www.anthropic.com/research/aligning-claude) — Anthropic: We’re publishing two technical reports on our process for alignment. One provides an overview of our alignment training methods, and the other describes our alignment evaluations.
-- [New AI safety group launches holiday ads to pressure lawmakers on strengthening guardrails](https://calmatters.org/economy/technology/2026/12/artificial-intelligence-safety-ads/) — CalMatters: A new artificial intelligence safety organization is urging the California Legislature to adopt new laws regulating AI. It's spending at least $1 million on ads.
+- [Anthropic’s efforts at AI safety have been a failure, and a charade](https://garymarcus.substack.com/p/anthropics-efforts-at-ai-safety-have) — Marcus on AI | Substack
+- [AG Labrador Secures Major Data Privacy, AI Safety Protections in Character.AI Bankruptcy Sale](https://www.ag.idaho.gov/newsroom/ag-labrador-secures-major-data-privacy-ai-safety-protections-in-character-ai-bankruptcy-sale/) — Idaho Office of Attorney General (.gov)
+- [Anthropic’s safety controls cannot stop rogue AI, report finds](https://news.google.com/rss/articles/CBMiuAFBVV95cUxNdm9JOFN1T0ZCWGh5anZjOEk4RWd4MktUUHlOQjZqbWljT3NHVVJHYVZsUWJiaVJ2aTZkZFQ5RUtsanlJdHJlNm5kQXozNGl6SXBrWGltMGw5NURWRmtUTkxBaXVmdThzLVdlYmRDb21USU1vSVhwcDhzRkdSMHdYeHRTUHFzRFI4MHByTzBuOXl2VHZydjJmb1RJYm0zWVR2VERsbmxUUllOc09zNkw1c3VGd2NjejB40gG-AUFVX3lxTE94MW85SkdXanMwSmFyRG44NTBvZmtvb0d2UXdodkdYdlFFRFRvTUJUckJLajdSZnpMY3YxVUZRV203aGRjdms3VUhIcVJJVjF3VFU5WXJlQjJiX1U4aU5zd0Njb2ZiTDVkR214ZVpuSkZjRUNCVUhWbU94Vk1rdDIwVTVueUt4eU1lUTZXcDBYZ2x0NzQzZGdQbXlRd3FDTUgyYkRUZUFSMUVSM0ExWnZmVERmS3AwSXNmcGZKc2c?oc=5) — Al Jazeera
 
 ## Earlier this week
+
+### 22 December 2026 (https://aishorts.biz/editions/2026-12-22.html)
+
+- [Opinion | Enough With the Artificial Intelligence Doomerism](https://www.wsj.com/opinion/enough-with-the-artificial-intelligence-doomerism-9fd63658) — WSJ
+- [Super Intelligence](https://news.google.com/rss/articles/CBMiUkFVX3lxTE1LNDdCUDJLUjJFbjJuNXNwbWgyMjFJRkg0a2MzR25XNFBWb1U2WUh6QWRNMXRWd1JqXy1RVzhhSTVIVlNCOWhCSGVzdFVOcUw1bnc?oc=5) — NASA (.gov)
+- [Dune is a warning about the dangers of artificial intelligence. We must pay attention](https://www.theguardian.com/film/2026/dec/22/dune-warning-artificial-intelligence-we-must-pay-attention) — The Guardian
+- [UAH establishes Quantum and Artificial Intelligence Hub to expand research and collaboration - The University of Alabama in Huntsville (UAH)](https://www.uah.edu/news/items/uah-establishes-quantum-artificial-intelligence-hub-expand-research-and-collaboration) — The University of Alabama in Huntsville (UAH)
+- [Ten Proposals for Policymakers to Address Artificial Intelligence in Health Care, Both the Promise and the Peril](https://www.familiesusa.org/resources/ten-proposals-for-policymakers-to-address-artificial-intelligence-in-health-care-both-the-promise-and-the-peril/) — Families USA
+- [11 ways to use artificial intelligence on the farm](https://www.farmprogress.com/technology/11-ways-to-use-artificial-intelligence-on-the-farm) — Farm Progress
+- [OpenAI experiment raises rogue artificial intelligence concerns](https://www.fox2detroit.com/video/fmc-uoqdj7vd48cj1qya) — FOX 2 Detroit
+- [How Can Anybody Be Against Artificial Intelligence When it Brings Us Gems Like "Wawa Stadium at Temple University"?](https://www.crossingbroad.com/news/temple/how-can-anybody-be-against-artificial-intelligence-when-it-brings-us-gems-like-wawa-stadium-at-temple-university/) — Crossing Broad
+- [How should NYC prep for an artificial intelligence boom or bust?](https://gothamist.com/news/how-should-nyc-prep-for-an-artificial-intelligence-boom-or-bust) — Gothamist
+- [University of Indianapolis will participate in statewide initiative to help prepare future educators for the growing role of artificial intelligence](https://news.uindy.edu/2026/12/21/university-of-indianapolis-will-participate-in-statewide-initiative-to-help-prepare-future-educators-for-the-growing-role-of-artificial-intelligence/) — UIndy 360
 
 ### 21 December 2026 (https://aishorts.biz/editions/2026-12-21.html)
 
@@ -123,19 +135,6 @@ Updated: 2026-12-22T08:15:41.613Z
 - [4 states sue AI companies to require safety measures before release of ‘high-risk’ models](https://news.google.com/rss/articles/CBMiqwFBVV95cUxQam04emFTQWljRFZ3MUg1dkVlWlVoX0poVzk2OVBhUmJJM2dEb0Rla0QwUGhrSlJ6Q3l3OUItbXFYYktOQm1lV1RORU81eU9mbmJ3TU53YXVjczF2bFJINmhCZ0xad2kwa1FPRnVkS2xaUHQ4Z09BMHpCdHd3ODcyQVA1WjFCRkQ4V3h3Wm1SU196Nm1tWUJkbURIaTc3OUxPWWpaS3V5cHlmZjg?oc=5) — AP News
 - [Dr. Kai-Fu Lee on the Limits of Artificial Intelligence](https://www.cheddar.com/dr-kai-fu-lee-on-the-limits-of-artificial-intelligence/) — cheddar.com
 
-### 16 December 2026 (https://aishorts.biz/editions/2026-12-16.html)
-
-- [Artificial intelligence for peer review](https://www.nature.com/articles/s43588-026-01085-8) — Nature
-- [Artificial intelligence shifts college computer science options](https://news.google.com/rss/articles/CBMinAFBVV95cUxNMzN0Um1jWTBZU01DMzRndFI4aEJjdUVLc1Q3X29EV1FneFp1dlNJQ1N0ZFNCNzRnREVhUFdGdlBhSlBId05lTTk5cU5BWmpzaUFOdHlWR3JjUHMwZHZjX2U3aW5oS0ZaRFVVMzVNMk5XN3hwMzJTQXlOT0k2UGgweVhBVGdNV0ZTNnlhWGJlTFRqMDZQLWlUR2ZCWlY?oc=5) — VTDigger
-- [Artificial Intelligence and Cybersecurity: From Protecting Data to Protecting Autonomous Systems](https://news.google.com/rss/articles/CBMi1AFBVV95cUxPMGxkMXJXajRiSVNpNF9fXzlTSlpjZWh4V28tU3Y5bGdGQVZ2TjlBaFh5VS1qWk9WUXdQanY5NnkxdWpFUmJQaDhaSlcyWDItYW5OWnp0SU51Wmg2dEFVRFAzWFdNOXlweVptcFRtaWR3WDQ2TDh1SEN5MGtUTU90Rk5lUkNoUGd0QnNQY19aU2xBN0FFMzVRMHBGOUE3akcxWERxeTFWUUVubHotMzNTaUxvbkZicDJ0VWoxLXFQNG5fUDRjRGFieWU0NE1Td2xOVkl1Vg?oc=5) — Telefónica
-- [RELEASE: Breakthrough Institute Calls for Bipartisan, Bicameral Select Committee on Artificial Intelligence](https://thebreakthrough.org/issues/energy/release-breakthrough-institute-calls-for-bipartisan-bicameral-select-committee-on-artificial-intelligence) — The Breakthrough Institute
-- [Actions employers can take to address higher costs from artificial intelligence](https://employercoverage.substack.com/p/3actions-employers-can-take-to-address) — Substack
-- [Inside the artificial-intelligence money loop: 97% of chip-makers’ revenue is tied to circular deals, new calculations show](https://www.marketwatch.com/story/inside-the-artificial-intelligence-money-loop-97-of-chip-makers-revenue-is-tied-to-circular-deals-new-calculations-show-ec03e4b3) — MarketWatch
-- [Nvidia vs. Micron: Which Artificial Intelligence (AI) Stock Is the Better Buy Right Now?](https://news.google.com/rss/articles/CBMirAFBVV95cUxOeThmUkpxZlM0bGNpaXFLdjZqRWFDM3NUQk9wc0F6czJ4WjN6Q29OZmVaMEZsakpiNkxoZkRCS0UwRmNLRVJYZ0JJUk1vdFZ3bjBEYzkzeEJaV3JtYWg1UkZaS0gzSG8wYkh3dXhSdFozMmZWN2xyejk0UHlOYkF6LXVUdzBiYTlwYXFjVEE4cmk5eXlZVmVDZF83UDV1NnFrUGZZTDRtajRwbXo0?oc=5) — Nasdaq
-- [Google faces lawsuit over bringing artificial intelligence into schools](https://news.google.com/rss/articles/CBMiqwFBVV95cUxQc0ppdjFMMWt5OE96Vm5wZTFESUx2ZjRzOFlCZzRKT19qYlhCQnF6dWpJdHpMdUJYaHh6N2hNNGxjX09jRmVrRkNoQTRnUmtIWk04OUpVd1RmNTBzQzNqWUVZY2pqcHk4RkFfc1M1S1dvaDJaU0JjdkpTd1pwMlBIejdIWXNJRnpSQ1BNdW5JZXVQbzRKVW4tN1ZpYkdybFhPX0xfNUVhQVNyVHc?oc=5) — eatonredink.com
-- [Democrats Fight Internal War Over Regulating Artificial Intelligence](https://www.washingtonsun.com/congress/democrats-struggle-artificial-intelligence-plan-legislation-committee) — NOTUS
-- [Artificial intelligence cyberattack warnings spark regulation push on Capitol Hill](https://news.google.com/rss/articles/CBMiZkFVX3lxTFBFN2psY3ZvZGx2aEY5a0Z4QkJQaDcxbXAyXzNNa0poQm5YU2RINzQxOTlFVGRkcThYWGJvZl84eXc4bjJuWkgyb0hOUDFOdTR4U3J4cEtnVG54LUJ6aVB6QVlSRXhoUdIBa0FVX3lxTE1uTGtTdUlCU3ZtSkIybUNHaXc0LVEzR3RRNUw5bUdvMGg4bEJpTGctSlRiNER2bi1QcG1GMjFpMlVQd2I1MlJ1VmF0MzFDM25PTjQ1RTg2YUpTMWNXZm5lZjFiRTh4U2NZOTFJ?oc=5) — FOX 10 Phoenix
-
 ## AI Briefs — Week 51, 14–18 December 2026 (https://aishorts.biz/briefs/2026-W51.html)
 
 - Monday 2026-12-14 · Infrastructure: Omantel-led consortium to build $1.5 billion AI data center designed for Nvidia chips — Reuters
@@ -175,12 +174,12 @@ Updated: 2026-12-22T08:15:41.613Z
 - 2026-10-23 · United States of America · announcement: [Texas Attorney General filed lawsuit against OpenAI and its chief executive officer over alleged deceptive practices and violations of the Securing Children Online through Parental Empowerment Act regarding ChatGPT](https://digitalpolicyalert.org/event/45842)
 - 2026-11-18 · South Africa · ruling: [Competition Commission concluded voluntary undertaking with X.AI replacing Media and Digital Platforms Market Inquiry remedies](https://digitalpolicyalert.org/event/45927)
 
-## Forecast: top AI storylines for 2026-12-23
+## Forecast: top AI storylines for 2026-12-24
 
 Probability that the storyline is among the ten most-covered AI stories on the forecast date.
 
-- Nvidia (Chips & compute), probability 92%: Supply, pricing and export angles on Nvidia should keep this in the headlines.
-- OpenAI (Agents & products), probability 91%: Product adoption stories and comparisons around OpenAI are likely to continue.
-- OpenAI (Model launch), probability 90%: Hands-on reviews, benchmark claims and rival responses to OpenAI are likely to lead tomorrow.
+- US Government (Chips & compute), probability 92%: Supply, pricing and export angles on US Government should keep this in the headlines.
+- Anthropic (Model launch), probability 92%: Hands-on reviews, benchmark claims and rival responses to Anthropic are likely to lead tomorrow.
+- Nvidia (Chips & compute), probability 87%: Supply, pricing and export angles on Nvidia should keep this in the headlines.
 
-Track record: 121/150 calls correct over 50 days.
+Track record: 124/153 calls correct over 51 days.

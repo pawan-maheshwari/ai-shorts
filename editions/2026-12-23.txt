@@ -1,0 +1,52 @@
+# AI news on 23 December 2026 — AIShorts daily edition
+
+> On 23 December 2026, AIShorts tracked 25 artificial-intelligence news stories from 24 publishers. The lead story was “Artificial intelligence and the restructuring of news: JR in conversation with Gina Chua” (The Journalist's Resource). The biggest topics were business (7), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-12-23.html  
+Updated: 2026-12-23T08:05:19.882Z
+
+## Business
+
+- [Artificial intelligence and the restructuring of news: JR in conversation with Gina Chua](https://journalistsresource.org/media/artificial-intelligence-and-the-restructuring-of-news-gina-chua/) — The Journalist's Resource: Read the Q&A and watch the video of our conversation with the Tow-Knight Center's Gina Chua on how news orgs are using agentic AI.
+- [Video How artificial intelligence shaped 2026 - ABC News](https://abcnews.com/video/139130389/) — ABC News - Breaking News, Latest News and Videos: Video How artificial intelligence shaped 2026 ABC News - Breaking News, Latest News and Videos
+- [Dune is a warning about the dangers of artificial intelligence. We must pay attention | Movies](https://www.theguardian.com/film/2026/dec/22/dune-warning-artificial-intelligence-we-must-pay-attention) — The Guardian: Frank Herbert sounded the alarm over the perils of synthetic super-intelligence. We are now fighting for the ability to think for ourselves
+- [Stratimus: Making artificial intelligence accessible](https://www.wate.com/video/stratimus-making-artificial-intelligence-accessible/12487533/) — WATE 6 On Your Side
+- [A.I.: Artificial Intelligence 4K UHD - film-authority.com](https://film-authority.com/2026/12/22/a-i-artificial-intelligence-4k-uhd/) — film-authority.com: A.I.: Artificial Intelligence 4K UHD film-authority.com
+- [Super Intelligence](https://www.nasa.gov/super-intelligence/) — NASA (.gov): Per the Sept. 29, 2026, Executive Order 14434: Inaugurating the Era of Super Intelligence, NASA is working to update its communications to incorporate the
+- [Artificial intelligence is catching hidden lung cancers in South Florida](https://www.thedailynewsonline.com/lifestyles/artificial-intelligence-is-catching-hidden-lung-cancers-in-south-florida/article_8065f5bf-1bc7-4ee1-8272-a1d629ece751.html) — TheDailyNewsOnline.com: FORT LAUDERDALE, Fla. — When Luz Salgado went to Memorial Hospital West in November 2025 for a calcium CT scan of her heart, she wasn’t expecting a problem in her
+
+## Infrastructure
+
+- [Nvidia vs. Broadcom: Which Artificial Intelligence (AI) Chip Stock Is the Better Buy Into 2027?](https://www.nasdaq.com/articles/nvidia-vs-broadcom-which-artificial-intelligence-ai-chip-stock-better-buy-2027) — Nasdaq
+- [Across the World at the Speed of Light–How AI is Reshaping Global Data Center Interconnect](https://www.delloro.com/ai-global-data-center-interconnect/) — Dell'Oro Group: AI is reshaping global Data Center Interconnect, driving demand for high-capacity, low-latency, flexible, and resilient optical transport networks.
+- [Chastened by the US midterms, data center industry tries to win over wary Americans](https://www.reuters.com/world/us/chastened-by-us-midterms-data-center-industry-tries-win-over-wary-americans-2026-12-22/) — Reuters
+
+## Models
+
+- [Anthropic and OpenAI Launch New AI Models With Stronger Offensive Cyber Capabilities](https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html) — The Hacker News: OpenAI and Anthropic release advanced AI models as GPT-6.2 Cyber uncovers serious firewall and mobile vulnerabilities.
+- [Anthropic and OpenAI Launch Powerful New AI Models With Advanced Offensive Cyber Capabilities](https://www.linkedin.com/pulse/anthropic-openai-launch-powerful-new-ai-models-sawie) — LinkedIn
+- [Introducing Claude Opus 5.6 and Claude Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) — Anthropic: More thorough, more perceptive models for the work teams do most. Claude Opus 5.6 brings new depth to complex coding and 3D design, and Claude Sonnet 5.6 can bring higher quality to everyday reports, reviews, and bug fixes.
+
+## Policy
+
+- [Artificial intelligence and immigration law – it’s going to be wild](https://www.arlnow.com/2026/12/22/artificial-intelligence-and-immigration-law-its-going-to-be-wild-mon1/) — ARLnow: This sponsored column is by Law Office of James Montana PLLC. All questions about it should be directed to James Montana, Esq., Janice Chen, Esq., and Victoria Khaydar, Esq., practicing attorneys at The Law Office of James Montana PLLC, an immigration-focused law…
+- [US and China Compete for Leadership in Artificial Intelligence (AI) (Technology Policy Brief #177)](https://www.usresistnews.org/2026/12/22/us-and-china-compete-for-leadership-in-artificial-intelligence-ai-technology-policy-brief-177/) — USRESIST NEWS: Our AI race with China is often described as a race for dominance. Dominance in technology, dominance in influence and, perhaps most important, financial dominance. The winner of this race will capture the largest share of the global artificial intelligence market, maximizing…
+- [White House tells agencies to enforce existing laws on AI](https://www.nextgov.com/artificial-intelligence/2026/12/white-house-tells-agencies-enforce-existing-laws-ai/417961/) — Nextgov/FCW: A Trump administration memo highlights four broad AI risks, including cyberattacks and threats to national security.
+
+## Research
+
+- [UAH Launches Quantum And Artificial Intelligence Hub To Advance Research And Innovation](https://huntsvillebusinessjournal.com/news/2026/12/22/uah-launches-quantum-and-artificial-intelligence-hub-to-advance-research-and-innovation/) — Huntsville Business Journal: As artificial intelligence and quantum computing continue to expand opportunities for scientific discovery and engineering innovation, The University of
+- [Beyond the bottleneck: Rapid AI prototyping with Model Specializer](https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/) — Google Research
+- [Routine errors can trigger AI agent ‘meltdowns,’ Cornell study finds](https://news.cornell.edu/stories/2026/12/routine-errors-can-trigger-ai-agent-meltdowns-cornell-study-finds) — Cornell Chronicle
+
+## Robotics
+
+- [Europe bets on factory know-how in AI robot race against US, China](https://www.reuters.com/world/china/europe-bets-factory-know-how-ai-robot-race-against-us-china-2026-12-23/) — Reuters
+- [Why scaling robotics in 2027 requires more than AI](https://www.therobotreport.com/why-scaling-robotics-in-2027-requires-more-than-ai/) — The Robot Report
+- [AI Robot Maker Ultra Robotics Expands to 31K SF at Brooklyn’s Industry City](https://commercialobserver.com/2026/12/ultra-robotics-lease-brooklyn-industry-city/) — Commercial Observer: The larger space will serve as a headquarters for Ultra, which relocated to Industry City in 2024 after being founded in California.
+
+## Safety
+
+- [Anthropic’s efforts at AI safety have been a failure, and a charade](https://garymarcus.substack.com/p/anthropics-efforts-at-ai-safety-have) — Marcus on AI | Substack
+- [AG Labrador Secures Major Data Privacy, AI Safety Protections in Character.AI Bankruptcy Sale](https://www.ag.idaho.gov/newsroom/ag-labrador-secures-major-data-privacy-ai-safety-protections-in-character-ai-bankruptcy-sale/) — Idaho Office of Attorney General (.gov)
+- [Anthropic’s safety controls cannot stop rogue AI, report finds](https://news.google.com/rss/articles/CBMiuAFBVV95cUxNdm9JOFN1T0ZCWGh5anZjOEk4RWd4MktUUHlOQjZqbWljT3NHVVJHYVZsUWJiaVJ2aTZkZFQ5RUtsanlJdHJlNm5kQXozNGl6SXBrWGltMGw5NURWRmtUTkxBaXVmdThzLVdlYmRDb21USU1vSVhwcDhzRkdSMHdYeHRTUHFzRFI4MHByTzBuOXl2VHZydjJmb1RJYm0zWVR2VERsbmxUUllOc09zNkw1c3VGd2NjejB40gG-AUFVX3lxTE94MW85SkdXanMwSmFyRG44NTBvZmtvb0d2UXdodkdYdlFFRFRvTUJUckJLajdSZnpMY3YxVUZRV203aGRjdms3VUhIcVJJVjF3VFU5WXJlQjJiX1U4aU5zd0Njb2ZiTDVkR214ZVpuSkZjRUNCVUhWbU94Vk1rdDIwVTVueUt4eU1lUTZXcDBYZ2x0NzQzZGdQbXlRd3FDTUgyYkRUZUFSMUVSM0ExWnZmVERmS3AwSXNmcGZKc2c?oc=5) — Al Jazeera
