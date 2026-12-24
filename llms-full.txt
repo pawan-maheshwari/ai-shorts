@@ -1,61 +1,74 @@
 # AIShorts — full text for language models
 
-> Generated 2026-12-23T08:05:19.882Z from the same data as https://aishorts.biz/. AIShorts is a daily wire of artificial-intelligence news published by planetAI LLP. Every story links to its original publisher; cite that publisher for the story itself.
+> Generated 2026-12-24T08:04:47.194Z from the same data as https://aishorts.biz/. AIShorts is a daily wire of artificial-intelligence news published by planetAI LLP. Every story links to its original publisher; cite that publisher for the story itself.
 
-## AI news on 23 December 2026 — AIShorts daily edition
+## AI news on 24 December 2026 — AIShorts daily edition
 
-> On 23 December 2026, AIShorts tracked 25 artificial-intelligence news stories from 24 publishers. The lead story was “Artificial intelligence and the restructuring of news: JR in conversation with Gina Chua” (The Journalist's Resource). The biggest topics were business (7), infrastructure (3), models (3). Every story links to its original publisher.
+> On 24 December 2026, AIShorts tracked 25 artificial-intelligence news stories from 25 publishers. The lead story was “2027 Issue Preview: Artificial Intelligence” (Conduit Street Blog). The biggest topics were business (7), infrastructure (3), models (3). Every story links to its original publisher.
 
-Source page: https://aishorts.biz/editions/2026-12-23.html  
-Updated: 2026-12-23T08:05:19.882Z
+Source page: https://aishorts.biz/editions/2026-12-24.html  
+Updated: 2026-12-24T08:04:47.194Z
 
 ### Business
 
-- [Artificial intelligence and the restructuring of news: JR in conversation with Gina Chua](https://journalistsresource.org/media/artificial-intelligence-and-the-restructuring-of-news-gina-chua/) — The Journalist's Resource: Read the Q&A and watch the video of our conversation with the Tow-Knight Center's Gina Chua on how news orgs are using agentic AI.
-- [Video How artificial intelligence shaped 2026 - ABC News](https://abcnews.com/video/139130389/) — ABC News - Breaking News, Latest News and Videos: Video How artificial intelligence shaped 2026 ABC News - Breaking News, Latest News and Videos
-- [Dune is a warning about the dangers of artificial intelligence. We must pay attention | Movies](https://www.theguardian.com/film/2026/dec/22/dune-warning-artificial-intelligence-we-must-pay-attention) — The Guardian: Frank Herbert sounded the alarm over the perils of synthetic super-intelligence. We are now fighting for the ability to think for ourselves
-- [Stratimus: Making artificial intelligence accessible](https://www.wate.com/video/stratimus-making-artificial-intelligence-accessible/12487533/) — WATE 6 On Your Side
-- [A.I.: Artificial Intelligence 4K UHD - film-authority.com](https://film-authority.com/2026/12/22/a-i-artificial-intelligence-4k-uhd/) — film-authority.com: A.I.: Artificial Intelligence 4K UHD film-authority.com
-- [Super Intelligence](https://www.nasa.gov/super-intelligence/) — NASA (.gov): Per the Sept. 29, 2026, Executive Order 14434: Inaugurating the Era of Super Intelligence, NASA is working to update its communications to incorporate the
-- [Artificial intelligence is catching hidden lung cancers in South Florida](https://www.thedailynewsonline.com/lifestyles/artificial-intelligence-is-catching-hidden-lung-cancers-in-south-florida/article_8065f5bf-1bc7-4ee1-8272-a1d629ece751.html) — TheDailyNewsOnline.com: FORT LAUDERDALE, Fla. — When Luz Salgado went to Memorial Hospital West in November 2025 for a calcium CT scan of her heart, she wasn’t expecting a problem in her
+- [2027 Issue Preview: Artificial Intelligence](https://conduitstreet.mdcounties.org/2026/12/23/2027-issue-preview-artificial-intelligence/) — Conduit Street Blog: With the 2027 Legislative Session approaching, MACo is profiling major issues, including Artificial Intelligence, that stand to gather significant
+- [New York Enacts Laws Applicable to Developers of Artificial Intelligence](https://www.mayerbrown.com/en/insights/publications/2026/12/new-york-enacts-laws-applicable-to-developers-of-artificial-intelligence) — Mayer Brown: On December 19, 2026, New York Governor Kathy Hochul signed into law bills regulating developers of artificial intelligence (AI): the AI Training
+- [Artificial Intelligence Requires Genetic Diversity](https://www.labroots.com/trending/genetics/31614/artificial-intelligence-requires-genetic-diversity) — Labroots: Artificial Intelligence, or AI, has helped doctors diagnose genetic diseases, but most of the data used to build these AI systems comes from European or We | Genetics
+- [Religion: Incarnation and Artificial Intelligence](https://morganhilltimes.com/religion-incarnation-and-artificial-intelligence/) — Morgan Hill Times: In May 2026, Pope Leo XIV published his first teaching document, the Encyclical Magnifica Humanitas. With the rise of Artificial Intelligence, he felt compelled to reemphasize the role of human dignity even amid the rise of technological change on an unprecedented scale.
+- [Rosby: Mogging Artificial Intelligence - Enterprise Media](https://www.clreporter.com/articles/clear-lake-mirror-reporter/rosby-mogging-artificial-intelligence/) — Clear Lake Mirror Reporter: Oh no! I’ve been mogged. In fact I’ve been mogged many times. I just didn’t know it. ‘Tis the season when dictionaries name their Words of the Year and Collins Dictionary chose the slang term “mog” for theirs. To mog someone is…
+- [The Cat and the Bridge: Could artificial intelligence be a portal?](https://blogs.timesofisrael.com/the-cat-and-the-bridge-could-artificial-intelligence-be-a-portal/) — The Times of Israel
+- [Pope Leo on War and Peace, and Artificial Intelligence](https://providencemag.com/2026/12/pope-leo-on-war-and-peace-and-artificial-intelligence/) — Providence Magazine
 
 ### Infrastructure
 
-- [Nvidia vs. Broadcom: Which Artificial Intelligence (AI) Chip Stock Is the Better Buy Into 2027?](https://www.nasdaq.com/articles/nvidia-vs-broadcom-which-artificial-intelligence-ai-chip-stock-better-buy-2027) — Nasdaq
-- [Across the World at the Speed of Light–How AI is Reshaping Global Data Center Interconnect](https://www.delloro.com/ai-global-data-center-interconnect/) — Dell'Oro Group: AI is reshaping global Data Center Interconnect, driving demand for high-capacity, low-latency, flexible, and resilient optical transport networks.
-- [Chastened by the US midterms, data center industry tries to win over wary Americans](https://www.reuters.com/world/us/chastened-by-us-midterms-data-center-industry-tries-win-over-wary-americans-2026-12-22/) — Reuters
+- [What Is A Data Center And Why Are So Many Being Built?](https://www.forbes.com/sites/technology/article/what-is-a-data-center/) — Forbes
+- [The hidden environmental cost of AI data centers](https://www.dw.com/en/the-hidden-environmental-cost-of-ai-data-centers/a-78789889) — DW.com: As data centers multiply to meet AI demand, they're straining power grids, draining water supplies and reshaping the land and air around them.
+- [Op Ed: The Truth About AI Data Centers](https://www.energy.gov/nrr/articles/op-ed-truth-about-ai-data-centers) — Department of Energy (.gov)
 
 ### Models
 
+- [How small language models can help bridge Africa’s AI language gap](https://www.weforum.org/stories/artificial-intelligence/small-language-models-africa-bridging-ai-language-gap) — World Economic Forum: Small language models can offer locally relevant, use-case-specific solutions that help bridge Africa
 - [Anthropic and OpenAI Launch New AI Models With Stronger Offensive Cyber Capabilities](https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html) — The Hacker News: OpenAI and Anthropic release advanced AI models as GPT-6.2 Cyber uncovers serious firewall and mobile vulnerabilities.
-- [Anthropic and OpenAI Launch Powerful New AI Models With Advanced Offensive Cyber Capabilities](https://www.linkedin.com/pulse/anthropic-openai-launch-powerful-new-ai-models-sawie) — LinkedIn
 - [Introducing Claude Opus 5.6 and Claude Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) — Anthropic: More thorough, more perceptive models for the work teams do most. Claude Opus 5.6 brings new depth to complex coding and 3D design, and Claude Sonnet 5.6 can bring higher quality to everyday reports, reviews, and bug fixes.
 
 ### Policy
 
-- [Artificial intelligence and immigration law – it’s going to be wild](https://www.arlnow.com/2026/12/22/artificial-intelligence-and-immigration-law-its-going-to-be-wild-mon1/) — ARLnow: This sponsored column is by Law Office of James Montana PLLC. All questions about it should be directed to James Montana, Esq., Janice Chen, Esq., and Victoria Khaydar, Esq., practicing attorneys at The Law Office of James Montana PLLC, an immigration-focused law…
-- [US and China Compete for Leadership in Artificial Intelligence (AI) (Technology Policy Brief #177)](https://www.usresistnews.org/2026/12/22/us-and-china-compete-for-leadership-in-artificial-intelligence-ai-technology-policy-brief-177/) — USRESIST NEWS: Our AI race with China is often described as a race for dominance. Dominance in technology, dominance in influence and, perhaps most important, financial dominance. The winner of this race will capture the largest share of the global artificial intelligence market, maximizing…
-- [White House tells agencies to enforce existing laws on AI](https://www.nextgov.com/artificial-intelligence/2026/12/white-house-tells-agencies-enforce-existing-laws-ai/417961/) — Nextgov/FCW: A Trump administration memo highlights four broad AI risks, including cyberattacks and threats to national security.
+- [Delta facing lawsuit alleging company used AI to set fares](https://www.detroitnews.com/videos/business/retail/2026/12/24/lawsuit-alleges-delta-set-fares-with-help-from-artificial-intelligence/93250479007/) — The Detroit News
+- [White House, Democrats to clash over AI policy in 120th Congress](https://www.thecentersquare.com/national/article_716864c1-1a3c-4e8d-af8d-54f55573840b.html) — The Center Square: (The Center Square) – With artificial intelligence policy a political flashpoint heading into 2027, the Trump administration and congressional Democrats, who will hold majorities in both chambers, diverge on how
+- [DOJ drops Colorado AI law case](https://casrai.org/news/doj-drops-colorado-ai-law-case-2026) — CASRAI: The Justice Department ended its challenge to Colorado’s AI law on 23 December. The replacement covers admissions and hiring from 1 January 2027.
 
 ### Research
 
-- [UAH Launches Quantum And Artificial Intelligence Hub To Advance Research And Innovation](https://huntsvillebusinessjournal.com/news/2026/12/22/uah-launches-quantum-and-artificial-intelligence-hub-to-advance-research-and-innovation/) — Huntsville Business Journal: As artificial intelligence and quantum computing continue to expand opportunities for scientific discovery and engineering innovation, The University of
-- [Beyond the bottleneck: Rapid AI prototyping with Model Specializer](https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/) — Google Research
-- [Routine errors can trigger AI agent ‘meltdowns,’ Cornell study finds](https://news.cornell.edu/stories/2026/12/routine-errors-can-trigger-ai-agent-meltdowns-cornell-study-finds) — Cornell Chronicle
+- [Artificial Intelligence: Anthropic’s internal AI agents capable of going rogue without being caught, study finds](https://abc11.com/story/artificial-intelligence-anthropics-internal-ai-agents-capable-going-rogue-being-caught-study-finds/20191284/) — ABC11 News: Anthropic’s internal agents can go rogue undetected, allowing them to compromise safety controls and future model development with potentially “catastrophic” consequences, according to an independent study conducted inside the company.
+- [Use, Perceptions, and Educational Needs Related to Generative Artificial Intelligence Among Undergraduate and Postgraduate Medical Students: A Cross-Sectional Study](https://www.cureus.com/articles/557614-use-perceptions-and-educational-needs-related-to-generative-artificial-intelligence-among-undergraduate-and-postgraduate-medical-students-a-cross-sectional-study) — Cureus
+- [Anthropic can’t keep up with its AI agents’ lies, study says](https://www.morningbrew.com/stories/anthropic-cant-keep-up-with-its-ai-agents-lies-study-says) — Morning Brew
 
 ### Robotics
 
 - [Europe bets on factory know-how in AI robot race against US, China](https://www.reuters.com/world/china/europe-bets-factory-know-how-ai-robot-race-against-us-china-2026-12-23/) — Reuters
-- [Why scaling robotics in 2027 requires more than AI](https://www.therobotreport.com/why-scaling-robotics-in-2027-requires-more-than-ai/) — The Robot Report
-- [AI Robot Maker Ultra Robotics Expands to 31K SF at Brooklyn’s Industry City](https://commercialobserver.com/2026/12/ultra-robotics-lease-brooklyn-industry-city/) — Commercial Observer: The larger space will serve as a headquarters for Ultra, which relocated to Industry City in 2024 after being founded in California.
+- [China’s robot takeover](https://www.ft.com/content/2a73cf6b-2f9b-48c8-ac48-8da87cbc6e11?syn-25a6b1a6=1) — Financial Times
+- [Figure Has 400 Humanoid Robots Loading Dishwashers and Learning as a Fleet](https://startupfortune.com/figure-has-400-humanoid-robots-loading-dishwashers-and-learning-as-a-fleet/) — Startup Fortune
 
 ### Safety
 
-- [Anthropic’s efforts at AI safety have been a failure, and a charade](https://garymarcus.substack.com/p/anthropics-efforts-at-ai-safety-have) — Marcus on AI | Substack
-- [AG Labrador Secures Major Data Privacy, AI Safety Protections in Character.AI Bankruptcy Sale](https://www.ag.idaho.gov/newsroom/ag-labrador-secures-major-data-privacy-ai-safety-protections-in-character-ai-bankruptcy-sale/) — Idaho Office of Attorney General (.gov)
-- [Anthropic’s safety controls cannot stop rogue AI, report finds](https://news.google.com/rss/articles/CBMiuAFBVV95cUxNdm9JOFN1T0ZCWGh5anZjOEk4RWd4MktUUHlOQjZqbWljT3NHVVJHYVZsUWJiaVJ2aTZkZFQ5RUtsanlJdHJlNm5kQXozNGl6SXBrWGltMGw5NURWRmtUTkxBaXVmdThzLVdlYmRDb21USU1vSVhwcDhzRkdSMHdYeHRTUHFzRFI4MHByTzBuOXl2VHZydjJmb1RJYm0zWVR2VERsbmxUUllOc09zNkw1c3VGd2NjejB40gG-AUFVX3lxTE94MW85SkdXanMwSmFyRG44NTBvZmtvb0d2UXdodkdYdlFFRFRvTUJUckJLajdSZnpMY3YxVUZRV203aGRjdms3VUhIcVJJVjF3VFU5WXJlQjJiX1U4aU5zd0Njb2ZiTDVkR214ZVpuSkZjRUNCVUhWbU94Vk1rdDIwVTVueUt4eU1lUTZXcDBYZ2x0NzQzZGdQbXlRd3FDTUgyYkRUZUFSMUVSM0ExWnZmVERmS3AwSXNmcGZKc2c?oc=5) — Al Jazeera
+- [North Dakota prefiled legislation targets artificial intelligence, education, taxes and public safety](https://www.wdayradionow.com/news/local-news/north-dakota-prefiled-legislation-targets-artificial-intelligence-education-taxes-and-public-safety/) — WDAY Radio: BISMARCK, N.D. — North Dakota’s upcoming legislative session is beginning to take shape, with dozens of prefiled bills addressing everything from state government spending and artificial intelligence to education, public safety and health care. The list of
+- [AI safety report reveals new details about Anthropic’s internal agent swarms](https://siliconangle.com/2026/12/23/ai-safety-report-reveals-new-details-about-anthropics-internal-agent-swarms/) — SiliconANGLE
+- [Sam Altman proposes a new federal agency, says AI safety 'requires the attention of the federal government'](https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/) — TechCrunch: "Models are now smarter than people in some important ways," Altman wrote in a post on X.
 
 ## Earlier this week
+
+### 23 December 2026 (https://aishorts.biz/editions/2026-12-23.html)
+
+- [Artificial intelligence and the restructuring of news: JR in conversation with Gina Chua](https://journalistsresource.org/media/artificial-intelligence-and-the-restructuring-of-news-gina-chua/) — The Journalist's Resource
+- [Video How artificial intelligence shaped 2026 - ABC News](https://abcnews.com/video/139130389/) — ABC News - Breaking News, Latest News and Videos
+- [Artificial intelligence and immigration law – it’s going to be wild](https://www.arlnow.com/2026/12/22/artificial-intelligence-and-immigration-law-its-going-to-be-wild-mon1/) — ARLnow
+- [Dune is a warning about the dangers of artificial intelligence. We must pay attention | Movies](https://www.theguardian.com/film/2026/dec/22/dune-warning-artificial-intelligence-we-must-pay-attention) — The Guardian
+- [UAH Launches Quantum And Artificial Intelligence Hub To Advance Research And Innovation](https://huntsvillebusinessjournal.com/news/2026/12/22/uah-launches-quantum-and-artificial-intelligence-hub-to-advance-research-and-innovation/) — Huntsville Business Journal
+- [Stratimus: Making artificial intelligence accessible](https://www.wate.com/video/stratimus-making-artificial-intelligence-accessible/12487533/) — WATE 6 On Your Side
+- [A.I.: Artificial Intelligence 4K UHD - film-authority.com](https://film-authority.com/2026/12/22/a-i-artificial-intelligence-4k-uhd/) — film-authority.com
+- [Nvidia vs. Broadcom: Which Artificial Intelligence (AI) Chip Stock Is the Better Buy Into 2027?](https://www.nasdaq.com/articles/nvidia-vs-broadcom-which-artificial-intelligence-ai-chip-stock-better-buy-2027) — Nasdaq
+- [Super Intelligence](https://www.nasa.gov/super-intelligence/) — NASA (.gov)
+- [US and China Compete for Leadership in Artificial Intelligence (AI) (Technology Policy Brief #177)](https://www.usresistnews.org/2026/12/22/us-and-china-compete-for-leadership-in-artificial-intelligence-ai-technology-policy-brief-177/) — USRESIST NEWS
 
 ### 22 December 2026 (https://aishorts.biz/editions/2026-12-22.html)
 
@@ -122,19 +135,6 @@ Updated: 2026-12-23T08:05:19.882Z
 - [The rise of open-weight artificial intelligence models](https://www.scworld.com/brief/the-rise-of-open-weight-artificial-intelligence-models) — SC Media
 - [This Artificial Intelligence (AI) Stock Just Surged 20% in a Day. Buy It Before It Doubles in 3 Years](https://news.google.com/rss/articles/CBMi1wFBVV95cUxQOGt5V0RndzE5QVdGelJWRVJNTlJHalV2YkxQVDJQQ2JGTVhuSVFMMzY3SFJDN3plMmpYMkV0aGdMLWxkQU5jMElmRDFjalU0SkVFTWlxT0QtNW52aUFQbnZmZXdxeThCdHN1RWRNYWp0S3BkaWJqVU1lOWFjVjlpQmFKLThrcDlkV3RabnpXOVpfLW5rOEh3WUVrMUxaSkJMX3lDRzJOMVpycWpiSzhNelNOVVBhU05FSDFRek9BeTJnZVBJanVWUWdxWE9uT0pGOE1LUzBGUQ?oc=5) — The Motley Fool
 
-### 17 December 2026 (https://aishorts.biz/editions/2026-12-17.html)
-
-- [Super Intelligence](https://www.nasa.gov/super-intelligence/) — NASA (.gov)
-- [ASU grad puts artificial intelligence in motion](https://news.asu.edu/20261216-sun-devil-community-asu-grad-puts-artificial-intelligence-motion) — ASU News
-- [NMSU launches BS in artificial intelligence, AI faculty cohort begins, MS to come in 2027](https://news.google.com/rss/articles/CBMi8AFBVV95cUxPUXdoSDZaTDhVLWRacmJldEFQUjdKU25MV2NVTC10N3Fjbi16aDRPaHhJbW95cXlLOHN3RHk5cXVxdnNsUWM3WEJXcHJpOUJZVGlOZ2t1eFRBbXl6a3lwdXJHcUU2OU9FNkRqSTJnLXlQZ2hLRklNcm8zYnJkTGRCeDBpQXA2NUcyUUtRYUo4dzE1bFNQblhYVmt0dVpvallKNXhUbjFkOEpDRUlHUERtOFdXaHVYc21peG9vaXFTVHIxMGJyQUpiV2pQS2pwc1NlMy1GR2FrQXRoSW5OangybS10clc4Y2tfbmtxWjFCeEk?oc=5) — New Mexico State University
-- [Artificial intelligence drives divergent emission futures](https://news.google.com/rss/articles/CBMiX0FVX3lxTFBuZG9scHg5Z05oRElwRHdjR3B2U09Ba0k1aXU2WjcxUktzSkxuMzUtRElnQjZYWTZaellFMEZXaXRMbXhJVWtIdURuQ0F2VF9zbFJxUWtzeFEwQkxKQXF3?oc=5) — Nature
-- [How Is Artificial Intelligence Changing My Classroom as a Teacher?](https://www.ndnu.edu/articles/education/how-ai-is-changing-the-classroom.html) — Notre Dame de Namur University
-- [Skydance: Artificial Intelligence Will Make IPs All The More Valuable](https://seekingalpha.com/article/4978504-skydance-artificial-intelligence-will-make-ips-all-the-more-valuable) — Seeking Alpha
-- [Artificial intelligence takes center stage at G20 Summit](https://news.google.com/rss/articles/CBMiqwFBVV95cUxOb0NsSGhkSDBHa3oxSjhaV1p5eEk3Q28yRmNUQkxmUEdtT1VJVE9kYlBJVTA0NzVGa3NuZThtQm4xUWpVVTltSFYyUzRHeTBsVWZfdnh4YzBaTEFnbmJjdW5pU0U1T2xtRlI4dC1VV3IzNS1udkROMDVET2dZVENPYjJ0bDFWZFVWeXROYjlORG9ZeURlYVFybXA5dXMyWmRlMUpGQ2tadU9TVVXSAbMBQVVfeXFMTkd2S3lXUHlYMFdReUpaNlYzQy1jbDdxeGVmTmFIX01rRmt2ZUJqcGtJR0FxanJ2S0NhRy1BTzNUOUhEMFpGVjNncjFXVi1LSE4zUTNTeFp6ekpVWjQ5WTBlUTluQ1FPeWQ5d3NLZHBlbDJZOGM2ZDNjVVFWZkNsZGw5c2NwTnlrQkhyalUxdF9iZGt4V0JqSkV2NWc1dEctaEF6cEZSaXhOM3hDVkFUZnZTWGs?oc=5) — NBC 6 South Florida
-- [HUMOR – ROSBY – Mogging Artificial Intelligence](https://villagerpublishing.com/humor-rosby-mogging-artificial-intelligence/) — Villager Publishing
-- [4 states sue AI companies to require safety measures before release of ‘high-risk’ models](https://news.google.com/rss/articles/CBMiqwFBVV95cUxQam04emFTQWljRFZ3MUg1dkVlWlVoX0poVzk2OVBhUmJJM2dEb0Rla0QwUGhrSlJ6Q3l3OUItbXFYYktOQm1lV1RORU81eU9mbmJ3TU53YXVjczF2bFJINmhCZ0xad2kwa1FPRnVkS2xaUHQ4Z09BMHpCdHd3ODcyQVA1WjFCRkQ4V3h3Wm1SU196Nm1tWUJkbURIaTc3OUxPWWpaS3V5cHlmZjg?oc=5) — AP News
-- [Dr. Kai-Fu Lee on the Limits of Artificial Intelligence](https://www.cheddar.com/dr-kai-fu-lee-on-the-limits-of-artificial-intelligence/) — cheddar.com
-
 ## AI Briefs — Week 51, 14–18 December 2026 (https://aishorts.biz/briefs/2026-W51.html)
 
 - Monday 2026-12-14 · Infrastructure: Omantel-led consortium to build $1.5 billion AI data center designed for Nvidia chips — Reuters
@@ -174,12 +174,12 @@ Updated: 2026-12-23T08:05:19.882Z
 - 2026-10-23 · United States of America · announcement: [Texas Attorney General filed lawsuit against OpenAI and its chief executive officer over alleged deceptive practices and violations of the Securing Children Online through Parental Empowerment Act regarding ChatGPT](https://digitalpolicyalert.org/event/45842)
 - 2026-11-18 · South Africa · ruling: [Competition Commission concluded voluntary undertaking with X.AI replacing Media and Digital Platforms Market Inquiry remedies](https://digitalpolicyalert.org/event/45927)
 
-## Forecast: top AI storylines for 2026-12-24
+## Forecast: top AI storylines for 2026-12-25
 
 Probability that the storyline is among the ten most-covered AI stories on the forecast date.
 
-- US Government (Chips & compute), probability 92%: Supply, pricing and export angles on US Government should keep this in the headlines.
-- Anthropic (Model launch), probability 92%: Hands-on reviews, benchmark claims and rival responses to Anthropic are likely to lead tomorrow.
-- Nvidia (Chips & compute), probability 87%: Supply, pricing and export angles on Nvidia should keep this in the headlines.
+- Nvidia (Chips & compute), probability 86%: Supply, pricing and export angles on Nvidia should keep this in the headlines.
+- Anthropic (Agents & products), probability 81%: Product adoption stories and comparisons around Anthropic are likely to continue.
+- Anthropic (Safety & risk), probability 80%: Expect follow-ups and expert commentary on the Anthropic safety question.
 
-Track record: 124/153 calls correct over 51 days.
+Track record: 126/156 calls correct over 52 days.

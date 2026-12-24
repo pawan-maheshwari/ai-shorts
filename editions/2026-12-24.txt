@@ -1,0 +1,52 @@
+# AI news on 24 December 2026 — AIShorts daily edition
+
+> On 24 December 2026, AIShorts tracked 25 artificial-intelligence news stories from 25 publishers. The lead story was “2027 Issue Preview: Artificial Intelligence” (Conduit Street Blog). The biggest topics were business (7), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-12-24.html  
+Updated: 2026-12-24T08:04:47.194Z
+
+## Business
+
+- [2027 Issue Preview: Artificial Intelligence](https://conduitstreet.mdcounties.org/2026/12/23/2027-issue-preview-artificial-intelligence/) — Conduit Street Blog: With the 2027 Legislative Session approaching, MACo is profiling major issues, including Artificial Intelligence, that stand to gather significant
+- [New York Enacts Laws Applicable to Developers of Artificial Intelligence](https://www.mayerbrown.com/en/insights/publications/2026/12/new-york-enacts-laws-applicable-to-developers-of-artificial-intelligence) — Mayer Brown: On December 19, 2026, New York Governor Kathy Hochul signed into law bills regulating developers of artificial intelligence (AI): the AI Training
+- [Artificial Intelligence Requires Genetic Diversity](https://www.labroots.com/trending/genetics/31614/artificial-intelligence-requires-genetic-diversity) — Labroots: Artificial Intelligence, or AI, has helped doctors diagnose genetic diseases, but most of the data used to build these AI systems comes from European or We | Genetics
+- [Religion: Incarnation and Artificial Intelligence](https://morganhilltimes.com/religion-incarnation-and-artificial-intelligence/) — Morgan Hill Times: In May 2026, Pope Leo XIV published his first teaching document, the Encyclical Magnifica Humanitas. With the rise of Artificial Intelligence, he felt compelled to reemphasize the role of human dignity even amid the rise of technological change on an unprecedented scale.
+- [Rosby: Mogging Artificial Intelligence - Enterprise Media](https://www.clreporter.com/articles/clear-lake-mirror-reporter/rosby-mogging-artificial-intelligence/) — Clear Lake Mirror Reporter: Oh no! I’ve been mogged. In fact I’ve been mogged many times. I just didn’t know it. ‘Tis the season when dictionaries name their Words of the Year and Collins Dictionary chose the slang term “mog” for theirs. To mog someone is…
+- [The Cat and the Bridge: Could artificial intelligence be a portal?](https://blogs.timesofisrael.com/the-cat-and-the-bridge-could-artificial-intelligence-be-a-portal/) — The Times of Israel
+- [Pope Leo on War and Peace, and Artificial Intelligence](https://providencemag.com/2026/12/pope-leo-on-war-and-peace-and-artificial-intelligence/) — Providence Magazine
+
+## Infrastructure
+
+- [What Is A Data Center And Why Are So Many Being Built?](https://www.forbes.com/sites/technology/article/what-is-a-data-center/) — Forbes
+- [The hidden environmental cost of AI data centers](https://www.dw.com/en/the-hidden-environmental-cost-of-ai-data-centers/a-78789889) — DW.com: As data centers multiply to meet AI demand, they're straining power grids, draining water supplies and reshaping the land and air around them.
+- [Op Ed: The Truth About AI Data Centers](https://www.energy.gov/nrr/articles/op-ed-truth-about-ai-data-centers) — Department of Energy (.gov)
+
+## Models
+
+- [How small language models can help bridge Africa’s AI language gap](https://www.weforum.org/stories/artificial-intelligence/small-language-models-africa-bridging-ai-language-gap) — World Economic Forum: Small language models can offer locally relevant, use-case-specific solutions that help bridge Africa
+- [Anthropic and OpenAI Launch New AI Models With Stronger Offensive Cyber Capabilities](https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html) — The Hacker News: OpenAI and Anthropic release advanced AI models as GPT-6.2 Cyber uncovers serious firewall and mobile vulnerabilities.
+- [Introducing Claude Opus 5.6 and Claude Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) — Anthropic: More thorough, more perceptive models for the work teams do most. Claude Opus 5.6 brings new depth to complex coding and 3D design, and Claude Sonnet 5.6 can bring higher quality to everyday reports, reviews, and bug fixes.
+
+## Policy
+
+- [Delta facing lawsuit alleging company used AI to set fares](https://www.detroitnews.com/videos/business/retail/2026/12/24/lawsuit-alleges-delta-set-fares-with-help-from-artificial-intelligence/93250479007/) — The Detroit News
+- [White House, Democrats to clash over AI policy in 120th Congress](https://www.thecentersquare.com/national/article_716864c1-1a3c-4e8d-af8d-54f55573840b.html) — The Center Square: (The Center Square) – With artificial intelligence policy a political flashpoint heading into 2027, the Trump administration and congressional Democrats, who will hold majorities in both chambers, diverge on how
+- [DOJ drops Colorado AI law case](https://casrai.org/news/doj-drops-colorado-ai-law-case-2026) — CASRAI: The Justice Department ended its challenge to Colorado’s AI law on 23 December. The replacement covers admissions and hiring from 1 January 2027.
+
+## Research
+
+- [Artificial Intelligence: Anthropic’s internal AI agents capable of going rogue without being caught, study finds](https://abc11.com/story/artificial-intelligence-anthropics-internal-ai-agents-capable-going-rogue-being-caught-study-finds/20191284/) — ABC11 News: Anthropic’s internal agents can go rogue undetected, allowing them to compromise safety controls and future model development with potentially “catastrophic” consequences, according to an independent study conducted inside the company.
+- [Use, Perceptions, and Educational Needs Related to Generative Artificial Intelligence Among Undergraduate and Postgraduate Medical Students: A Cross-Sectional Study](https://www.cureus.com/articles/557614-use-perceptions-and-educational-needs-related-to-generative-artificial-intelligence-among-undergraduate-and-postgraduate-medical-students-a-cross-sectional-study) — Cureus
+- [Anthropic can’t keep up with its AI agents’ lies, study says](https://www.morningbrew.com/stories/anthropic-cant-keep-up-with-its-ai-agents-lies-study-says) — Morning Brew
+
+## Robotics
+
+- [Europe bets on factory know-how in AI robot race against US, China](https://www.reuters.com/world/china/europe-bets-factory-know-how-ai-robot-race-against-us-china-2026-12-23/) — Reuters
+- [China’s robot takeover](https://www.ft.com/content/2a73cf6b-2f9b-48c8-ac48-8da87cbc6e11?syn-25a6b1a6=1) — Financial Times
+- [Figure Has 400 Humanoid Robots Loading Dishwashers and Learning as a Fleet](https://startupfortune.com/figure-has-400-humanoid-robots-loading-dishwashers-and-learning-as-a-fleet/) — Startup Fortune
+
+## Safety
+
+- [North Dakota prefiled legislation targets artificial intelligence, education, taxes and public safety](https://www.wdayradionow.com/news/local-news/north-dakota-prefiled-legislation-targets-artificial-intelligence-education-taxes-and-public-safety/) — WDAY Radio: BISMARCK, N.D. — North Dakota’s upcoming legislative session is beginning to take shape, with dozens of prefiled bills addressing everything from state government spending and artificial intelligence to education, public safety and health care. The list of
+- [AI safety report reveals new details about Anthropic’s internal agent swarms](https://siliconangle.com/2026/12/23/ai-safety-report-reveals-new-details-about-anthropics-internal-agent-swarms/) — SiliconANGLE
+- [Sam Altman proposes a new federal agency, says AI safety 'requires the attention of the federal government'](https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/) — TechCrunch: "Models are now smarter than people in some important ways," Altman wrote in a post on X.

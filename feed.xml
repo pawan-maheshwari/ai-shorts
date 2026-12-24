@@ -5,147 +5,147 @@
   <id>tag:aishorts.biz,2026:feed</id>
   <link rel="self" type="application/atom+xml" href="https://aishorts.biz/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://aishorts.biz/"/>
-  <updated>2026-12-23T08:05:19.882Z</updated>
+  <updated>2026-12-24T08:04:47.194Z</updated>
   <icon>https://aishorts.biz/assets/icon-192.png</icon>
   <logo>https://aishorts.biz/assets/icon-512.png</logo>
   <author><name>AIShorts</name><uri>https://aishorts.biz/</uri></author>
   <rights type="text">© 2026 planetAI LLP. Entries link to their original publishers.</rights>
   <generator uri="https://aishorts.biz/" version="1.0">AIShorts edition builder</generator>
   <entry>
-    <title type="text">Artificial intelligence and the restructuring of news: JR in conversation with Gina Chua</title>
-    <id>tag:aishorts.biz,2026-12-23:story/af4cbf7b3cf57b9d</id>
-    <link rel="alternate" type="text/html" href="https://journalistsresource.org/media/artificial-intelligence-and-the-restructuring-of-news-gina-chua/"/>
-    <updated>2026-12-22T16:05:31.000Z</updated>
-    <published>2026-12-22T16:05:31.000Z</published>
-    <author><name>The Journalist&apos;s Resource</name></author>
+    <title type="text">2027 Issue Preview: Artificial Intelligence</title>
+    <id>tag:aishorts.biz,2026-12-24:story/605cc12177bec6c9</id>
+    <link rel="alternate" type="text/html" href="https://conduitstreet.mdcounties.org/2026/12/23/2027-issue-preview-artificial-intelligence/"/>
+    <updated>2026-12-23T17:37:48.000Z</updated>
+    <published>2026-12-23T17:37:48.000Z</published>
+    <author><name>Conduit Street Blog</name></author>
     <category term="Business"/>
-    <summary type="text">Read the Q&amp;A and watch the video of our conversation with the Tow-Knight Center&apos;s Gina Chua on how news orgs are using agentic AI.</summary>
-    <rights type="text">Headline and summary belong to The Journalist&apos;s Resource. Linked, not republished.</rights>
+    <summary type="text">With the 2027 Legislative Session approaching, MACo is profiling major issues, including Artificial Intelligence, that stand to gather significant</summary>
+    <rights type="text">Headline and summary belong to Conduit Street Blog. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">Video How artificial intelligence shaped 2026 - ABC News</title>
-    <id>tag:aishorts.biz,2026-12-23:story/a84928e46eeba29a</id>
-    <link rel="alternate" type="text/html" href="https://abcnews.com/video/139130389/"/>
-    <updated>2026-12-22T22:22:57.000Z</updated>
-    <published>2026-12-22T22:22:57.000Z</published>
-    <author><name>ABC News - Breaking News, Latest News and Videos</name></author>
+    <title type="text">New York Enacts Laws Applicable to Developers of Artificial Intelligence</title>
+    <id>tag:aishorts.biz,2026-12-24:story/f45236a430adcf6a</id>
+    <link rel="alternate" type="text/html" href="https://www.mayerbrown.com/en/insights/publications/2026/12/new-york-enacts-laws-applicable-to-developers-of-artificial-intelligence"/>
+    <updated>2026-12-23T19:44:31.000Z</updated>
+    <published>2026-12-23T19:44:31.000Z</published>
+    <author><name>Mayer Brown</name></author>
     <category term="Business"/>
-    <summary type="text">Video How artificial intelligence shaped 2026 &amp;nbsp;&amp;nbsp; ABC News - Breaking News, Latest News and Videos</summary>
-    <rights type="text">Headline and summary belong to ABC News - Breaking News, Latest News and Videos. Linked, not republished.</rights>
+    <summary type="text">On December 19, 2026, New York Governor Kathy Hochul signed into law bills regulating developers of artificial intelligence (AI): the AI Training</summary>
+    <rights type="text">Headline and summary belong to Mayer Brown. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">Artificial intelligence and immigration law – it’s going to be wild</title>
-    <id>tag:aishorts.biz,2026-12-23:story/7d0b0c7a84cc6deb</id>
-    <link rel="alternate" type="text/html" href="https://www.arlnow.com/2026/12/22/artificial-intelligence-and-immigration-law-its-going-to-be-wild-mon1/"/>
-    <updated>2026-12-22T17:45:00.000Z</updated>
-    <published>2026-12-22T17:45:00.000Z</published>
-    <author><name>ARLnow</name></author>
-    <category term="Policy"/>
-    <summary type="text">This sponsored column is by Law Office of James Montana PLLC. All questions about it should be directed to James Montana, Esq., Janice Chen, Esq., and Victoria Khaydar, Esq., practicing attorneys at The Law Office of James Montana PLLC, an immigration-focused law…</summary>
-    <rights type="text">Headline and summary belong to ARLnow. Linked, not republished.</rights>
-  </entry>
-  <entry>
-    <title type="text">Dune is a warning about the dangers of artificial intelligence. We must pay attention | Movies</title>
-    <id>tag:aishorts.biz,2026-12-23:story/5c8669410092ca4a</id>
-    <link rel="alternate" type="text/html" href="https://www.theguardian.com/film/2026/dec/22/dune-warning-artificial-intelligence-we-must-pay-attention"/>
-    <updated>2026-12-22T16:37:00.000Z</updated>
-    <published>2026-12-22T16:37:00.000Z</published>
-    <author><name>The Guardian</name></author>
-    <category term="Business"/>
-    <summary type="text">Frank Herbert sounded the alarm over the perils of synthetic super-intelligence. We are now fighting for the ability to think for ourselves</summary>
-    <rights type="text">Headline and summary belong to The Guardian. Linked, not republished.</rights>
-  </entry>
-  <entry>
-    <title type="text">UAH Launches Quantum And Artificial Intelligence Hub To Advance Research And Innovation</title>
-    <id>tag:aishorts.biz,2026-12-23:story/b189eff987584ae3</id>
-    <link rel="alternate" type="text/html" href="https://huntsvillebusinessjournal.com/news/2026/12/22/uah-launches-quantum-and-artificial-intelligence-hub-to-advance-research-and-innovation/"/>
-    <updated>2026-12-22T20:00:26.000Z</updated>
-    <published>2026-12-22T20:00:26.000Z</published>
-    <author><name>Huntsville Business Journal</name></author>
+    <title type="text">Artificial Intelligence: Anthropic’s internal AI agents capable of going rogue without being caught, study finds</title>
+    <id>tag:aishorts.biz,2026-12-24:story/09a1c8380677dbdd</id>
+    <link rel="alternate" type="text/html" href="https://abc11.com/story/artificial-intelligence-anthropics-internal-ai-agents-capable-going-rogue-being-caught-study-finds/20191284/"/>
+    <updated>2026-12-23T20:22:55.000Z</updated>
+    <published>2026-12-23T20:22:55.000Z</published>
+    <author><name>ABC11 News</name></author>
     <category term="Research"/>
-    <summary type="text">As artificial intelligence and quantum computing continue to expand opportunities for scientific discovery and engineering innovation, The University of</summary>
-    <rights type="text">Headline and summary belong to Huntsville Business Journal. Linked, not republished.</rights>
+    <summary type="text">Anthropic’s internal agents can go rogue undetected, allowing them to compromise safety controls and future model development with potentially “catastrophic” consequences, according to an independent study conducted inside the company.</summary>
+    <rights type="text">Headline and summary belong to ABC11 News. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">Stratimus: Making artificial intelligence accessible</title>
-    <id>tag:aishorts.biz,2026-12-23:story/c2badb769801796f</id>
-    <link rel="alternate" type="text/html" href="https://www.wate.com/video/stratimus-making-artificial-intelligence-accessible/12487533/"/>
-    <updated>2026-12-22T23:22:02.000Z</updated>
-    <published>2026-12-22T23:22:02.000Z</published>
-    <author><name>WATE 6 On Your Side</name></author>
+    <title type="text">Artificial Intelligence Requires Genetic Diversity</title>
+    <id>tag:aishorts.biz,2026-12-24:story/66d9f22d642c0e41</id>
+    <link rel="alternate" type="text/html" href="https://www.labroots.com/trending/genetics/31614/artificial-intelligence-requires-genetic-diversity"/>
+    <updated>2026-12-23T19:42:00.000Z</updated>
+    <published>2026-12-23T19:42:00.000Z</published>
+    <author><name>Labroots</name></author>
     <category term="Business"/>
-    <summary type="text">Open the full report at WATE 6 On Your Side for the complete story.</summary>
-    <rights type="text">Headline and summary belong to WATE 6 On Your Side. Linked, not republished.</rights>
+    <summary type="text">Artificial Intelligence, or AI, has helped doctors diagnose genetic diseases, but most of the data used to build these AI systems comes from European or We | Genetics</summary>
+    <rights type="text">Headline and summary belong to Labroots. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">A.I.: Artificial Intelligence 4K UHD - film-authority.com</title>
-    <id>tag:aishorts.biz,2026-12-23:story/2bda706e985ea11f</id>
-    <link rel="alternate" type="text/html" href="https://film-authority.com/2026/12/22/a-i-artificial-intelligence-4k-uhd/"/>
-    <updated>2026-12-22T15:00:44.000Z</updated>
-    <published>2026-12-22T15:00:44.000Z</published>
-    <author><name>film-authority.com</name></author>
+    <title type="text">North Dakota prefiled legislation targets artificial intelligence, education, taxes and public safety</title>
+    <id>tag:aishorts.biz,2026-12-24:story/418fc8bf09adba7b</id>
+    <link rel="alternate" type="text/html" href="https://www.wdayradionow.com/news/local-news/north-dakota-prefiled-legislation-targets-artificial-intelligence-education-taxes-and-public-safety/"/>
+    <updated>2026-12-24T01:02:38.000Z</updated>
+    <published>2026-12-24T01:02:38.000Z</published>
+    <author><name>WDAY Radio</name></author>
+    <category term="Safety"/>
+    <summary type="text">BISMARCK, N.D. — North Dakota’s upcoming legislative session is beginning to take shape, with dozens of prefiled bills addressing everything from state government spending and artificial intelligence to education, public safety and health care. The list of</summary>
+    <rights type="text">Headline and summary belong to WDAY Radio. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">Religion: Incarnation and Artificial Intelligence</title>
+    <id>tag:aishorts.biz,2026-12-24:story/f7766b23342fa754</id>
+    <link rel="alternate" type="text/html" href="https://morganhilltimes.com/religion-incarnation-and-artificial-intelligence/"/>
+    <updated>2026-12-23T22:54:27.000Z</updated>
+    <published>2026-12-23T22:54:27.000Z</published>
+    <author><name>Morgan Hill Times</name></author>
     <category term="Business"/>
-    <summary type="text">A.I.: Artificial Intelligence 4K UHD &amp;nbsp;&amp;nbsp; film-authority.com</summary>
-    <rights type="text">Headline and summary belong to film-authority.com. Linked, not republished.</rights>
+    <summary type="text">In May 2026, Pope Leo XIV published his first teaching document, the Encyclical Magnifica Humanitas. With the rise of Artificial Intelligence, he felt compelled to reemphasize the role of human dignity even amid the rise of technological change on an unprecedented scale.</summary>
+    <rights type="text">Headline and summary belong to Morgan Hill Times. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">Nvidia vs. Broadcom: Which Artificial Intelligence (AI) Chip Stock Is the Better Buy Into 2027?</title>
-    <id>tag:aishorts.biz,2026-12-23:story/fadc5d9bc0939586</id>
-    <link rel="alternate" type="text/html" href="https://www.nasdaq.com/articles/nvidia-vs-broadcom-which-artificial-intelligence-ai-chip-stock-better-buy-2027"/>
-    <updated>2026-12-22T20:50:00.000Z</updated>
-    <published>2026-12-22T20:50:00.000Z</published>
-    <author><name>Nasdaq</name></author>
-    <category term="Infrastructure"/>
-    <summary type="text">Open the full report at Nasdaq for the complete story.</summary>
-    <rights type="text">Headline and summary belong to Nasdaq. Linked, not republished.</rights>
-  </entry>
-  <entry>
-    <title type="text">Super Intelligence</title>
-    <id>tag:aishorts.biz,2026-12-23:story/5ee2e2eec52e9c41</id>
-    <link rel="alternate" type="text/html" href="https://www.nasa.gov/super-intelligence/"/>
-    <updated>2026-12-21T05:41:47.000Z</updated>
-    <published>2026-12-21T05:41:47.000Z</published>
-    <author><name>NASA (.gov)</name></author>
+    <title type="text">Rosby: Mogging Artificial Intelligence - Enterprise Media</title>
+    <id>tag:aishorts.biz,2026-12-24:story/7271f8300eb75137</id>
+    <link rel="alternate" type="text/html" href="https://www.clreporter.com/articles/clear-lake-mirror-reporter/rosby-mogging-artificial-intelligence/"/>
+    <updated>2026-12-23T17:16:08.000Z</updated>
+    <published>2026-12-23T17:16:08.000Z</published>
+    <author><name>Clear Lake Mirror Reporter</name></author>
     <category term="Business"/>
-    <summary type="text">Per the Sept. 29, 2026, Executive Order 14434: Inaugurating the Era of Super Intelligence, NASA is working to update its communications to incorporate the</summary>
-    <rights type="text">Headline and summary belong to NASA (.gov). Linked, not republished.</rights>
+    <summary type="text">Oh no! I’ve been mogged. In fact I’ve been mogged many times. I just didn’t know it. ‘Tis the season when dictionaries name their Words of the Year and Collins Dictionary chose the slang term “mog” for theirs. To mog someone is…</summary>
+    <rights type="text">Headline and summary belong to Clear Lake Mirror Reporter. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">US and China Compete for Leadership in Artificial Intelligence (AI) (Technology Policy Brief #177)</title>
-    <id>tag:aishorts.biz,2026-12-23:story/c78be40dd8ec7caa</id>
-    <link rel="alternate" type="text/html" href="https://www.usresistnews.org/2026/12/22/us-and-china-compete-for-leadership-in-artificial-intelligence-ai-technology-policy-brief-177/"/>
-    <updated>2026-12-22T17:30:30.000Z</updated>
-    <published>2026-12-22T17:30:30.000Z</published>
-    <author><name>USRESIST NEWS</name></author>
+    <title type="text">The Cat and the Bridge: Could artificial intelligence be a portal?</title>
+    <id>tag:aishorts.biz,2026-12-24:story/09622be4d13f8ec4</id>
+    <link rel="alternate" type="text/html" href="https://blogs.timesofisrael.com/the-cat-and-the-bridge-could-artificial-intelligence-be-a-portal/"/>
+    <updated>2026-12-24T07:45:00.000Z</updated>
+    <published>2026-12-24T07:45:00.000Z</published>
+    <author><name>The Times of Israel</name></author>
+    <category term="Business"/>
+    <summary type="text">Open the full report at The Times of Israel for the complete story.</summary>
+    <rights type="text">Headline and summary belong to The Times of Israel. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">Pope Leo on War and Peace, and Artificial Intelligence</title>
+    <id>tag:aishorts.biz,2026-12-24:story/9228b671f5b525ec</id>
+    <link rel="alternate" type="text/html" href="https://providencemag.com/2026/12/pope-leo-on-war-and-peace-and-artificial-intelligence/"/>
+    <updated>2026-12-23T20:58:02.000Z</updated>
+    <published>2026-12-23T20:58:02.000Z</published>
+    <author><name>Providence Magazine</name></author>
+    <category term="Business"/>
+    <summary type="text">Open the full report at Providence Magazine for the complete story.</summary>
+    <rights type="text">Headline and summary belong to Providence Magazine. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">Delta facing lawsuit alleging company used AI to set fares</title>
+    <id>tag:aishorts.biz,2026-12-24:story/545b0fd76902b5e3</id>
+    <link rel="alternate" type="text/html" href="https://www.detroitnews.com/videos/business/retail/2026/12/24/lawsuit-alleges-delta-set-fares-with-help-from-artificial-intelligence/93250479007/"/>
+    <updated>2026-12-24T05:11:12.000Z</updated>
+    <published>2026-12-24T05:11:12.000Z</published>
+    <author><name>The Detroit News</name></author>
     <category term="Policy"/>
-    <summary type="text">Our AI race with China is often described as a race for dominance. Dominance in technology, dominance in influence and, perhaps most important, financial dominance. The winner of this race will capture the largest share of the global artificial intelligence market, maximizing…</summary>
-    <rights type="text">Headline and summary belong to USRESIST NEWS. Linked, not republished.</rights>
+    <summary type="text">Open the full report at The Detroit News for the complete story.</summary>
+    <rights type="text">Headline and summary belong to The Detroit News. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">Artificial intelligence is catching hidden lung cancers in South Florida</title>
-    <id>tag:aishorts.biz,2026-12-23:story/cb0c3e09f7b7b5f2</id>
-    <link rel="alternate" type="text/html" href="https://www.thedailynewsonline.com/lifestyles/artificial-intelligence-is-catching-hidden-lung-cancers-in-south-florida/article_8065f5bf-1bc7-4ee1-8272-a1d629ece751.html"/>
-    <updated>2026-12-23T05:00:00.000Z</updated>
-    <published>2026-12-23T05:00:00.000Z</published>
-    <author><name>TheDailyNewsOnline.com</name></author>
-    <category term="Business"/>
-    <summary type="text">FORT LAUDERDALE, Fla. &amp;mdash; When Luz Salgado went to Memorial Hospital West in November 2025 for a calcium CT scan of her heart, she wasn&amp;rsquo;t expecting a problem in her</summary>
-    <rights type="text">Headline and summary belong to TheDailyNewsOnline.com. Linked, not republished.</rights>
+    <title type="text">Use, Perceptions, and Educational Needs Related to Generative Artificial Intelligence Among Undergraduate and Postgraduate Medical Students: A Cross-Sectional Study</title>
+    <id>tag:aishorts.biz,2026-12-24:story/369b883f5b42aec3</id>
+    <link rel="alternate" type="text/html" href="https://www.cureus.com/articles/557614-use-perceptions-and-educational-needs-related-to-generative-artificial-intelligence-among-undergraduate-and-postgraduate-medical-students-a-cross-sectional-study"/>
+    <updated>2026-12-23T22:56:37.000Z</updated>
+    <published>2026-12-23T22:56:37.000Z</published>
+    <author><name>Cureus</name></author>
+    <category term="Research"/>
+    <summary type="text">Open the full report at Cureus for the complete story.</summary>
+    <rights type="text">Headline and summary belong to Cureus. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">White House tells agencies to enforce existing laws on AI</title>
-    <id>tag:aishorts.biz,2026-12-23:story/2b3011b25103f950</id>
-    <link rel="alternate" type="text/html" href="https://www.nextgov.com/artificial-intelligence/2026/12/white-house-tells-agencies-enforce-existing-laws-ai/417961/"/>
-    <updated>2026-12-22T20:29:00.000Z</updated>
-    <published>2026-12-22T20:29:00.000Z</published>
-    <author><name>Nextgov/FCW</name></author>
-    <category term="Policy"/>
-    <summary type="text">A Trump administration memo highlights four broad AI risks, including cyberattacks and threats to national security.</summary>
-    <rights type="text">Headline and summary belong to Nextgov/FCW. Linked, not republished.</rights>
+    <title type="text">How small language models can help bridge Africa’s AI language gap</title>
+    <id>tag:aishorts.biz,2026-12-24:story/9ce18e19c59fa4cd</id>
+    <link rel="alternate" type="text/html" href="https://www.weforum.org/stories/artificial-intelligence/small-language-models-africa-bridging-ai-language-gap"/>
+    <updated>2026-12-23T19:21:33.000Z</updated>
+    <published>2026-12-23T19:21:33.000Z</published>
+    <author><name>World Economic Forum</name></author>
+    <category term="Models"/>
+    <summary type="text">Small language models can offer locally relevant, use-case-specific solutions that help bridge Africa</summary>
+    <rights type="text">Headline and summary belong to World Economic Forum. Linked, not republished.</rights>
   </entry>
   <entry>
     <title type="text">Anthropic and OpenAI Launch New AI Models With Stronger Offensive Cyber Capabilities</title>
-    <id>tag:aishorts.biz,2026-12-23:story/775e34264f03d0f4</id>
+    <id>tag:aishorts.biz,2026-12-24:story/775e34264f03d0f4</id>
     <link rel="alternate" type="text/html" href="https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html"/>
     <updated>2026-12-22T12:01:00.000Z</updated>
     <published>2026-12-22T12:01:00.000Z</published>
@@ -155,135 +155,135 @@
     <rights type="text">Headline and summary belong to The Hacker News. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">Anthropic and OpenAI Launch Powerful New AI Models With Advanced Offensive Cyber Capabilities</title>
-    <id>tag:aishorts.biz,2026-12-23:story/3424f01593fcd4ec</id>
-    <link rel="alternate" type="text/html" href="https://www.linkedin.com/pulse/anthropic-openai-launch-powerful-new-ai-models-sawie"/>
-    <updated>2026-12-22T21:00:03.000Z</updated>
-    <published>2026-12-22T21:00:03.000Z</published>
-    <author><name>LinkedIn</name></author>
-    <category term="Models"/>
-    <summary type="text">Open the full report at LinkedIn for the complete story.</summary>
-    <rights type="text">Headline and summary belong to LinkedIn. Linked, not republished.</rights>
-  </entry>
-  <entry>
     <title type="text">Introducing Claude Opus 5.6 and Claude Sonnet 5.6</title>
-    <id>tag:aishorts.biz,2026-12-23:story/8bc6c311dea4554d</id>
+    <id>tag:aishorts.biz,2026-12-24:story/8bc6c311dea4554d</id>
     <link rel="alternate" type="text/html" href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"/>
-    <updated>2026-12-21T20:02:35.000Z</updated>
-    <published>2026-12-21T20:02:35.000Z</published>
+    <updated>2026-12-22T03:31:56.000Z</updated>
+    <published>2026-12-22T03:31:56.000Z</published>
     <author><name>Anthropic</name></author>
     <category term="Models"/>
     <summary type="text">More thorough, more perceptive models for the work teams do most. Claude Opus 5.6 brings new depth to complex coding and 3D design, and Claude Sonnet 5.6 can bring higher quality to everyday reports, reviews, and bug fixes.</summary>
     <rights type="text">Headline and summary belong to Anthropic. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">Beyond the bottleneck: Rapid AI prototyping with Model Specializer</title>
-    <id>tag:aishorts.biz,2026-12-23:story/74fec7a997cece97</id>
-    <link rel="alternate" type="text/html" href="https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/"/>
-    <updated>2026-12-23T06:27:14.000Z</updated>
-    <published>2026-12-23T06:27:14.000Z</published>
-    <author><name>Google Research</name></author>
+    <title type="text">White House, Democrats to clash over AI policy in 120th Congress</title>
+    <id>tag:aishorts.biz,2026-12-24:story/debd9991f7c9b25d</id>
+    <link rel="alternate" type="text/html" href="https://www.thecentersquare.com/national/article_716864c1-1a3c-4e8d-af8d-54f55573840b.html"/>
+    <updated>2026-12-24T00:15:00.000Z</updated>
+    <published>2026-12-24T00:15:00.000Z</published>
+    <author><name>The Center Square</name></author>
+    <category term="Policy"/>
+    <summary type="text">(The Center Square) &amp;ndash; With artificial intelligence policy a political flashpoint heading into 2027, the Trump administration and congressional Democrats, who will hold majorities in both chambers, diverge on how</summary>
+    <rights type="text">Headline and summary belong to The Center Square. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">DOJ drops Colorado AI law case</title>
+    <id>tag:aishorts.biz,2026-12-24:story/ef0123313419705c</id>
+    <link rel="alternate" type="text/html" href="https://casrai.org/news/doj-drops-colorado-ai-law-case-2026"/>
+    <updated>2026-12-24T04:31:09.000Z</updated>
+    <published>2026-12-24T04:31:09.000Z</published>
+    <author><name>CASRAI</name></author>
+    <category term="Policy"/>
+    <summary type="text">The Justice Department ended its challenge to Colorado’s AI law on 23 December. The replacement covers admissions and hiring from 1 January 2027.</summary>
+    <rights type="text">Headline and summary belong to CASRAI. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">Anthropic can’t keep up with its AI agents’ lies, study says</title>
+    <id>tag:aishorts.biz,2026-12-24:story/ad40ce87ccd73664</id>
+    <link rel="alternate" type="text/html" href="https://www.morningbrew.com/stories/anthropic-cant-keep-up-with-its-ai-agents-lies-study-says"/>
+    <updated>2026-12-24T05:01:00.000Z</updated>
+    <published>2026-12-24T05:01:00.000Z</published>
+    <author><name>Morning Brew</name></author>
     <category term="Research"/>
-    <summary type="text">Open the full report at Google Research for the complete story.</summary>
-    <rights type="text">Headline and summary belong to Google Research. Linked, not republished.</rights>
+    <summary type="text">Open the full report at Morning Brew for the complete story.</summary>
+    <rights type="text">Headline and summary belong to Morning Brew. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">Routine errors can trigger AI agent ‘meltdowns,’ Cornell study finds</title>
-    <id>tag:aishorts.biz,2026-12-23:story/0a9b1a9d0af46c8e</id>
-    <link rel="alternate" type="text/html" href="https://news.cornell.edu/stories/2026/12/routine-errors-can-trigger-ai-agent-meltdowns-cornell-study-finds"/>
-    <updated>2026-12-22T14:27:01.000Z</updated>
-    <published>2026-12-22T14:27:01.000Z</published>
-    <author><name>Cornell Chronicle</name></author>
-    <category term="Research"/>
-    <summary type="text">Open the full report at Cornell Chronicle for the complete story.</summary>
-    <rights type="text">Headline and summary belong to Cornell Chronicle. Linked, not republished.</rights>
-  </entry>
-  <entry>
-    <title type="text">Anthropic’s efforts at AI safety have been a failure, and a charade</title>
-    <id>tag:aishorts.biz,2026-12-23:story/028c9d8a276fcfaa</id>
-    <link rel="alternate" type="text/html" href="https://garymarcus.substack.com/p/anthropics-efforts-at-ai-safety-have"/>
-    <updated>2026-12-22T20:40:37.000Z</updated>
-    <published>2026-12-22T20:40:37.000Z</published>
-    <author><name>Marcus on AI | Substack</name></author>
+    <title type="text">AI safety report reveals new details about Anthropic’s internal agent swarms</title>
+    <id>tag:aishorts.biz,2026-12-24:story/83b0232c46fdabae</id>
+    <link rel="alternate" type="text/html" href="https://siliconangle.com/2026/12/23/ai-safety-report-reveals-new-details-about-anthropics-internal-agent-swarms/"/>
+    <updated>2026-12-23T23:43:00.000Z</updated>
+    <published>2026-12-23T23:43:00.000Z</published>
+    <author><name>SiliconANGLE</name></author>
     <category term="Safety"/>
-    <summary type="text">&amp;nbsp;&amp;nbsp; Marcus on AI | Substack</summary>
-    <rights type="text">Headline and summary belong to Marcus on AI | Substack. Linked, not republished.</rights>
+    <summary type="text">Open the full report at SiliconANGLE for the complete story.</summary>
+    <rights type="text">Headline and summary belong to SiliconANGLE. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">AG Labrador Secures Major Data Privacy, AI Safety Protections in Character.AI Bankruptcy Sale</title>
-    <id>tag:aishorts.biz,2026-12-23:story/ffd15f278b3e796e</id>
-    <link rel="alternate" type="text/html" href="https://www.ag.idaho.gov/newsroom/ag-labrador-secures-major-data-privacy-ai-safety-protections-in-character-ai-bankruptcy-sale/"/>
-    <updated>2026-12-22T17:34:38.000Z</updated>
-    <published>2026-12-22T17:34:38.000Z</published>
-    <author><name>Idaho Office of Attorney General (.gov)</name></author>
+    <title type="text">Sam Altman proposes a new federal agency, says AI safety &apos;requires the attention of the federal government&apos;</title>
+    <id>tag:aishorts.biz,2026-12-24:story/c8d24c2cf19e8cf8</id>
+    <link rel="alternate" type="text/html" href="https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"/>
+    <updated>2026-12-23T22:19:38.000Z</updated>
+    <published>2026-12-23T22:19:38.000Z</published>
+    <author><name>TechCrunch</name></author>
     <category term="Safety"/>
-    <summary type="text">&amp;nbsp;&amp;nbsp; Idaho Office of Attorney General (.gov)</summary>
-    <rights type="text">Headline and summary belong to Idaho Office of Attorney General (.gov). Linked, not republished.</rights>
-  </entry>
-  <entry>
-    <title type="text">Anthropic’s safety controls cannot stop rogue AI, report finds</title>
-    <id>tag:aishorts.biz,2026-12-23:story/108d0ad1c893a665</id>
-    <link rel="alternate" type="text/html" href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxNdm9JOFN1T0ZCWGh5anZjOEk4RWd4MktUUHlOQjZqbWljT3NHVVJHYVZsUWJiaVJ2aTZkZFQ5RUtsanlJdHJlNm5kQXozNGl6SXBrWGltMGw5NURWRmtUTkxBaXVmdThzLVdlYmRDb21USU1vSVhwcDhzRkdSMHdYeHRTUHFzRFI4MHByTzBuOXl2VHZydjJmb1RJYm0zWVR2VERsbmxUUllOc09zNkw1c3VGd2NjejB40gG-AUFVX3lxTE94MW85SkdXanMwSmFyRG44NTBvZmtvb0d2UXdodkdYdlFFRFRvTUJUckJLajdSZnpMY3YxVUZRV203aGRjdms3VUhIcVJJVjF3VFU5WXJlQjJiX1U4aU5zd0Njb2ZiTDVkR214ZVpuSkZjRUNCVUhWbU94Vk1rdDIwVTVueUt4eU1lUTZXcDBYZ2x0NzQzZGdQbXlRd3FDTUgyYkRUZUFSMUVSM0ExWnZmVERmS3AwSXNmcGZKc2c?oc=5"/>
-    <updated>2026-12-23T02:58:04.000Z</updated>
-    <published>2026-12-23T02:58:04.000Z</published>
-    <author><name>Al Jazeera</name></author>
-    <category term="Safety"/>
-    <summary type="text">Open the full report at Al Jazeera for the complete story.</summary>
-    <rights type="text">Headline and summary belong to Al Jazeera. Linked, not republished.</rights>
+    <summary type="text">&quot;Models are now smarter than people in some important ways,&quot; Altman wrote in a post on X.</summary>
+    <rights type="text">Headline and summary belong to TechCrunch. Linked, not republished.</rights>
   </entry>
   <entry>
     <title type="text">Europe bets on factory know-how in AI robot race against US, China</title>
-    <id>tag:aishorts.biz,2026-12-23:story/9e19bff31ab67fc0</id>
+    <id>tag:aishorts.biz,2026-12-24:story/9e19bff31ab67fc0</id>
     <link rel="alternate" type="text/html" href="https://www.reuters.com/world/china/europe-bets-factory-know-how-ai-robot-race-against-us-china-2026-12-23/"/>
-    <updated>2026-12-23T05:21:37.000Z</updated>
-    <published>2026-12-23T05:21:37.000Z</published>
+    <updated>2026-12-23T05:03:00.000Z</updated>
+    <published>2026-12-23T05:03:00.000Z</published>
     <author><name>Reuters</name></author>
     <category term="Robotics"/>
     <summary type="text">Open the full report at Reuters for the complete story.</summary>
     <rights type="text">Headline and summary belong to Reuters. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">Why scaling robotics in 2027 requires more than AI</title>
-    <id>tag:aishorts.biz,2026-12-23:story/f054e88d37b4978a</id>
-    <link rel="alternate" type="text/html" href="https://www.therobotreport.com/why-scaling-robotics-in-2027-requires-more-than-ai/"/>
-    <updated>2026-12-22T19:07:04.000Z</updated>
-    <published>2026-12-22T19:07:04.000Z</published>
-    <author><name>The Robot Report</name></author>
+    <title type="text">China’s robot takeover</title>
+    <id>tag:aishorts.biz,2026-12-24:story/77204d290d49a1b9</id>
+    <link rel="alternate" type="text/html" href="https://www.ft.com/content/2a73cf6b-2f9b-48c8-ac48-8da87cbc6e11?syn-25a6b1a6=1"/>
+    <updated>2026-12-24T01:04:10.000Z</updated>
+    <published>2026-12-24T01:04:10.000Z</published>
+    <author><name>Financial Times</name></author>
     <category term="Robotics"/>
-    <summary type="text">Open the full report at The Robot Report for the complete story.</summary>
-    <rights type="text">Headline and summary belong to The Robot Report. Linked, not republished.</rights>
+    <summary type="text">Open the full report at Financial Times for the complete story.</summary>
+    <rights type="text">Headline and summary belong to Financial Times. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">AI Robot Maker Ultra Robotics Expands to 31K SF at Brooklyn’s Industry City</title>
-    <id>tag:aishorts.biz,2026-12-23:story/56fa0e7b1493a138</id>
-    <link rel="alternate" type="text/html" href="https://commercialobserver.com/2026/12/ultra-robotics-lease-brooklyn-industry-city/"/>
-    <updated>2026-12-22T15:00:18.000Z</updated>
-    <published>2026-12-22T15:00:18.000Z</published>
-    <author><name>Commercial Observer</name></author>
+    <title type="text">Figure Has 400 Humanoid Robots Loading Dishwashers and Learning as a Fleet</title>
+    <id>tag:aishorts.biz,2026-12-24:story/3ed9d63a45a95bb7</id>
+    <link rel="alternate" type="text/html" href="https://startupfortune.com/figure-has-400-humanoid-robots-loading-dishwashers-and-learning-as-a-fleet/"/>
+    <updated>2026-12-24T07:48:58.000Z</updated>
+    <published>2026-12-24T07:48:58.000Z</published>
+    <author><name>Startup Fortune</name></author>
     <category term="Robotics"/>
-    <summary type="text">The larger space will serve as a headquarters for Ultra, which relocated to Industry City in 2024 after being founded in California.</summary>
-    <rights type="text">Headline and summary belong to Commercial Observer. Linked, not republished.</rights>
+    <summary type="text">Open the full report at Startup Fortune for the complete story.</summary>
+    <rights type="text">Headline and summary belong to Startup Fortune. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">Across the World at the Speed of Light–How AI is Reshaping Global Data Center Interconnect</title>
-    <id>tag:aishorts.biz,2026-12-23:story/371e0ac4c1680e91</id>
-    <link rel="alternate" type="text/html" href="https://www.delloro.com/ai-global-data-center-interconnect/"/>
-    <updated>2026-12-23T00:12:52.000Z</updated>
-    <published>2026-12-23T00:12:52.000Z</published>
-    <author><name>Dell&apos;Oro Group</name></author>
+    <title type="text">What Is A Data Center And Why Are So Many Being Built?</title>
+    <id>tag:aishorts.biz,2026-12-24:story/c8b959a41b0795a6</id>
+    <link rel="alternate" type="text/html" href="https://www.forbes.com/sites/technology/article/what-is-a-data-center/"/>
+    <updated>2026-12-24T04:26:12.000Z</updated>
+    <published>2026-12-24T04:26:12.000Z</published>
+    <author><name>Forbes</name></author>
     <category term="Infrastructure"/>
-    <summary type="text">AI is reshaping global Data Center Interconnect, driving demand for high-capacity, low-latency, flexible, and resilient optical transport networks.</summary>
-    <rights type="text">Headline and summary belong to Dell&apos;Oro Group. Linked, not republished.</rights>
+    <summary type="text">Open the full report at Forbes for the complete story.</summary>
+    <rights type="text">Headline and summary belong to Forbes. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">Chastened by the US midterms, data center industry tries to win over wary Americans</title>
-    <id>tag:aishorts.biz,2026-12-23:story/e7b9b38dea5874f5</id>
-    <link rel="alternate" type="text/html" href="https://www.reuters.com/world/us/chastened-by-us-midterms-data-center-industry-tries-win-over-wary-americans-2026-12-22/"/>
-    <updated>2026-12-22T23:06:51.000Z</updated>
-    <published>2026-12-22T23:06:51.000Z</published>
-    <author><name>Reuters</name></author>
+    <title type="text">The hidden environmental cost of AI data centers</title>
+    <id>tag:aishorts.biz,2026-12-24:story/3606611f17f56add</id>
+    <link rel="alternate" type="text/html" href="https://www.dw.com/en/the-hidden-environmental-cost-of-ai-data-centers/a-78789889"/>
+    <updated>2026-12-23T18:56:29.000Z</updated>
+    <published>2026-12-23T18:56:29.000Z</published>
+    <author><name>DW.com</name></author>
     <category term="Infrastructure"/>
-    <summary type="text">Open the full report at Reuters for the complete story.</summary>
-    <rights type="text">Headline and summary belong to Reuters. Linked, not republished.</rights>
+    <summary type="text">As data centers multiply to meet AI demand, they&amp;#x27;re straining power grids, draining water supplies and reshaping the land and air around them.</summary>
+    <rights type="text">Headline and summary belong to DW.com. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">Op Ed: The Truth About AI Data Centers</title>
+    <id>tag:aishorts.biz,2026-12-24:story/cfd1e46ff99a529f</id>
+    <link rel="alternate" type="text/html" href="https://www.energy.gov/nrr/articles/op-ed-truth-about-ai-data-centers"/>
+    <updated>2026-12-21T22:15:13.000Z</updated>
+    <published>2026-12-21T22:15:13.000Z</published>
+    <author><name>Department of Energy (.gov)</name></author>
+    <category term="Infrastructure"/>
+    <summary type="text">Open the full report at Department of Energy (.gov) for the complete story.</summary>
+    <rights type="text">Headline and summary belong to Department of Energy (.gov). Linked, not republished.</rights>
   </entry>
 </feed>

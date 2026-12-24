@@ -1,18 +1,18 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "auto": true,
   "writer": "theme:generic",
   "scene": "office",
   "speaker": "right",
   "line": "Every morning it’s either the end of the world or the next big thing. Today, both by lunch.",
   "alt": "An office: Ada the analyst stands by a desk where the boss sits behind a laptop. The boss says: “Every morning it’s either the end of the world or the next big thing. Today, both by lunch.”",
-  "image": "cartoon/2026-12-23.svg",
-  "raster": "cartoon/2026-12-23.webp",
+  "image": "cartoon/2026-12-24.svg",
+  "raster": "cartoon/2026-12-24.webp",
   "width": 720,
   "height": 660,
   "story": {
-    "headline": "Artificial intelligence and the restructuring of news: JR in conversation with Gina Chua",
-    "url": "https://journalistsresource.org/media/artificial-intelligence-and-the-restructuring-of-news-gina-chua/",
-    "source": "The Journalist's Resource"
+    "headline": "2027 Issue Preview: Artificial Intelligence",
+    "url": "https://conduitstreet.mdcounties.org/2026/12/23/2027-issue-preview-artificial-intelligence/",
+    "source": "Conduit Street Blog"
   }
 }
