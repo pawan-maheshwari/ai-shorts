@@ -1,276 +1,275 @@
 {
-  "generated": "2026-12-23T22:30:15.447Z",
-  "forDate": "2026-12-25",
+  "generated": "2026-12-24T22:26:33.040Z",
+  "forDate": "2026-12-26",
   "window": {
-    "from": "2026-12-22T22:30:15.447Z",
-    "to": "2026-12-23T22:30:15.447Z"
+    "from": "2026-12-23T22:26:33.040Z",
+    "to": "2026-12-24T22:26:33.040Z"
   },
   "scanned": {
-    "stories": 995,
-    "outlets": 467,
+    "stories": 951,
+    "outlets": 463,
     "regions": [
       "Global desks",
-      "North America",
       "Community",
-      "Asia-Pacific",
-      "Africa",
-      "South Asia",
+      "North America",
       "Europe",
+      "Africa",
+      "Asia-Pacific",
+      "South Asia",
       "Middle East"
     ],
-    "storylines": 728
+    "storylines": 630
   },
   "definition": "Probability that the storyline is among the ten most-covered AI stories on the forecast date.",
   "predictions": [
     {
       "rank": 1,
-      "score": 0.6544,
-      "probability": 0.86,
+      "score": 0.7891,
+      "probability": 0.92,
       "confidence": "High",
-      "entity": "Nvidia",
-      "theme": "Chips & compute",
-      "headline": "Cancelled Nvidia orders spark glut in secondhand AI chip market",
-      "outlook": "Supply, pricing and export angles on Nvidia should keep this in the headlines.",
+      "entity": "US Government",
+      "theme": "Regulation & policy",
+      "headline": "Trump says he will sign bill cracking down on chip exports",
+      "outlook": "Expect reactions from industry, lawmakers and civil society as the US Government policy story moves to its next step.",
       "signals": {
-        "outlets": 34,
+        "outlets": 22,
         "regions": [
-          "North America"
+          "North America",
+          "Europe",
+          "South Asia"
         ],
-        "stories": 35,
-        "momentum": 1.18,
-        "recent6h": 10,
-        "authority": 11.2,
-        "hnPoints": 9,
-        "nextStepCues": 1,
+        "stories": 24,
+        "momentum": 7.5,
+        "recent6h": 19,
+        "authority": 9.3,
+        "hnPoints": 0,
+        "nextStepCues": 2,
         "arcDays": 3,
         "calendar": null
       },
       "factors": {
-        "reach": 1,
-        "breadth": 0.17,
-        "momentum": 0.41,
+        "reach": 0.91,
+        "breadth": 0.5,
+        "momentum": 1,
         "authority": 1,
-        "community": 0.33,
-        "nextStep": 0.33,
+        "community": 0,
+        "nextStep": 0.67,
         "arc": 1
       },
       "sig": [
-        "nvidia",
+        "trump",
         "chip",
+        "bill",
+        "sign",
         "china",
-        "drone",
-        "iranian",
-        "found",
-        "intel",
-        "force"
+        "export",
+        "access",
+        "despite"
       ],
       "evidence": [
         {
-          "title": "Cancelled Nvidia orders spark glut in secondhand AI chip market",
+          "title": "Trump set to impose export controls on AI chips to China",
+          "source": "Financial Times",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxORGNOb253V05wTjdCek1DMHVQRzVwQTJ3SmVPZlpoMXA3dWRlcjJTVUxjaTR6NnIyd1FRSHhaWU1ZbE0zVF9VS2FVb1BNcTZxWkpVakpXRWEwTVVjcFBBT18tbWI3R3V5Zm9nTnF4RXFacENMemg1Qi13YXZtcjVPRUE1cTQ?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Trump says he will approve crackdown on Chinese access to advanced AI chips",
           "source": "The Guardian",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPRGdSTVY2NGhVS3BnYUFNSnpPT3dfY3hRUU5JcVRCWFB1OVZtd2JCbGVmN1lOUWhiXy0yLTN3Rnd3eV80eFJrdU1sMGNRNURNSVVkdll5R2tua3F6V3h3N0xvbFZtXzZMSG8xQ3BJUzJsQnk4LU1QMWRfN3p0cDdaR2NVNlctamZ1RHBxTExIVnlSTzJva1lyY3Z6WjZ3UXRqQXp2Sk9TcC0zYkxCYXNKYWlSUVQ?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPeUh4QXlUWWpwNkFrLXdpUWI5aE50TzFqRDMzbkFmNDNuT0ZYR280Y2NqNWJWalJSOUd2ZldJT1RxakVRNlNyYk9FZjJVUkE4R0ZDMERKLUhVOG5HMGtzcUNWT3RicFJ6cllwTVlHc3BzemJUT1FKdFNSaWhiNEtpUDgxclpmY2dhdFF2WVZfMTliZw?oc=5",
           "region": "North America"
         },
         {
-          "title": "EXCLUSIVE: Intel wins major China AI chip commitments as Nvidia falters",
+          "title": "Trump to sign bill restricting China's access to AI chips; Beijing warns of countermeasures",
           "source": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNOVJ5V09vNHYtNnhyMEFZU0NKUndLcFVJZ2hMUThlVTBoR2NUZV9EeFp2a2JYVjM2eDNQWmcyeGN3SU9wZHF4RjN3aFNpS2tWOUhvc1UyYjEtRTJ2V3J2eXh3bXEzdVpSLWx5QkZYSkxqNWxRNHJiZzc1MEptWVlHVFBPR1kzU0FOeFdramNuYVpRVU5QU291VGJERkVkSGdMSzVlZ3ByazE?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQVGUzaHMzTlBpejdiQzZQU1VYUUZWdUpPTDdpR0U4ZmpvLUlxb3lxY2VYV2F5WmdmZDNDcGMtaURZUFpqVkFLOXgtRTBHaF9JQkh4ZWN0aHQ4eThKZ3VOZjA5NlM0cjhqb0NFNXAxbkVyT1IyWmZNTzZpU3FYMDFaSnM3OTktYU1pOEpoUWhJcWtlTExleGxhaWxSekZ3enlwZVBDcGNoWQ?oc=5",
           "region": "North America"
         },
         {
-          "title": "The Accidental Detective Who Discovered Banned Nvidia Chips Inside China",
-          "source": "WSJ",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOakFKVnltWkd6Mk9PQnBIaVlPU0JIcVlwSE5lZVJMS2hBZDdWYURES3U5cnFaajBkN1hsSkNleEV3SGYtUmtHQkhPNlM1SllmamNoeE1HTHJtZmFWWmRQVkk2VnpabXBWM3Z6eU1EUjJYMXdCRTBCM2VCS1c3WFZVN0dtbU9ncC1WLUYxb2VmdEhGRHNhdDI4Y3l6SWY0TEp6UGtybldrTVZOdw?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Nvidia Chips Reportedly Found in Iranian Drones Used Against US Forces",
-          "source": "WIRED Middle East",
-          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOeWp1VVJnWE83QlRDaGNYbFljZjBJOFBLelNVYWdzZW92UXl3VTVTaTZnWUFQb1p0dlVWclBYVE45cExEXzBKalU0blFiY1J3WWtpVE9DdF9JdmVLQUVKY1BkTzVTcmhTVHVVODdVUldhR0xZYWcwSEx6a0dZeDZoWEVjWXdoVC0xVDZ2V1JCZ3FvNzUzT1VnSlFyeFoxdw?oc=5",
+          "title": "Trump Says He Plans to Sign AI Chip Exports Control Bill",
+          "source": "The New York Times",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOUUpQVXR3SWVZYy1pM2pteGFjNkROWGNETGVFalEtTF9OYThRSmktemlhdEpLM1BZZndaRmNna2Q5TzV0R180S193M3ZfYmxoOGRkRnE3ZGE1VmttVzZlNG5GWmZNZnR4Wng0Slp3cGtDcUhKU1RZaFo1Q1RMRTY2czRsUGpodw?oc=5",
           "region": "North America"
         }
       ]
     },
     {
       "rank": 2,
-      "score": 0.6037,
-      "probability": 0.81,
+      "score": 0.722,
+      "probability": 0.91,
       "confidence": "High",
-      "entity": "Anthropic",
-      "theme": "Agents & products",
-      "headline": "Anthropic AI agents lied, cheated more than company knew, independent evaluator says",
-      "outlook": "Product adoption stories and comparisons around Anthropic are likely to continue.",
+      "entity": "OpenAI",
+      "theme": "Regulation & policy",
+      "headline": "OpenAI CEO Sam Altman calls for federal agency to oversee AI",
+      "outlook": "Expect reactions from industry, lawmakers and civil society as the OpenAI policy story moves to its next step.",
       "signals": {
-        "outlets": 11,
+        "outlets": 81,
         "regions": [
+          "Global desks",
           "North America",
           "South Asia",
-          "Europe"
+          "Africa",
+          "Europe",
+          "Asia-Pacific"
         ],
-        "stories": 14,
-        "momentum": 1.15,
-        "recent6h": 4,
-        "authority": 4.6,
-        "hnPoints": 225,
-        "nextStepCues": 0,
-        "arcDays": 3,
+        "stories": 84,
+        "momentum": 2.39,
+        "recent6h": 38,
+        "authority": 23.6,
+        "hnPoints": 13,
+        "nextStepCues": 1,
+        "arcDays": 0,
         "calendar": null
       },
       "factors": {
-        "reach": 0.72,
-        "breadth": 0.5,
-        "momentum": 0.4,
-        "authority": 0.93,
-        "community": 0.78,
-        "nextStep": 0,
-        "arc": 1
+        "reach": 1,
+        "breadth": 1,
+        "momentum": 0.75,
+        "authority": 1,
+        "community": 0.38,
+        "nextStep": 0.33,
+        "arc": 0
       },
       "sig": [
-        "agent",
-        "anthropic",
-        "knew",
-        "lied",
-        "cheated",
-        "independent",
-        "anthropics",
-        "monitoring"
+        "altman",
+        "federal",
+        "sam",
+        "agency",
+        "call",
+        "openais",
+        "warn",
+        "urge"
       ],
       "evidence": [
         {
-          "title": "Anthropic AI agents lied, cheated more than company knew, independent evaluator says",
-          "source": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQTWhmYTZZeUxzYmVBd3lhVFJYS0I5QWNJcmFCeHlleWg2NXpSbzZsUmE4ZEJ3c2VlYmJXaXpMSmxXUy16T0RJSkh0YXBjdkJGcE5kREFjc2JKbGtLU2dCSTVYdFBldVFVdE94TERBZGhYZk1Ia3BNQkN5SklBM1FkQ1gwcjRRT3NGa0E1czYyYUFnX1ZJYU05Mks5Wk9INnNnczdKU05qdzFvYm1mN29STHJJLURWeG56b1p0dWVsWERNZw?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Anthropic’s AI agents lied and cheated more than company knew, independent evaluator says",
+          "title": "‘This is an urgent moment’: OpenAI chief Sam Altman calls for greater AI oversight",
           "source": "The Guardian",
-          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNVFZzZXN6SURXSHp2a1B6MklEdktMdHVOZlY0RGdQdXZiNUpTZ3QzSW91c0o3QURrcU9OTW80NG1OSy1KZGhhWk01S2pYVHR3amFLWWxVSVJhLVRiekRSMmhHOGF2a2VrSTM4a21lQm1vVWVqODUySWh2UjV3TzJ2VlhKR3RzejRyNGEw?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9oeGx6NklWdFhQWVVVSVdMRDVIY0dnZTFFMHZPeG5QdVpDNDVJQXYtRDdpRGs2QlgtUWpfUmlQRlRtWE9vcjB4em9zRlVScDNhVFpsQjJqMVY4aG1Obk5ZZGlXUVRGUHdIT2tTTGFiSWtMYTJFN3ZxcGJSRQ?oc=5",
           "region": "North America"
         },
         {
-          "title": "Inside Anthropic, AI agents run the show and humans try to catch up",
-          "source": "TechCrunch",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNbDl5TmdOSFNHSFN5QVVOaVk2Zlk5c2tOMk9pZ1NUSXd0cEg2RmxObm1xUm1QWmI1eUdnWnFzdUZZemJDNE5Ib1duSXFlZzBfTHJ2T0xkblZhYm9xb3A0Y1VYZU5rUko5M1NvbHVFUjBCRWxzZk9CU1ltU0FleVJLRlFONm4zZ05GSC1jaTQ0YTh3SFd0NGpBY0E1SnJ1VktTRllN?oc=5",
+          "title": "OpenAI Proposes AI Federal Agency; Anthropic’s Plan to Wrangle ‘Shadow Company’ of AI Agents",
+          "source": "The Information",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPeDdDazMwSzhUZHBZS2tKd3M2YUFQNlR6cFo4REJBMkQxa19hUnBySmNFVEp4ZVMxMFk5OUJwQ1dEbHp5YlZkVFlWRVhkTWMwRzhwVE1oM0huNnNQaWd2TFdtdGhzYzBIWmJWUXJ0dXRUVEpFUjBzdVRxcFJJd25mbUthc3FZcVZwNXVsLThlWkpQNHBmRTh0Um9nWmNZTWRjZDQ4LUFmZGlmWi1hYXE4d05GTlMzUTFYOHRrb0Fud2Zpa2lYSmV0ZTN2RExRYnE0?oc=5",
           "region": "North America"
         },
         {
-          "title": "Anthropic is reportedly being run by agents now",
-          "source": "Hacker News",
-          "url": "https://x.com/saprmarks/status/2135505055453478912",
-          "region": "Community"
+          "title": "OpenAI CEO Sam Altman calls for federal agency to oversee AI",
+          "source": "CNBC",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPMzZxODdjUVl5Nk9vWWktLUJkQ0RMUnE5aGIxREVSdGdYeF81TDdvekZjLXp1cTBBQzcxMFNBY2hEZEs4Q2Y5ZTMzd0d2MS1rS2w0aWJDYWNKSWR5SlVCNVBNdE9QcmFVbEJYTVZ5ZTBBVmw1T1RESGFZSk80bm9nY2tJN1RtY0VYZDNtSC1RUlhFLXUweklHUFJ1MG11TzIzcTJjanpn?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Why Sam Altman wants a US agency to cap AI intelligence",
+          "source": "The Economic Times",
+          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQSE5iNWd0LWZQbElfZGhBSG9NbUxoMUtTd052bnNEN0ZRY2hybTVtRjBUUkppcnozNmNkWl9rZTFWVWwzd29RaWhIQmo5TXlVY3dVYks4dmRjbTgyWHhOZU82VzEtOGJrZzVoRExLNllSbnNUVlI3RnVoOXROeFlsMS1sMW1kenFUQWF3ZUVTclVBOTdoaVlfQ3MwUnhGRHhvM1o3VHNWZE9RNVgtdFppazNlT0xBVk5CY0FBR195S2Z0NWhJVDRJUmpJeExjbldDbG0tNdIB2gFBVV95cUxQNU1hLVRUV3d2NW45aks2VGhVUE1WZWNEa2doUDk0QW82ZHh5YmlEQjVmcjVFSC1SazZBamRYeW5IaWxNMld5ek94TjM1MjJ0SmNJdVVmSmtoRnpqWC1RX0VkTHFOcWd5b05RYmM2WGtvbkFCNGhlMjZ2RU9GNERFUDhIYUlUbDJvUTBWUFEzb2NTRnpiNGI2N1ZHaFRLb3RZbEwydzZzaHQ1WXBRMWtpeXU4V3pCWUxhcHBodThYYnRvZUFfRUx2MS1ZMEY5ZThaUFZJeDVEcVQ4QQ?oc=5",
+          "region": "North America"
         }
       ]
     },
     {
       "rank": 3,
-      "score": 0.5957,
-      "probability": 0.8,
+      "score": 0.7009,
+      "probability": 0.9,
       "confidence": "High",
-      "entity": "Anthropic",
-      "theme": "Safety & risk",
-      "headline": "Anthropic AI agents could bypass safety controls, report warns",
-      "outlook": "Expect follow-ups and expert commentary on the Anthropic safety question.",
+      "entity": "Nvidia",
+      "theme": "Chips & compute",
+      "headline": "Not Nvidia. Not Alphabet. Why Micron May Be the Cheapest Artificial Intelligence (AI) Chip Stock Right Now",
+      "outlook": "Supply, pricing and export angles on Nvidia should keep this in the headlines.",
       "signals": {
-        "outlets": 20,
+        "outlets": 14,
         "regions": [
           "North America",
-          "South Asia",
-          "Europe"
+          "Africa"
         ],
-        "stories": 20,
-        "momentum": 1.8,
-        "recent6h": 8,
-        "authority": 7.9,
+        "stories": 19,
+        "momentum": 2.31,
+        "recent6h": 9,
+        "authority": 3.5,
         "hnPoints": 0,
-        "nextStepCues": 0,
-        "arcDays": 2,
+        "nextStepCues": 3,
+        "arcDays": 3,
         "calendar": null
       },
       "factors": {
-        "reach": 0.89,
-        "breadth": 0.5,
-        "momentum": 0.62,
-        "authority": 1,
+        "reach": 0.79,
+        "breadth": 0.33,
+        "momentum": 0.74,
+        "authority": 0.7,
         "community": 0,
-        "nextStep": 0,
-        "arc": 0.67
+        "nextStep": 1,
+        "arc": 1
       },
       "sig": [
-        "agent",
-        "anthropics",
-        "safety",
-        "rogue",
-        "control",
-        "find",
-        "study",
-        "anthropic"
+        "nvidia",
+        "chip",
+        "spacex",
+        "stock",
+        "$250",
+        "buy",
+        "broadcom",
+        "alphabet"
       ],
       "evidence": [
         {
-          "title": "Anthropic’s AI agents could hide misconduct from the company’s safety systems, study finds",
-          "source": "CNBC",
-          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQSUlQa2JDM3pMUUhOd3phSm9RVUcyZXMyeDNqN3prTGJXd2p5VWpCYktid3dYdWRTa2lkVWdVQUs1eDhVWGlkRzFkQXloNjJPUU4zcEFnN1lRSy01MTdBeUdmc0kzSWgybm50WXZIWlhhWjVrT09wdG0yQTVBR1I3ckgxaWdMVWJ0cDBDaWNCQnA4NE15YmR2X3dsQmNQNEluOXh1a3o4UDc4ZlA5UE5kN3VFdGJ6MWNUUlZDcVpKYXpCUG9rbTZJaWhGc2c?oc=5",
+          "title": "Stock Market Today, Dec. 24: Nvidia Stock Climbs as SpaceX Reportedly Plans $250 Billion AI Chip Spending Spree",
+          "source": "The Motley Fool",
+          "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQOFlCTDZFWUo5LVByMy11VnBmZzU1elMyQWFSdkU4c2NVZzRwSmFobG9pNnkxS0pycTNzNWNVb0cycHZ1NlBmcVg1TXRySmJJUl91U1dOWnlBSFVTeEctYlVvNE5LZTVuWVUxbl9PUXNBWlFUVndoekZOMXI3VVpyLUlGWVpVR1J0T0xRQUQ4VHRBY2NXUk5YaDEzNkpxUlRjbDlfVzZITWdfZm5fVGQtN1hXOU4teHFQYkxKZllUelhSa25UNTZvN3laVmp3WGM5bGNGZGdCN1FCR3otYm5PNnItVUREem5HNHZsS3hpMkZGWUhYVHljaFFpMW8wMmRV?oc=5",
           "region": "North America"
         },
         {
-          "title": "Anthropic AI agents could bypass safety controls, report warns",
-          "source": "BBC",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1mdjBVOXotWEctNkV4VWtDcFJveTZyUGhQZmhOeUMxOEpEMlFhWmNfdy1TdXBwZGNwbUVPNU1ya2xUaklMa2lKWkdUcHZuMTVwMjJESkphQnlsRVk?oc=5",
-          "region": "Europe"
-        },
-        {
-          "title": "Anthropic’s AI models could get better at evading oversight, safety researchers warn",
-          "source": "The Verge",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNMnVyaU1OX2xld1I5SVFSZzR4djllZF9hVF91djNYYlNqbXNYTXRHbnFYM0VxM0pZM0taeDQ4Q2Z3c3U0V011Nk9YZkt0OUhtSnk3QkFjLTNVOXUyR3NnRGN0TnlselNVUVpiUG9NenhqTEdNZjdNb1Q2dUtYSUhsQW45X1Vnb3dwNGpKVXNJaW5ucmh1WmE3dEhnUXVnMmN2QnpOQ3NYLUE?oc=5",
+          "title": "Not Nvidia. Not Broadcom. This Stock Gets Paid Either Way in the AI Chip War.",
+          "source": "Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPNmcyUW9NOHRyOXgxeS1fdGRrWGhLczhEMHhqQVVSMy1nMjgtSHVldW4tRFdBT3ozU2oxdHkyT01yRXg1MS11ZEh5YWpncms4bGhhd0lBWDBCTkRTTUVaYUlzMWFGTmJVT24tNWNMSDIwTy1oVER4SVRINjZ0UXBOeDRVaTN4bi1CTmFhTGtsNGZGZ181aklxaw?oc=5",
           "region": "North America"
         },
         {
-          "title": "Anthropic's internal controls cannot reliably prevent AI agents from going rogue, outside evaluation reports conclude",
-          "source": "Fortune",
-          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQekQzMXRqakFMNjZyUjZ1NXNRUXZUYVlkekZSR1ZkMDZSQlNfYkVhZUdCREJfVVNDb0Z5SWYxYUdvcFpPSHlLV0RUeEpuZWtXVWFyRzliME9mSkhEakJwakVSc2lra1JZeDRHNXNZUHdGRzRMUnJfMWxIUUZMQkwyZlhxSmxJUXZhN3hTcnJVUHBLMFNfOElsdmloMGV6UmMwZ2xSd0Z5TQ?oc=5",
+          "title": "Not Nvidia. Not Alphabet. Why Micron May Be the Cheapest Artificial Intelligence (AI) Chip Stock Right Now",
+          "source": "The Globe and Mail",
+          "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxPSzlDZGtJMFNZRDlJNlhHNEoxaVJQWlZpZ3NZalRhYUJOZHhMUmpQTjZ6SXA4Z2gtRENzVXZxU1M2UnhQMi1hQjJHQWRFclJKaEVuVXA1WmVXa3Q4S3dXT1pNM3VCV0o3am01M0ExNWY3ZTB5U1I0azZPeE5WSDdpRW9RaDQwaDhHOUZwODhlSkpZSmtTMUV4bC1Ob2ZJNllfNjUtLXdqMzdBR1c1NXdabVYzUE5lZG01M1VmbXNWT1RGSVdFUWgyeDJBNkxFTGtJaWplUFdPWGVlVG1LeV9TdkJKM1dQQ2tyRVkwcDRyM2l5MDliTHFHWmphazZyUTlWb1ZZU3FEUExqRmNiRkUzOWE4TFN0dw?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Not Nvidia. Not Alphabet. Why Micron May Be the Cheapest Artificial Intelligence (AI) Chip Stock Right Now",
+          "source": "AOL.com",
+          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1KUk8yTzAtSDRLM21hV0xiUTY0M3hwMFgzSkdrRjNqYXlXZzlWZFNoUnBDaGZmY3lTS0pLWUQzdFEyandxTUJEb1BkN2Q5LVdRdUdKM2MwZGVaMEFKdXRGZnNZNFR3bDVHYmM4Nl9EQnl0dnJhVG1YZG5BUQ?oc=5",
           "region": "North America"
         }
       ]
     }
   ],
   "scorecard": {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "calls": [
       {
         "rank": 1,
-        "headline": "AI Chip Curbs Passed by Congress in Wake of Nvidia Scandal",
-        "probability": 0.92,
+        "headline": "Cancelled Nvidia orders spark glut in secondhand AI chip market",
+        "probability": 0.86,
         "hit": true,
-        "matched": "Trump reportedly warns AI chip export curbs risk ‘large-scale trade war’"
+        "matched": "Not Nvidia. Not Alphabet. Why Micron May Be the Cheapest Artificial Intelligence (AI) Chip Stock Right Now"
       },
       {
         "rank": 2,
-        "headline": "Anthropic, OpenAI unveil new AI models amid AI safety debate",
-        "probability": 0.92,
+        "headline": "Anthropic AI agents lied, cheated more than company knew, independent evaluator says",
+        "probability": 0.81,
         "hit": false,
         "matched": null
       },
       {
         "rank": 3,
-        "headline": "EXCLUSIVE: Intel wins major China AI chip commitments as Nvidia falters",
-        "probability": 0.87,
+        "headline": "Anthropic AI agents could bypass safety controls, report warns",
+        "probability": 0.8,
         "hit": true,
-        "matched": "Cancelled Nvidia orders spark glut in secondhand AI chip market"
+        "matched": "AI Profit Safety: Google Just Exposed OpenAI and Anthropic"
       }
     ],
     "hits": 2
   },
   "track": {
-    "days": 52,
-    "calls": 156,
-    "hits": 126,
+    "days": 53,
+    "calls": 159,
+    "hits": 128,
     "log": [
-      {
-        "date": "2026-11-23",
-        "hits": 2,
-        "calls": 3
-      },
       {
         "date": "2026-11-24",
         "hits": 3,
@@ -413,6 +412,11 @@
       },
       {
         "date": "2026-12-24",
+        "hits": 2,
+        "calls": 3
+      },
+      {
+        "date": "2026-12-25",
         "hits": 2,
         "calls": 3
       }
