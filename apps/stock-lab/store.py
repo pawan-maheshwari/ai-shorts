@@ -173,6 +173,7 @@ class Store:
         self.memory_ok = True                            # False when stocklab_memory has not been created yet
         self._health = None
         self._down_until = 0.0                           # circuit breaker: fail fast while Supabase is unreachable
+        self._probe_sleep = True                         # health(): wait between retries (tests turn it off)
         self.writes = collections.Counter()
         if not self.remote:
             path = path or os.path.join(os.path.dirname(os.path.abspath(__file__)), ".data", "stocklab.db")
@@ -278,6 +279,36 @@ class Store:
         if strict:
             raise StoreError(self.last_error or "storage read failed")
 
+    def _probe(self, t, col, tries=3):
+        """One table's health: (row, dead). Retries timeouts, dropped connections and 5xx / 429 the way _req does,
+        so one slow answer is not reported as "Database unreachable" (the health check failed on 22 and 23 Dec
+        while every other check read the database fine). count=estimated: an exact count of a big table is the
+        slow part and can hit Supabase's statement timeout; the row counts here are only shown, never used."""
+        last = None
+        for attempt in range(tries):
+            try:
+                r = requests.get(f"{self.url}/rest/v1/{t}", headers=self._h({"Prefer": "count=estimated", "Range": "0-0"}),
+                                 params={"select": col, "limit": "1"}, timeout=20)
+            except (requests.ConnectionError, requests.Timeout) as e:
+                last = dict(status="error", rows=None, note=f"unreachable: {type(e).__name__}"), True
+            else:
+                if r.status_code < 300 or r.status_code == 206:
+                    cr = r.headers.get("Content-Range", "*/0").split("/")[-1]
+                    return dict(status="ok", rows=int(cr) if cr.isdigit() else None), None
+                if r.status_code == 404 or "PGRST205" in r.text or "42P01" in r.text:
+                    return dict(status="missing", rows=None), None
+                if r.status_code in (401, 403):
+                    return dict(status="denied", rows=None, note=r.text[:120]), None
+                last = dict(status="error", rows=None, note=f"{r.status_code} {r.text[:120]}"), None
+                if r.status_code not in RETRY_STATUS:
+                    break
+            if attempt < tries - 1:
+                time.sleep((1.0, 3.0)[attempt] if self._probe_sleep else 0)
+        row, was_dead = last
+        if attempt:
+            row["note"] += f" (after {attempt + 1} tries)"
+        return row, (row["note"] if was_dead else None)
+
     # ------------------------------------------------------------------ health
     def health(self, force=False):
         """Key type, which tables exist and how many rows they hold. Cached for 10 minutes."""
@@ -305,24 +336,9 @@ class Store:
             if dead:
                 h["tables"][t] = dict(status="error", rows=None, note=dead)
                 continue
-            try:
-                r = requests.get(f"{self.url}/rest/v1/{t}", headers=self._h({"Prefer": "count=exact", "Range": "0-0"}),
-                                 params={"select": col, "limit": "1"}, timeout=15)
-                if r.status_code < 300 or r.status_code == 206:
-                    cr = r.headers.get("Content-Range", "*/0").split("/")[-1]
-                    h["tables"][t] = dict(status="ok", rows=int(cr) if cr.isdigit() else None)
-                elif r.status_code == 404 or "PGRST205" in r.text or "42P01" in r.text:
-                    h["tables"][t] = dict(status="missing", rows=None)
-                    h["missing"].append(t)
-                elif r.status_code in (401, 403):
-                    h["tables"][t] = dict(status="denied", rows=None, note=r.text[:120])
-                else:
-                    h["tables"][t] = dict(status="error", rows=None, note=f"{r.status_code} {r.text[:120]}")
-            except (requests.ConnectionError, requests.Timeout) as e:
-                dead = f"unreachable: {type(e).__name__}"
-                h["tables"][t] = dict(status="error", rows=None, note=dead)
-            except Exception as e:
-                h["tables"][t] = dict(status="error", rows=None, note=str(e)[:120])
+            h["tables"][t], dead = self._probe(t, col)
+            if h["tables"][t]["status"] == "missing":
+                h["missing"].append(t)
         if dead:
             self._down_until = time.time() + 45
         self.memory_ok = h["tables"].get("stocklab_memory", {}).get("status") != "missing"

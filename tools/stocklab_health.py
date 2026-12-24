@@ -41,8 +41,11 @@ def check(store, now):
         out.append(dict(check=name, status="ok" if ok is True else "warn" if ok is None else "fail", detail=detail))
 
     h = store.health(force=True)
+    # name each table that failed and why, so a red Database line says what to look at (it used to say only
+    # "unreachable", whatever the cause)
+    bad_t = [f"{t}: {v.get('note') or v.get('status')}" for t, v in (h.get("tables") or {}).items() if v.get("status") != "ok"]
     add("Database", bool(h.get("ok")) and h.get("key_ok") is not False,
-        "reachable" if h.get("ok") else "; ".join(h.get("notes") or ["unreachable"]))
+        "reachable" if h.get("ok") else "; ".join((h.get("notes") or []) + bad_t) or "unreachable")
     cfg = store.kv_get("agent_config", None)
     add("Settings", bool(cfg), f"v{cfg.get('version')}" if cfg else "agent_config missing")
 
