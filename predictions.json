@@ -1,280 +1,275 @@
 {
-  "generated": "2026-12-24T22:26:33.040Z",
-  "forDate": "2026-12-26",
+  "generated": "2026-12-25T22:25:14.429Z",
+  "forDate": "2026-12-27",
   "window": {
-    "from": "2026-12-23T22:26:33.040Z",
-    "to": "2026-12-24T22:26:33.040Z"
+    "from": "2026-12-24T22:25:14.429Z",
+    "to": "2026-12-25T22:25:14.429Z"
   },
   "scanned": {
-    "stories": 951,
-    "outlets": 463,
+    "stories": 812,
+    "outlets": 377,
     "regions": [
       "Global desks",
-      "Community",
       "North America",
-      "Europe",
-      "Africa",
+      "Community",
       "Asia-Pacific",
+      "Africa",
       "South Asia",
+      "Europe",
       "Middle East"
     ],
-    "storylines": 630
+    "storylines": 534
   },
   "definition": "Probability that the storyline is among the ten most-covered AI stories on the forecast date.",
   "predictions": [
     {
       "rank": 1,
-      "score": 0.7891,
+      "score": 0.804,
       "probability": 0.92,
       "confidence": "High",
-      "entity": "US Government",
+      "entity": "China",
       "theme": "Regulation & policy",
-      "headline": "Trump says he will sign bill cracking down on chip exports",
-      "outlook": "Expect reactions from industry, lawmakers and civil society as the US Government policy story moves to its next step.",
+      "headline": "Trump to sign bill restricting China's access to AI chips; Beijing threatens retaliation",
+      "outlook": "Expect reactions from industry, lawmakers and civil society as the China policy story moves to its next step.",
       "signals": {
-        "outlets": 22,
+        "outlets": 54,
         "regions": [
           "North America",
-          "Europe",
-          "South Asia"
-        ],
-        "stories": 24,
-        "momentum": 7.5,
-        "recent6h": 19,
-        "authority": 9.3,
-        "hnPoints": 0,
-        "nextStepCues": 2,
-        "arcDays": 3,
-        "calendar": null
-      },
-      "factors": {
-        "reach": 0.91,
-        "breadth": 0.5,
-        "momentum": 1,
-        "authority": 1,
-        "community": 0,
-        "nextStep": 0.67,
-        "arc": 1
-      },
-      "sig": [
-        "trump",
-        "chip",
-        "bill",
-        "sign",
-        "china",
-        "export",
-        "access",
-        "despite"
-      ],
-      "evidence": [
-        {
-          "title": "Trump set to impose export controls on AI chips to China",
-          "source": "Financial Times",
-          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxORGNOb253V05wTjdCek1DMHVQRzVwQTJ3SmVPZlpoMXA3dWRlcjJTVUxjaTR6NnIyd1FRSHhaWU1ZbE0zVF9VS2FVb1BNcTZxWkpVakpXRWEwTVVjcFBBT18tbWI3R3V5Zm9nTnF4RXFacENMemg1Qi13YXZtcjVPRUE1cTQ?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Trump says he will approve crackdown on Chinese access to advanced AI chips",
-          "source": "The Guardian",
-          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPeUh4QXlUWWpwNkFrLXdpUWI5aE50TzFqRDMzbkFmNDNuT0ZYR280Y2NqNWJWalJSOUd2ZldJT1RxakVRNlNyYk9FZjJVUkE4R0ZDMERKLUhVOG5HMGtzcUNWT3RicFJ6cllwTVlHc3BzemJUT1FKdFNSaWhiNEtpUDgxclpmY2dhdFF2WVZfMTliZw?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Trump to sign bill restricting China's access to AI chips; Beijing warns of countermeasures",
-          "source": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQVGUzaHMzTlBpejdiQzZQU1VYUUZWdUpPTDdpR0U4ZmpvLUlxb3lxY2VYV2F5WmdmZDNDcGMtaURZUFpqVkFLOXgtRTBHaF9JQkh4ZWN0aHQ4eThKZ3VOZjA5NlM0cjhqb0NFNXAxbkVyT1IyWmZNTzZpU3FYMDFaSnM3OTktYU1pOEpoUWhJcWtlTExleGxhaWxSekZ3enlwZVBDcGNoWQ?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Trump Says He Plans to Sign AI Chip Exports Control Bill",
-          "source": "The New York Times",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOUUpQVXR3SWVZYy1pM2pteGFjNkROWGNETGVFalEtTF9OYThRSmktemlhdEpLM1BZZndaRmNna2Q5TzV0R180S193M3ZfYmxoOGRkRnE3ZGE1VmttVzZlNG5GWmZNZnR4Wng0Slp3cGtDcUhKU1RZaFo1Q1RMRTY2czRsUGpodw?oc=5",
-          "region": "North America"
-        }
-      ]
-    },
-    {
-      "rank": 2,
-      "score": 0.722,
-      "probability": 0.91,
-      "confidence": "High",
-      "entity": "OpenAI",
-      "theme": "Regulation & policy",
-      "headline": "OpenAI CEO Sam Altman calls for federal agency to oversee AI",
-      "outlook": "Expect reactions from industry, lawmakers and civil society as the OpenAI policy story moves to its next step.",
-      "signals": {
-        "outlets": 81,
-        "regions": [
-          "Global desks",
-          "North America",
-          "South Asia",
           "Africa",
-          "Europe",
-          "Asia-Pacific"
+          "South Asia",
+          "Asia-Pacific",
+          "Middle East",
+          "Europe"
         ],
-        "stories": 84,
-        "momentum": 2.39,
-        "recent6h": 38,
-        "authority": 23.6,
-        "hnPoints": 13,
-        "nextStepCues": 1,
-        "arcDays": 0,
-        "calendar": null
-      },
-      "factors": {
-        "reach": 1,
-        "breadth": 1,
-        "momentum": 0.75,
-        "authority": 1,
-        "community": 0.38,
-        "nextStep": 0.33,
-        "arc": 0
-      },
-      "sig": [
-        "altman",
-        "federal",
-        "sam",
-        "agency",
-        "call",
-        "openais",
-        "warn",
-        "urge"
-      ],
-      "evidence": [
-        {
-          "title": "‘This is an urgent moment’: OpenAI chief Sam Altman calls for greater AI oversight",
-          "source": "The Guardian",
-          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9oeGx6NklWdFhQWVVVSVdMRDVIY0dnZTFFMHZPeG5QdVpDNDVJQXYtRDdpRGs2QlgtUWpfUmlQRlRtWE9vcjB4em9zRlVScDNhVFpsQjJqMVY4aG1Obk5ZZGlXUVRGUHdIT2tTTGFiSWtMYTJFN3ZxcGJSRQ?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "OpenAI Proposes AI Federal Agency; Anthropic’s Plan to Wrangle ‘Shadow Company’ of AI Agents",
-          "source": "The Information",
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPeDdDazMwSzhUZHBZS2tKd3M2YUFQNlR6cFo4REJBMkQxa19hUnBySmNFVEp4ZVMxMFk5OUJwQ1dEbHp5YlZkVFlWRVhkTWMwRzhwVE1oM0huNnNQaWd2TFdtdGhzYzBIWmJWUXJ0dXRUVEpFUjBzdVRxcFJJd25mbUthc3FZcVZwNXVsLThlWkpQNHBmRTh0Um9nWmNZTWRjZDQ4LUFmZGlmWi1hYXE4d05GTlMzUTFYOHRrb0Fud2Zpa2lYSmV0ZTN2RExRYnE0?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "OpenAI CEO Sam Altman calls for federal agency to oversee AI",
-          "source": "CNBC",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPMzZxODdjUVl5Nk9vWWktLUJkQ0RMUnE5aGIxREVSdGdYeF81TDdvekZjLXp1cTBBQzcxMFNBY2hEZEs4Q2Y5ZTMzd0d2MS1rS2w0aWJDYWNKSWR5SlVCNVBNdE9QcmFVbEJYTVZ5ZTBBVmw1T1RESGFZSk80bm9nY2tJN1RtY0VYZDNtSC1RUlhFLXUweklHUFJ1MG11TzIzcTJjanpn?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Why Sam Altman wants a US agency to cap AI intelligence",
-          "source": "The Economic Times",
-          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQSE5iNWd0LWZQbElfZGhBSG9NbUxoMUtTd052bnNEN0ZRY2hybTVtRjBUUkppcnozNmNkWl9rZTFWVWwzd29RaWhIQmo5TXlVY3dVYks4dmRjbTgyWHhOZU82VzEtOGJrZzVoRExLNllSbnNUVlI3RnVoOXROeFlsMS1sMW1kenFUQWF3ZUVTclVBOTdoaVlfQ3MwUnhGRHhvM1o3VHNWZE9RNVgtdFppazNlT0xBVk5CY0FBR195S2Z0NWhJVDRJUmpJeExjbldDbG0tNdIB2gFBVV95cUxQNU1hLVRUV3d2NW45aks2VGhVUE1WZWNEa2doUDk0QW82ZHh5YmlEQjVmcjVFSC1SazZBamRYeW5IaWxNMld5ek94TjM1MjJ0SmNJdVVmSmtoRnpqWC1RX0VkTHFOcWd5b05RYmM2WGtvbkFCNGhlMjZ2RU9GNERFUDhIYUlUbDJvUTBWUFEzb2NTRnpiNGI2N1ZHaFRLb3RZbEwydzZzaHQ1WXBRMWtpeXU4V3pCWUxhcHBodThYYnRvZUFfRUx2MS1ZMEY5ZThaUFZJeDVEcVQ4QQ?oc=5",
-          "region": "North America"
-        }
-      ]
-    },
-    {
-      "rank": 3,
-      "score": 0.7009,
-      "probability": 0.9,
-      "confidence": "High",
-      "entity": "Nvidia",
-      "theme": "Chips & compute",
-      "headline": "Not Nvidia. Not Alphabet. Why Micron May Be the Cheapest Artificial Intelligence (AI) Chip Stock Right Now",
-      "outlook": "Supply, pricing and export angles on Nvidia should keep this in the headlines.",
-      "signals": {
-        "outlets": 14,
-        "regions": [
-          "North America",
-          "Africa"
-        ],
-        "stories": 19,
-        "momentum": 2.31,
-        "recent6h": 9,
-        "authority": 3.5,
-        "hnPoints": 0,
+        "stories": 57,
+        "momentum": 0.39,
+        "recent6h": 6,
+        "authority": 16.8,
+        "hnPoints": 3,
         "nextStepCues": 3,
         "arcDays": 3,
         "calendar": null
       },
       "factors": {
-        "reach": 0.79,
-        "breadth": 0.33,
-        "momentum": 0.74,
-        "authority": 0.7,
-        "community": 0,
+        "reach": 1,
+        "breadth": 1,
+        "momentum": 0,
+        "authority": 1,
+        "community": 0.2,
         "nextStep": 1,
         "arc": 1
       },
       "sig": [
-        "nvidia",
         "chip",
-        "spacex",
-        "stock",
-        "$250",
-        "buy",
-        "broadcom",
-        "alphabet"
+        "china",
+        "trump",
+        "bill",
+        "sign",
+        "access",
+        "export",
+        "beijing"
       ],
       "evidence": [
         {
-          "title": "Stock Market Today, Dec. 24: Nvidia Stock Climbs as SpaceX Reportedly Plans $250 Billion AI Chip Spending Spree",
-          "source": "The Motley Fool",
-          "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQOFlCTDZFWUo5LVByMy11VnBmZzU1elMyQWFSdkU4c2NVZzRwSmFobG9pNnkxS0pycTNzNWNVb0cycHZ1NlBmcVg1TXRySmJJUl91U1dOWnlBSFVTeEctYlVvNE5LZTVuWVUxbl9PUXNBWlFUVndoekZOMXI3VVpyLUlGWVpVR1J0T0xRQUQ4VHRBY2NXUk5YaDEzNkpxUlRjbDlfVzZITWdfZm5fVGQtN1hXOU4teHFQYkxKZllUelhSa25UNTZvN3laVmp3WGM5bGNGZGdCN1FCR3otYm5PNnItVUREem5HNHZsS3hpMkZGWUhYVHljaFFpMW8wMmRV?oc=5",
+          "title": "Trump to sign bill restricting China's access to AI chips; Beijing threatens retaliation",
+          "source": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQVGUzaHMzTlBpejdiQzZQU1VYUUZWdUpPTDdpR0U4ZmpvLUlxb3lxY2VYV2F5WmdmZDNDcGMtaURZUFpqVkFLOXgtRTBHaF9JQkh4ZWN0aHQ4eThKZ3VOZjA5NlM0cjhqb0NFNXAxbkVyT1IyWmZNTzZpU3FYMDFaSnM3OTktYU1pOEpoUWhJcWtlTExleGxhaWxSekZ3enlwZVBDcGNoWQ?oc=5",
           "region": "North America"
         },
         {
-          "title": "Not Nvidia. Not Broadcom. This Stock Gets Paid Either Way in the AI Chip War.",
-          "source": "Yahoo Finance",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPNmcyUW9NOHRyOXgxeS1fdGRrWGhLczhEMHhqQVVSMy1nMjgtSHVldW4tRFdBT3ozU2oxdHkyT01yRXg1MS11ZEh5YWpncms4bGhhd0lBWDBCTkRTTUVaYUlzMWFGTmJVT24tNWNMSDIwTy1oVER4SVRINjZ0UXBOeDRVaTN4bi1CTmFhTGtsNGZGZ181aklxaw?oc=5",
+          "title": "US chip controls would cause ‘massive shocks’ to supply chains, warns China",
+          "source": "Financial Times",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxORGNOb253V05wTjdCek1DMHVQRzVwQTJ3SmVPZlpoMXA3dWRlcjJTVUxjaTR6NnIyd1FRSHhaWU1ZbE0zVF9VS2FVb1BNcTZxWkpVakpXRWEwTVVjcFBBT18tbWI3R3V5Zm9nTnF4RXFacENMemg1Qi13YXZtcjVPRUE1cTQ?oc=5",
           "region": "North America"
         },
         {
-          "title": "Not Nvidia. Not Alphabet. Why Micron May Be the Cheapest Artificial Intelligence (AI) Chip Stock Right Now",
-          "source": "The Globe and Mail",
-          "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxPSzlDZGtJMFNZRDlJNlhHNEoxaVJQWlZpZ3NZalRhYUJOZHhMUmpQTjZ6SXA4Z2gtRENzVXZxU1M2UnhQMi1hQjJHQWRFclJKaEVuVXA1WmVXa3Q4S3dXT1pNM3VCV0o3am01M0ExNWY3ZTB5U1I0azZPeE5WSDdpRW9RaDQwaDhHOUZwODhlSkpZSmtTMUV4bC1Ob2ZJNllfNjUtLXdqMzdBR1c1NXdabVYzUE5lZG01M1VmbXNWT1RGSVdFUWgyeDJBNkxFTGtJaWplUFdPWGVlVG1LeV9TdkJKM1dQQ2tyRVkwcDRyM2l5MDliTHFHWmphazZyUTlWb1ZZU3FEUExqRmNiRkUzOWE4TFN0dw?oc=5",
+          "title": "U.S. Chip Crackdown Could Buy Time in the A.I. Race With China",
+          "source": "The New York Times",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNUGJCNFBQbEc2YXJLREJTMVpRLUxLQXJBOU5EWjlPN2RaVG9vYUxwbmp5ZTh4bk9jX3NHbDNvdk1LcnRod0VaTF9qMmVjRjM0VXhmSGNLeHBXcXY3S3hXRHNsOTd0dmh3N3F3cS1rbjRLWExvR2xmNWE1anRFc0pERWtrczZfdFlN?oc=5",
           "region": "North America"
         },
         {
-          "title": "Not Nvidia. Not Alphabet. Why Micron May Be the Cheapest Artificial Intelligence (AI) Chip Stock Right Now",
-          "source": "AOL.com",
-          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1KUk8yTzAtSDRLM21hV0xiUTY0M3hwMFgzSkdrRjNqYXlXZzlWZFNoUnBDaGZmY3lTS0pLWUQzdFEyandxTUJEb1BkN2Q5LVdRdUdKM2MwZGVaMEFKdXRGZnNZNFR3bDVHYmM4Nl9EQnl0dnJhVG1YZG5BUQ?oc=5",
+          "title": "Trump Reportedly Will Sign AI Chip Control Bill Despite Reservations—As Congress Plans Much More Action",
+          "source": "Forbes Middle East",
+          "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxOVUdfN1VxeVMxRWtqckRrU0VzZUpMMk5YVWhlRmo3dWhJbEpvRkwtcTNkaHZwMEVmVU1vSUtFLXBwRDFvZWpFVThVNGlSOVZlVlp0Z0hTQnluaEF2N2FTZ2Q2MDZqc3U1aE9hSE1sbTZ6THVsdDZjNlNBajdHd1l1OWw2NktPdEdYVWNmc3dnVEt1NkZYTlZvWHp4VmVVWDV5d1JQaWZ5b21ReU00bmw2TFg4VzJMOTF5STdfVHg5Ql9mcHlab0wweFl1cExtWGZOSUVvSHR5LUJVbEI0MW9xRXJ1Wk12aWdZNUpDRWJFTW1mVXJlMnJaSU85aHNkZmdPQUZyOEdveWhyMmUtZ2VOWA?oc=5",
+          "region": "Africa"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "score": 0.5325,
+      "probability": 0.71,
+      "confidence": "High",
+      "entity": "OpenAI",
+      "theme": "Regulation & policy",
+      "headline": "OpenAI's Altman warns AI has reached a turning point, urges stronger federal oversight",
+      "outlook": "Expect reactions from industry, lawmakers and civil society as the OpenAI policy story moves to its next step.",
+      "signals": {
+        "outlets": 19,
+        "regions": [
+          "North America",
+          "Africa"
+        ],
+        "stories": 19,
+        "momentum": 1.31,
+        "recent6h": 6,
+        "authority": 6.7,
+        "hnPoints": 5,
+        "nextStepCues": 0,
+        "arcDays": 1,
+        "calendar": null
+      },
+      "factors": {
+        "reach": 0.87,
+        "breadth": 0.33,
+        "momentum": 0.46,
+        "authority": 1,
+        "community": 0.26,
+        "nextStep": 0,
+        "arc": 0.33
+      },
+      "sig": [
+        "altman",
+        "sam",
+        "federal",
+        "openai",
+        "oversight",
+        "turning",
+        "point",
+        "call"
+      ],
+      "evidence": [
+        {
+          "title": "OpenAI's Altman warns AI has reached a turning point, urges stronger federal oversight",
+          "source": "BNN Bloomberg",
+          "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPMHVmal9TV2NMTWQyYjZxZFZSSkR0SDlaSF8zU3ZwaHNhZ3hsdndHa3VOT0tjdi1ENUV1Z1JUVGk3OHUyYzdFbHJpUlZXNEh6WnBHUDVWV3U4WFZMYUZOYXVHUjJsaXVXZktLYmxxTlQtc1lmbzRpc2VlUUZTN21TUTVqcE5DdkxLSGthTlZXSEdNU0JLd3NBRndCdGdjY3h6TnMyQTVHYVBDM3ZTSl9SU0ptVmd5bG8zX0xRbGJQc2pUelBCQ1BNQkVNTVRSQW84dmh2NmJEalY4dkJVTEljXzd2b2w1LXRPUDN5YnR3?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "‘Artificial’ Movie Cast Guide: Who Plays Sam Altman and More",
+          "source": "The New York Times",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNSk92WVdqdGpUR05kZW40MlFNYVBLZGVyMnB4cTdTMDNyZEI4TnJyN1dfMndMU0NwcnVHY1lraDUyeFlmdHNHYlpEek95c19xQ3NnNmpuckRBb0pfbENTSEYxSUtGeC03a2R0bk83TFRIMW9jY1hJZ3ZDUVpmeWpoeWQtbmdUUTJTMjJIMQ?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "OpenAI CEO Sam Altman's home struck by gunfire, days after Molotov cocktail attack: Police",
+          "source": "ABC News - Breaking News, Latest News and Videos",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOYlk3cFJkWnNMMHloVFZSQ2pIelpHUWxJbndOeWdiUVcxdXBncjcxdmU3cEUtczJBSV82MUc0LTFRdkJ4NmZpZmZUMUdmU1NJc3hMSlRUSU43RW5VN1pjVzJqSm83OWZiakt4TTQ0bHgwR0hYVkJUaTB1QUlnRUxFQzB1YngzOVoxS0pOYkFzUHpHQVFvcHN1SjFVONIBoAFBVV95cUxOSmg3TE42d3BRemlRWXU4al9ZU0p5eEtCeE4yNzNiaE1oTDB5MHZBMDVDNTUxUjl0dzdma2VWcDkyTUNMRnJoNlJobXNLU0t6NUdXbXNkMWdUa2NDUk4xZ2loSjY2TURtTXkxMTNtd3ptU1VUemYyVG93QWt1ZkNvdEp1aDQ4UVY5RDRwUXRSRGZsdmNJalpyeHVBRkxpbW1v?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "OpenAI CEO Sam Altman's $30M Doomsday Bunker [video]",
+          "source": "Hacker News",
+          "url": "https://www.youtube.com/watch?v=BBu9gDD5bsQ",
+          "region": "Community"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "score": 0.5199,
+      "probability": 0.69,
+      "confidence": "High",
+      "entity": "AI industry",
+      "theme": "General AI",
+      "headline": "Pope Leo issues Christmas 'wake-up' call over AI and global wars",
+      "outlook": "Follow-up coverage of the AI industry story is likely to continue.",
+      "signals": {
+        "outlets": 11,
+        "regions": [
+          "North America",
+          "Asia-Pacific",
+          "Europe"
+        ],
+        "stories": 11,
+        "momentum": 3.43,
+        "recent6h": 7,
+        "authority": 3.5,
+        "hnPoints": 25,
+        "nextStepCues": 0,
+        "arcDays": 0,
+        "calendar": null
+      },
+      "factors": {
+        "reach": 0.72,
+        "breadth": 0.5,
+        "momentum": 0.93,
+        "authority": 0.71,
+        "community": 0.47,
+        "nextStep": 0,
+        "arc": 0
+      },
+      "sig": [
+        "christma",
+        "pope",
+        "wake",
+        "leo",
+        "issue",
+        "call",
+        "message",
+        "wars"
+      ],
+      "evidence": [
+        {
+          "title": "Pope Leo issues Christmas 'wake-up' call over AI and global wars",
+          "source": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNU2RRZlBoVWt1VllULW5TN1BPNDZXX3RTRjd6eVJyVDRzMl9GMmtwS01XRFlxWi1ESTN1cERFWlFKSFZVdlkyREdKbGlCYVdLV3VIVUcyNTNTLW5Ub2NVZXQ1VWt5VEdyRGVQZWJnbmVKOVVfYmw5VGlDVHVfTXNIWTA4WW1SSTJ1NjZCeThnRVF5V2Z3X0tDejZQMEk?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Pope Leo's Christmas message: 'Wake-up call' needed on AI",
+          "source": "Hacker News",
+          "url": "https://www.cnn.com/2026/12/25/world/pope-leo-christmas-message-ai-intl",
+          "region": "Community"
+        },
+        {
+          "title": "Pope Leo XIV Issues Stark Warning About AI in Christmas Day Message: ‘Let Us Wake Up’",
+          "source": "People.com",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNV2p6ekZxTjRCVXFzUXdTNXR5Z18wUG80cnRDaFpveG9ITzYyRE9xcGxBWHN0RFVVRmpqNXdCSE5fWVQ0dnpTTEVhbjNEeWg0dEpINlp3OEVKVU5NSkttVDZUaE9YSGhIU2poQkVHT2x1bEV0eTBZS2pDa2dTTWlYRk5GNUI1OUlqdjlPU2Y4SDRKcG5JMnFHbXVycw?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Pope Leo XIV Issues Stark Warning About AI in Christmas Day Message: ‘Let Us Wake Up’",
+          "source": "Yahoo",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOS2ZnMndCS3BkRDJmQk5uX2FxR0JrT2hrTGlieGw2ajBKUjdSYVByNG5PY3kwcFNSS2tJR2g2bGVOZnBoSU45bjRZRklZX19wbFB4RDZBdGIzZExjM1RPNnJCX3dmYWVGYVNoOUNXQmtUUXo3Q0V5MHlVSGxCaWVWa0dWMEVpclJEdGc?oc=5",
           "region": "North America"
         }
       ]
     }
   ],
   "scorecard": {
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "calls": [
       {
         "rank": 1,
-        "headline": "Cancelled Nvidia orders spark glut in secondhand AI chip market",
-        "probability": 0.86,
+        "headline": "Trump says he will sign bill cracking down on chip exports",
+        "probability": 0.92,
         "hit": true,
-        "matched": "Not Nvidia. Not Alphabet. Why Micron May Be the Cheapest Artificial Intelligence (AI) Chip Stock Right Now"
+        "matched": "Trump to sign bill restricting China's access to AI chips; Beijing threatens retaliation"
       },
       {
         "rank": 2,
-        "headline": "Anthropic AI agents lied, cheated more than company knew, independent evaluator says",
-        "probability": 0.81,
-        "hit": false,
-        "matched": null
+        "headline": "OpenAI CEO Sam Altman calls for federal agency to oversee AI",
+        "probability": 0.91,
+        "hit": true,
+        "matched": "OpenAI's Altman warns AI has reached a turning point, urges stronger federal oversight"
       },
       {
         "rank": 3,
-        "headline": "Anthropic AI agents could bypass safety controls, report warns",
-        "probability": 0.8,
+        "headline": "Not Nvidia. Not Alphabet. Why Micron May Be the Cheapest Artificial Intelligence (AI) Chip Stock Right Now",
+        "probability": 0.9,
         "hit": true,
-        "matched": "AI Profit Safety: Google Just Exposed OpenAI and Anthropic"
+        "matched": "Did Iran use smuggled Nvidia chips on its drones to target US bases?"
       }
     ],
-    "hits": 2
+    "hits": 3
   },
   "track": {
-    "days": 53,
-    "calls": 159,
-    "hits": 128,
+    "days": 54,
+    "calls": 162,
+    "hits": 131,
     "log": [
-      {
-        "date": "2026-11-24",
-        "hits": 3,
-        "calls": 3
-      },
       {
         "date": "2026-11-25",
         "hits": 3,
@@ -418,6 +413,11 @@
       {
         "date": "2026-12-25",
         "hits": 2,
+        "calls": 3
+      },
+      {
+        "date": "2026-12-26",
+        "hits": 3,
         "calls": 3
       }
     ],
