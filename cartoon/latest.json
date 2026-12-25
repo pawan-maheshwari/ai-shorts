@@ -1,18 +1,18 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "auto": true,
-  "writer": "theme:generic",
+  "writer": "theme:education",
   "scene": "office",
-  "speaker": "right",
-  "line": "Every morning it’s either the end of the world or the next big thing. Today, both by lunch.",
-  "alt": "An office: Ada the analyst stands by a desk where the boss sits behind a laptop. The boss says: “Every morning it’s either the end of the world or the next big thing. Today, both by lunch.”",
-  "image": "cartoon/2026-12-24.svg",
-  "raster": "cartoon/2026-12-24.webp",
+  "speaker": "left",
+  "line": "The students used AI to write the essays and I used AI to grade them. Finally, a quiet weekend.",
+  "alt": "An office: Ada the analyst stands by a desk where the boss sits behind a laptop. Ada the analyst says: “The students used AI to write the essays and I used AI to grade them. Finally, a quiet weekend.”",
+  "image": "cartoon/2026-12-25.svg",
+  "raster": "cartoon/2026-12-25.webp",
   "width": 720,
   "height": 660,
   "story": {
-    "headline": "2027 Issue Preview: Artificial Intelligence",
-    "url": "https://conduitstreet.mdcounties.org/2026/12/23/2027-issue-preview-artificial-intelligence/",
-    "source": "Conduit Street Blog"
+    "headline": "House Financial Services Committee Examines the Future of Financial Services: Innovation, Artificial Intelligence, Payments, and Consumer Protection",
+    "url": "https://www.consumerfinancemonitor.com/2026/12/24/house-financial-services-committee-examines-the-future-of-financial-services-innovation-artificial-intelligence-payments-and-consumer-protection/",
+    "source": "Consumer Finance Monitor"
   }
 }

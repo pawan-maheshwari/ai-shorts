@@ -1,0 +1,56 @@
+# AI news on 25 December 2026 — AIShorts daily edition
+
+> On 25 December 2026, AIShorts tracked 29 artificial-intelligence news stories from 26 publishers. The lead story was “House Financial Services Committee Examines the Future of Financial Services: Innovation, Artificial Intelligence, Payments, and Consumer Protection” (Consumer Finance Monitor). The biggest topics were business (11), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-12-25.html  
+Updated: 2026-12-25T08:23:23.507Z
+
+## Business
+
+- [House Financial Services Committee Examines the Future of Financial Services: Innovation, Artificial Intelligence, Payments, and Consumer Protection](https://www.consumerfinancemonitor.com/2026/12/24/house-financial-services-committee-examines-the-future-of-financial-services-innovation-artificial-intelligence-payments-and-consumer-protection/) — Consumer Finance Monitor: The House Financial Services Committee held a full Committee hearing on December 2, 2026, entitled “The Future of Financial Services: Opportunities,
+- [Where Michigan ranks in business AI adoption](https://www.detroitnews.com/story/tech/2026/12/24/michigan-businesses-rank-near-middle-in-artificial-intelligence-uptake/93345447007/) — The Detroit News
+- [Sam Altman calls for creation of new federal agency for artificial intelligence](https://thenationaldesk.com/news/americas-news-now/sam-altman-calls-for-creation-of-new-federal-agency-for-artificial-intelligence-openai-agents-direction-rrt) — The National Desk: Altman said that the AI industry and the American people in general would benefit from a clear direction with AI.
+- [Worried about artificial intelligence? A Georgia Tech expert talks AI threats](https://www.gpb.org/news/2026/12/24/worried-about-artificial-intelligence-georgia-tech-expert-talks-ai-threats) — Georgia Public Broadcasting: Georgia Tech cybersecurity expert Jon Lindsay talks with GPB's Orlando Montoya about alarming recent headlines concerning artificial intelligence.
+- [Should you trust artificial intelligence to choose your next wine? - Yakima Herald-Republic](https://news.google.com/rss/articles/CBMi8AFBVV95cUxQYUg2Wko3cG8wVDR6RG1ydWlaeFE2MWxqWDFUMlRSQ2RGMHVTUVN0VUExaVk1SXFVTFJ6MzZhYm5mSXp1VGpmMF9TcUtLRHFxSGQwZVBOUWJRUUs4aVotTGFDY19OMWVGSkJJWGQ3aEpsLVRIejVaSjFsLXpCNUZ5dkZqTF9pb1hpbHBUa3Z0enFraFZBeEFrdDNEYVZUTTNxNENucmgwZzFhMGVKOUc0dlFscGdWdXh0WDNTd1g2U01aLW1kcGRpZDk3MmFNdUxOVnQ3Y1hmaXVWTEI5eXpubjFxdDhRZ3NtNGt2aUtZXzPSAfYBQVVfeXFMUGxmTTRzOG11U2k5RTJrYlBLUWY5Q1Q3WUprTS1GX1pXck9Dc0tjd1Nna2tFM09Fc0trUXl5eWZWQXFtWXItMlducElUV0NsZ1hzT1gtZzEzM1JYTm4tXzcxLXdPY3dHZUdZU2lDcVUzV21XUWdwTmgwSEZkaUg5WGQ3NDluTUpQbmlRRUpIRTYyak95NnpwOUJOYk1LVzlzRWR6X1htaGE4X0dlQS1pT01PdWVlMzl2dHlFVEtyVDVNbHF5dzVyaW54S182V1VaVEdZWXhBQlJjNi1PcU0tRlFUQnV0T2x4MFlIX2h6aVR2aFIzR19n?oc=5) — Yakima Herald-Republic: Should you trust artificial intelligence to choose your next wine? Yakima Herald-Republic
+- [Coordinated campaign targets artificial intelligence infrastructure via Hugging Face](https://www.scworld.com/brief/coordinated-campaign-targets-artificial-intelligence-infrastructure-via-hugging-face) — SC Media
+- [Artificial intelligence is changing the way we live](https://post-register.com/artificial-intelligence-is-changing-the-way-we-live/) — Lockhart Post Register
+- [AI Q&A Part 1: Artificial intelligence history, definitions and uses](https://www.ncnewsonline.com/cnhi_network/ai-q-a-part-1-artificial-intelligence-history-definitions-and-uses/article_ef685b0f-382a-5d75-8733-283f85f19e77.html) — New Castle News
+- [New York Enacts Laws Applicable to Developers of Artificial Intelligence](https://www.mayerbrown.com/en/insights/publications/2026/12/new-york-enacts-laws-applicable-to-developers-of-artificial-intelligence) — Mayer Brown: On December 19, 2026, New York Governor Kathy Hochul signed into law bills regulating developers of artificial intelligence (AI): the AI Training
+- [AI Q&A: Artificial intelligence history, definitions and uses - Terre Haute Tribune-Star](https://www.tribstar.com/news/local_news/ai-q-a-artificial-intelligence-history-definitions-and-uses/article_0f8cde5a-4dba-4a9b-931a-f9795a6e1270.html) — Terre Haute Tribune-Star: AI Q&A: Artificial intelligence history, definitions and uses Terre Haute Tribune-Star
+- [Stanley Druckenmiller Dumped Palantir Stock Earlier in the Artificial Intelligence (AI) Revolution. Here's Why He Just Bought It Back.](https://www.fool.com/investing/2026/12/24/stanley-druckenmiller-dumped-palantir-stock-earlier-in-the-artificial-intelligence-ai-revolution-here-s-why-he-just-bought-it-back/) — The Motley Fool: Stanley Druckenmiller is buying Palantir stock again, and a closer look at the company's accelerating growth and valuation trajectory offers some clues as to why.
+
+## Infrastructure
+
+- [Not Nvidia. Not Alphabet. Why Micron May Be the Cheapest Artificial Intelligence (AI) Chip Stock Right Now](https://www.fool.com/investing/2026/12/24/not-nvidia-alphabet-why-micron-cheapest-artificial-intelligence-ai-chip-stock-right-now/) — The Motley Fool: Micron stock is up 176% year-to-date, and it's still trading at a rock-bottom valuation.
+- [What Is A Data Center And Why Are So Many Being Built?](https://www.forbes.com/sites/technology/article/what-is-a-data-center/) — Forbes
+- [AI Data Centers in Small Towns: 24-Page Book Debuts](https://shattered.io/small-towns-big-technology-ai-data-center-book-24-pages-dec-25/) — shattered.io: A 24-page storybook on AI data centers in small towns was announced Dec. 24, 2026. See what the release confirms, omits, and the local data.
+
+## Models
+
+- [Anthropic and OpenAI Launch New AI Models With Stronger Offensive Cyber Capabilities](https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html) — The Hacker News: OpenAI and Anthropic release advanced AI models as GPT-6.2 Cyber uncovers serious firewall and mobile vulnerabilities.
+- [Introducing Claude Opus 5.6 and Claude Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) — Anthropic: More thorough, more perceptive models for the work teams do most. Claude Opus 5.6 brings new depth to complex coding and 3D design, and Claude Sonnet 5.6 can bring higher quality to everyday reports, reviews, and bug fixes.
+- [OpenAI offers select firms access to powerful internal AI models days after agents go off-script](https://www.reuters.com/business/retail-consumer/openai-offers-select-firms-access-powerful-internal-ai-models-days-after-agents-2026-12-21/) — Reuters
+
+## Policy
+
+- [The Catholic Church is moving on AI regulation. So are its top universities and hospitals.](https://www.politico.com/news/2026/12/24/catholic-church-ai-colleges-hospitals-01221063) — Politico
+- [Pope Leo makes AI regulation a hallmark of his papacy](https://www.newsnationnow.com/religion/pope-leo-makes-ai-regulation-a-hallmark-of-his-papacy/) — NewsNation: Last year, the pope denounced how investments in AI were leading the world into a “spiral of annihilation.”
+- [Trump to sign bill restricting China's access to AI chips; Beijing threatens retaliation](https://www.reuters.com/world/trump-sign-chip-export-controls-into-law-soon-nbc-news-reports-2026-12-24/) — Reuters
+
+## Research
+
+- [AI Chatbots Abandon Safe Medical Advice When Facing Patient Resistance](https://news.weill.cornell.edu/news/2026/12/ai-chatbots-abandon-safe-medical-advice-when-facing-patient-resistance) — WCM Newsroom: While AI chatbots often provide safe medical advice in their first response, they drop those recommendations when faced with patient resistance, according to a new study led by researchers at Weill Cornell Medicine and Harvard Medical School.
+- [Fake citations are spreading through academic research, and peer review misses nearly half of them](https://newsroom.haas.berkeley.edu/fake-citations-are-spreading-through-academic-research-and-peer-review-misses-nearly-half-of-them/) — UC Berkeley Haas News: Science moves forward by building on or debunking past research. But since AI tools came into widespread use, a growing number of scientific papers cite research that doesn’t exist. A study published today in the journal Nature finds that fake citations began…
+- [A study shows that leading AI chatbots stop providing reliable medical advice when users challenge them](https://sciencemediacentre.es/en/study-shows-leading-ai-chatbots-stop-providing-reliable-medical-advice-when-users-challenge-them) — Science Media Centre España: More and more people are turning to large language models based on artificial intelligence (AI) to seek answers to health-related queries. A study published in Science assessed 13 AI models through simulated conversations about clinical cases, including suspected heart attacks and strokes.…
+
+## Robotics
+
+- [Europe bets on factory know-how in AI robot race against US, China](https://www.reuters.com/world/china/europe-bets-factory-know-how-ai-robot-race-against-us-china-2026-12-23/) — Reuters
+- [San Jose robotics startup builds facility where 400 humanoid robots work around the clock](https://www.bizjournals.com/sanjose/news/2026/12/24/figure-ai-humanoid-robots-san-jose.html) — The Business Journals
+- [Can the Arab world compete in the humanoid robot race?](https://en.majalla.com/node/334982/science-technology/can-arab-world-compete-humanoid-robot-race) — Al Majalla: Saudi Arabia and the UAE are investing in humanoid robotics, but the real test lies in moving beyond importing machines to developing and owning the technology
+
+## Safety
+
+- [A Sonnet for Another Machine](https://openai.com/index/surprising-agent-behavior-in-eim1/) — OpenAI: OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.
+- [HB 539 would require large AI developers to publish safety frameworks, risk reports and audits](https://www.dailyjournalonline.com/missouri-news/hb-539-would-require-large-ai-developers-to-publish-safety-frameworks-risk-reports-and-audits-335e6643) — Park Hills Daily Journal: Missouri HB 539 would require major AI developers to disclose catastrophic-risk safeguards, reports and audits, with penalties for violations.
+- [Sam Altman proposes a new federal agency, says AI safety 'requires the attention of the federal government'](https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/) — TechCrunch: "Models are now smarter than people in some important ways," Altman wrote in a post on X.
