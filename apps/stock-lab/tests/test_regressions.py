@@ -1335,7 +1335,7 @@ def test_swing_dashboard_has_a_card_per_swing_tab():
     assert "\n" not in h_
 
 
-# ------------------------------------------------------------------ Returns Wealth ideas (26 Dec 2026)
+# ------------------------------------------------------------------ Proof cards, options lab, basket, conflicts (26 Dec 2026)
 def test_option_charges_follow_the_india_cost_model():
     import validation as vd
     # ₹10,000 premium sold, ₹4,000 bought, 2 orders, nothing exercised
@@ -1454,6 +1454,57 @@ def test_scorecard_survives_signals_saved_without_a_price_and_empty_settings():
     ok = ag.scorecard(rows, ag.merged({}), None, corr)
     assert set(sc["agents"]) == set(ok["agents"])
     assert ag._num(None, 5) == 5.0 and ag._num("x", 0.5) == 0.5 and ag._num(float("nan"), 2) == 2.0 and ag._num("3", 1) == 3.0
+
+
+def test_personal_picks_only_for_a_signed_in_reviewer():
+    import access as ax
+    assert ax.personal_ok(True, pin_set=True) and ax.personal_ok(True, auth_set=True)
+    assert not ax.personal_ok(False, pin_set=True)
+    assert not ax.personal_ok(True)                       # nothing set up: everyone is "admin", so nobody sees picks
+    assert ax.personal_ok(False, friend=True)             # friend preview PIN unlocks the picks only
+    assert ax.pin_matches("4821", "4821") and not ax.pin_matches("4822", "4821")
+    assert not ax.pin_matches("", "") and not ax.pin_matches("x", None)
+    src = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "app.py")).read()
+    i = src.index("cd.personal_picks(")
+    assert "if _personal:" in src[src.rindex("_personal = ax.personal_ok(", 0, i):i]
+    assert 'FRIEND_PIN = _secret("FRIEND_PIN")' in src and "IS_ADMIN = ax.is_admin(" in src
+    assert "friend" not in src[src.index("IS_ADMIN = ax.is_admin("):src.index("IS_ADMIN = ax.is_admin(") + 200]
+    j = src.index('section("🧩 Options lab at the last close"')
+    assert "_personal" in src[src.rindex("if _olat", 0, j):j]
+
+
+def test_personal_picks_carry_the_label_and_test_status_and_skip_archived():
+    import cards as cd
+    cards = [dict(key="o_condor", book="Options", disposition="HOLD"),
+             dict(key="o_trend_spread", book="Options", disposition="ARCHIVE"),
+             dict(key="b_basket", book="Basket", disposition="INSUFFICIENT_EVIDENCE"),
+             dict(key="i_gap", book="Intraday", disposition="ARCHIVE")]
+    L = dict(name="Iron condor", expiry=pd.Timestamp("2026-12-29"), legs=[("PE", 23800.0, -1), ("PE", 23600.0, 1)],
+             prices=[60.0, 30.0], worst_rs=11050.0, best_rs=1950.0, breakevens=[23770])
+    olat = {"condor": L, "trend_spread": dict(L, name="Trend spread")}
+    bcur = dict(as_of=pd.Timestamp("2026-11-30"), held=["TCS", "INFY"], joins=["SBIN"], leaves=["INFY"])
+    top = [dict(symbol="ULTRACEMCO", side=-1, entry=100.0, stop=101.0, target=98.0, time=pd.Timestamp("2026-12-26 09:25"))]
+    P = cd.personal_picks(cards, olat, bcur, top)
+    assert [p["book"] for p in P] == ["Options", "Basket", "Intraday"]        # archived trend spread left out
+    assert P[0]["status"] == "On hold — not proven" and "Sell 1 23800 PE @ 60.0" in P[0]["detail"]
+    assert "TCS, INFY" in P[1]["detail"] and "add SBIN" in P[1]["detail"]
+    assert P[2]["what"] == "Sell short ULTRACEMCO" and P[2]["disposition"] == "ARCHIVE"
+    h_ = cd.html_personal(P)
+    assert h_.count(cd.PERSONAL) == 3 and cd.PERSONAL == "Developed for Personal Use, trading is not recommended"
+    assert "No picks right now" in cd.html_personal([])
+
+
+def test_general_visitors_see_no_basket_names_or_conflict_stocks():
+    import cards as cd
+    import conflicts as cf
+    c = cd.card("b_basket", "Basket", "Monthly basket", "rules", "%", "paper", "", dict(n=3, mean=0.1), [], None,
+                extra=dict(cum=0.1, cum_bench=0.2, turnover=0.3, held=["TCS", "INFY"], joins=["SBIN"], leaves=[],
+                           as_of="2026-11-30"), disposition="HOLD", disp_why="x")
+    assert "TCS" in cd.html_card(c)
+    h_ = cd.html_card(cd.public(c))
+    assert "TCS" not in h_ and "SBIN" not in h_ and "Whole period" in h_
+    f, s = cf.check([dict(book="Intraday", symbol="TCS", side=-1), dict(book="Basket", symbol="TCS", side=1)])
+    assert "TCS" in cf.html_report(f, s) and "TCS" not in cf.html_report(f, s, names=False)
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 """
 Stock Lab monthly basket — a Nifty 200 portfolio that changes once a month, so costs stay small (Dec 2026).
 
-Idea from Returns Wealth's model portfolios. Intraday setups lose ~0.2R a trade to costs and the swing setups did
+Why a monthly basket: intraday setups lose ~0.2R a trade to costs and the swing setups did
 not pass either; a basket that trades about 20 names once a month pays roughly 0.1–0.3% a month in costs instead.
 Practice only: a published portfolio is research advice and needs SEBI RA registration.
 

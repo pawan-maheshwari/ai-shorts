@@ -70,7 +70,7 @@ footer{padding:30px 0 60px;font-size:14px;color:var(--meta)}
 <header><div class="wrap">
 <span class="tab">Stock Lab · how it is tested</span>
 <h1>Four ideas from an algo app, tested the hard way: the iron condor comes closest, and nothing is proven yet</h1>
-<p class="lede">Returns Wealth sells automated Nifty option strategies with strategy cards, a model basket and a conflicts check. Stock Lab rebuilt each idea, ran it on two years of NSE data after every rupee of charges, and put it through the same gate as its own strategies. This page shows how, step by step.</p>
+<p class="lede">Retail algo apps sell automated Nifty option strategies with strategy cards, a model basket and a conflicts check. Stock Lab rebuilt each idea, ran it on two years of NSE data after every rupee of charges, and put it through the same gate as its own strategies. This page shows how, step by step.</p>
 <div class="figs" id="figs"></div>
 </div></header>
 <nav class="scroll wrap" aria-label="Sections"><a href="#pipeline">The test</a><a href="#cards">Strategy cards</a><a href="#options">Options lab</a><a href="#basket">Monthly basket</a><a href="#conflicts">Conflicts check</a><a href="#proof">Why "likely real" matters</a><a href="#skills">Skills used</a></nav>
@@ -84,7 +84,7 @@ footer{padding:30px 0 60px;font-size:14px;color:var(--meta)}
 
 <section id="cards"><div class="wrap two">
 <div><h2>Idea 1 · A card that shows the losses too</h2>
-<p class="intro">Returns' cards show a two-year return, the worst drop and the capital needed. Its own reviewers say profit is shown before fees and losing picks are left out. Stock Lab's card puts the backtest on unseen data beside live practice, after brokerage, taxes and slippage, lists every losing trade, and ends with a verdict from the trading-strategy auditor that is never a go-ahead to trade.</p>
+<p class="intro">A typical app's card shows a two-year return, the worst drop and the capital needed, often with profit before fees and losing picks left out. Stock Lab's card puts the backtest on unseen data beside live practice, after brokerage, taxes and slippage, lists every losing trade, and ends with a verdict from the trading-strategy auditor that is never a go-ahead to trade.</p>
 <ul class="sc"><li><b>Backtest beside live practice</b>, so a gap between them shows at once</li><li><b>Every result after all charges</b>: brokerage, STT, exchange, GST, SEBI, stamp duty, slippage</li><li><b>Every losing trade listed</b>, and losses larger than planned flagged as gaps or slippage</li><li><b>Robustness tests and a verdict</b>: not enough evidence, archived, on hold, or ready for your review</li></ul>
 <p class="note">The card on the right is the iron condor's, as the app draws it.</p></div>
 <div id="card1"></div>
@@ -150,7 +150,7 @@ footer{padding:30px 0 60px;font-size:14px;color:var(--meta)}
 <footer class="wrap">
 <p><b>Research only.</b> Stock Lab is an educational tool. Nothing here is investment advice or a recommendation to trade; advice to the public needs SEBI registration. Option and stock prices: NSE F&amp;O and equity bhavcopy archives. Backtests use closing prices plus 0.5 points of slippage a leg and a conservative option STT; real fills and charges differ.</p>
 <p id="made"></p>
-<p>Reproduce: <code>python tools/stocklab_options_archive.py</code> (in GitHub Actions) then <code>python tools/stocklab_returns_study.py</code>.</p>
+<p>Reproduce: <code>python tools/stocklab_options_archive.py</code> (in GitHub Actions) then <code>python tools/stocklab_proof_study.py</code>.</p>
 </footer>
 <script>
 {

@@ -77,6 +77,19 @@ def is_admin(email=None, pin_ok=False, pin_set=False, auth_set=False, hashes=Non
     return not pin_set and not auth_set
 
 
+def personal_ok(admin, pin_set=False, auth_set=False, friend=False):
+    """True for a reviewer who signed in with the PIN or an admin account, or a friend who entered the preview PIN
+    (FRIEND_PIN). With no PIN and no sign-in set up, everyone counts as admin, so personal-use picks stay hidden then:
+    they must never reach a general visitor."""
+    return bool(friend) or bool(admin and (pin_set or auth_set))
+
+
+def pin_matches(entered, pin):
+    """Constant-time PIN check; an unset or empty PIN never matches."""
+    import hmac
+    return bool(pin) and bool(entered) and hmac.compare_digest(str(entered).encode(), str(pin).encode())
+
+
 def visible_tabs(admin, mode="intraday"):
     """[(key, label)] in tab order for this session and trading mode ('intraday' or 'swing')."""
     tabs = TABS_SWING if mode == "swing" else TABS

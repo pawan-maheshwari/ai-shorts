@@ -1,9 +1,9 @@
 """
 Stock Lab proof cards — one honest card per strategy, every book (Dec 2026).
 
-Idea from Returns Wealth's strategy cards (return, drawdown, minimum capital, backtest and live record), done the
-way its own reviewers asked for: every result after ALL costs, every losing trade listed, the backtest and the
-live practice record side by side so a gap between them shows, and a plain verdict on what the evidence supports.
+A card per strategy (return, drawdown, minimum capital, backtest and live record), done honestly: every result
+after ALL costs, every losing trade listed, the backtest and the live practice record side by side so a gap
+between them shows, and a plain verdict on what the evidence supports.
 
   * claude-trading-skills / trading-strategy-auditor: the verdict (validation.disposition) is always research only —
     the card says "not authorised to trade" whatever the numbers are
@@ -260,3 +260,84 @@ CSS = """<style>
 
 def html_cards(cards):
     return CSS + '<div class="sl pcs">' + "".join(html_card(c) for c in cards) + "</div>"
+
+
+# ------------------------------------------------------------------ personal-use picks (reviewer only)
+# The owner's own internal test: what each book would pick today, next to its test status. Shown only to a signed-in
+# reviewer (access.personal_ok), never to a general visitor or on the public page: a published pick is research advice
+# and needs SEBI RA registration whatever the label says. Never sends an order anywhere.
+PERSONAL = "Developed for Personal Use, trading is not recommended"
+PUBLIC_DROP = ("held", "joins", "leaves")          # basket names: kept off the general view
+_RANK = {"SHADOW_REVIEW_CANDIDATE": 0, "HOLD": 1, "INSUFFICIENT_EVIDENCE": 2, "ARCHIVE": 3, "INVALID_BACKTEST": 4}
+
+
+def public(c):
+    """A card with the practice basket's stock names taken out, for every visitor who is not a reviewer."""
+    ex = {k: v for k, v in (c.get("extra") or {}).items() if k not in PUBLIC_DROP}
+    return dict(c, extra=ex)
+
+
+def _status(cards, key=None, book=None):
+    """(disposition, label) of the card with this key, or the best card of this book."""
+    pool = [c for c in cards if (key and c["key"] == key) or (book and not key and c["book"] == book)]
+    if not pool:
+        return "INSUFFICIENT_EVIDENCE", "Not tested yet"
+    c = min(pool, key=lambda c: _RANK.get(c["disposition"], 9))
+    return c["disposition"], vd.DISPOSITIONS.get(c["disposition"], c["disposition"])
+
+
+def personal_picks(cards, olat=None, bcur=None, intraday=None, swing=None, max_swing=5):
+    """One row per pick: book, what, detail, disposition, status. Options: every structure whose card is not
+    archived, closest first. Basket: the practice basket and the next rebalance. Intraday: today's top signals.
+    Swing: the best-ranked picks without a veto."""
+    out = []
+    for k, L in sorted(((k, L) for k, L in (olat or {}).items() if L),
+                       key=lambda kv: _RANK.get(_status(cards, key=f"o_{kv[0]}")[0], 9)):
+        d, s = _status(cards, key=f"o_{k}")
+        if d in ("ARCHIVE", "INVALID_BACKTEST"):
+            continue
+        legs = ", ".join(f'{"Buy" if q > 0 else "Sell"} {abs(q)} {int(K)} {t} @ {p:.1f}'
+                         for (t, K, q), p in zip(L["legs"], L["prices"]))
+        be = ", ".join(f"{b:,.0f}" for b in L.get("breakevens") or [])
+        out.append(dict(book="Options", what=f'{L["name"]} · Nifty expiry {pd.Timestamp(L["expiry"]):%d %b}',
+                        detail=f'{legs} (per lot). Most it can lose ₹{L["worst_rs"]:,.0f}, most it can make '
+                               f'₹{L["best_rs"]:,.0f}' + (f", breakeven {be}" if be else "") + ".",
+                        disposition=d, status=s))
+    if bcur and bcur.get("held"):
+        d, s = _status(cards, key="b_basket")
+        det = f'Held since {pd.Timestamp(bcur["as_of"]):%d %b %Y}: {", ".join(bcur["held"])}.'
+        if bcur.get("joins") or bcur.get("leaves"):
+            det += (f' Next month-end would add {", ".join(bcur["joins"]) or "none"} and drop '
+                    f'{", ".join(bcur["leaves"]) or "none"}.')
+        out.append(dict(book="Basket", what=f'Monthly basket · {len(bcur["held"])} stocks', detail=det,
+                        disposition=d, status=s))
+    for x in intraday or []:
+        d, s = _status(cards, book="Intraday")
+        out.append(dict(book="Intraday", what=f'{"Buy" if x["side"] == 1 else "Sell short"} {x["symbol"]}',
+                        detail=f'Entry {x["entry"]:,.2f}, stop {x["stop"]:,.2f}, target {x["target"]:,.2f}'
+                               + (f' · signal at {pd.Timestamp(x["time"]):%H:%M}' if x.get("time") is not None else "") + ".",
+                        disposition=d, status=s))
+    if swing is not None and len(swing):
+        S = swing[swing.vetoes.map(lambda v: not v)] if "vetoes" in swing else swing
+        for r in S.head(max_swing).itertuples():
+            d, s = _status(cards, key=f"s_{r.setup}")
+            tgt = getattr(r, "target", None)
+            out.append(dict(book="Swing", what=f"Buy {r.symbol} · {r.name}",
+                            detail=f"Close {r.close:,.2f}, stop {r.stop:,.2f}"
+                                   + (f", target {tgt:,.2f}" if tgt == tgt and tgt is not None else "")
+                                   + f", exit {r.exit}.", disposition=d, status=s))
+    return out
+
+
+def html_personal(picks):
+    if not picks:
+        return ('<div class="sl note">No picks right now: no book has a structure, basket or signal to show.</div>')
+    rows = "".join(
+        f'<div class="pp"><div class="pp-top"><span class="pc-book">{html.escape(p["book"])}</span>'
+        f'<b>{html.escape(p["what"])}</b><span class="pp-st" style="color:{DISP_COL.get(p["disposition"], "#5b6470")}">'
+        f'{html.escape(p["status"])}</span></div><div class="pp-d">{html.escape(p["detail"])}</div>'
+        f'<div class="pp-l">{html.escape(PERSONAL)}</div></div>' for p in picks)
+    return ("<style>.pps{display:grid;gap:8px}.pp{border:1px dashed #b26b00;border-radius:10px;padding:10px 12px}"
+            ".pp-top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.pp-st{margin-left:auto;font-size:.85em}"
+            ".pp-d{margin-top:4px;font-size:.92em}.pp-l{margin-top:4px;font-size:.8em;color:#b26b00;font-weight:600}"
+            "</style>" + f'<div class="sl pps">{rows}</div>')
