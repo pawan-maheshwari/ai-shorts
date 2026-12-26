@@ -1454,7 +1454,8 @@ def test_scorecard_survives_signals_saved_without_a_price_and_empty_settings():
     ok = ag.scorecard(rows, ag.merged({}), None, corr)
     assert set(sc["agents"]) == set(ok["agents"])
     assert ag._num(None, 5) == 5.0 and ag._num("x", 0.5) == 0.5 and ag._num(float("nan"), 2) == 2.0 and ag._num("3", 1) == 3.0
-<<<<<<< HEAD
+
+
 def test_personal_picks_only_for_a_signed_in_reviewer():
     import access as ax
     assert ax.personal_ok(True, pin_set=True) and ax.personal_ok(True, auth_set=True)
@@ -1504,8 +1505,6 @@ def test_general_visitors_see_no_basket_names_or_conflict_stocks():
     assert "TCS" not in h_ and "SBIN" not in h_ and "Whole period" in h_
     f, s = cf.check([dict(book="Intraday", symbol="TCS", side=-1), dict(book="Basket", symbol="TCS", side=1)])
     assert "TCS" in cf.html_report(f, s) and "TCS" not in cf.html_report(f, s, names=False)
-=======
->>>>>>> origin/main
 
 
 if __name__ == "__main__":
