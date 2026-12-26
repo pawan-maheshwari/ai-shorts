@@ -1440,6 +1440,22 @@ def test_verdicts_follow_the_auditor_order_and_never_authorise_trading():
     assert c["postmortem"]["gap"] == 1 and "\n" not in cd.html_card(c)
 
 
+
+def test_scorecard_survives_signals_saved_without_a_price_and_empty_settings():
+    # live crash 26 Dec 2026: TypeError in scorecard's sizing line when real history held a signal with no stop
+    import cheetah_engine as ce
+    data = ce.demo_intraday(days=45)
+    rows, corr = ag.replay(data, ag.fetch_index(True, data), ag.engine_args(ag.merged({})))
+    bad = [dict(r) for r in rows]
+    bad[3]["stop"], bad[7]["entry"], bad[11]["stop"] = None, None, float("nan")
+    bad[15]["entry"] = "n/a"
+    sc = ag.scorecard(bad, ag.merged({"leverage": None, "risk_pct": None}), None, corr)
+    assert sc is not None and sc["agents"]["Coach"] is not None
+    ok = ag.scorecard(rows, ag.merged({}), None, corr)
+    assert set(sc["agents"]) == set(ok["agents"])
+    assert ag._num(None, 5) == 5.0 and ag._num("x", 0.5) == 0.5 and ag._num(float("nan"), 2) == 2.0 and ag._num("3", 1) == 3.0
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):

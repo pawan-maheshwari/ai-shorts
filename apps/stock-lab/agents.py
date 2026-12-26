@@ -1439,6 +1439,15 @@ def plan_key(cfg):
     return f"{c['exit_policy']}|{int(c.get('paper_window_min', 0) or 0)}"
 
 
+def _num(x, default):
+    """float(x), or the default when a saved setting is missing, None or not a number."""
+    try:
+        v = float(x)
+        return v if np.isfinite(v) else float(default)
+    except (TypeError, ValueError):
+        return float(default)
+
+
 def merged(cfg):
     c = json.loads(json.dumps(DEFAULT_CONFIG))
     for k, v in (cfg or {}).items():
@@ -1642,6 +1651,13 @@ def _prep(rows, cfg):
     df = pd.DataFrame(rows)
     df["features"] = df.features.map(_feats)
     df = df[df.features.map(lambda f: "_exits" in f)].reset_index(drop=True)
+    # real history can hold a signal saved without a price (entry or stop None); it cannot be sized, so leave it out
+    # rather than crash the whole page (TypeError in scorecard, 26 Dec 2026)
+    for c_ in ("entry", "stop"):
+        if c_ in df:
+            df[c_] = pd.to_numeric(df[c_], errors="coerce")
+    if "entry" in df and "stop" in df:
+        df = df[np.isfinite(df.entry) & np.isfinite(df.stop)].reset_index(drop=True)
     df["ts"] = pd.to_datetime(df.ts)
     W = int(cfg.get("paper_window_min", 0) or 0)
     has_pw = bool(len(df)) and df.features.map(lambda f: "_pw" in f).all()
@@ -1852,8 +1868,9 @@ def scorecard(rows, cfg, live=None, corr_by_day=None, risk_rs=1000.0, warmup=10,
     df, W, has_pw = _prep(rows, cfg)
     if df.empty or df.day.nunique() <= warmup + 2:
         return None
-    risk_frac = float(cfg["risk_pct"]) / 100.0
-    df["value_x"] = [min(risk_frac * e / abs(e - s_), float(cfg["leverage"])) if abs(e - s_) > 0 else 0.0
+    risk_frac = _num(cfg.get("risk_pct"), DEFAULT_CONFIG["risk_pct"]) / 100.0
+    lev = _num(cfg.get("leverage"), DEFAULT_CONFIG["leverage"])
+    df["value_x"] = [min(risk_frac * e / abs(e - s_), lev) if abs(e - s_) > 0 else 0.0
                      for e, s_ in zip(df.entry, df.stop)]
     T = walk_forward(df, cfg["half_life"], cfg["coach_threshold"], warmup)
     if T.empty:
