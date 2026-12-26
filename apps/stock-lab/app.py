@@ -6,6 +6,7 @@ Educational tool. Not investment advice.
 """
 import argparse
 import html
+import io
 import json
 import time
 from datetime import time as dtime
@@ -13,6 +14,7 @@ from datetime import time as dtime
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
+import requests
 import streamlit as st
 
 import importlib
@@ -24,7 +26,7 @@ def _fresh_local_modules():
     """Streamlit Cloud keeps imported helper modules in memory across redeploys, so an update can run new
     app.py against old store/agents code. Reload any local module whose file changed since it was loaded."""
     here = os.path.dirname(os.path.abspath(__file__))
-    for name in ("access", "carbon", "cheetah_engine", "store", "models", "exitpick", "research", "learning", "loop", "nse_mcp", "agents", "desk", "premarket", "postmarket", "morning", "swing", "swing_proof", "swing_mode", "indstocks", "gold"):  # dependency order; every local module app.py imports must be listed (tests check)
+    for name in ("access", "carbon", "cheetah_engine", "store", "models", "exitpick", "research", "learning", "loop", "nse_mcp", "agents", "desk", "premarket", "postmarket", "morning", "swing", "swing_proof", "swing_mode", "indstocks", "gold", "validation", "options_lab", "basket", "conflicts", "cards"):  # dependency order; every local module app.py imports must be listed (tests check)
         mod = sys.modules.get(name)
         path = os.path.join(here, name + ".py")
         if mod is None or not os.path.exists(path):
@@ -53,6 +55,11 @@ import swing_mode as smode  # noqa: E402
 import indstocks as ind  # noqa: E402
 import gold as gd  # noqa: E402
 import access as ax  # noqa: E402
+import validation as vd  # noqa: E402
+import options_lab as ol  # noqa: E402
+import basket as bk  # noqa: E402
+import conflicts as cf  # noqa: E402
+import cards as cd  # noqa: E402
 from store import SUPABASE_SQL, MIGRATION_SQL, Store, StoreError, TABLE_ROLE, TRADE_DAYS, MEMORY_DAYS, EVENT_DAYS  # noqa: E402
 
 st.set_page_config(page_title="AIShorts Stock Lab (Beta)", page_icon="📈", layout="wide",
@@ -4746,6 +4753,156 @@ if MODE == "swing":
                            "which flatters long setups a little.")
 
 
+# ============================================================================ Proof cards (both modes)
+# Ideas from Returns Wealth (Optibase), 26 Dec 2026: honest strategy cards, hedged Nifty weekly option structures,
+# a monthly basket and a conflicts check. Research and practice only; see cards.py, options_lab.py, basket.py,
+# conflicts.py and validation.py (built with the VectorBT India, Vibe-Trading options and claude-trading-skills skills).
+@st.cache_data(ttl=6 * 3600, show_spinner="Options lab: replaying Nifty weekly structures…", max_entries=2)
+def options_study_cached(demo, day):
+    if demo:
+        d_, _ = swing_data_cached(demo, day)
+        b_ = d_[sw.BENCH]["Close"].iloc[-420:]
+        ch = ol.demo_chain(b_ * (24000.0 / float(b_.iloc[0])))
+        src = "demo prices (Black-Scholes chain)"
+    else:
+        ch = ol.load_chain()
+        src = "NSE F&O bhavcopy (Nifty option closes)"
+    if ch is None or not len(ch):
+        return None, None, "the Nifty option archive could not be read"
+    return ol.study(ch), {k: ol.latest(ch, k) for k in ol.KINDS}, src
+
+
+@st.cache_data(ttl=6 * 3600, show_spinner="Monthly basket: replaying month-end rebalances…", max_entries=2)
+def basket_study_cached(demo, day):
+    d_, src = swing_data_cached(demo, day)
+    return bk.study(d_), bk.current(d_), src
+
+
+@st.cache_data(ttl=24 * 3600, show_spinner=False, max_entries=2)
+def sectors_cached(demo, day):
+    sec = dict(ag.SECTOR)
+    if demo:
+        return sec
+    try:
+        r_ = requests.get(f"{ol.DATA_URL}/sectors.csv", timeout=20)
+        if r_.status_code == 200:
+            s_ = pd.read_csv(io.StringIO(r_.text))
+            sec.update(dict(zip(s_.symbol, s_.industry)))
+    except Exception:
+        pass
+    return sec
+
+
+if _TAB.get("pc") is not None:
+    with _TAB["pc"]:
+        _pc_day = f"{now_ist():%Y-%m-%d}"
+        section("🧾 Proof cards", "every strategy's record after all costs · backtest beside live practice · every loss shown")
+        st.markdown('<div class="sl note"><b>How to read a card.</b> The left side is what the strategy did on data it '
+                    'was not tuned on; the right side is what it has done since, in practice. Both are after brokerage, '
+                    'taxes and slippage. The coloured line is the verdict on the evidence, and no verdict is a go-ahead '
+                    'to trade: Stock Lab gives practice signals only.</div>', unsafe_allow_html=True)
+        _cards, _pos, _errs = [], [], []
+        # this mode's own book
+        try:
+            if MODE == "swing":
+                _cards += cd.swing(SWS, SWJ)
+                if SWD is not None and len(SWD.get("picks", [])):
+                    _pos += [dict(book="Swing", symbol=s_, side=1) for s_ in SWD["picks"].symbol]
+            else:
+                _sh = STORE.memory_list("shadow", "v1", days=60)
+                _SH = pd.DataFrame([r_["data"] for r_ in _sh if r_.get("data")]) if _sh else pd.DataFrame()
+                _cards += cd.intraday(PANEL, _SH)
+                for x_ in (st.session_state.get("dash_today") or {}).get("top") or []:
+                    _pos.append(dict(book="Intraday", symbol=x_["symbol"], side=x_["side"]))
+                if len(_SH) and "status" in _SH:
+                    _op = _SH[(_SH.status == "OPEN") & (_SH.day.astype(str) == _pc_day)]
+                    _pos += [dict(book="Intraday practice", symbol=s_, side=int(d_)) for s_, d_ in zip(_op.symbol, _op.side)]
+        except Exception as e:
+            _errs.append(f"{'swing' if MODE == 'swing' else 'intraday'} cards ({type(e).__name__})")
+        # options lab
+        _ost = _olat = None
+        try:
+            _ost, _olat, _osrc = options_study_cached(demo, _pc_day)
+            if _ost:
+                _cards += cd.options(_ost)
+            else:
+                _errs.append(_osrc)
+            if _olat and _olat.get("trend_spread"):
+                _pos.append(dict(book="Options lab", symbol="NIFTY", side=_olat["trend_spread"]["side"]))
+        except Exception as e:
+            _errs.append(f"options lab ({type(e).__name__})")
+        # monthly basket
+        _bcur = None
+        try:
+            _bst, _bcur, _bsrc = basket_study_cached(demo, _pc_day)
+            _cards += cd.basket(_bst, _bcur)
+            if _bcur:
+                _pos += [dict(book="Basket", symbol=s_, side=1) for s_ in _bcur["held"]]
+        except Exception as e:
+            _errs.append(f"basket ({type(e).__name__})")
+        if MODE != "swing":
+            try:
+                _jl = (STORE.kv_get(smode.JOURNAL_KEY, []) or []) if not demo else []
+                if _jl:
+                    _sd, _ = swing_data_cached(demo, _pc_day)
+                    _J = smode.journal_score(_jl[-80:], _sd)
+                    if len(_J):
+                        _pos += [dict(book="Swing", symbol=s_, side=1) for s_ in _J[_J.status == "open"].symbol]
+            except Exception:
+                pass
+        _books = ["All"] + sorted({c_["book"] for c_ in _cards})
+        _pick = st.segmented_control("Book", _books, default="All", key="pc_book", label_visibility="collapsed")
+        _show = [c_ for c_ in _cards if _pick in (None, "All") or c_["book"] == _pick]
+        _cnt = {k_: sum(c_["disposition"] == k_ for c_ in _cards) for k_ in vd.DISPOSITIONS}
+        kpis([("Strategies", f"{len(_cards)}", f"{len(_books) - 1} books", "Every strategy Stock Lab tests, one card each."),
+              ("Ready for review", f"{_cnt['SHADOW_REVIEW_CANDIDATE']}", "paper observation only",
+               "Passed the proof gate and every robustness test. Still research only."),
+              ("On hold", f"{_cnt['HOLD']}", "not proven", "Positive after costs, but not proven yet."),
+              ("Archived", f"{_cnt['ARCHIVE']}", "lose after costs", "Lost money after costs over enough results."),
+              ("Not enough data", f"{_cnt['INSUFFICIENT_EVIDENCE']}", "", "Too few unseen results to judge.")])
+        DASH["proof"] = dict(n=len(_cards), ready=_cnt["SHADOW_REVIEW_CANDIDATE"], hold=_cnt["HOLD"],
+                             archive=_cnt["ARCHIVE"], few=_cnt["INSUFFICIENT_EVIDENCE"])
+        if _errs:
+            st.caption("Not shown just now: " + "; ".join(_errs) + ".")
+        section("⚖️ Conflicts check", "do the books bet against each other or pile onto one bet?")
+        _fnd, _sum = cf.check(_pos, sectors_cached(demo, _pc_day))
+        DASH["proof"]["conflict"], DASH["proof"]["warn"] = _sum["conflict"], _sum["warn"]
+        st.markdown(cf.html_report(_fnd, _sum), unsafe_allow_html=True)
+        section("Cards", f"{len(_show)} shown")
+        st.markdown(cd.html_cards(_show), unsafe_allow_html=True)
+        if _olat and _pick in (None, "All", "Options"):
+            section("🧩 Options lab at the last close", "what each structure would be, per lot · practice only")
+            _oc = st.columns(2)
+            for k_i, (k_, L_) in enumerate((k_, v_) for k_, v_ in _olat.items() if v_):
+                xs_, ys_ = ol.payoff_curve(L_["legs"], L_["prices"])
+                _f = go.Figure(go.Scatter(x=xs_, y=ys_ * ol.LOT, mode="lines", line=dict(color=UP), name="At expiry"))
+                _f.add_hline(y=0, line_dash="dot", line_color="#999")
+                _f.add_vline(x=L_["S"], line_dash="dash", line_color="#1f5f99")
+                _f.update_layout(height=220, margin=dict(l=10, r=10, t=34, b=10), template="plotly_white",
+                                 title=dict(text=f'{L_["name"]} · expiry {L_["expiry"]:%d %b}', font=dict(size=13)),
+                                 xaxis_title="Nifty at expiry", yaxis_title="₹ per lot", showlegend=False)
+                with _oc[k_i % 2]:
+                    st.plotly_chart(_f, width="stretch", config={"displayModeBar": False}, key=f"pc_pay_{k_}")
+                    st.caption(" · ".join(f'{"Buy" if q_ > 0 else "Sell"} {abs(q_)} {int(K_)} {t_} @ {p_:.1f}'
+                                          for (t_, K_, q_), p_ in zip(L_["legs"], L_["prices"]))
+                               + f' — most it can lose ₹{L_["worst_rs"]:,.0f}, most it can make ₹{L_["best_rs"]:,.0f}, '
+                               f'breakeven {", ".join(f"{b_:,}" for b_ in L_["breakevens"])}.')
+        if IS_ADMIN and (_ost or _bcur):
+            with st.expander("Every setting tested (admin)", expanded=False):
+                if _ost:
+                    st.markdown(f"**Options lab** · {_ost['n_trials']} settings · walk-forward desk "
+                                f"{len(_ost['desk'])} weeks, {(_ost['desk'].r.mean() if len(_ost['desk']) else float('nan')):+.3f}R a week")
+                    st.dataframe(_ost["ladder"].drop(columns=["scorecard"]).round(3), hide_index=True, width="stretch")
+                try:
+                    st.markdown(f"**Monthly basket** · {_bst['n_trials']} settings")
+                    st.dataframe(_bst["ladder"].drop(columns=["scorecard"]).round(4), hide_index=True, width="stretch")
+                except Exception:
+                    pass
+        st.caption("Built from three agent skills: VectorBT India (costs, robustness), Vibe-Trading (option payoffs) and "
+                   "claude-trading-skills (verdicts, postmortem), inside Stock Lab's own proof gate. Educational tool, "
+                   "not investment advice; publishing calls or portfolios to the public needs SEBI registration.")
+
+
 # ============================================================================ dashboard (simple view's landing tab)
 if tab_home is not None and MODE == "swing":
     with tab_home:
@@ -4755,6 +4912,7 @@ if tab_home is not None and MODE == "swing":
             return f'<span style="color:{UP if v > 0 else DOWN if v < 0 else "inherit"}">{txt}</span>' if v is not None else txt
         _tiles = smode.dashboard_tiles(SWD, SWS, SWJ, TAB_LABEL, ax._tile, _col, lambda v: inr(v, 2))
         _tiles.append(ax.gold_tile(DASH.get("gold"), TAB_LABEL, _col))
+        _tiles.append(ax.proof_tile(DASH.get("proof"), TAB_LABEL, _col))
         st.markdown(ax.dash_wrap(_tiles, "Your swing desk at a glance"), unsafe_allow_html=True)
         st.caption("Educational tool, not investment advice. Paper trades only. Tap a card, or a tab above, for the "
                    "full detail.")
@@ -4762,7 +4920,7 @@ elif tab_home is not None:
     with tab_home:
         st.markdown(ax.DASH_CSS, unsafe_allow_html=True)
         st.markdown(ax.dashboard_html(st.session_state.get("dash_today"), DASH.get("trades"), DASH.get("agents"),
-                                      DASH.get("swing"), DASH.get("gold"), TAB_LABEL, UP, DOWN),
+                                      DASH.get("swing"), DASH.get("gold"), TAB_LABEL, UP, DOWN, DASH.get("proof")),
                     unsafe_allow_html=True)
         st.caption("Educational tool, not investment advice. Paper trades only. Tap a card, or a tab above, for the "
                    "full detail.")
