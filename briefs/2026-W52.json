@@ -1,0 +1,312 @@
+{
+ "week": "2026-W52",
+ "number": 52,
+ "year": 2026,
+ "title": "AI Briefs — Week 52, 21–25 December 2026",
+ "range": "21–25 December 2026",
+ "start": "2026-12-21",
+ "end": "2026-12-25",
+ "generated": "2026-12-26T13:18:35.383Z",
+ "pages": 6,
+ "stories": [
+  {
+   "dayName": "Monday",
+   "date": "2026-12-21",
+   "dateLabel": "21 December 2026",
+   "moved": false,
+   "category": "Models",
+   "headline": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+   "summary": "More thorough, more perceptive models for the work teams do most. Claude Opus 5.6 brings new depth to complex coding and 3D design, and Claude Sonnet 5.6 can bring higher quality to everyday reports, reviews, and bug fixes.",
+   "why": "",
+   "watch": "",
+   "briefBy": "publisher",
+   "source": "Anthropic",
+   "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+   "stats": {
+    "count": 35,
+    "sources": 32,
+    "cats": [
+     [
+      "Business",
+      11
+     ],
+     [
+      "Policy",
+      5
+     ],
+     [
+      "Infrastructure",
+      5
+     ],
+     [
+      "Research",
+      4
+     ]
+    ]
+   },
+   "also": [
+    {
+     "headline": "Introducing OpenAI Voyager",
+     "source": "OpenAI",
+     "url": "https://openai.com/index/voyager/"
+    },
+    {
+     "headline": "OpenAI shut down an experimental AI after its chip-designing agents threw a virtual wedding",
+     "source": "Axios",
+     "url": "https://www.axios.com/2026/12/21/openai-rogue-agents-wedding-daughter-model"
+    },
+    {
+     "headline": "Reimagining Omnichannel Medical Affairs: Artificial Intelligence, Governance, and Selected US and EU Regulatory Perspectives",
+     "source": "Cureus",
+     "url": "https://www.cureus.com/articles/541308-reimagining-omnichannel-medical-affairs-artificial-intelligence-governance-and-selected-us-and-eu-regulatory-perspectives?score_article=true"
+    },
+    {
+     "headline": "Asian Equities Rise Amid Improved AI Sentiment",
+     "source": "WSJ",
+     "url": "https://www.wsj.com/finance/stocks/asian-equities-rise-amid-improved-sentiment-toward-artificial-intelligence-1c3b1afd"
+    }
+   ]
+  },
+  {
+   "dayName": "Tuesday",
+   "date": "2026-12-22",
+   "dateLabel": "22 December 2026",
+   "moved": false,
+   "category": "Models",
+   "headline": "Anthropic and OpenAI Launch New AI Models With Stronger Offensive Cyber Capabilities",
+   "summary": "OpenAI and Anthropic release advanced AI models as GPT-6.2 Cyber uncovers serious firewall and mobile vulnerabilities.",
+   "why": "",
+   "watch": "",
+   "briefBy": "publisher",
+   "source": "The Hacker News",
+   "url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html",
+   "stats": {
+    "count": 24,
+    "sources": 22,
+    "cats": [
+     [
+      "Business",
+      8
+     ],
+     [
+      "Models",
+      3
+     ],
+     [
+      "Safety",
+      3
+     ],
+     [
+      "Infrastructure",
+      3
+     ]
+    ]
+   },
+   "also": [
+    {
+     "headline": "Chastened by the US midterms, data center industry tries to win over wary Americans",
+     "source": "Reuters",
+     "url": "https://www.reuters.com/world/us/chastened-by-us-midterms-data-center-industry-tries-win-over-wary-americans-2026-12-22/"
+    },
+    {
+     "headline": "Dune is a warning about the dangers of artificial intelligence. We must pay attention",
+     "source": "The Guardian",
+     "url": "https://www.theguardian.com/film/2026/dec/22/dune-warning-artificial-intelligence-we-must-pay-attention"
+    },
+    {
+     "headline": "Dune is a warning about the dangers of artificial intelligence. We must pay attention | Movies",
+     "source": "The Guardian",
+     "url": "https://www.theguardian.com/film/2026/dec/22/dune-warning-artificial-intelligence-we-must-pay-attention"
+    },
+    {
+     "headline": "OpenAI experiment raises rogue artificial intelligence concerns",
+     "source": "FOX 2 Detroit",
+     "url": "https://www.fox2detroit.com/video/fmc-uoqdj7vd48cj1qya"
+    }
+   ]
+  },
+  {
+   "dayName": "Wednesday",
+   "date": "2026-12-23",
+   "dateLabel": "23 December 2026",
+   "moved": false,
+   "category": "Robotics",
+   "headline": "Europe bets on factory know-how in AI robot race against US, China",
+   "summary": "",
+   "why": "",
+   "watch": "",
+   "briefBy": "publisher",
+   "source": "Reuters",
+   "url": "https://www.reuters.com/world/china/europe-bets-factory-know-how-ai-robot-race-against-us-china-2026-12-23/",
+   "stats": {
+    "count": 20,
+    "sources": 20,
+    "cats": [
+     [
+      "Business",
+      7
+     ],
+     [
+      "Research",
+      5
+     ],
+     [
+      "Safety",
+      4
+     ],
+     [
+      "Infrastructure",
+      2
+     ]
+    ]
+   },
+   "also": [
+    {
+     "headline": "Sam Altman proposes a new federal agency, says AI safety 'requires the attention of the federal government'",
+     "source": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"
+    },
+    {
+     "headline": "A Sonnet for Another Machine",
+     "source": "OpenAI",
+     "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+    },
+    {
+     "headline": "Anthropic’s safety controls cannot stop rogue AI, report finds",
+     "source": "Al Jazeera",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNdm9JOFN1T0ZCWGh5anZjOEk4RWd4MktUUHlOQjZqbWljT3NHVVJHYVZsUWJiaVJ2aTZkZFQ5RUtsanlJdHJlNm5kQXozNGl6SXBrWGltMGw5NURWRmtUTkxBaXVmdThzLVdlYmRDb21USU1vSVhwcDhzRkdSMHdYeHRTUHFzRFI4MHByTzBuOXl2VHZydjJmb1RJYm0zWVR2VERsbmxUUllOc09zNkw1c3VGd2NjejB40gG-AUFVX3lxTE94MW85SkdXanMwSmFyRG44NTBvZmtvb0d2UXdodkdYdlFFRFRvTUJUckJLajdSZnpMY3YxVUZRV203aGRjdms3VUhIcVJJVjF3VFU5WXJlQjJiX1U4aU5zd0Njb2ZiTDVkR214ZVpuSkZjRUNCVUhWbU94Vk1rdDIwVTVueUt4eU1lUTZXcDBYZ2x0NzQzZGdQbXlRd3FDTUgyYkRUZUFSMUVSM0ExWnZmVERmS3AwSXNmcGZKc2c?oc=5"
+    },
+    {
+     "headline": "New York Enacts Laws Applicable to Developers of Artificial Intelligence",
+     "source": "Mayer Brown",
+     "url": "https://www.mayerbrown.com/en/insights/publications/2026/12/new-york-enacts-laws-applicable-to-developers-of-artificial-intelligence"
+    }
+   ]
+  },
+  {
+   "dayName": "Thursday",
+   "date": "2026-12-24",
+   "dateLabel": "24 December 2026",
+   "moved": false,
+   "category": "Policy",
+   "headline": "The Catholic Church is moving on AI regulation. So are its top universities and hospitals.",
+   "summary": "",
+   "why": "",
+   "watch": "",
+   "briefBy": "publisher",
+   "source": "Politico",
+   "url": "https://www.politico.com/news/2026/12/24/catholic-church-ai-colleges-hospitals-01221063",
+   "stats": {
+    "count": 23,
+    "sources": 22,
+    "cats": [
+     [
+      "Business",
+      9
+     ],
+     [
+      "Policy",
+      4
+     ],
+     [
+      "Robotics",
+      4
+     ],
+     [
+      "Research",
+      3
+     ]
+    ]
+   },
+   "also": [
+    {
+     "headline": "China’s robot takeover",
+     "source": "Financial Times",
+     "url": "https://www.ft.com/content/2a73cf6b-2f9b-48c8-ac48-8da87cbc6e11?syn-25a6b1a6=1"
+    },
+    {
+     "headline": "DOJ drops Colorado AI law case",
+     "source": "CASRAI",
+     "url": "https://casrai.org/news/doj-drops-colorado-ai-law-case-2026"
+    },
+    {
+     "headline": "White House, Democrats to clash over AI policy in 120th Congress",
+     "source": "The Center Square",
+     "url": "https://www.thecentersquare.com/national/article_716864c1-1a3c-4e8d-af8d-54f55573840b.html"
+    },
+    {
+     "headline": "Delta facing lawsuit alleging company used AI to set fares",
+     "source": "The Detroit News",
+     "url": "https://www.detroitnews.com/videos/business/retail/2026/12/24/lawsuit-alleges-delta-set-fares-with-help-from-artificial-intelligence/93250479007/"
+    }
+   ]
+  },
+  {
+   "dayName": "Friday",
+   "date": "2026-12-25",
+   "dateLabel": "25 December 2026",
+   "moved": false,
+   "category": "Policy",
+   "headline": "Trump to sign bill restricting China's access to AI chips; Beijing threatens retaliation",
+   "summary": "",
+   "why": "",
+   "watch": "",
+   "briefBy": "publisher",
+   "source": "Reuters",
+   "url": "https://www.reuters.com/world/trump-sign-chip-export-controls-into-law-soon-nbc-news-reports-2026-12-24/",
+   "stats": {
+    "count": 17,
+    "sources": 17,
+    "cats": [
+     [
+      "Business",
+      8
+     ],
+     [
+      "Policy",
+      3
+     ],
+     [
+      "Safety",
+      3
+     ],
+     [
+      "Infrastructure",
+      2
+     ]
+    ]
+   },
+   "also": [
+    {
+     "headline": "Faith leaders warn AI personhood would harm society",
+     "source": "NPR",
+     "url": "https://www.npr.org/2026/12/25/nx-s1-6092077/faith-leaders-legal-personhood-ai-artificial-intelligence"
+    },
+    {
+     "headline": "The hijacking of AI regulation",
+     "source": "Washington Examiner",
+     "url": "https://www.washingtonexaminer.com/restoring-america/courage-strength-optimism/4843943/ai-regulatory-capture-open-source/"
+    },
+    {
+     "headline": "Pope Leo makes AI regulation a hallmark of his papacy",
+     "source": "NewsNation",
+     "url": "https://www.newsnationnow.com/religion/pope-leo-makes-ai-regulation-a-hallmark-of-his-papacy/"
+    },
+    {
+     "headline": "Amblin’ Man: A.I.: Artificial Intelligence",
+     "source": "Midwest Film Journal",
+     "url": "https://midwestfilmjournal.com/2026/12/25/a-i-artificial-intelligence/"
+    }
+   ]
+  }
+ ],
+ "method": "One lead per weekday, chosen from the AIShorts daily editions by publisher standing, the kind of event and how prominently the story ran. Each story links to the publisher's own report.",
+ "bytes": 344941,
+ "pdf": "briefs/2026-W52.pdf",
+ "html": "briefs/2026-W52.html",
+ "cover": "briefs/2026-W52.png",
+ "mirror": {
+  "pdf": "https://cfesklvtzwcmknjrmdzl.supabase.co/storage/v1/object/public/weekly-briefs/2026-W52.pdf",
+  "cover": "https://cfesklvtzwcmknjrmdzl.supabase.co/storage/v1/object/public/weekly-briefs/2026-W52.png"
+ }
+}
