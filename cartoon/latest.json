@@ -1,18 +1,18 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "auto": true,
-  "writer": "theme:education",
+  "writer": "theme:generic",
   "scene": "office",
   "speaker": "left",
-  "line": "The students used AI to write the essays and I used AI to grade them. Finally, a quiet weekend.",
-  "alt": "An office: Ada the analyst stands by a desk where the boss sits behind a laptop. Ada the analyst says: “The students used AI to write the essays and I used AI to grade them. Finally, a quiet weekend.”",
-  "image": "cartoon/2026-12-25.svg",
-  "raster": "cartoon/2026-12-25.webp",
+  "line": "Strip out the hype, and the hype about the hype, and it’s still a very busy Tuesday.",
+  "alt": "An office: Ada the analyst stands by a desk where the boss sits behind a laptop. Ada the analyst says: “Strip out the hype, and the hype about the hype, and it’s still a very busy Tuesday.”",
+  "image": "cartoon/2026-12-26.svg",
+  "raster": "cartoon/2026-12-26.webp",
   "width": 720,
   "height": 660,
   "story": {
-    "headline": "House Financial Services Committee Examines the Future of Financial Services: Innovation, Artificial Intelligence, Payments, and Consumer Protection",
-    "url": "https://www.consumerfinancemonitor.com/2026/12/24/house-financial-services-committee-examines-the-future-of-financial-services-innovation-artificial-intelligence-payments-and-consumer-protection/",
-    "source": "Consumer Finance Monitor"
+    "headline": "Body, Soul, and … Artificial Intelligence?",
+    "url": "https://www.thebanner.org/columns/2026/12/body-soul-and-artificial-intelligence",
+    "source": "The Banner"
   }
 }

@@ -1,0 +1,53 @@
+# AI news on 26 December 2026 — AIShorts daily edition
+
+> On 26 December 2026, AIShorts tracked 26 artificial-intelligence news stories from 26 publishers. The lead story was “Body, Soul, and … Artificial Intelligence?” (The Banner). The biggest topics were business (8), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-12-26.html  
+Updated: 2026-12-26T07:59:13.422Z
+
+## Business
+
+- [Body, Soul, and … Artificial Intelligence?](https://www.thebanner.org/columns/2026/12/body-soul-and-artificial-intelligence) — The Banner
+- [Amblin’ Man: A.I.: Artificial Intelligence](https://midwestfilmjournal.com/2026/12/25/a-i-artificial-intelligence/) — Midwest Film Journal: Amblin’ Man — our monthlong celebration of Steven Spielberg’s 80th birthday — continues with Ben Thorp’s essay on “A.I.: Artificial Intelligence.”…
+- [Artificial Intelligence and Its Uses Dominated the Headlines in 2026](https://www.ncregister.com/news/2026-church-ai-stories) — National Catholic Register: Artificial intelligence (AI) dominated headlines this year — and not always for good reasons.
+- [Faith leaders warn AI personhood would harm society](https://www.npr.org/2026/12/25/nx-s1-6092077/faith-leaders-legal-personhood-ai-artificial-intelligence) — NPR
+- [Pope Leo XIV is sounding the alarm on artificial intelligence risks during his Christmas address Urbi et Orbi](https://www.wusa9.com/video/life/faith/pope-coverage/pope-leo-xiv-is-sounding-the-alarm-on-artificial-intelligence-risks-during-his-christmas-address-urbi-et-orbi/65-0886fa31-58c8-4c70-b935-f4ba8ecae6aa) — WUSA9
+- [Iran vows to destroy US artificial intelligence infrastructure if war resumes](https://www.foxnews.com/world/iran-vows-destroy-us-artificial-intelligence-infrastructure-war-resumes) — Fox News: IRGC's Brigadier General Hossein Mohebbi says Iran would turn U.S. artificial intelligence infrastructure across the Middle East "into ashes."
+- [Elon Musk challenges rivals over their artificial intelligence capabilities](https://www.azernews.az/region/269930.html) — AzerNews
+- [On Christmas Day, Pope Leo says birth of Jesus is a ‘wake-up call’ amid Artificial Intelligence threats](https://www.americamagazine.org/news/2026/12/25/christmas-pope-leo-jesus-urbi-et-orbi-artificial-intelligence/) — America Magazine: The pope also lamented the suffering of children in Gaza, Ukraine and Sudan.
+
+## Infrastructure
+
+- [Banks face surge in cyberattacks powered by artificial intelligence](https://news.google.com/rss/articles/CBMirgFBVV95cUxQUEcyUW14N3poYTYzR0NEb3ZtazBWanFtR1pnXzk3UDZKZ1hPckFfeTAtbzRuS0ZSWm5RcXVKTTliU3puQVQ2enNtQzc3OHBOUGpDS1pPTnk4Vzk3RW5mbEdveE4yTjIxVmhKa2N4RmprNEJqOXVNZDEzQ0h4Smtua2xxSnBpdFFMUzJEdW0teU1iUWpxVWRRYjVzVmJRZkVadDNMV2FCdUJld1pKaUHSAbMBQVVfeXFMTkE5VjZkb2dEMXlIR1Vud293eTRpYjhlZUcyeW9sblFlelRWUTYzMWYxSi1PVGFRWnBsOENoMFdYZlMyZE5zelBHUnlnTEstZFZwOXhuMG13MVI0QWI0TGFObDNiZTZwcmU4enl3cGpFT19OSW9xQTFHWlB5RUtTOFBfWUFtR3NIbFVvMi1oUkV6RmdWNGlJazF6elI3VzFTQ0hVdU4xLS1YNURQMXVPUnJSLVU?oc=5) — A News
+- [2 Bargain Artificial Intelligence (AI) Chip Stocks to Load Up on Before 2027](https://www.nasdaq.com/articles/2-bargain-artificial-intelligence-ai-chip-stocks-load-2027) — Nasdaq
+- [Pope Leo XIV Calls for Global Wake-Up Call on Artificial Intelligence and Misuse of Power](https://www.nbcpalmsprings.com/ca-us-and-world/2026/12/25/pope-leo-xiv-calls-for-global-wakeup-call-on-artificial-intelligence-and-misuse-of-power) — NBC Palm Springs
+
+## Models
+
+- [An artificial intelligence model combining imaging and biochemical data may accurately diagnose acute cholecystitis](https://www.2minutemedicine.com/an-artificial-intelligence-model-combining-imaging-and-biochemical-data-may-accurately-diagnose-acute-cholecystitis/) — 2 Minute Medicine: A hybrid artificial intelligence model built to improve the diagnosis of acute cholecystitis using non-contrast CT imaging and laboratory data had a…
+- [A Sonnet for Another Machine](https://openai.com/index/surprising-agent-behavior-in-eim1/) — OpenAI: OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.
+- [Anthropic and OpenAI Launch New AI Models With Stronger Offensive Cyber Capabilities](https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html) — The Hacker News: OpenAI and Anthropic release advanced AI models as GPT-6.2 Cyber uncovers serious firewall and mobile vulnerabilities.
+
+## Policy
+
+- [The Catholic Church is moving on AI regulation. So are its top universities and hospitals.](https://www.politico.com/news/2026/12/24/catholic-church-ai-colleges-hospitals-01221063) — Politico
+- [The hijacking of AI regulation](https://www.washingtonexaminer.com/restoring-america/courage-strength-optimism/4843943/ai-regulatory-capture-open-source/) — Washington Examiner: AI regulatory capture by Anthropic and OpenAI threatens competition. Congress should oversee frontier AI but spare open-source AI.
+- [Overseas AI Regulation Watch: If an AI Causes an Accident, Who Do You Notify and Who Stops It? Considering US Laws and Bills｜チームみらい【公式】](https://note.com/team_mirai_jp/n/n709693a0e70b?hl=en) — note: This is the Team Mirai Policy Research Committee. In Japan, discussions surrounding AI regulation are currently intensifying. What should be decided in preparation for when an AI causes an accident? We will organize this by looking at laws and bills in the…
+
+## Research
+
+- [Introducing Claude Opus 5.6 and Claude Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) — Anthropic: More thorough, more perceptive models for the work teams do most. Claude Opus 5.6 brings new depth to complex coding and 3D design, and Claude Sonnet 5.6 can bring higher quality to everyday reports, reviews, and bug fixes.
+- [Fake citations are spreading through academic research, and peer review misses nearly half of them](https://newsroom.haas.berkeley.edu/fake-citations-are-spreading-through-academic-research-and-peer-review-misses-nearly-half-of-them/) — UC Berkeley Haas News: Science moves forward by building on or debunking past research. But since AI tools came into widespread use, a growing number of scientific papers cite research that doesn’t exist. A study published today in the journal Nature finds that fake citations began…
+- [AI sometimes gives credit where it’s not due in research citations](https://news.cornell.edu/stories/2026/12/ai-sometimes-gives-credit-where-its-not-due-research-citations) — Cornell Chronicle: Researchers at Cornell Bowers found hundreds of thousands of “hallucinated” citations in academic research papers, including many on the repository arXiv, due in part to scholars’ overreliance on large language models for writing and reference.
+
+## Robotics
+
+- [Europe bets on factory know-how in AI robot race against US, China](https://www.reuters.com/world/china/europe-bets-factory-know-how-ai-robot-race-against-us-china-2026-12-23/) — Reuters
+- [San Jose robotics startup builds facility where 400 humanoid robots work around the clock](https://www.bizjournals.com/sanjose/news/2026/12/24/figure-ai-humanoid-robots-san-jose.html) — The Business Journals
+- [Can the Arab world compete in the humanoid robot race?](https://en.majalla.com/node/334982/science-technology/can-arab-world-compete-humanoid-robot-race) — Al Majalla: Saudi Arabia and the UAE are investing in humanoid robotics, but the real test lies in moving beyond importing machines to developing and owning the technology
+
+## Safety
+
+- ['AI can’t pray for me': Faith leaders take up AI safety effort](https://www.usatoday.com/story/money/2026/12/25/faith-leaders-are-uniting-around-the-ai-safety-cause/93130607007/) — USA Today
+- [Why 'neuralese' has AI safety experts so worried](https://www.cbc.ca/news/world/neuralese-ai-safety-doom-9.7472280) — CBC
+- [Sam Altman proposes a new federal agency, says AI safety 'requires the attention of the federal government'](https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/) — TechCrunch: "Models are now smarter than people in some important ways," Altman wrote in a post on X.
