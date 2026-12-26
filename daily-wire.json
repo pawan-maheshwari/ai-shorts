@@ -3,6 +3,31 @@
   "note": "Newest strip first is fine but not required. Put images in daily-wire/ and set \"image\" to e.g. \"daily-wire/2026-11-06.png\". Leave \"image\" empty to show the text edition.",
   "strips": [
     {
+      "date": "2026-12-26",
+      "title": "The Bug Slayer",
+      "headline": "Iran threatens to attack US AI sites in Middle East if war resumes",
+      "source": "The Hans India",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNLTA3MjlDY3RqXzR3azlhb2dZOUR1U2VCekFjTndEVXFvOXp6MEpZaVhKWUFBczhWMXMxS1RrSFEteEhiekdkdjJBV0hvajdla1pmeC1iM3dkcldsWlRMak0wb2VSS01PT2plaU9EdE9ZdjlBTkpkM1VoT0E1YU5oaE1hUnExV1hfY0pjTjlCS3ROR2poQmtKMXhXVVlKcFhJUksxVzM3UHFLZmVxaThzUldTRzRqa1dxZ1lVRHlMY9IBxAFBVV95cUxOelZIcXBkcjlyZ3hhNWp6ME5POThRS1hLNGcwZllfaktjUVFnaGhRUWhzU0RVZ3l0eXJVRnBQOTZoZFJpQjNybnppOENabUU1WU9fNlA5Ui00dURmemh2c183LXUtMWJPd0hsMG1hOGRsbmEwSTFNVFN5TTlzWkROQnpEX0dzaXphVlVaLXY2eWxWMnVxcXhjN3VJSkxfOGVkOXZ1elgtZEk2ZW5qWVV6UUx6T1kwVU1UTU80bUpibGZnZnBL?oc=5",
+      "image": "",
+      "alt": "",
+      "theme": "security",
+      "auto": true,
+      "panels": [
+        {
+          "speaker": "Pinocchio",
+          "line": "This AI makes every system unhackable!"
+        },
+        {
+          "speaker": "Pinocchio",
+          "line": "It even changed my password to “password”. Twice."
+        },
+        {
+          "speaker": "Gandalf",
+          "line": "You shall not pass that promise without an audit."
+        }
+      ]
+    },
+    {
       "date": "2026-12-25",
       "title": "AGI Achieved (Again)",
       "headline": "Ilya Sutskever's Safe Superintelligence is laying the groundwork for a commercial launch",
