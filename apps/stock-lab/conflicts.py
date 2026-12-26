@@ -1,7 +1,7 @@
 """
 Stock Lab conflicts check — do two books disagree, or pile onto the same bet? (Dec 2026)
 
-Idea from Returns Wealth's "Algo Conflicts Check" (24 Dec 2026). Stock Lab runs several books side by side:
+Stock Lab runs several books side by side:
 intraday signals and shadow trades, swing picks, the monthly basket and the options lab's structure. Each can be
 right on its own and still, together, (a) bet opposite ways on one stock, (b) take the same bet twice, (c) crowd
 one industry, or (d) lean the same way on the whole market. This module only reads positions and reports; it
@@ -74,13 +74,17 @@ def check(positions, sectors=None):
     return sorted(out, key=lambda f: order[f["level"]]), summ
 
 
-def html_report(findings, summ):
+def html_report(findings, summ, names=True):
+    """names=False (general visitors): the counts only, since findings name the practice basket's stocks."""
     if not summ["positions"]:
         return '<div class="sl note">No open or planned positions in any book right now, so nothing can clash.</div>'
     head = (f'<div class="sl note"><b>{summ["positions"]} positions across {summ["books"]} books.</b> '
             + (f'{summ["conflict"]} opposite bet{"s" if summ["conflict"] != 1 else ""}, ' if summ["conflict"] else "No opposite bets, ")
             + (f'{summ["warn"]} repeated or crowded bet{"s" if summ["warn"] != 1 else ""}.' if summ["warn"] else "nothing taken twice.")
             + '</div>')
+    if not names:
+        return head + ('<div class="sl" style="font-size:13px;color:var(--meta)">Which stocks are involved shows only to '
+                       'a signed-in reviewer.</div>' if findings else "")
     rows = []
     for f in findings:
         lab, col = LEVELS[f["level"]]

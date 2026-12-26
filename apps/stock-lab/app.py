@@ -358,6 +358,7 @@ def _secret(name):
 
 
 ADMIN_PIN = _secret("ADMIN_PIN")
+FRIEND_PIN = _secret("FRIEND_PIN")    # preview PIN: Proof cards + personal-use picks only, no admin controls
 
 
 def _auth_set():
@@ -4754,7 +4755,7 @@ if MODE == "swing":
 
 
 # ============================================================================ Proof cards (both modes)
-# Ideas from Returns Wealth (Optibase), 26 Dec 2026: honest strategy cards, hedged Nifty weekly option structures,
+# Added 26 Dec 2026: honest strategy cards, hedged Nifty weekly option structures,
 # a monthly basket and a conflicts check. Research and practice only; see cards.py, options_lab.py, basket.py,
 # conflicts.py and validation.py (built with the VectorBT India, Vibe-Trading options and claude-trading-skills skills).
 @st.cache_data(ttl=6 * 3600, show_spinner="Options lab: replaying Nifty weekly structures…", max_entries=2)
@@ -4877,11 +4878,48 @@ if _TAB.get("pc") is not None:
         section("⚖️ Conflicts check", "do the books bet against each other or pile onto one bet?")
         _fnd, _sum = cf.check(_pos, sectors_cached(demo, _pc_day))
         DASH["proof"]["conflict"], DASH["proof"]["warn"] = _sum["conflict"], _sum["warn"]
-        st.markdown(cf.html_report(_fnd, _sum), unsafe_allow_html=True)
+        st.markdown(cf.html_report(_fnd, _sum, names=ax.personal_ok(IS_ADMIN, bool(ADMIN_PIN), AUTH_SET,
+                                                                  bool(FRIEND_PIN) and bool(st.session_state.get("friend_ok")))),
+                    unsafe_allow_html=True)
+        _friend = bool(FRIEND_PIN) and bool(st.session_state.get("friend_ok"))
+        _personal = ax.personal_ok(IS_ADMIN, bool(ADMIN_PIN), AUTH_SET, _friend)
         section("Cards", f"{len(_show)} shown")
-        st.markdown(cd.html_cards(_show), unsafe_allow_html=True)
-        if _olat and _pick in (None, "All", "Options"):
-            section("🧩 Options lab at the last close", "what each structure would be, per lot · practice only")
+        st.markdown(cd.html_cards(_show if _personal else [cd.public(c_) for c_ in _show]), unsafe_allow_html=True)
+        if _personal:
+            # the owner's own internal test: today's picks from each book, each labelled and shown with its test
+            # status. Reviewer only (PIN or admin sign-in), never the general view or the public page; no orders.
+            section("🧪 Personal-use picks", cd.PERSONAL)
+            st.markdown('<div class="sl note"><b>For your own testing only.</b> These are what each book would pick '
+                        'at the last close, beside the verdict on its evidence. Nothing here has passed the proof '
+                        'gate, nothing is sent to a broker, and only a signed-in reviewer sees this section.</div>',
+                        unsafe_allow_html=True)
+            _swp = None
+            if MODE == "swing" and SWD is not None and len(SWD.get("picks", [])):
+                _swp = SWD["picks"]
+            _pp = cd.personal_picks(_cards, _olat, _bcur,
+                                    (st.session_state.get("dash_today") or {}).get("top") if MODE != "swing" else None,
+                                    _swp)
+            st.markdown(cd.html_personal(_pp), unsafe_allow_html=True)
+        elif IS_ADMIN:
+            st.caption("Personal-use picks show only after a reviewer PIN or admin sign-in is set up, so that no "
+                       "general visitor can see them.")
+        if FRIEND_PIN and not IS_ADMIN:
+            # preview PIN for a friend: unlocks the picks above and nothing else (no admin tabs or settings)
+            with st.expander("🔑 Preview PIN" + (" · picks on" if _friend else ""), expanded=False):
+                if _friend:
+                    if st.button("Lock the preview", key="friend_lock"):
+                        st.session_state.friend_ok = False
+                        st.rerun()
+                else:
+                    _fp = st.text_input("Preview PIN", type="password", key="friend_pin")
+                    if st.button("Show personal-use picks", key="friend_unlock"):
+                        st.session_state.friend_ok = ax.pin_matches(_fp, FRIEND_PIN)
+                        st.session_state.friend_bad = not st.session_state.friend_ok
+                        st.rerun()
+                    if st.session_state.pop("friend_bad", False):
+                        st.caption("That PIN did not match.")
+        if _olat and _personal and _pick in (None, "All", "Options"):
+            section("🧩 Options lab at the last close", "what each structure would be, per lot · " + cd.PERSONAL)
             _oc = st.columns(2)
             for k_i, (k_, L_) in enumerate((k_, v_) for k_, v_ in _olat.items() if v_):
                 xs_, ys_ = ol.payoff_curve(L_["legs"], L_["prices"])

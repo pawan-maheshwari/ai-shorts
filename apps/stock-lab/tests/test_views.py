@@ -14,8 +14,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 APP = os.path.join(HERE, "..", "app.py")
 PIN = "test-pin-2468"
+FRIEND = "test-friend-1357"
 
 import access as ax  # noqa: E402
+import cards as cd  # noqa: E402
 
 
 def _texts(at):
@@ -30,6 +32,7 @@ def main():
     at = AppTest.from_file(APP, default_timeout=900)
     at.query_params["demo"] = "1"
     at.secrets["ADMIN_PIN"] = PIN
+    at.secrets["FRIEND_PIN"] = FRIEND
     at.run()
     if at.exception:
         fails.append("general user: " + " | ".join(str(e.message)[:300] for e in at.exception))
@@ -54,6 +57,29 @@ def main():
     if "Review & approve" in txt or "Model lab" in txt:
         fails.append("general user sees the reviewer's sections")
     print(f"general user: {len(tabs)} tabs · {txt.count('data-tip=')} hover notes", flush=True)
+    if cd.PERSONAL in txt or "Personal-use picks" in txt:
+        fails.append("general user sees personal-use picks")
+
+    # friend preview PIN: picks on, still the general tabs
+    at.text_input(key="friend_pin").input("wrong")
+    at.button(key="friend_unlock").click()
+    at.run()
+    if cd.PERSONAL in _texts(at):
+        fails.append("a wrong preview PIN showed the picks")
+    at.text_input(key="friend_pin").input(FRIEND)
+    at.button(key="friend_unlock").click()
+    at.run()
+    if at.exception:
+        fails.append("friend: " + " | ".join(str(e.message)[:300] for e in at.exception))
+    if "Personal-use picks" not in _texts(at):
+        fails.append("the preview PIN did not show the personal-use picks")
+    if [t.label for t in at.tabs] != want:
+        fails.append("the preview PIN changed the tabs")
+    at.button(key="friend_lock").click()
+    at.run()
+    if "Personal-use picks" in _texts(at):
+        fails.append("locking the preview left the picks on")
+    print("friend preview: ok", flush=True)
 
     # wrong PIN keeps the simple view
     at.text_input(key="pin_sidebar").input("wrong")
@@ -71,6 +97,8 @@ def main():
     want_a = [lab for _, lab in ax.visible_tabs(True)]
     if tabs != want_a:
         fails.append(f"admin tabs {tabs} != {want_a}")
+    if "Personal-use picks" not in _texts(at):
+        fails.append("admin does not see the personal-use picks")
     print(f"admin: {len(tabs)} tabs", flush=True)
 
     # Swing mode (the switch at the top, kept in the address as ?mode=swing): its own tabs, intraday tabs hidden

@@ -1,14 +1,14 @@
 """
-Full study of the Returns Wealth ideas for Stock Lab (26 Dec 2026): options lab and monthly basket on real NSE
+Full study of the proof-card ideas for Stock Lab (26 Dec 2026): options lab and monthly basket on real NSE
 data, with every setting, the robustness scorecard and the walk-forward desk. Research only.
 
 Inputs (local files, or fetched from the data branches when not given):
   options.csv.gz   stocklab-research branch (tools/stocklab_options_archive.py)
   daily.csv.gz, nifty.csv   stocklab-swing branch (tools/stocklab_swing_archive.py)
-Writes ./returns-study/: study.md (readable summary), study.json (numbers for the explainer page),
+Writes ./proof-study/: study.md (readable summary), study.json (numbers for the explainer page),
 options_trades.csv, basket_months.csv.
 
-  python tools/stocklab_returns_study.py [DATA_DIR]
+  python tools/stocklab_proof_study.py [DATA_DIR]
 """
 import io
 import json
@@ -27,7 +27,7 @@ import options_lab as ol  # noqa: E402
 import swing as sw  # noqa: E402
 import swing_proof as sp  # noqa: E402
 
-OUT = "returns-study"
+OUT = "proof-study"
 SWING = "https://raw.githubusercontent.com/pawan-maheshwari/ai-shorts/stocklab-swing"
 
 
@@ -133,7 +133,7 @@ def main(dirn=None):
     json.dump(_clean(res), open(f"{OUT}/study.json", "w"), indent=1, default=str)
 
     L = O["ladder"]
-    md = [f"# Returns Wealth ideas — study of {pd.Timestamp.now():%d %b %Y}", "",
+    md = [f"# Proof-card ideas — study of {pd.Timestamp.now():%d %b %Y}", "",
           f"## Options lab: Nifty weekly structures, {O['first']:%d %b %Y} – {O['last']:%d %b %Y}",
           f"{len(O['trades'])} trades over {O['n_trials']} settings; skipped {O['skipped']}. R = net ₹ after all "
           f"charges ÷ most the trade could lose, per lot of {ol.LOT}.", "",

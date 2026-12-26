@@ -1,9 +1,9 @@
 """
 Build stock-lab-proof.html — the interactive "how Stock Lab tests an idea" page — from the study's explainer.json
-(tools/stocklab_returns_study.py) and tools/stocklab_proof_template.html. Stock names of the practice basket and
+(tools/stocklab_proof_study.py) and tools/stocklab_proof_template.html. Stock names of the practice basket and
 anything else that could read as a pick are left out of the public page.
 
-  python tools/stocklab_proof_page.py [returns-study/explainer.json] [stock-lab-proof.html]
+  python tools/stocklab_proof_page.py [proof-study/explainer.json] [stock-lab-proof.html]
 """
 import json
 import os
@@ -12,7 +12,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
-def main(src="returns-study/explainer.json", out=os.path.join(HERE, "..", "stock-lab-proof.html")):
+def main(src="proof-study/explainer.json", out=os.path.join(HERE, "..", "stock-lab-proof.html")):
     d = json.load(open(src))
     cur = d["basket"].get("current") or {}
     d["basket"]["current"] = dict(held=["·"] * len(cur.get("held") or []), as_of=cur.get("as_of"))

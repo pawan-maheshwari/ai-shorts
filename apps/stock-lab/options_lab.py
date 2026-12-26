@@ -1,7 +1,7 @@
 """
 Stock Lab options lab — hedged Nifty weekly option structures, tested the same way as every other strategy (Dec 2026).
 
-Idea from Returns Wealth (Optibase), whose "Alpha series" sells weekly Nifty structures with a fixed worst case:
+Weekly Nifty structures with a fixed worst case, as retail algo apps sell them:
 an ATM credit spread with a 200-point protective wing, butterflies, condors. Stock Lab only RESEARCHES them:
 paper results, never orders, never advice (SEBI: advice to the public needs RA registration).
 
@@ -44,7 +44,7 @@ KINDS = {
 }
 WINGS = (100, 200, 300)
 ENTRIES = ("start", "late")
-DEFAULT = dict(w=200, entry="start")     # declared before testing (Returns' 200-point wing); cards show this one
+DEFAULT = dict(w=200, entry="start")     # declared before testing (a common 200-point wing); cards show this one
 
 
 def vkey(kind, w, entry):

@@ -7,9 +7,6 @@ on:
   workflow_dispatch:
     inputs:
       from: {description: "First day (YYYY-MM-DD)", default: "2024-07-08"}
-  push:
-    branches: [stocklab-returns-ideas]
-    paths: [".github/workflows/stocklab-options-data.yml", "tools/stocklab_options_archive.py"]
 
 permissions:
   contents: write
