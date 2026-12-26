@@ -51,7 +51,9 @@ def frames(data):
     if b is not None:
         bi = pd.to_datetime(b.index)
         bi = bi.tz_localize(None) if getattr(bi, "tz", None) else bi
-        bo = pd.Series(b["Open"].values if "Open" in b else b["Close"].values, index=bi).reindex(C.index).ffill()
+        # the NSE Nifty file keeps closes only: the previous close stands in for the open (index gaps are small)
+        op = b["Open"].values if "Open" in b else b["Close"].shift(1).bfill().values
+        bo = pd.Series(op, index=bi).reindex(C.index).ffill()
     return C, O, bo
 
 

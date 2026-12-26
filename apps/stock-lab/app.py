@@ -4772,9 +4772,19 @@ def options_study_cached(demo, day):
     return ol.study(ch), {k: ol.latest(ch, k) for k in ol.KINDS}, src
 
 
+@st.cache_data(ttl=6 * 3600, show_spinner=False, max_entries=2)
+def basket_data_cached(demo, day):
+    """Nifty 200 daily prices for the basket: the NSE bhavcopy copy on the stocklab-swing branch (one file, so the
+    intraday view does not wait for 200 Yahoo downloads); demo prices in demo mode."""
+    if demo:
+        return swing_data_cached(demo, day)
+    d_ = smode.nse_daily()
+    return (d_, "NSE bhavcopy (split-adjusted)") if d_ else swing_data_cached(demo, day)
+
+
 @st.cache_data(ttl=6 * 3600, show_spinner="Monthly basket: replaying month-end rebalances…", max_entries=2)
 def basket_study_cached(demo, day):
-    d_, src = swing_data_cached(demo, day)
+    d_, src = basket_data_cached(demo, day)
     return bk.study(d_), bk.current(d_), src
 
 
@@ -4844,7 +4854,7 @@ if _TAB.get("pc") is not None:
             try:
                 _jl = (STORE.kv_get(smode.JOURNAL_KEY, []) or []) if not demo else []
                 if _jl:
-                    _sd, _ = swing_data_cached(demo, _pc_day)
+                    _sd, _ = basket_data_cached(demo, _pc_day)
                     _J = smode.journal_score(_jl[-80:], _sd)
                     if len(_J):
                         _pos += [dict(book="Swing", symbol=s_, side=1) for s_ in _J[_J.status == "open"].symbol]
@@ -4898,6 +4908,9 @@ if _TAB.get("pc") is not None:
                     st.dataframe(_bst["ladder"].drop(columns=["scorecard"]).round(4), hide_index=True, width="stretch")
                 except Exception:
                     pass
+        st.markdown('<div class="sl note">How each idea is built and tested, step by step, with the two-year NSE study: '
+                    '<a href="https://aishorts.biz/stock-lab-proof.html" target="_blank" rel="noopener">How Stock Lab tests '
+                    'a trading idea</a>.</div>', unsafe_allow_html=True)
         st.caption("Built from three agent skills: VectorBT India (costs, robustness), Vibe-Trading (option payoffs) and "
                    "claude-trading-skills (verdicts, postmortem), inside Stock Lab's own proof gate. Educational tool, "
                    "not investment advice; publishing calls or portfolios to the public needs SEBI registration.")

@@ -107,7 +107,7 @@ def scorecard(r, when, neighbours=None, delayed=None, cost=None, min_n=20):
     r = np.asarray(r, float)
     lines = []
     if len(r) < min_n:
-        return [("Enough trades to test", False, f"{len(r)} trades, needs {min_n}")]
+        return [("Enough results to test", False, f"{len(r)} results, needs {min_n}")]
     mc = monte_carlo(r)
     lines.append(("Monte Carlo: worst 5% of reshuffled records still positive", mc["p5_total"] > 0,
                   f"5th percentile total {mc['p5_total']:+.1f}, worst-5% drawdown {mc['dd95']:.1f}"))
@@ -128,7 +128,7 @@ def scorecard(r, when, neighbours=None, delayed=None, cost=None, min_n=20):
     ps = period_stability(r, when)
     lines.append(("Most quarters positive (≥ 70%)", ps["share"] >= 0.7,
                   f"{ps['share'] * 100:.0f}% of {ps['periods']} quarters"))
-    return lines
+    return [(t, None if ok is None else bool(ok), d) for t, ok, d in lines]
 
 
 # ------------------------------------------------------------------------------------------- auditor disposition
