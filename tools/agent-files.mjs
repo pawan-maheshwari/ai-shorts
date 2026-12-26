@@ -35,6 +35,7 @@ export const PAGES = [
   ["/africa-radar.html", "Africa Radar", "South Africa and African digital and AI policy by sector (retail, financial services, telecoms), with plain-English notes.", "daily", "0.7"],
   ["/policy-guide.html", "Policy Watch guide", "What the policy data covers, how to read each section, and recipes for compliance teams, retailers, banks, product teams, researchers and journalists.", "monthly", "0.6"],
   ["/stock-lab.html", "Stock Lab", "Beta: rule-based NSE intraday and swing setups with entry, stop and target levels. Educational tool, not investment advice.", "weekly", "0.5"],
+  ["/stock-lab-proof.html", "How Stock Lab tests a trading idea", "Interactive explainer: Nifty weekly option structures, a monthly Nifty 200 basket, strategy cards and a conflicts check, tested on NSE data after all costs. Research only, not investment advice.", "monthly", "0.4"],
   ["/ai-anchor.html", "AI Anchor", "The day's AI news read by a news anchor, in the browser.", "daily", "0.5"],
   ["/ai-library.html", "AI Library", "The AI Athenaeum: AI literature for every age to read, listen to and learn from.", "monthly", "0.5"],
   ["/vitalmetrics.html", "VitalMetrics", "BMI, body progress and finger-pulse vitals, running in the browser.", "monthly", "0.4"],

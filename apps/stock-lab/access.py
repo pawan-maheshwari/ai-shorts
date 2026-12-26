@@ -29,6 +29,7 @@ TABS = [
     ("g", "🎯 Agents", "all"),
     ("s", "📈 Swing picks", "all"),
     ("gold", "🪙 Gold", "all"),
+    ("pc", "🧾 Proof cards", "all"),
     ("r", "🔭 Strategy lab", "admin"),
     ("p", "🌅 Pre-market", "admin"),
     ("q", "🌇 Post-market", "admin"),
@@ -46,6 +47,7 @@ TABS_SWING = [
     ("sw_log", "📒 Swing trades", "all"),
     ("sw_agents", "🎯 Swing agents", "all"),
     ("gold", "🪙 Gold", "all"),
+    ("pc", "🧾 Proof cards", "all"),
     ("sw_lab", "🔭 Swing lab", "admin"),
     ("a", "🗂 Audit log", "admin"),
 ]
@@ -401,6 +403,24 @@ def _when(t, fmt="%d %b %H:%M"):
     return t.strftime(fmt) if hasattr(t, "strftime") else ""
 
 
+def proof_tile(proof, labels, col):
+    """Dashboard card for 🧾 Proof cards: how many strategies, the verdicts, and any clash between books."""
+    p = proof or {}
+    if not p:
+        return _tile("pc", labels, "Proof cards", "", [("Strategies", "—")], (), "Open the tab to load the cards.",
+                     "One card per strategy with its record after all costs, backtest beside live practice.")
+    lines = [f'{p.get("hold", 0)} on hold · {p.get("archive", 0)} archived · {p.get("few", 0)} need more data']
+    if p.get("conflict") or p.get("warn"):
+        lines.append(col(-1, f'{p.get("conflict", 0)} opposite bets · {p.get("warn", 0)} repeated or crowded bets'))
+    else:
+        lines.append("No book bets against another")
+    return _tile("pc", labels, "Proof cards", "research only", [("Strategies", p.get("n", 0)),
+                 ("Ready for review", col(1 if p.get("ready") else 0, str(p.get("ready", 0))))], lines,
+                 "No verdict is a go-ahead to trade.",
+                 "Every strategy's record after brokerage, taxes and slippage, the backtest beside live practice, every "
+                 "losing trade listed, and a check that the books do not bet against each other.")
+
+
 def _tile(key, labels, title, aside, big, lines=(), note="", help_=""):
     lab = labels.get(key, title)
     bigs = "".join(f"<div><b>{v}</b><small>{html.escape(k)}</small></div>" for k, v in big)
@@ -412,7 +432,7 @@ def _tile(key, labels, title, aside, big, lines=(), note="", help_=""):
             + f'<div class="go">Open {html.escape(lab)} →</div></div>')
 
 
-def dashboard_html(today, trades, agents, swing, gold, labels, up="#0f7b3f", down="#c2181f"):
+def dashboard_html(today, trades, agents, swing, gold, labels, up="#0f7b3f", down="#c2181f", proof=None):
     """Landing page of the simple view: one card per tab with its headline numbers. A card's data-goto names the
     tab it opens (the page script clicks that tab)."""
     def col(v, txt):
@@ -493,6 +513,8 @@ def dashboard_html(today, trades, agents, swing, gold, labels, up="#0f7b3f", dow
         tiles.append(_tile("s", labels, "Swing picks", "", [("New picks", "—")], (),
                            "Daily prices could not be loaded just now.", "1–2 week positional picks."))
     tiles.append(gold_tile(gold, labels, col))
+    if "pc" in labels:
+        tiles.append(proof_tile(proof, labels, col))
     return dash_wrap(tiles)
 
 

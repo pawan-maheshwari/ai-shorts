@@ -722,8 +722,8 @@ def test_general_users_get_the_short_tab_list():
     import access as ax
     user = [k for k, _ in ax.visible_tabs(False)]
     admin = [k for k, _ in ax.visible_tabs(True)]
-    assert user == ["home", "i", "t", "g", "s", "gold"]          # landing dashboard first (simple view only)
-    assert set(admin) == {"i", "t", "r", "p", "q", "d", "g", "b", "s", "gold", "a"} and len(admin) == 11
+    assert user == ["home", "i", "t", "g", "s", "gold", "pc"]          # landing dashboard first (simple view only)
+    assert set(admin) == {"i", "t", "r", "p", "q", "d", "g", "b", "s", "gold", "pc", "a"} and len(admin) == 12
     src = open(os.path.join(HERE, "..", "app.py"), encoding="utf-8").read()
     assert "home" not in admin
     for k in set(admin) - set(user):          # every admin-only tab body is skipped when its tab is not built
@@ -789,8 +789,8 @@ def test_dashboard_has_a_card_per_tab_that_opens_it():
              hit=61.0), labels)
     empty = ax.dashboard_html(None, None, None, None, None, labels)
     for h_ in (full, empty):
-        assert h_.count('class="tile"') == 5
-        for k in ("i", "t", "g", "s", "gold"):
+        assert h_.count('class="tile"') == 6
+        for k in ("i", "t", "g", "s", "gold", "pc"):
             assert f'data-goto="{labels[k]}"' in h_
     assert "TITAN" in full and "+₹1,400" in full and "Coach" in full and "HDFCBANK" in full and "Bengaluru" in full
     assert "$" not in full and "\n" not in full           # no LaTeX markers or line breaks for Streamlit's markdown
@@ -1278,9 +1278,9 @@ def test_swing_walk_forward_chooses_only_from_trades_closed_before_the_quarter()
 
 def test_swing_mode_has_its_own_tabs_and_intraday_tabs_are_unchanged():
     import access as ax
-    assert [k for k, _ in ax.visible_tabs(False)] == ["home", "i", "t", "g", "s", "gold"]
-    assert [k for k, _ in ax.visible_tabs(False, "swing")] == ["home", "sw_desk", "sw_log", "sw_agents", "gold"]
-    assert [k for k, _ in ax.visible_tabs(True, "swing")] == ["sw_desk", "sw_log", "sw_agents", "gold", "sw_lab", "a"]
+    assert [k for k, _ in ax.visible_tabs(False)] == ["home", "i", "t", "g", "s", "gold", "pc"]
+    assert [k for k, _ in ax.visible_tabs(False, "swing")] == ["home", "sw_desk", "sw_log", "sw_agents", "gold", "pc"]
+    assert [k for k, _ in ax.visible_tabs(True, "swing")] == ["sw_desk", "sw_log", "sw_agents", "gold", "pc", "sw_lab", "a"]
     assert dict(ax.visible_tabs(True))["i"] == "⚡ Intraday"
 
 
@@ -1329,9 +1329,115 @@ def test_swing_dashboard_has_a_card_per_swing_tab():
     col = lambda v, t: t  # noqa: E731
     tiles = smode.dashboard_tiles(D, dict(ladder=None), pd.DataFrame(), labels, ax._tile, col, str)
     tiles.append(ax.gold_tile(None, labels, col))
+    tiles.append(ax.proof_tile(None, labels, col))
     h_ = ax.dash_wrap(tiles)
-    assert h_.count('class="tile"') == 4 and all(f'data-goto="{labels[k]}"' in h_ for k in ("sw_desk", "sw_log", "sw_agents", "gold"))
+    assert h_.count('class="tile"') == 5 and all(f'data-goto="{labels[k]}"' in h_ for k in ("sw_desk", "sw_log", "sw_agents", "gold", "pc"))
     assert "\n" not in h_
+
+
+# ------------------------------------------------------------------ Returns Wealth ideas (26 Dec 2026)
+def test_option_charges_follow_the_india_cost_model():
+    import validation as vd
+    # ₹10,000 premium sold, ₹4,000 bought, 2 orders, nothing exercised
+    c = vd.option_costs(4000, 10000, 2)
+    brk, exch = 40.0, vd.EXCH_OPT * 14000
+    want = brk + vd.STT_OPT_SELL * 10000 + exch + vd.GST * (brk + exch) + vd.SEBI_FEE * 14000 + vd.STAMP_OPT_BUY * 4000
+    assert abs(c - want) < 1e-9
+    assert vd.option_costs(4000, 0, 1) < vd.option_costs(0, 4000, 1)          # STT is charged on the sell side
+
+
+def test_iron_condor_worst_case_is_the_wing_less_the_credit():
+    import options_lab as ol
+    legs = [("PE", 23800.0, -1), ("PE", 23600.0, 1), ("CE", 24200.0, -1), ("CE", 24400.0, 1)]
+    prices = [60.0, 30.0, 55.0, 25.0]                               # credit 60 points
+    assert abs(ol.worst_case(legs, prices) - (200 - 60)) < 1e-9
+    assert abs(ol.payoff(legs, prices, 24000) - 60) < 1e-9
+    assert ol.breakevens(legs, prices) == [23740, 24260]
+
+
+def test_options_walk_forward_only_uses_trades_that_already_expired():
+    import options_lab as ol
+    rng = np.random.default_rng(5)
+    days = pd.bdate_range("2025-01-06", periods=60, freq="W-MON")
+    rows = [dict(variant=v, day=d, expiry=d + pd.Timedelta(days=8), r=float(rng.normal(0.2 if v == "a" else 0.0, 0.5)))
+            for d in days for v in ("a", "b")]
+    T = pd.DataFrame(rows)
+    D1 = ol.walk_forward(T)
+    T2 = T.copy()
+    late = T2.day > days[40]
+    T2.loc[late & (T2.variant == "b"), "r"] = 5.0                   # a future that makes "b" look great
+    D2 = ol.walk_forward(T2)
+    early1 = D1[D1.day <= days[40]].variant.tolist()
+    early2 = D2[D2.day <= days[40]].variant.tolist()
+    assert early1 == early2 and len(early1) > 0
+
+
+def test_options_study_runs_on_a_black_scholes_chain():
+    import options_lab as ol
+    days = pd.bdate_range("2025-01-01", periods=180)
+    close = pd.Series(24000 * np.exp(np.cumsum(np.random.default_rng(2).normal(0, 0.008, len(days)))), index=days)
+    S = ol.study(ol.demo_chain(close))
+    lad = S["ladder"]
+    assert S["n_trials"] == len(ol.variants()) and lad.default.sum() == len(ol.KINDS)
+    assert {"disposition", "scorecard", "dsr"} <= set(lad.columns)
+    T = S["trades"]
+    assert (T.day < T.expiry).all() and (T.r >= -1.0001).all()     # never loses more than its stated worst case
+    x = ol.latest(ol.demo_chain(close), "condor")
+    assert x and x["expiry"] > x["day"] and x["worst_rs"] > 0
+
+
+def test_basket_ranks_use_no_price_after_the_rebalance_day():
+    import basket as bk
+    import swing as sw
+    _, px, _ = __import__("cheetah_engine").demo_swing(panel=False)
+    data = sw.demo_ohlcv(px, n=40)
+    C, O, _ = bk.frames(data)
+    i = len(C) - 60
+    before = bk.picks_at(C, i, "mom_steady", 10, 6)
+    C2 = C.copy()
+    C2.iloc[i + 1:] = C2.iloc[i + 1:] * np.random.default_rng(1).uniform(0.5, 1.5, C2.iloc[i + 1:].shape)
+    assert bk.picks_at(C2, i, "mom_steady", 10, 6) == before and len(before) == 10
+
+
+def test_basket_charges_the_whole_basket_on_the_first_month_only_changes_after():
+    import basket as bk
+    import swing as sw
+    _, px, _ = __import__("cheetah_engine").demo_swing(panel=False)
+    T = bk.backtest(sw.demo_ohlcv(px, n=40), [("mom", 10, 6)])
+    assert T.changed.iloc[0] == 10 and (T.changed.iloc[1:] <= 20).all()
+    assert (T.cost > 0).all() and abs(T.excess - (T.net - T.bench)).max() < 1e-12
+    assert (T.start > T.month).all()                              # bought after the month-end close, not on it
+
+
+def test_conflicts_flag_opposite_repeated_and_crowded_bets():
+    import conflicts as cf
+    pos = [dict(book="Intraday", symbol="TCS", side=-1), dict(book="Basket", symbol="TCS", side=1),
+           dict(book="Swing", symbol="INFY", side=1), dict(book="Basket", symbol="INFY", side=1),
+           dict(book="Basket", symbol="WIPRO", side=1), dict(book="Basket", symbol="SBIN", side=1),
+           dict(book="Options lab", symbol="NIFTY", side=-1)]
+    f, s = cf.check(pos, {"TCS": "IT", "INFY": "IT", "WIPRO": "IT", "SBIN": "Banks"})
+    assert s["conflict"] == 1 and f[0]["level"] == "conflict" and "TCS" in f[0]["title"]
+    assert any("INFY" in x["title"] and x["level"] == "warn" for x in f)
+    assert any(x["title"].startswith("IT:") for x in f)
+    assert any(x["level"] == "info" and "against" in x["title"] for x in f)
+    assert cf.check([], {})[1]["positions"] == 0
+
+
+def test_verdicts_follow_the_auditor_order_and_never_authorise_trading():
+    import validation as vd
+    import cards as cd
+    assert vd.disposition(10, 60, 0.5, "live", [])[0] == "INSUFFICIENT_EVIDENCE"
+    assert vd.disposition(80, 60, -0.1, "paper", [])[0] == "ARCHIVE"
+    assert vd.disposition(80, 60, 0.1, "paper", [])[0] == "HOLD"
+    assert vd.disposition(80, 60, 0.1, "live", [("x", False, "")])[0] == "HOLD"
+    assert vd.disposition(80, 60, 0.1, "live", [("x", True, "")])[0] == "SHADOW_REVIEW_CANDIDATE"
+    assert vd.disposition(80, 60, 0.1, "live", [], leak_free=False)[0] == "INVALID_BACKTEST"
+    c = cd.card("k", "Swing", "Test", "rules", "R", "paper", "", dict(n=3, mean=0.1), [0.5, -1.0, 0.2],
+                pd.bdate_range("2026-01-01", periods=3), [0.4, -1.3, -0.2, 0.1], pd.bdate_range("2026-02-01", periods=4),
+                ["A", "B", "C", "D"], disposition="HOLD", disp_why="x")
+    h_ = cd.html_cards([c])
+    assert len(c["losers"]) == 2 and "Every losing practice trade (2)" in h_ and "not authorised to trade" in h_
+    assert c["postmortem"]["gap"] == 1 and "\n" not in cd.html_card(c)
 
 
 if __name__ == "__main__":

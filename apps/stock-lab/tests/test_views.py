@@ -49,8 +49,8 @@ def main():
     if txt.count('class="tipi"') < 3 or 'class="scard" data-tip' in txt:
         fails.append("agent score cards have no ⓘ note buttons")
     n_cards = txt.count('class="tile"')
-    if n_cards != 5 or "data-goto=" not in txt:
-        fails.append(f"dashboard has {n_cards} cards, expected 5")
+    if n_cards != 6 or "data-goto=" not in txt:
+        fails.append(f"dashboard has {n_cards} cards, expected 6")
     if "Review & approve" in txt or "Model lab" in txt:
         fails.append("general user sees the reviewer's sections")
     print(f"general user: {len(tabs)} tabs · {txt.count('data-tip=')} hover notes", flush=True)
@@ -87,8 +87,8 @@ def main():
         fails.append(f"swing general user tabs {tabs} != {want_s}")
     txt = _texts(sw_at)
     n_sw = txt.count('class="tile"')
-    if n_sw != 4:
-        fails.append(f"swing dashboard has {n_sw} cards, expected 4")
+    if n_sw != 5:
+        fails.append(f"swing dashboard has {n_sw} cards, expected 5")
     if "Swing desk" not in txt or "Scanner" not in txt:
         fails.append("swing tabs did not render their content")
     sw_at.text_input(key="pin_sidebar").input(PIN)

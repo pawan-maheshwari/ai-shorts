@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Stock Lab tests a trading idea</title>
+<meta name="claude:search" content="An interactive explainer of how Stock Lab tests four trading ideas taken from an Indian algo app: honest strategy cards, hedged Nifty weekly option structures, a monthly Nifty 200 basket and a conflicts check. Readers follow each idea through costs, unseen data, a proof gate, robustness tests and a final verdict, with payoff explorers, equity curves and a deflated-Sharpe calculator. A newspaper-style research page in white, ink and red.">
+<meta name="description" content="Four ideas from an Indian algo-trading app, tested on two years of NSE data after all costs. How each is built and validated, step by step.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#eef2f4);--meta:light-dark(#5a6066,#a7b2b9);--rule:light-dark(#d9d9d4,#2a3940);--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#7fb4cf);--panel:light-dark(#e3ecf0,#18262d);--up:light-dark(#0f7b3f,#5fd08e);--down:light-dark(#c2181f,#ff7a73);--amber:light-dark(#9a6700,#f0b64a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:14px}html{scroll-padding-top:72px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,52px);font-weight:700}h2{font-size:clamp(26px,3.4vw,36px);font-weight:600;margin-bottom:8px}h3{font-size:20px;font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+header{border-bottom:1px solid var(--rule);padding:18px 0 28px}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:4px 10px;margin-bottom:14px}
+.lede{font-size:18px;max-width:70ch;color:var(--meta);margin:12px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-top:2px solid var(--ink);margin-top:22px}
+.figs div{padding:10px 14px 4px 0;border-right:1px solid var(--rule)}.figs div:last-child{border-right:0}
+.figs b{display:block;font:700 30px/1.1 "Source Serif 4",serif}.figs small{color:var(--meta);font-size:13px}
+nav.scroll{display:flex;gap:18px;padding:12px 0;border-bottom:1px solid var(--rule);white-space:nowrap;font-size:14px}
+nav a{color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px}nav a:hover{border-color:var(--red)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;background:var(--bg);z-index:5}}
+section{padding:40px 0;border-bottom:1px solid var(--rule)}
+.intro{max-width:72ch;margin:0 0 18px}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);padding:16px 18px}
+.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stage{border:1px solid var(--rule);background:var(--bg);padding:12px;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:96px;position:relative}
+.stage:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.stage .n{font:700 13px Inter;color:var(--meta)}.stage b{display:block;font-size:15px;margin:2px 0 4px}
+.stage .st{font-size:13px;font-weight:600}.stage.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pass{color:var(--up)}.fail{color:var(--down)}.na{color:var(--meta)}
+.detail{margin-top:14px;font-size:15px}.detail .skill{display:inline-block;font-size:12px;background:var(--bg);border:1px solid var(--rule);padding:1px 8px;margin-right:6px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 12px}
+select,button.b{font:inherit;font-size:16px;min-height:44px;padding:6px 12px;border:1px solid var(--ink);background:var(--bg);color:var(--ink)}
+button.b{cursor:pointer}button.b.pri{background:var(--ink);color:var(--bg)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--red)}
+.chart{width:100%;height:300px;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--meta)}.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:6px 8px;border-bottom:1px solid var(--rule);text-align:right}th:first-child,td:first-child{text-align:left}
+th{font-weight:600;font-size:13px;color:var(--meta)}
+.heat td.c{font-weight:600}
+.big{font:700 40px/1 "Source Serif 4",serif}
+.note{font-size:13px;color:var(--meta)}
+.verdict{border-left:4px solid var(--amber);padding:6px 12px;margin:10px 0;background:var(--bg)}
+.sc{list-style:none;padding:0;margin:8px 0;font-size:14px}.sc li{padding:3px 0}
+.cardx{border:1px solid var(--rule);padding:14px;background:var(--bg)}
+.cardx .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}.cardx .k{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:13px}.cardx .k small{display:block;color:var(--meta)}
+.badge{display:inline-block;font-size:12px;padding:2px 8px;color:#fff;background:var(--amber);margin-left:6px}
+.books{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media(max-width:760px){.books{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.book{border:1px solid var(--rule);padding:10px;background:var(--bg)}.book h3{font-size:16px;margin-bottom:6px}
+.book label{display:flex;gap:8px;align-items:center;min-height:36px;font-size:14px}
+.find{border-left:4px solid var(--meta);padding:6px 10px;margin:6px 0;background:var(--bg);font-size:14px}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}@media(max-width:760px){.skills{grid-template-columns:minmax(0,1fr)}}
+.skills div{border-top:3px solid var(--slate);padding-top:10px}
+footer{padding:30px 0 60px;font-size:14px;color:var(--meta)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:600px){table{font-size:13px}.cardx .cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<span class="tab">Stock Lab · how it is tested</span>
+<h1>Four ideas from an algo app, tested the hard way: the iron condor comes closest, and nothing is proven yet</h1>
+<p class="lede">Returns Wealth sells automated Nifty option strategies with strategy cards, a model basket and a conflicts check. Stock Lab rebuilt each idea, ran it on two years of NSE data after every rupee of charges, and put it through the same gate as its own strategies. This page shows how, step by step.</p>
+<div class="figs" id="figs"></div>
+</div></header>
+<nav class="scroll wrap" aria-label="Sections"><a href="#pipeline">The test</a><a href="#cards">Strategy cards</a><a href="#options">Options lab</a><a href="#basket">Monthly basket</a><a href="#conflicts">Conflicts check</a><a href="#proof">Why "likely real" matters</a><a href="#skills">Skills used</a></nav>
+
+<section id="pipeline"><div class="wrap">
+<h2>Every idea goes through the same eight steps</h2>
+<p class="intro">Pick a strategy and follow it through. Each step either passes or stops it, and the last step is always practice: Stock Lab never places a trade or gives advice.</p>
+<div class="ctl"><label for="pick">Strategy</label><select id="pick"></select></div>
+<div class="panel"><div class="pipe" id="pipe"></div><div class="detail" id="pdetail"></div></div>
+</div></section>
+
+<section id="cards"><div class="wrap two">
+<div><h2>Idea 1 · A card that shows the losses too</h2>
+<p class="intro">Returns' cards show a two-year return, the worst drop and the capital needed. Its own reviewers say profit is shown before fees and losing picks are left out. Stock Lab's card puts the backtest on unseen data beside live practice, after brokerage, taxes and slippage, lists every losing trade, and ends with a verdict from the trading-strategy auditor that is never a go-ahead to trade.</p>
+<ul class="sc"><li><b>Backtest beside live practice</b>, so a gap between them shows at once</li><li><b>Every result after all charges</b>: brokerage, STT, exchange, GST, SEBI, stamp duty, slippage</li><li><b>Every losing trade listed</b>, and losses larger than planned flagged as gaps or slippage</li><li><b>Robustness tests and a verdict</b>: not enough evidence, archived, on hold, or ready for your review</li></ul>
+<p class="note">The card on the right is the iron condor's, as the app draws it.</p></div>
+<div id="card1"></div>
+</div></section>
+
+<section id="options"><div class="wrap">
+<h2>Idea 2 · Hedged Nifty weekly options: the condor is the only steady earner</h2>
+<p class="intro">Four structures with a fixed worst case, each opened every week from July 2024 and held to expiry, at three wing widths and two entry days: 24 settings, 3,000+ trades. One setting per structure was declared before testing (a 200-point wing, first day of the week) so the cards cannot cherry-pick.</p>
+<div class="two">
+<div><div class="ctl"><label for="opk">Structure</label><select id="opk"></select></div>
+<svg id="payoff" class="chart" role="img" aria-label="Payoff at expiry"></svg>
+<label for="slide" class="note">Nifty at expiry: <b id="slv"></b> → P&amp;L per lot <b id="slp"></b></label>
+<input id="slide" type="range">
+<p class="note" id="legs"></p></div>
+<div><h3>Cumulative result, declared settings</h3><svg id="eq" class="chart" role="img" aria-label="Cumulative R by structure"></svg><div class="legend" id="eqleg"></div>
+<p class="note">R = rupees made after charges ÷ the most the trade could lose. +1R is a full win of the stake at risk.</p></div>
+</div>
+<h3 style="margin-top:24px">All 24 settings: average R a week, and how likely it is real</h3>
+<div class="scroll"><table class="heat" id="ogrid"></table></div>
+<p class="note">Colour = average R after costs. The percentage is the deflated-Sharpe chance that the edge is real after trying 24 settings; the gate needs 90%.</p>
+</div></section>
+
+<section id="basket"><div class="wrap two">
+<div><h2>Idea 3 · A monthly Nifty 200 basket: low costs, but no edge in this window</h2>
+<p class="intro">Rank the Nifty 200 each month-end by strength (6, 9 or 12 months, skipping the last one), optionally with low volatility as a price-only stand-in for quality, buy the top 10, 20 or 30 at the next open and hold a month. Costs drop to about 0.15% a month, but every one of the 18 settings trailed the Nifty after costs from mid-2024. With 29 months it cannot be judged yet (the basket gate needs 36), and today's index list flatters it slightly.</p>
+<div class="scroll"><table id="bgrid"></table></div></div>
+<div><h3>Growth of ₹100: declared basket vs Nifty</h3><svg id="beq" class="chart" role="img" aria-label="Basket vs Nifty"></svg><div class="legend" id="bleg"></div>
+<p class="note" id="bnote"></p></div>
+</div></section>
+
+<section id="conflicts"><div class="wrap">
+<h2>Idea 4 · Do two books bet against each other?</h2>
+<p class="intro">Stock Lab runs four books side by side. Each can be right on its own and still, together, bet both ways on one stock, take the same bet twice, crowd one industry or lean the same way on the market. Tick the sample positions below and watch the check respond. It only reports; it never blocks a trade.</p>
+<div class="books" id="books"></div>
+<div id="cfind" style="margin-top:12px"></div>
+<p class="note">Sample positions for illustration.</p>
+</div></section>
+
+<section id="proof"><div class="wrap two">
+<div><h2>Why a positive average is not enough</h2>
+<p class="intro">Try 24 settings and the best one will look good by luck alone. The deflated Sharpe ratio asks how likely the edge is real after allowing for every setting tried. Move the sliders: the condor's numbers are loaded.</p>
+<label class="note" for="dm">Average R a trade <b id="dmv"></b></label><input id="dm" type="range" min="-0.1" max="0.3" step="0.005">
+<label class="note" for="ds">Spread of results (standard deviation) <b id="dsv"></b></label><input id="ds" type="range" min="0.1" max="1.5" step="0.01">
+<label class="note" for="dn">Trades <b id="dnv"></b></label><input id="dn" type="range" min="20" max="600" step="1">
+<label class="note" for="dt">Settings tried <b id="dtv"></b></label><input id="dt" type="range" min="1" max="60" step="1">
+<p>Likely real: <span class="big" id="dsr"></span> <span class="note">· the gate needs 90%</span></p></div>
+<div><h3>Monte Carlo: the condor's 129 weeks, redrawn 200 times</h3>
+<svg id="mc" class="chart" role="img" aria-label="Resampled cumulative paths"></svg>
+<div class="ctl"><button class="b pri" id="mcb">Redraw</button><span class="note" id="mcn"></span></div>
+<p class="note">Each grey line draws 129 weeks at random from the real ones. If the worst 5% still end above zero, the result does not hang on a few lucky weeks.</p></div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+<h2>Three agent skills, one proof gate</h2>
+<div class="skills">
+<div><h3>VectorBT India skills</h3><p>Indian cost model (STT, exchange charges, GST, SEBI fee, stamp duty, brokerage per order) and the robustness scorecard: Monte Carlo, neighbouring settings, a late entry, period stability, costs doubled.</p></div>
+<div><h3>Vibe-Trading options</h3><p>Multi-leg payoff at expiry, worst case and breakevens, next-bar fills and expiry settlement; a Black-Scholes chain lets the app run offline in demo mode.</p></div>
+<div><h3>Claude trading skills</h3><p>The trading-strategy auditor's verdicts, which never authorise a trade, and the signal postmortem that classes every practice trade as right, wrong, no move or a bigger loss than planned.</p></div>
+</div>
+<p class="intro" style="margin-top:18px">All of it sits inside Stock Lab's own proof gate: at least 60 unseen results, a deflated Sharpe of 90% or more, and earnings before costs at least twice the costs. A strategy that later loses its last 60 trades, or falls 8R below its best point, is switched off.</p>
+</div></section>
+
+<footer class="wrap">
+<p><b>Research only.</b> Stock Lab is an educational tool. Nothing here is investment advice or a recommendation to trade; advice to the public needs SEBI registration. Option and stock prices: NSE F&amp;O and equity bhavcopy archives. Backtests use closing prices plus 0.5 points of slippage a leg and a conservative option STT; real fills and charges differ.</p>
+<p id="made"></p>
+<p>Reproduce: <code>python tools/stocklab_options_archive.py</code> (in GitHub Actions) then <code>python tools/stocklab_returns_study.py</code>.</p>
+</footer>
+<script>
+{
+const D = __DATA__;
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || "#888";
+const fR = (x, d = 3) => x == null ? "—" : (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(d) + "R";
+const fP = (x, d = 1) => x == null ? "—" : (x >= 0 ? "+" : "−") + Math.abs(x * 100).toFixed(d) + "%";
+const rs = x => (x < 0 ? "−₹" : "₹") + Math.abs(Math.round(x)).toLocaleString("en-IN");
+const O = D.options, B = D.basket, DEC = O.declared;
+const DISP = {INVALID_BACKTEST:["Invalid test","--down"],INSUFFICIENT_EVIDENCE:["Not enough evidence","--meta"],ARCHIVE:["Archived: loses after costs","--down"],HOLD:["On hold: not proven","--amber"],SHADOW_REVIEW_CANDIDATE:["Ready for review (paper only)","--up"]};
+
+// ---------- headline figures
+const nT = O.n_trades;
+$("figs").innerHTML = [[O.days, "trading days of Nifty option prices"], [nT.toLocaleString("en-IN"), "option trades replayed"], [O.n_trials + " + " + B.n_trials, "settings tested (options + basket)"], [fR(DEC.condor.mean, 3), "iron condor, a week after costs"], ["0", "strategies cleared to trade"]]
+  .map(([b, s]) => `<div><b>${esc(b)}</b><small>${esc(s)}</small></div>`).join("");
+$("made").textContent = "Data to " + O.last + " · page built " + D.made + ".";
+
+// ---------- chart helper: lines on an SVG drawn at its width
+function lines(svg, series, o = {}) {
+  const W = svg.clientWidth || 600, H = svg.clientHeight || 300, L = 46, R = 10, T = 10, Bm = 26;
+  let xs = series.flatMap(s => s.x), ys = series.flatMap(s => s.y).concat(o.zero === false ? [] : [0]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const sx = x => L + (x - x0) / ((x1 - x0) || 1) * (W - L - R), sy = y => T + (1 - (y - y0) / ((y1 - y0) || 1)) * (H - T - Bm);
+  const tick = n => { const s = (y1 - y0) / n, p = 10 ** Math.floor(Math.log10(Math.abs(s) || 1)), m = [1, 2, 5, 10].find(m => m * p >= s) * p; const a = []; for (let v = Math.ceil(y0 / m) * m; v <= y1 + 1e-9; v += m) a.push(v); return a; };
+  let g = `<g font-size="12" fill="${css("--meta")}">` + tick(4).map(v => `<line x1="${L}" x2="${W - R}" y1="${sy(v)}" y2="${sy(v)}" stroke="${css("--rule")}"${v === 0 ? "" : ' stroke-dasharray="2,3"'}/><text x="${L - 6}" y="${sy(v) + 4}" text-anchor="end">${esc((o.fy || (v => v))(v))}</text>`).join("");
+  if (o.xl) g += o.xl.map(([v, t]) => `<text x="${sx(v)}" y="${H - 6}" text-anchor="middle">${esc(t)}</text>`).join("");
+  g += "</g>";
+  g += series.map(s => `<polyline fill="none" stroke="${s.c}" stroke-width="${s.w || 2}" stroke-opacity="${s.op || 1}" points="${s.x.map((x, i) => sx(x).toFixed(1) + "," + sy(s.y[i]).toFixed(1)).join(" ")}"/>`).join("");
+  if (o.mark) g += `<line x1="${sx(o.mark)}" x2="${sx(o.mark)}" y1="${T}" y2="${H - Bm}" stroke="${css("--red")}" stroke-width="1.5"/>`;
+  if (o.dot) g += `<circle cx="${sx(o.dot[0])}" cy="${sy(o.dot[1])}" r="5" fill="${css("--red")}"/>`;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = g;
+}
+const cum = a => { let s = 0; return a.map(v => s += v); };
+const yearTicks = d => { const out = []; let last = ""; d.forEach((x, i) => { const y = x.slice(0, 4); if (y !== last) { out.push([i, y]); last = y; } }); return out; };
+
+// ---------- pipeline
+const STRATS = [
+  ...Object.entries(DEC).map(([k, v]) => ({key: k, name: v.name + " (options)", n: v.n, min: 60, mean: v.mean, dsr: v.dsr, cost: v.cost ? v.cost.reduce((a, b) => a + b, 0) / v.cost.length : null, sc: v.scorecard, disp: v.disp, why: v.why, unit: "R", status: v.status})),
+  {key: "basket", name: "Monthly basket", n: B.declared.n, min: 36, mean: B.grid.find(g => g.kind + "/" + g.top + "/" + g.look === B.declared.variant).mean, dsr: null, sc: B.declared.scorecard, disp: B.declared.disp, why: B.declared.why, unit: "%", status: "research"}];
+$("pick").innerHTML = STRATS.map((s, i) => `<option value="${i}">${esc(s.name)}</option>`).join("");
+function stages(s) {
+  const robustFail = s.sc.filter(x => x[1] === false).length;
+  const gross = s.cost != null ? s.mean + s.cost : null;
+  return [
+    ["Rules declared first", "pass", "The setting on the card was fixed before any test: a 200-point wing, opened on the first day of the week (options); strength + steady, top 20, 6 months (basket).", "Stock Lab"],
+    ["Real NSE prices", "pass", s.unit === "R" ? `${O.days} trading days of Nifty option closes from the NSE F&O bhavcopy, ${O.expiries} weekly expiries.` : "Nifty 200 daily prices from the NSE bhavcopy, adjusted for splits and bonuses; the index list is today's, which flatters a long basket a little.", "Data"],
+    ["Indian charges and slippage", s.mean > 0 ? "pass" : "fail", `After brokerage, STT, exchange, GST, SEBI fee, stamp duty and slippage: ${s.unit === "R" ? fR(s.mean) + " a trade" : fP(s.mean, 2) + " a month vs Nifty"}${s.cost != null ? `, after ${s.cost.toFixed(3)}R of costs a trade` : ""}.`, "VectorBT India"],
+    ["Unseen data only", "pass", s.unit === "R" ? "Every trade is entered at that day's close and settled at expiry; the walk-forward desk only uses weeks that had already expired." : "Each month's ranks use prices up to the month-end; the basket is bought at the next open. A test checks that changing later prices never changes a pick.", "Stock Lab"],
+    ["Enough results", s.n >= s.min ? "pass" : "fail", `${s.n} ${s.unit === "R" ? "weekly trades" : "months"}; the gate needs ${s.min}.`, "Proof gate"],
+    ["Likely real and earns its costs", s.status === "live" ? "pass" : s.n < s.min ? "na" : "fail", s.dsr != null ? `Deflated Sharpe ${Math.round(s.dsr * 100)}% after comparing ${O.n_trials} settings (needs 90%)` + (gross != null ? `; earns ${fR(gross)} before costs against ${s.cost.toFixed(3)}R of costs (needs 2×).` : ".") : "Not judged until 36 months.", "Proof gate"],
+    ["Robustness scorecard", robustFail ? "fail" : "pass", s.sc.map(x => (x[1] === true ? "✓ " : x[1] === false ? "✗ " : "– ") + x[0] + ": " + x[2]).join("<br>"), "VectorBT India"],
+    ["Verdict, practice only", s.disp === "SHADOW_REVIEW_CANDIDATE" ? "pass" : s.disp === "ARCHIVE" ? "fail" : "na", `${DISP[s.disp][0]}: ${esc(s.why)}. Research only, never an authorisation to trade.`, "Trading-strategy auditor"]];
+}
+let cur = 0;
+function drawPipe(sel = -1) {
+  const s = STRATS[+$("pick").value || 0], st = stages(s);
+  $("pipe").innerHTML = st.map((x, i) => `<button class="stage${i === sel ? " on" : ""}" data-i="${i}"><span class="n">${i + 1}</span><b>${esc(x[0])}</b><span class="st ${x[1]}">${x[1] === "pass" ? "Passes" : x[1] === "fail" ? "Stops here" : "Not yet"}</span></button>`).join("");
+  const k = sel < 0 ? st.findIndex(x => x[1] !== "pass") : sel, j = k < 0 ? 7 : k;
+  $("pdetail").innerHTML = `<span class="skill">${esc(st[j][3])}</span><b>${esc(st[j][0])}.</b> ${st[j][2]}`;
+  cur = j;
+}
+$("pipe").addEventListener("click", e => { const b = e.target.closest(".stage"); if (b) drawPipe(+b.dataset.i); });
+$("pick").addEventListener("change", () => drawPipe());
+
+// ---------- card 1 (the condor's card)
+{
+  const c = (D.cards || []).find(c => c.key === "o_condor");
+  if (c) {
+    const d = DISP[c.disposition] || ["", "--meta"], bk = c.back || {};
+    const kp = [["Results", bk.n], ["Average after costs", fR(bk.mean)], ["Won", bk.win != null ? Math.round(bk.win * 100) + "%" : "—"], ["Worst fall", fR(bk.maxdd != null ? -bk.maxdd : null, 1)], ["Costs paid", fR(bk.cost != null ? -bk.cost : null)], ["Likely real", bk.dsr != null ? Math.round(bk.dsr * 100) + "%" : "—"]];
+    $("card1").innerHTML = `<div class="cardx"><small class="note">OPTIONS</small> <b style="font-size:18px">${esc(c.name)}</b><span class="badge">${esc({paper:"Paper",live:"Passed",research:"Research",off:"Off"}[c.status] || c.status)}</span>
+    <p class="note" style="margin:6px 0">${esc(c.rules)}</p>
+    <div class="verdict" style="border-color:${css(d[1])}"><b style="color:${css(d[1])}">${esc(d[0])}</b> · ${esc(c.disp_why)}<br><small>${esc(c.why)}</small></div>
+    <div class="cols"><div><b style="font-size:13px">Backtest on unseen data · from ${esc(c.back_from)}</b><div class="k">${kp.map(([k, v]) => `<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("")}</div><svg id="c1s" style="width:100%;height:60px"></svg></div>
+    <div><b style="font-size:13px">Live practice</b><p class="note">Starts once you approve paper observation; nothing has been traded.</p></div></div>
+    <ul class="sc">${(c.scorecard || []).map(x => `<li><span class="${x[1] === true ? "pass" : x[1] === false ? "fail" : "na"}">${x[1] === true ? "✓" : x[1] === false ? "✗" : "–"}</span> ${esc(x[0])} <span class="note">${esc(x[2])}</span></li>`).join("")}</ul>
+    <p class="note">${esc(c.min_capital)} · ${esc(c.source)}<br><b>Research only: not authorised to trade, not investment advice.</b></p></div>`;
+  }
+}
+
+// ---------- options: payoff explorer
+const KN = Object.fromEntries(Object.entries(DEC).map(([k, v]) => [k, v.name]));
+const lat = Object.entries(O.latest || {}).filter(([k, v]) => v);
+$("opk").innerHTML = lat.map(([k]) => `<option value="${k}">${esc(KN[k] || k)}</option>`).join("");
+function payAt(L, S) { return L.legs.reduce((a, [t, K, q], i) => a + q * ((t === "CE" ? Math.max(S - K, 0) : Math.max(K - S, 0)) - L.prices[i]), 0) * O.lot; }
+function drawPay() {
+  const k = $("opk").value, L = O.latest[k], P = O.payoff[k];
+  if (!L || !P) return;
+  const sl = $("slide"); sl.min = Math.round(P.x[0]); sl.max = Math.round(P.x[P.x.length - 1]); sl.step = 10;
+  if (!sl.dataset.k || sl.dataset.k !== k) { sl.value = Math.round(L.S); sl.dataset.k = k; }
+  const S = +sl.value, v = payAt(L, S);
+  $("slv").textContent = S.toLocaleString("en-IN"); $("slp").textContent = rs(v); $("slp").className = v >= 0 ? "pass" : "fail";
+  lines($("payoff"), [{x: P.x, y: P.y.map(y => y * O.lot), c: css("--slate"), w: 2.5}], {mark: L.S, dot: [S, v], fy: v => (v / 1000).toFixed(0) + "k", xl: [P.x[0], L.S, P.x[P.x.length - 1]].map(x => [x, Math.round(x).toLocaleString("en-IN")])});
+  $("legs").innerHTML = "Built on the " + esc(L.day.slice(0, 10)) + " close (red line), expiry " + esc(L.expiry.slice(0, 10)) + ": " + L.legs.map(([t, K, q], i) => `${q > 0 ? "buy" : "sell"} ${Math.abs(q)} ${K} ${t} at ${L.prices[i].toFixed(1)}`).join(", ") + `. Worst case ${rs(-L.worst_rs)}, best ${rs(L.best_rs)} per lot of ${O.lot}. An illustration of the payoff, not a trade.`;
+}
+$("opk").addEventListener("change", drawPay); $("slide").addEventListener("input", drawPay);
+const COLS = {condor: "--slate", iron_fly: "--amber", trend_spread: "--red", trend_fly: "--meta"};
+function drawEq() {
+  const ks = Object.keys(DEC);
+  lines($("eq"), ks.map(k => ({x: DEC[k].r.map((_, i) => i), y: cum(DEC[k].r), c: css(COLS[k] || "--ink")})), {fy: v => v.toFixed(0) + "R", xl: yearTicks(DEC[ks[0]].d)});
+  $("eqleg").innerHTML = ks.map(k => `<span><i style="background:${css(COLS[k] || "--ink")}"></i>${esc(DEC[k].name)} ${fR(cum(DEC[k].r).at(-1), 1)}</span>`).join("");
+}
+{
+  const kinds = [...new Set(O.grid.map(g => g.kind))], cols = [...new Set(O.grid.map(g => g.w + "|" + g.entry))];
+  const mx = Math.max(...O.grid.map(g => Math.abs(g.mean)));
+  const cell = g => { const a = Math.min(Math.abs(g.mean) / mx, 1), c = g.mean >= 0 ? "15,123,63" : "194,24,31"; return `<td class="c" style="background:rgba(${c},${(0.08 + a * 0.5).toFixed(2)})">${fR(g.mean)}<br><small class="note">${Math.round((g.dsr || 0) * 100)}%</small></td>`; };
+  $("ogrid").innerHTML = `<tr><th class="name">Structure</th>${cols.map(c => { const [w, e] = c.split("|"); return `<th>${w}-pt wing<br>${e === "start" ? "first day" : "2 days before expiry"}</th>`; }).join("")}</tr>` +
+    kinds.map(k => `<tr><td class="name">${esc(O.grid.find(g => g.kind === k).name)}</td>${cols.map(c => { const g = O.grid.find(g => g.kind === k && g.w + "|" + g.entry === c); return g ? cell(g) : "<td>—</td>"; }).join("")}</tr>`).join("");
+}
+
+// ---------- basket
+function drawB() {
+  const d = B.declared, g = s => { let v = 100; return s.map(r => v *= 1 + r); };
+  const ser = [{x: d.net.map((_, i) => i), y: g(d.net), c: css("--red"), w: 2.5}, {x: d.bench.map((_, i) => i), y: g(d.bench), c: css("--slate")}];
+  if (B.desk && B.desk.net) ser.push({x: B.desk.net.map((_, i) => i), y: g(B.desk.net), c: css("--amber"), w: 1.5});
+  lines($("beq"), ser, {zero: false, fy: v => v.toFixed(0), xl: yearTicks(d.m)});
+  $("bleg").innerHTML = `<span><i style="background:${css("--red")}"></i>Declared basket ${g(d.net).at(-1).toFixed(0)}</span><span><i style="background:${css("--slate")}"></i>Nifty ${g(d.bench).at(-1).toFixed(0)}</span>` + (B.desk && B.desk.net ? `<span><i style="background:${css("--amber")}"></i>Walk-forward pick ${g(B.desk.net).at(-1).toFixed(0)}</span>` : "");
+  const c = B.current;
+  $("bnote").textContent = `${d.n} months after costs, ${B.first} to ${B.last}. The basket made ${fP(B.grid.find(x => x.kind + "/" + x.top + "/" + x.look === d.variant).cum)} against ${fP(d.bench.reduce((v, r) => v * (1 + r), 1) - 1)} for the Nifty. The app keeps a practice basket of ${c ? c.held.length : 20} stocks; its names stay in the app, not on this page.`;
+}
+{
+  const g = B.grid;
+  $("bgrid").innerHTML = `<tr><th class="name">Setting</th><th>Months</th><th>A month vs Nifty</th><th>Beat Nifty</th></tr>` + g.map(x => `<tr><td class="name">${esc(x.name)}, top ${x.top}, ${x.look} mo</td><td>${x.n}</td><td class="${x.mean >= 0 ? "pass" : "fail"}">${fP(x.mean, 2)}</td><td>${Math.round(x.beat * 100)}%</td></tr>`).join("");
+}
+
+// ---------- conflicts toy (same rules as conflicts.py)
+const BOOKS = {Intraday: [["TCS", -1], ["HDFCBANK", 1], ["ICICIBANK", 1]], Swing: [["INFY", 1], ["SBIN", 1], ["AXISBANK", 1]], Basket: [["TCS", 1], ["INFY", 1], ["KOTAKBANK", 1], ["BHARTIARTL", 1]], "Options lab": [["NIFTY", -1]]};
+const SEC = {TCS: "IT", INFY: "IT", HDFCBANK: "Banks", ICICIBANK: "Banks", SBIN: "Banks", AXISBANK: "Banks", KOTAKBANK: "Banks", BHARTIARTL: "Telecom"};
+$("books").innerHTML = Object.entries(BOOKS).map(([b, ps]) => `<div class="book"><h3>${esc(b)}</h3>${ps.map(([s, d], i) => `<label><input type="checkbox" checked id="cf_${b.replace(/\W/g, "")}_${i}" data-b="${esc(b)}" data-s="${s}" data-d="${d}"> ${d > 0 ? "Long" : "Short"} ${s === "NIFTY" ? "Nifty (bear call spread)" : s}</label>`).join("")}</div>`).join("");
+function check() {
+  const pos = [...document.querySelectorAll("#books input:checked")].map(e => ({b: e.dataset.b, s: e.dataset.s, d: +e.dataset.d}));
+  const out = [], st = pos.filter(p => p.s !== "NIFTY"), by = {};
+  st.forEach(p => (by[p.s] = by[p.s] || []).push(p));
+  for (const [s, ps] of Object.entries(by)) {
+    const L = [...new Set(ps.filter(p => p.d > 0).map(p => p.b))], S = [...new Set(ps.filter(p => p.d < 0).map(p => p.b))];
+    if (L.length && S.length) out.push(["--down", "Opposite bets", `${s}: long in ${L.join(", ")}, short in ${S.join(", ")}. Together they mostly pay costs.`]);
+    if (L.length > 1) out.push(["--amber", "Same bet twice", `${s}: long in ${L.length} books (${L.join(", ")}). One bad day hits every book.`]);
+  }
+  const u = {}; st.forEach(p => u[p.s + p.d] = p);
+  const longs = Object.values(u).filter(p => p.d > 0), sc = {};
+  longs.forEach(p => (sc[SEC[p.s]] = sc[SEC[p.s]] || []).push(p.s));
+  for (const [k, ss] of Object.entries(sc)) if (longs.length >= 3 && ss.length >= 3 && ss.length / longs.length > 0.3) out.push(["--amber", "Crowded industry", `${k}: ${ss.length} of ${longs.length} long stock positions (${ss.join(", ")}).`]);
+  const net = Object.values(u).reduce((a, p) => a + Math.sign(p.d), 0);
+  pos.filter(p => p.s === "NIFTY").forEach(p => net && out.push(["--meta", "Worth knowing", `${p.b} leans ${p.d > 0 ? "up" : "down"} on the Nifty, ${(net > 0) === (p.d > 0) ? "like" : "against"} the stock books (net ${Math.abs(net)} ${net > 0 ? "long" : "short"}): ${(net > 0) === (p.d > 0) ? "both win or lose together on a market move." : "a partial hedge, not a conflict."}`]));
+  $("cfind").innerHTML = out.length ? out.map(([c, t, x]) => `<div class="find" style="border-color:${css(c)}"><b style="color:${css(c)}">${t}</b> · ${esc(x)}</div>`).join("") : `<div class="find">No book bets against another, and nothing is taken twice.</div>`;
+}
+$("books").addEventListener("change", check);
+
+// ---------- deflated Sharpe calculator (same formula as research.deflated_sharpe)
+const ncdf = x => { const t = 1 / (1 + 0.2316419 * Math.abs(x)), d = 0.3989423 * Math.exp(-x * x / 2), p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return x > 0 ? 1 - p : p; };
+const ninv = p => { const a = [-39.6968302866538, 220.946098424521, -275.928510446969, 138.357751867269, -30.6647980661472, 2.50662827745924], b = [-54.4760987982241, 161.585836858041, -155.698979859887, 66.8013118877197, -13.2806815528857], c = [-0.00778489400243029, -0.322396458041136, -2.40075827716184, -2.54973253934373, 4.37466414146497, 2.93816398269878], d = [0.00778469570904146, 0.32246712907004, 2.445134137143, 3.75440866190742], q = Math.min(Math.max(p, 1e-12), 1 - 1e-12); let r, x; if (q < 0.02425) { r = Math.sqrt(-2 * Math.log(q)); return (((((c[0] * r + c[1]) * r + c[2]) * r + c[3]) * r + c[4]) * r + c[5]) / ((((d[0] * r + d[1]) * r + d[2]) * r + d[3]) * r + 1); } if (q > 1 - 0.02425) { r = Math.sqrt(-2 * Math.log(1 - q)); return -(((((c[0] * r + c[1]) * r + c[2]) * r + c[3]) * r + c[4]) * r + c[5]) / ((((d[0] * r + d[1]) * r + d[2]) * r + d[3]) * r + 1); } x = q - 0.5; r = x * x; return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * x / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1); };
+function dsr(sr, n, N) { const s0 = 1 / Math.sqrt(n - 1), g = 0.5772156649, em = N > 1 ? s0 * ((1 - g) * ninv(1 - 1 / N) + g * ninv(1 - 1 / (N * Math.E))) : 0, se = Math.sqrt(Math.max(1 + 0.5 * sr * sr, 1e-9) / (n - 1)); return ncdf((sr - em) / se); }
+{
+  const r = DEC.condor.r, m = r.reduce((a, b) => a + b, 0) / r.length, sd = Math.sqrt(r.reduce((a, b) => a + (b - m) ** 2, 0) / (r.length - 1));
+  $("dm").value = m.toFixed(3); $("ds").value = sd.toFixed(2); $("dn").value = r.length; $("dt").value = O.n_trials;
+}
+function drawDsr() {
+  const m = +$("dm").value, s = +$("ds").value, n = +$("dn").value, N = +$("dt").value, p = dsr(m / s, n, N);
+  $("dmv").textContent = fR(m); $("dsv").textContent = s.toFixed(2) + "R"; $("dnv").textContent = n; $("dtv").textContent = N;
+  $("dsr").textContent = Math.round(p * 100) + "%"; $("dsr").className = "big " + (p >= 0.9 ? "pass" : "fail");
+}
+["dm", "ds", "dn", "dt"].forEach(i => $(i).addEventListener("input", drawDsr));
+
+// ---------- Monte Carlo
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+function drawMC() {
+  const r = DEC.condor.r, n = r.length, paths = [], ends = [];
+  for (let k = 0; k < 200; k++) { const p = []; let s = 0; for (let i = 0; i < n; i++) { s += r[Math.floor(rnd() * n)]; p.push(s); } paths.push(p); ends.push(s); }
+  ends.sort((a, b) => a - b);
+  const ser = paths.map(p => ({x: p.map((_, i) => i), y: p, c: css("--meta"), w: 1, op: 0.18}));
+  ser.push({x: r.map((_, i) => i), y: cum(r), c: css("--red"), w: 2.5});
+  lines($("mc"), ser, {fy: v => v.toFixed(0) + "R"});
+  const p5 = ends[Math.floor(0.05 * ends.length)];
+  $("mcn").innerHTML = `Worst 5% end at <b class="${p5 > 0 ? "pass" : "fail"}">${fR(p5, 1)}</b>; the real record (red) ended at ${fR(cum(r).at(-1), 1)}.`;
+}
+$("mcb").addEventListener("click", drawMC);
+
+function all() { drawPipe(); drawPay(); drawEq(); drawB(); check(); drawDsr(); drawMC();
+  const c = (D.cards || []).find(c => c.key === "o_condor"); if (c && $("c1s")) lines($("c1s"), [{x: c.back.curve.map((_, i) => i), y: c.back.curve, c: css("--slate")}], {fy: v => v.toFixed(0)}); }
+const ro = new ResizeObserver(() => { drawPay(); drawEq(); drawB(); drawMC(); }); ["payoff", "eq", "beq", "mc"].forEach(i => ro.observe($(i)));
+all();
+}
+</script>
+</body>
+</html>
