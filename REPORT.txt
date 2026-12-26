@@ -1,0 +1,3 @@
+weekdays tried=645 option days=610 rows=166474 unparsed=0
+first=2024-07-08 last=2026-12-24
+expiries=131 sectors=200
