@@ -59,6 +59,10 @@ def main():
     print(f"general user: {len(tabs)} tabs · {txt.count('data-tip=')} hover notes", flush=True)
     if cd.PERSONAL in txt or "Personal-use picks" in txt:
         fails.append("general user sees personal-use picks")
+    if 'data-book="Order flow"' not in txt or not any("Order-flow engine" in x for x in exp):
+        fails.append("the order-flow engine's cards or side-by-side table are missing from Proof cards")
+    if '<span class="pc-book">Order flow</span><b>' in txt:
+        fails.append("general user sees order-flow picks")
 
     # friend preview PIN: picks on, still the general tabs
     at.text_input(key="friend_pin").input("wrong")
@@ -99,6 +103,8 @@ def main():
         fails.append(f"admin tabs {tabs} != {want_a}")
     if "Personal-use picks" not in _texts(at):
         fails.append("admin does not see the personal-use picks")
+    if '<span class="pc-book">Order flow</span><b>' not in _texts(at):
+        fails.append("admin does not see the order-flow practice picks")
     print(f"admin: {len(tabs)} tabs", flush=True)
 
     # Swing mode (the switch at the top, kept in the address as ?mode=swing): its own tabs, intraday tabs hidden

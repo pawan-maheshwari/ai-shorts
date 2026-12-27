@@ -26,7 +26,7 @@ def _fresh_local_modules():
     """Streamlit Cloud keeps imported helper modules in memory across redeploys, so an update can run new
     app.py against old store/agents code. Reload any local module whose file changed since it was loaded."""
     here = os.path.dirname(os.path.abspath(__file__))
-    for name in ("access", "carbon", "cheetah_engine", "store", "models", "exitpick", "research", "learning", "loop", "nse_mcp", "agents", "desk", "premarket", "postmarket", "morning", "swing", "swing_proof", "swing_mode", "indstocks", "gold", "validation", "options_lab", "basket", "conflicts", "cards"):  # dependency order; every local module app.py imports must be listed (tests check)
+    for name in ("access", "carbon", "cheetah_engine", "store", "models", "exitpick", "research", "learning", "loop", "nse_mcp", "agents", "desk", "premarket", "postmarket", "morning", "swing", "swing_proof", "swing_mode", "indstocks", "gold", "validation", "options_lab", "basket", "conflicts", "orderflow", "cards"):  # dependency order; every local module app.py imports must be listed (tests check)
         mod = sys.modules.get(name)
         path = os.path.join(here, name + ".py")
         if mod is None or not os.path.exists(path):
@@ -60,6 +60,7 @@ import options_lab as ol  # noqa: E402
 import basket as bk  # noqa: E402
 import conflicts as cf  # noqa: E402
 import cards as cd  # noqa: E402
+import orderflow as of  # noqa: E402
 from store import SUPABASE_SQL, MIGRATION_SQL, Store, StoreError, TABLE_ROLE, TRADE_DAYS, MEMORY_DAYS, EVENT_DAYS  # noqa: E402
 
 st.set_page_config(page_title="AIShorts Stock Lab (Beta)", page_icon="📈", layout="wide",
@@ -1533,6 +1534,7 @@ with tab_i:
         if not data:
             st.error("No data returned. Check the symbols or tap Refresh in a minute.")
             return
+        ss.of_data, ss.of_open = data, is_open          # read by the order-flow picks in 🧾 Proof cards
         if CFG.get("nse_live_bars") and not demo and is_open and nsemcp.CFG["enabled"]:
             # NSE Live snapshots each cycle → approximate bars for the minutes Yahoo has not delivered yet
             try:
@@ -4773,6 +4775,43 @@ def options_study_cached(demo, day):
     return ol.study(ch), {k: ol.latest(ch, k) for k in ol.KINDS}, src
 
 
+OF_URL = "https://raw.githubusercontent.com/pawan-maheshwari/ai-shorts/stocklab-orderbook/study/orderflow.json"
+
+
+@st.cache_data(ttl=3 * 3600, show_spinner=False, max_entries=2)
+def orderflow_study_cached(demo, day):
+    """The order-flow engine's side-by-side proof (study/orderflow.json on the stocklab-orderbook branch, written by
+    stocklab-orderflow-study.yml). Demo: the same study run on the demo bars."""
+    if demo:
+        data_, idx_ = intraday_history(True, tuple(symbols), day)
+        if not data_:
+            return None
+        bars_ = pd.concat([d_.assign(symbol=s_).rename_axis("ts").reset_index() for s_, d_ in data_.items()])
+        res_ = of.compare(bars_, rs.raw_signals(data_, idx_, 0.1), warm=1)
+        return dict(rows=json.loads(res_["table"].replace({np.nan: None}).to_json(orient="records")),
+                    n_tests=res_["n_tests"], notes={k: v for k, v in res_["notes"].items() if k != "months"})
+    try:
+        r_ = requests.get(OF_URL, timeout=20)
+        return r_.json() if r_.status_code == 200 else None
+    except Exception:
+        return None
+
+
+@st.cache_data(ttl=60, show_spinner=False, max_entries=4)
+def orderflow_depth_now(minute_key, syms):
+    """Live 5-level book for the order-flow picks (one INDstocks quotes call, cached a minute); {} without a token."""
+    tok_ = ind_token()
+    if not tok_:
+        return {}
+    try:
+        cl_ = ind.Client(tok_)
+        codes_ = ind.nse_codes(ind_instruments(f"{now_ist():%Y-%m-%d}"), list(syms))
+        q_ = cl_.depth(list(codes_.values()))
+        return {s_: of.parse_quote(c_, q_.get(c_)) for s_, c_ in codes_.items()}
+    except Exception:
+        return {}
+
+
 @st.cache_data(ttl=6 * 3600, show_spinner=False, max_entries=2)
 def basket_data_cached(demo, day):
     """Nifty 200 daily prices for the basket: the NSE bhavcopy copy on the stocklab-swing branch (one file, so the
@@ -4851,6 +4890,16 @@ if _TAB.get("pc") is not None:
                 _pos += [dict(book="Basket", symbol=s_, side=1) for s_ in _bcur["held"]]
         except Exception as e:
             _errs.append(f"basket ({type(e).__name__})")
+        # order-flow engine (trade flow + recorded order book), research only
+        _ofjs = None
+        try:
+            _ofjs = orderflow_study_cached(demo, _pc_day)
+            if _ofjs:
+                _cards += cd.orderflow(_ofjs)
+            else:
+                _errs.append("order-flow study (not published yet)")
+        except Exception as e:
+            _errs.append(f"order-flow study ({type(e).__name__})")
         if MODE != "swing":
             try:
                 _jl = (STORE.kv_get(smode.JOURNAL_KEY, []) or []) if not demo else []
@@ -4896,9 +4945,21 @@ if _TAB.get("pc") is not None:
             _swp = None
             if MODE == "swing" and SWD is not None and len(SWD.get("picks", [])):
                 _swp = SWD["picks"]
+            _ofp = []
+            if MODE != "swing" and st.session_state.get("of_data"):
+                try:
+                    _ofp = of.today_picks(st.session_state.of_data)
+                    _ofd = pd.Timestamp(now_ist()).tz_localize(None).date()
+                    _ofp = [x_ for x_ in _ofp if pd.Timestamp(x_["time"]).date() == _ofd or demo]
+                    if _ofp and st.session_state.get("of_open") and not demo:
+                        _dn = orderflow_depth_now(f"{now_ist():%Y%m%d%H%M}", tuple(sorted({x_["symbol"] for x_ in _ofp})))
+                        _ofp = of.today_picks(st.session_state.of_data, _dn)
+                        _ofp = [x_ for x_ in _ofp if pd.Timestamp(x_["time"]).date() == _ofd]
+                except Exception:
+                    _ofp = []
             _pp = cd.personal_picks(_cards, _olat, _bcur,
                                     (st.session_state.get("dash_today") or {}).get("top") if MODE != "swing" else None,
-                                    _swp)
+                                    _swp, flow=_ofp)
             st.markdown(cd.html_personal(_pp), unsafe_allow_html=True)
         elif IS_ADMIN:
             st.caption("Personal-use picks show only after a reviewer PIN or admin sign-in is set up, so that no "
@@ -4935,6 +4996,22 @@ if _TAB.get("pc") is not None:
                                           for (t_, K_, q_), p_ in zip(L_["legs"], L_["prices"]))
                                + f' — most it can lose ₹{L_["worst_rs"]:,.0f}, most it can make ₹{L_["best_rs"]:,.0f}, '
                                f'breakeven {", ".join(f"{b_:,}" for b_ in L_["breakevens"])}.')
+        if _ofjs and _pick in (None, "All", "Order flow"):
+            _ofn = _ofjs.get("notes") or {}
+            with st.expander("🔬 Order-flow engine beside the existing setups", expanded=False):
+                st.markdown(
+                    '<div class="sl note"><b>What this is.</b> The order-flow engine reads who is pushing: signed '
+                    'volume, flow toxicity (VPIN), price impact (Kyle\'s lambda), order-book imbalance across 5 levels, '
+                    'order-flow imbalance, the microprice, hidden buyers or sellers and orders pulled before price '
+                    'reaches them. Every row below is judged by the same proof gate, on the same unseen months, after '
+                    'the same costs, with every row counted when the result is deflated. NSE\'s full order-by-order '
+                    'feed is a licensed product (about ₹53 lakh a year), so the book side uses INDstocks\' free '
+                    '5-level depth, recorded every 5 seconds from now on.</div>', unsafe_allow_html=True)
+                st.caption(f"{_ofn.get('sessions', 0)} sessions · {_ofn.get('flow_signals', 0):,} trade-flow signals · "
+                           f"{_ofn.get('depth_days', 0)} recorded order-book days · {_ofjs.get('n_tests', 0)} tests "
+                           f"deflated together" + (f" · study run {str(_ofjs['made'])[:16].replace('T', ' ')} UTC"
+                                                   if _ofjs.get("made") else ""))
+                st.dataframe(cd.orderflow_table(_ofjs), hide_index=True, width="stretch")
         if IS_ADMIN and (_ost or _bcur):
             with st.expander("Every setting tested (admin)", expanded=False):
                 if _ost:
@@ -4949,8 +5026,9 @@ if _TAB.get("pc") is not None:
         st.markdown('<div class="sl note">How each idea is built and tested, step by step, with the two-year NSE study: '
                     '<a href="https://aishorts.biz/stock-lab-proof.html" target="_blank" rel="noopener">How Stock Lab tests '
                     'a trading idea</a>.</div>', unsafe_allow_html=True)
-        st.caption("Built from three agent skills: VectorBT India (costs, robustness), Vibe-Trading (option payoffs) and "
-                   "claude-trading-skills (verdicts, postmortem), inside Stock Lab's own proof gate. Educational tool, "
+        st.caption("Built from agent skills: VectorBT India (costs, robustness), Vibe-Trading (option payoffs, market "
+                   "microstructure for the order-flow engine) and claude-trading-skills (verdicts, postmortem), inside "
+                   "Stock Lab's own proof gate. Educational tool, "
                    "not investment advice; publishing calls or portfolios to the public needs SEBI registration.")
 
 
