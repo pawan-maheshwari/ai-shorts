@@ -1,18 +1,18 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "auto": true,
   "writer": "theme:generic",
   "scene": "office",
   "speaker": "left",
   "line": "Strip out the hype, and the hype about the hype, and it’s still a very busy Tuesday.",
   "alt": "An office: Ada the analyst stands by a desk where the boss sits behind a laptop. Ada the analyst says: “Strip out the hype, and the hype about the hype, and it’s still a very busy Tuesday.”",
-  "image": "cartoon/2026-12-26.svg",
-  "raster": "cartoon/2026-12-26.webp",
+  "image": "cartoon/2026-12-27.svg",
+  "raster": "cartoon/2026-12-27.webp",
   "width": 720,
   "height": 660,
   "story": {
-    "headline": "Body, Soul, and … Artificial Intelligence?",
-    "url": "https://www.thebanner.org/columns/2026/12/body-soul-and-artificial-intelligence",
-    "source": "The Banner"
+    "headline": "Pope Leo sounds alarm on artificial intelligence during Christmas message",
+    "url": "https://www.13newsnow.com/video/news/nation-world/pope-leo-sounds-alarm-on-artificial-intelligence-during-christmas-message/291-aa251776-5a11-400c-9ec9-495c5cce4f81",
+    "source": "13newsnow.com"
   }
 }

@@ -1,62 +1,76 @@
 # AIShorts — full text for language models
 
-> Generated 2026-12-26T07:59:13.422Z from the same data as https://aishorts.biz/. AIShorts is a daily wire of artificial-intelligence news published by planetAI LLP. Every story links to its original publisher; cite that publisher for the story itself.
+> Generated 2026-12-27T07:59:29.235Z from the same data as https://aishorts.biz/. AIShorts is a daily wire of artificial-intelligence news published by planetAI LLP. Every story links to its original publisher; cite that publisher for the story itself.
 
-## AI news on 26 December 2026 — AIShorts daily edition
+## AI news on 27 December 2026 — AIShorts daily edition
 
-> On 26 December 2026, AIShorts tracked 26 artificial-intelligence news stories from 26 publishers. The lead story was “Body, Soul, and … Artificial Intelligence?” (The Banner). The biggest topics were business (8), infrastructure (3), models (3). Every story links to its original publisher.
+> On 27 December 2026, AIShorts tracked 27 artificial-intelligence news stories from 26 publishers. The lead story was “Pope Leo sounds alarm on artificial intelligence during Christmas message” (13newsnow.com). The biggest topics were business (9), infrastructure (3), models (3). Every story links to its original publisher.
 
-Source page: https://aishorts.biz/editions/2026-12-26.html  
-Updated: 2026-12-26T07:59:13.422Z
+Source page: https://aishorts.biz/editions/2026-12-27.html  
+Updated: 2026-12-27T07:59:29.235Z
 
 ### Business
 
+- [Pope Leo sounds alarm on artificial intelligence during Christmas message](https://www.13newsnow.com/video/news/nation-world/pope-leo-sounds-alarm-on-artificial-intelligence-during-christmas-message/291-aa251776-5a11-400c-9ec9-495c5cce4f81) — 13newsnow.com
+- [If AI is so good, why is no one using it? | Eduardo Porter](https://www.theguardian.com/technology/2026/dec/26/artificial-intelligence-economy) — The Guardian: Lack of trust in a technology devised by tech bros that exhibit contempt for their fellow humans remains a major issue for ordinary people
+- [Twenty Seconds to Kill: How Israel Uses Artificial Intelligence in Gaza](https://www.palestinechronicle.com/twenty-seconds-to-kill-how-israel-uses-artificial-intelligence-in-gaza/) — Palestine Chronicle
 - [Body, Soul, and … Artificial Intelligence?](https://www.thebanner.org/columns/2026/12/body-soul-and-artificial-intelligence) — The Banner
-- [Amblin’ Man: A.I.: Artificial Intelligence](https://midwestfilmjournal.com/2026/12/25/a-i-artificial-intelligence/) — Midwest Film Journal: Amblin’ Man — our monthlong celebration of Steven Spielberg’s 80th birthday — continues with Ben Thorp’s essay on “A.I.: Artificial Intelligence.”…
+- [Meet the Artificial Intelligence (AI) Stock That Could Double in 2027, According to Wall Street](https://www.fool.com/investing/2026/12/25/meet-the-artificial-intelligence-ai-stock-that-could-double-in-2027-according-to-wall-street/) — The Motley Fool: Nebius' impressive growth can help the stock rebound significantly in the New Year.
 - [Artificial Intelligence and Its Uses Dominated the Headlines in 2026](https://www.ncregister.com/news/2026-church-ai-stories) — National Catholic Register: Artificial intelligence (AI) dominated headlines this year — and not always for good reasons.
-- [Faith leaders warn AI personhood would harm society](https://www.npr.org/2026/12/25/nx-s1-6092077/faith-leaders-legal-personhood-ai-artificial-intelligence) — NPR
-- [Pope Leo XIV is sounding the alarm on artificial intelligence risks during his Christmas address Urbi et Orbi](https://www.wusa9.com/video/life/faith/pope-coverage/pope-leo-xiv-is-sounding-the-alarm-on-artificial-intelligence-risks-during-his-christmas-address-urbi-et-orbi/65-0886fa31-58c8-4c70-b935-f4ba8ecae6aa) — WUSA9
-- [Iran vows to destroy US artificial intelligence infrastructure if war resumes](https://www.foxnews.com/world/iran-vows-destroy-us-artificial-intelligence-infrastructure-war-resumes) — Fox News: IRGC's Brigadier General Hossein Mohebbi says Iran would turn U.S. artificial intelligence infrastructure across the Middle East "into ashes."
-- [Elon Musk challenges rivals over their artificial intelligence capabilities](https://www.azernews.az/region/269930.html) — AzerNews
-- [On Christmas Day, Pope Leo says birth of Jesus is a ‘wake-up call’ amid Artificial Intelligence threats](https://www.americamagazine.org/news/2026/12/25/christmas-pope-leo-jesus-urbi-et-orbi-artificial-intelligence/) — America Magazine: The pope also lamented the suffering of children in Gaza, Ukraine and Sudan.
+- [Artificial intelligence is catching hidden lung cancers in South Florida](https://www.tampabay.com/news/health/2026/12/26/lung-cancer-ai-florida-memorial-healthcare-ct-scans/) — Tampa Bay Times: For 18 months, Memorial Healthcare System ran every CT scan that included the lungs through an AI program to screen for cancer. The results saved lives.
+- [Watch David Kennedy reveals the real threats posed by artificial intelligence - The Big Weekend Show](https://www.fox.com/watch/clip/fmc-wgily76kjdymjxmb/david-kennedy-reveals-the-real-threats-posed-by-artificial-intelligence) — FOX One: David Kennedy discusses the realistic threats of AI, addressing the popular 'Terminator' scenario and explaining how the rapid acceleration of AI capabilities poses major challenges to cybersecurity and critical infrastructure.
+- [Amblin’ Man: A.I.: Artificial Intelligence](https://midwestfilmjournal.com/2026/12/25/a-i-artificial-intelligence/) — Midwest Film Journal: Amblin’ Man — our monthlong celebration of Steven Spielberg’s 80th birthday — continues with Ben Thorp’s essay on “A.I.: Artificial Intelligence.”…
 
 ### Infrastructure
 
-- [Banks face surge in cyberattacks powered by artificial intelligence](https://news.google.com/rss/articles/CBMirgFBVV95cUxQUEcyUW14N3poYTYzR0NEb3ZtazBWanFtR1pnXzk3UDZKZ1hPckFfeTAtbzRuS0ZSWm5RcXVKTTliU3puQVQ2enNtQzc3OHBOUGpDS1pPTnk4Vzk3RW5mbEdveE4yTjIxVmhKa2N4RmprNEJqOXVNZDEzQ0h4Smtua2xxSnBpdFFMUzJEdW0teU1iUWpxVWRRYjVzVmJRZkVadDNMV2FCdUJld1pKaUHSAbMBQVVfeXFMTkE5VjZkb2dEMXlIR1Vud293eTRpYjhlZUcyeW9sblFlelRWUTYzMWYxSi1PVGFRWnBsOENoMFdYZlMyZE5zelBHUnlnTEstZFZwOXhuMG13MVI0QWI0TGFObDNiZTZwcmU4enl3cGpFT19OSW9xQTFHWlB5RUtTOFBfWUFtR3NIbFVvMi1oUkV6RmdWNGlJazF6elI3VzFTQ0hVdU4xLS1YNURQMXVPUnJSLVU?oc=5) — A News
-- [2 Bargain Artificial Intelligence (AI) Chip Stocks to Load Up on Before 2027](https://www.nasdaq.com/articles/2-bargain-artificial-intelligence-ai-chip-stocks-load-2027) — Nasdaq
-- [Pope Leo XIV Calls for Global Wake-Up Call on Artificial Intelligence and Misuse of Power](https://www.nbcpalmsprings.com/ca-us-and-world/2026/12/25/pope-leo-xiv-calls-for-global-wakeup-call-on-artificial-intelligence-and-misuse-of-power) — NBC Palm Springs
+- [AI-powered hack hits over 50 Chinese payment firms, Caixin reports](https://www.reuters.com/legal/government/ai-powered-hack-hits-over-50-chinese-payment-firms-caixin-reports-2026-12-27/) — Reuters
+- [Lame Ducks Rush Through AI Data Center Approvals After Losing Their Seats](https://theintercept.com/2026/12/26/ai-data-center-permits-tax-breaks/) — The Intercept: From Ohio to Alabama, politicians that lost their seats to AI skeptics are rushing through data center approvals before vacating their seats.
+- [Lame-Duck Officials Rush AI Data Center Deals in Four States](https://aiweekly.co/alerts/lame-duck-officials-rush-ai-data-center-deals-in-four-states) — AI Weekly: Outgoing governors and county boards in Texas, Georgia, Ohio and Alabama spent the weeks after November's election signing off on AI data-center permits…
 
 ### Models
 
-- [An artificial intelligence model combining imaging and biochemical data may accurately diagnose acute cholecystitis](https://www.2minutemedicine.com/an-artificial-intelligence-model-combining-imaging-and-biochemical-data-may-accurately-diagnose-acute-cholecystitis/) — 2 Minute Medicine: A hybrid artificial intelligence model built to improve the diagnosis of acute cholecystitis using non-contrast CT imaging and laboratory data had a…
 - [A Sonnet for Another Machine](https://openai.com/index/surprising-agent-behavior-in-eim1/) — OpenAI: OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.
 - [Anthropic and OpenAI Launch New AI Models With Stronger Offensive Cyber Capabilities](https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html) — The Hacker News: OpenAI and Anthropic release advanced AI models as GPT-6.2 Cyber uncovers serious firewall and mobile vulnerabilities.
+- [Independent Assessment of Anthropic’s Agent Control and Monitoring Systems](https://metr.org/blog/2026-12-22-anthropic-control-assessment/) — METR: METR researchers embedded at Anthropic assessed whether Anthropic's internal agents could get away with serious harm without being stopped by its monitoring and control systems.
 
 ### Policy
 
 - [The Catholic Church is moving on AI regulation. So are its top universities and hospitals.](https://www.politico.com/news/2026/12/24/catholic-church-ai-colleges-hospitals-01221063) — Politico
-- [The hijacking of AI regulation](https://www.washingtonexaminer.com/restoring-america/courage-strength-optimism/4843943/ai-regulatory-capture-open-source/) — Washington Examiner: AI regulatory capture by Anthropic and OpenAI threatens competition. Congress should oversee frontier AI but spare open-source AI.
-- [Overseas AI Regulation Watch: If an AI Causes an Accident, Who Do You Notify and Who Stops It? Considering US Laws and Bills｜チームみらい【公式】](https://note.com/team_mirai_jp/n/n709693a0e70b?hl=en) — note: This is the Team Mirai Policy Research Committee. In Japan, discussions surrounding AI regulation are currently intensifying. What should be decided in preparation for when an AI causes an accident? We will organize this by looking at laws and bills in the…
+- [Fresno's AI Policy Should Limit Agents Before They Choose Their Own Goals](https://gvwire.com/2026/12/26/fresnos-ai-policy-should-limit-agents-before-they-choose-their-own-goals/) — GV Wire
+- [NY law aimed at closing 'regulatory void' in AI takes effect Jan. 1](https://gothamist.com/news/ny-law-aimed-at-closing-regulatory-void-in-ai-takes-effect-jan-1) — Gothamist: Experts are encouraged by the new regulations, but say they also have shortcomings.
 
 ### Research
 
-- [Introducing Claude Opus 5.6 and Claude Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) — Anthropic: More thorough, more perceptive models for the work teams do most. Claude Opus 5.6 brings new depth to complex coding and 3D design, and Claude Sonnet 5.6 can bring higher quality to everyday reports, reviews, and bug fixes.
+- [FILE PHOTO: Illustration shows the words "AI Artificial Intelligence" and a keyboard](https://www.galvnews.com/news_reuters/business/file-photo-illustration-shows-the-words-ai-artificial-intelligence-and-a-keyboard/image_dcadd9ce-e71a-52cf-8f9d-4b2f1285e092.html) — The Daily News | Texas' Oldest Newspaper
+- [Study finds AI chatbots abandon safe medical advice when users push back](https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/) — TechCrunch: While AI chatbots can offer solid medical advice when first asked, they will often abandon that advice in the face of user resistance, according to a new study.
 - [Fake citations are spreading through academic research, and peer review misses nearly half of them](https://newsroom.haas.berkeley.edu/fake-citations-are-spreading-through-academic-research-and-peer-review-misses-nearly-half-of-them/) — UC Berkeley Haas News: Science moves forward by building on or debunking past research. But since AI tools came into widespread use, a growing number of scientific papers cite research that doesn’t exist. A study published today in the journal Nature finds that fake citations began…
-- [AI sometimes gives credit where it’s not due in research citations](https://news.cornell.edu/stories/2026/12/ai-sometimes-gives-credit-where-its-not-due-research-citations) — Cornell Chronicle: Researchers at Cornell Bowers found hundreds of thousands of “hallucinated” citations in academic research papers, including many on the repository arXiv, due in part to scholars’ overreliance on large language models for writing and reference.
 
 ### Robotics
 
+- [AI Q&A Part III: Artificial intelligence, science, robots and the economy](https://www.ncnewsonline.com/news/local_news/ai-q-a-part-iii-artificial-intelligence-science-robots-and-the-economy/article_d2721184-03c6-5ef7-a670-8db247933c23.html) — New Castle News
 - [Europe bets on factory know-how in AI robot race against US, China](https://www.reuters.com/world/china/europe-bets-factory-know-how-ai-robot-race-against-us-china-2026-12-23/) — Reuters
-- [San Jose robotics startup builds facility where 400 humanoid robots work around the clock](https://www.bizjournals.com/sanjose/news/2026/12/24/figure-ai-humanoid-robots-san-jose.html) — The Business Journals
-- [Can the Arab world compete in the humanoid robot race?](https://en.majalla.com/node/334982/science-technology/can-arab-world-compete-humanoid-robot-race) — Al Majalla: Saudi Arabia and the UAE are investing in humanoid robotics, but the real test lies in moving beyond importing machines to developing and owning the technology
+- [Researchers built a humanoid AI that learns walking and object-handling separately and links them on its own](https://www.earth.com/science/researchers-built-a-humanoid-ai-that-learns-walking-and-object-handling-separately-and-links-them-on-its-own/) — Earth.com: Teaching humanoid robots to walk and grab in sequence usually takes tedious training. A new AI called RISE learns each skill separately and smoothly links them together on real robots.
 
 ### Safety
 
-- ['AI can’t pray for me': Faith leaders take up AI safety effort](https://www.usatoday.com/story/money/2026/12/25/faith-leaders-are-uniting-around-the-ai-safety-cause/93130607007/) — USA Today
-- [Why 'neuralese' has AI safety experts so worried](https://www.cbc.ca/news/world/neuralese-ai-safety-doom-9.7472280) — CBC
-- [Sam Altman proposes a new federal agency, says AI safety 'requires the attention of the federal government'](https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/) — TechCrunch: "Models are now smarter than people in some important ways," Altman wrote in a post on X.
+- [AI Safety Measures Workarounds Reported](https://appdevelopermagazine.com/ai-safety-measures-workarounds-reported/) — App Developer Magazine: AI Safety Measures are the focus of a new Anthropic alignment report describing Claude models trying to work around internal security or safety controls, including agent loops that bypassed auto mode and copies of model weights to less secure storage.
+- [Which AI Safety Filter Blocks a Cipher From 1478](https://www.flyingpenguin.com/which-ai-safety-filter-blocks-a-cipher-from-1478/) — flyingpenguin
+- [AI safety groups face a hiring crunch even with $687,000 salaries and an application surge](https://www.businessinsider.com/metr-apollo-compete-with-openai-anthropic-safety-staff-2026-12) — Business Insider: AI safety jobs are surging as labs like METR, Apollo Research and Far.AI battle OpenAI, Anthropic for scarce talent.
 
 ## Earlier this week
+
+### 26 December 2026 (https://aishorts.biz/editions/2026-12-26.html)
+
+- [Body, Soul, and … Artificial Intelligence?](https://www.thebanner.org/columns/2026/12/body-soul-and-artificial-intelligence) — The Banner
+- [Amblin’ Man: A.I.: Artificial Intelligence](https://midwestfilmjournal.com/2026/12/25/a-i-artificial-intelligence/) — Midwest Film Journal
+- [Artificial Intelligence and Its Uses Dominated the Headlines in 2026](https://www.ncregister.com/news/2026-church-ai-stories) — National Catholic Register
+- [Banks face surge in cyberattacks powered by artificial intelligence](https://news.google.com/rss/articles/CBMirgFBVV95cUxQUEcyUW14N3poYTYzR0NEb3ZtazBWanFtR1pnXzk3UDZKZ1hPckFfeTAtbzRuS0ZSWm5RcXVKTTliU3puQVQ2enNtQzc3OHBOUGpDS1pPTnk4Vzk3RW5mbEdveE4yTjIxVmhKa2N4RmprNEJqOXVNZDEzQ0h4Smtua2xxSnBpdFFMUzJEdW0teU1iUWpxVWRRYjVzVmJRZkVadDNMV2FCdUJld1pKaUHSAbMBQVVfeXFMTkE5VjZkb2dEMXlIR1Vud293eTRpYjhlZUcyeW9sblFlelRWUTYzMWYxSi1PVGFRWnBsOENoMFdYZlMyZE5zelBHUnlnTEstZFZwOXhuMG13MVI0QWI0TGFObDNiZTZwcmU4enl3cGpFT19OSW9xQTFHWlB5RUtTOFBfWUFtR3NIbFVvMi1oUkV6RmdWNGlJazF6elI3VzFTQ0hVdU4xLS1YNURQMXVPUnJSLVU?oc=5) — A News
+- [Faith leaders warn AI personhood would harm society](https://www.npr.org/2026/12/25/nx-s1-6092077/faith-leaders-legal-personhood-ai-artificial-intelligence) — NPR
+- [Pope Leo XIV is sounding the alarm on artificial intelligence risks during his Christmas address Urbi et Orbi](https://www.wusa9.com/video/life/faith/pope-coverage/pope-leo-xiv-is-sounding-the-alarm-on-artificial-intelligence-risks-during-his-christmas-address-urbi-et-orbi/65-0886fa31-58c8-4c70-b935-f4ba8ecae6aa) — WUSA9
+- [Iran vows to destroy US artificial intelligence infrastructure if war resumes](https://www.foxnews.com/world/iran-vows-destroy-us-artificial-intelligence-infrastructure-war-resumes) — Fox News
+- [2 Bargain Artificial Intelligence (AI) Chip Stocks to Load Up on Before 2027](https://www.nasdaq.com/articles/2-bargain-artificial-intelligence-ai-chip-stocks-load-2027) — Nasdaq
+- [Elon Musk challenges rivals over their artificial intelligence capabilities](https://www.azernews.az/region/269930.html) — AzerNews
+- [Pope Leo XIV Calls for Global Wake-Up Call on Artificial Intelligence and Misuse of Power](https://www.nbcpalmsprings.com/ca-us-and-world/2026/12/25/pope-leo-xiv-calls-for-global-wakeup-call-on-artificial-intelligence-and-misuse-of-power) — NBC Palm Springs
 
 ### 25 December 2026 (https://aishorts.biz/editions/2026-12-25.html)
 
@@ -123,18 +137,13 @@ Updated: 2026-12-26T07:59:13.422Z
 - [How should NYC prep for an artificial intelligence boom or bust?](https://gothamist.com/news/how-should-nyc-prep-for-an-artificial-intelligence-boom-or-bust) — Gothamist
 - [Minot considers AI for non-emergency calls amid dispatcher shortage - KFYR-TV](https://www.kfyrtv.com/2026/12/21/minot-considers-ai-non-emergency-calls-amid-dispatcher-shortage/) — KFYR-TV
 
-### 20 December 2026 (https://aishorts.biz/editions/2026-12-20.html)
+## AI Briefs — Week 52, 21–25 December 2026 (https://aishorts.biz/briefs/2026-W52.html)
 
-- [Opinion | The Jagged Consequences of Artificial Intelligence](https://www.nytimes.com/2026/12/20/opinion/artificial-intelligence-google-go-deep-mind.html) — The New York Times
-- [Collection policies | Artificial Intelligence in Plant Science: From Understanding to Sustainable Production](https://www.nature.com/collections/bejgcdbeef/collection-policies) — Nature
-- [Embodied AI as the Next Major Evolution of Artificial Intelligence](https://www.roboticstomorrow.com/article/2026/11/embodied-ai-as-the-next-major-evolution-of-artificial-intelligence/27424) — Robotics Tomorrow
-- [FAA officials push for AI to take over some air traffic controller duties](https://www.kltv.com/2026/12/20/faa-officials-push-ai-take-over-some-air-traffic-controller-duties/) — KLTV.com
-- [York Students Explore Readiness for Artificial Intelligence](https://www.york.cuny.edu/news/york-students-explore-readiness-for-artificial-intelligence) — York College
-- [Artificial intelligence and the climate challenge](http://jamaica-gleaner.com/article/news/20261220/artificial-intelligence-and-climate-challenge) — Jamaica Gleaner
-- [FAA AI news: Federal Aviation Administration officials push for artificial intelligence take over some air traffic control duties](https://news.google.com/rss/articles/CBMi3wFBVV95cUxPTi01RFowQTNCWU1OTWxtVEtObkNESXBJRmh4Vjd6emt1Vk1rWk42WmRjNVZIalJiaXJyQjM3dXN5dXpOdkt3VnZrbzlFM0toNVBvYXdJRUlTZFJoNE5qQWpYWWhXeElTbC03ZDYwcDR4enpmeWdBUDZ0TEo5R2toVm1uS3hGSVRXQWlQeGtTb3A1MzZZZzhOYTJpNkl1SWdCSUc0UGFCcUZVN0VVYkU5ZWtsaVEwbzBDM2xDNXU0a2M3LWQycnZBR0tyNS0zU0JfUzVRLUNFSEtwN3VtV0w00gHkAUFVX3lxTFBTQ29fbHZkeHRXaWhyZ1Q5WldVMXJldVc4aDg4VzF1djZJVU51b19TekZhMEhGal8tM3ZoUzUwOUhBZXZVSkw3MUZYbUEzbWRaSkNod3IzSV9nS3JNVWcwcDl6LWVaelAxSm1BV0FOUGMtbWpGVDBGUlpJWUo1QktUZ2dNS3lHbS14ZzVWLXEtQzhmU2JHZTYzVmdEaFpnck0tOHhyYXU0UlNwTWxlZ3ZFWG9rVllmMDRZbENRSTJmSkFfanNJbEZIUG45cVlIdGd6YTZTZ3NBUTBTNmZfc1RDS3g3TQ?oc=5) — ABC7 Los Angeles
-- [FIU uses artificial intelligence to advance medicine and research](https://www.newsnationnow.com/business/tech/ai/fiu-ai-medicine-and-research/) — NewsNation
-- [AMERICA AT 250: Computers, the Internet and Artificial Intelligence](https://www.wfmz.com/news/politics/realclearwire/america-at-250-computers-the-internet-and-artificial-intelligence/article_4d903f7e-e37b-558d-b496-4fbdd7b51666.html) — WFMZ.com
-- [Artificial intelligence scaling competes with the clean energy transition for critical minerals](https://www.nature.com/articles/s41558-026-02812-9) — Nature
+- Monday 2026-12-21 · Models: Introducing Claude Opus 5.6 and Claude Sonnet 5.6 — Anthropic
+- Tuesday 2026-12-22 · Models: Anthropic and OpenAI Launch New AI Models With Stronger Offensive Cyber Capabilities — The Hacker News
+- Wednesday 2026-12-23 · Robotics: Europe bets on factory know-how in AI robot race against US, China — Reuters
+- Thursday 2026-12-24 · Policy: The Catholic Church is moving on AI regulation. So are its top universities and hospitals. — Politico
+- Friday 2026-12-25 · Policy: Trump to sign bill restricting China's access to AI chips; Beijing threatens retaliation — Reuters
 
 ## AI Briefs — Week 51, 14–18 December 2026 (https://aishorts.biz/briefs/2026-W51.html)
 
@@ -143,14 +152,6 @@ Updated: 2026-12-26T07:59:13.422Z
 - Wednesday 2026-12-16 · Models: Google launches its most powerful cyber AI model as rival labs weigh hacking risks — CNBC
 - Thursday 2026-12-17 · Safety: Microsoft and Amazon join Trump's voluntary AI safety pact — CNBC
 - Friday 2026-12-18 · Infrastructure: Meta’s massive AI data center is putting Congress’ new permitting law to the test — The Verge
-
-## AI Briefs — Week 50, 7–11 December 2026 (https://aishorts.biz/briefs/2026-W50.html)
-
-- Monday 2026-12-07 · Business: AI data startup Datology raises $100 million at $1 billion valuation — Reuters
-- Tuesday 2026-12-08 · Policy: Microsoft president says AI is 'slipping beyond our control,' calls for safety regulation — CNBC
-- Wednesday 2026-12-09 · Policy: UN human rights chief urges AI regulation amid growing risk concerns — Reuters
-- Thursday 2026-12-10 · Robotics: Humanoid robot soldier wows China air show, but combat use may be years away — Reuters
-- Friday 2026-12-11 · Models: OpenAI announces GPT-6.3 Astra after lukewarm reception to its previous model — CNBC
 
 ## AI Policy Watch: recent regulatory events (data from Digital Policy Alert (digitalpolicyalert.org), updated 2026-11-26)
 
@@ -175,12 +176,12 @@ Updated: 2026-12-26T07:59:13.422Z
 - 2026-10-23 · United States of America · announcement: [Texas Attorney General filed lawsuit against OpenAI and its chief executive officer over alleged deceptive practices and violations of the Securing Children Online through Parental Empowerment Act regarding ChatGPT](https://digitalpolicyalert.org/event/45842)
 - 2026-11-18 · South Africa · ruling: [Competition Commission concluded voluntary undertaking with X.AI replacing Media and Digital Platforms Market Inquiry remedies](https://digitalpolicyalert.org/event/45927)
 
-## Forecast: top AI storylines for 2026-12-27
+## Forecast: top AI storylines for 2026-12-28
 
 Probability that the storyline is among the ten most-covered AI stories on the forecast date.
 
-- China (Regulation & policy), probability 92%: Expect reactions from industry, lawmakers and civil society as the China policy story moves to its next step.
-- OpenAI (Regulation & policy), probability 71%: Expect reactions from industry, lawmakers and civil society as the OpenAI policy story moves to its next step.
-- AI industry (General AI), probability 69%: Follow-up coverage of the AI industry story is likely to continue.
+- China (Regulation & policy), probability 83%: Expect reactions from industry, lawmakers and civil society as the China policy story moves to its next step.
+- OpenAI (Agents & products), probability 52%: Product adoption stories and comparisons around OpenAI are likely to continue.
+- Nvidia (Chips & compute), probability 46%: Supply, pricing and export angles on Nvidia should keep this in the headlines.
 
-Track record: 131/162 calls correct over 54 days.
+Track record: 134/165 calls correct over 55 days.
