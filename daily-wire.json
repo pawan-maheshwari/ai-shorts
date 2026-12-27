@@ -3,6 +3,31 @@
   "note": "Newest strip first is fine but not required. Put images in daily-wire/ and set \"image\" to e.g. \"daily-wire/2026-11-06.png\". Leave \"image\" empty to show the text edition.",
   "strips": [
     {
+      "date": "2026-12-27",
+      "title": "The Launch to End All Launches",
+      "headline": "It Turns Out That Story About OpenAI's Agents Going Rogue and Creating a Daughter Was Kind of Bologna",
+      "source": "Futurism",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPcEdDUFNyMW5FdnF6YTl1STRacDZVMjZjd2hCSG9xdkRtWDM4SGoySlVNYVlWMWZTand2ek9xcWxkUDhmZHZnVENEbTBYVTJMSFB3WjczZ2Q5eXVkR0M3ZVBJLUs5VjNUQVVydlFwZENYZXNHc2g5dkFTWTI3U2JITHVTRjR2Q1BzdDVRMDRRYw?oc=5",
+      "image": "",
+      "alt": "",
+      "theme": "launch",
+      "auto": true,
+      "panels": [
+        {
+          "speaker": "Pinocchio",
+          "line": "This new AI feature changes everything!"
+        },
+        {
+          "speaker": "Pinocchio",
+          "line": "It also changes itself. Every hour. Without telling anyone."
+        },
+        {
+          "speaker": "Gandalf",
+          "line": "You shall not pass that launch without release notes."
+        }
+      ]
+    },
+    {
       "date": "2026-12-26",
       "title": "The Bug Slayer",
       "headline": "Iran threatens to attack US AI sites in Middle East if war resumes",
