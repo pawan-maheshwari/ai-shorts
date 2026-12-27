@@ -1,274 +1,264 @@
 {
-  "generated": "2026-12-26T21:18:52.519Z",
-  "forDate": "2026-12-28",
+  "generated": "2026-12-27T21:49:52.106Z",
+  "forDate": "2026-12-29",
   "window": {
-    "from": "2026-12-25T21:18:52.519Z",
-    "to": "2026-12-26T21:18:52.519Z"
+    "from": "2026-12-26T21:49:52.106Z",
+    "to": "2026-12-27T21:49:52.106Z"
   },
   "scanned": {
-    "stories": 756,
-    "outlets": 357,
+    "stories": 726,
+    "outlets": 331,
     "regions": [
-      "Community",
-      "North America",
-      "Asia-Pacific",
-      "Africa",
       "Global desks",
+      "Community",
+      "Asia-Pacific",
+      "North America",
+      "Africa",
+      "Europe",
       "South Asia",
-      "Europe"
+      "Middle East"
     ],
-    "storylines": 619
+    "storylines": 590
   },
   "definition": "Probability that the storyline is among the ten most-covered AI stories on the forecast date.",
   "predictions": [
     {
       "rank": 1,
-      "score": 0.6274,
-      "probability": 0.83,
+      "score": 0.4892,
+      "probability": 0.64,
       "confidence": "High",
-      "entity": "China",
-      "theme": "Regulation & policy",
-      "headline": "Trump says he will sign bill restricting China access to AI chips",
-      "outlook": "Expect reactions from industry, lawmakers and civil society as the China policy story moves to its next step.",
-      "signals": {
-        "outlets": 17,
-        "regions": [
-          "North America",
-          "Africa",
-          "Asia-Pacific"
-        ],
-        "stories": 18,
-        "momentum": 0.67,
-        "recent6h": 3,
-        "authority": 4.3,
-        "hnPoints": 0,
-        "nextStepCues": 2,
-        "arcDays": 3,
-        "calendar": null
-      },
-      "factors": {
-        "reach": 0.84,
-        "breadth": 0.5,
-        "momentum": 0.14,
-        "authority": 0.85,
-        "community": 0,
-        "nextStep": 0.67,
-        "arc": 1
-      },
-      "sig": [
-        "chip",
-        "china",
-        "trump",
-        "bill",
-        "sign",
-        "export",
-        "nvidia",
-        "access"
-      ],
-      "evidence": [
-        {
-          "title": "How Trump Eased G42’s Access to Nvidia AI Chips After the $500 Million UAE Crypto Deal",
-          "source": "fish4news.co.uk",
-          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1YYjBYQUdfWHQ3MnNLelhZN0ZhR0EwZzJrN21WVEs5NV9GQ0FOelNhRUZUc1djVnh3aU1ZdEdoTXRRYVBxUkl3M1JmN29xbWhkREtSV1J6Y3JuN1VlUm1hZWFETFo0TTYybjJ1czVNUGplZlZ5?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "What's actually in the AI chip bill Trump is about to sign? Things it would change, from China sales to your stock",
-          "source": "AOL.com",
-          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9rendPc1pHM2VSdWtONXVfN0o5MTY2aHVuZE1LUUMzWklDOW9nLUhaOEVwalZwS3o3WEV1Q1BpVXNWWjFmdGoyWHkza0poclhyMWZ3d3UtVUxKRFdMaG0wcUFnOTNlenU2ZC1ZeFhUTGZDQWx0NmlBUGlFNA?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "What's in the AI chip bill Trump plans to sign: 5 key changes for China exports, Nvidia and your portfolio",
-          "source": "Investor Junkie",
-          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPSTFRVFNGVWxZVHI1QjVtOVJFdjNZNm5LRnJ1SlFUNVcyRnJuQW1WcWI0SWJjam1zVVNrLXh2S0h0UWxzZ2dhV2RBc1gwWjVxSXFaN2swM0FZbENsZTRfY1J6N3FldlBVV2txUV9ud0R2bUU0a1VqNjh3VjBWN0Z6ME1OZTI?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Trump Won’t Veto Congress’s AI Chip Bill. Now China Is Warning of Economic “Chaos.”",
-          "source": "24/7 Wall St.",
-          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPQWRHSmstS045TDR1SU5jSHNDX0NMVE1kLWpia0lmV19yZ0QyMDBTU3pqOURCazBKT3kxZ1VOX19OVHdoZkwzUmdjZzlHNnE4dmJMX2hieGx2UlRuNnlCLXAyeEhpelQ0UVQwamhMYTc0VnlXTXRoZEp5NERWNExtd25jdEwwZmQ0Qk9sNnJDcGFVeTdyZF96ZEROSjJMQld0Z3ZsemJGUEJXZEhXTzJOTVItOGJOd1hfUFh2SHZn?oc=5",
-          "region": "North America"
-        }
-      ]
-    },
-    {
-      "rank": 2,
-      "score": 0.4215,
-      "probability": 0.52,
-      "confidence": "Medium",
-      "entity": "OpenAI",
-      "theme": "Agents & products",
-      "headline": "Amazon in Talks With Meta, OpenAI on Agent Access, Report Says",
-      "outlook": "Product adoption stories and comparisons around OpenAI are likely to continue.",
+      "entity": "Nvidia",
+      "theme": "Funding & markets",
+      "headline": "1 Artificial Intelligence (AI) Stock That Could Be Worth More Than Nvidia 5 Years From Now",
+      "outlook": "Market reaction, analyst notes and deal details around Nvidia are the likely next chapter.",
       "signals": {
         "outlets": 9,
         "regions": [
-          "South Asia",
-          "North America"
+          "North America",
+          "Europe",
+          "Asia-Pacific"
         ],
-        "stories": 10,
-        "momentum": 0.5,
-        "recent6h": 1,
-        "authority": 3,
-        "hnPoints": 4,
+        "stories": 20,
+        "momentum": 1.8,
+        "recent6h": 8,
+        "authority": 2.3,
+        "hnPoints": 0,
         "nextStepCues": 0,
         "arcDays": 3,
         "calendar": null
       },
       "factors": {
         "reach": 0.67,
-        "breadth": 0.33,
-        "momentum": 0,
-        "authority": 0.61,
-        "community": 0.23,
+        "breadth": 0.5,
+        "momentum": 0.62,
+        "authority": 0.45,
+        "community": 0,
         "nextStep": 0,
         "arc": 1
       },
       "sig": [
-        "meta",
-        "openai",
-        "amazon",
-        "shopping",
-        "agent",
-        "talk",
-        "google",
-        "store"
+        "stock",
+        "nvidia",
+        "anthropic",
+        "worth",
+        "buy",
+        "end",
+        "spacex",
+        "amazon"
       ],
       "evidence": [
         {
-          "title": "Amazon in Talks With Meta, OpenAI on Agent Access, Report Says",
-          "source": "The Information",
-          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOaGFHVDd1TlR5NlhJNUJ0OGpWOGNEZUpjM0lsWGpGZ3EzZUVrZlloQnRZdlRPcDA5ZmJWTUp0N1QxUUIydTJXVGFjZkNjdU5SeHF6Vk9vRmd0bTB6VnZ3RmRUcFJMS2NQLUJrRzJjQnBzT1pDVHdoX1J4NkJfMk84WkRXbExRUFliZGVpMjJ0YlBiTmJk?oc=5",
+          "title": "457 Reasons to Buy CrowdStrike Stock in 2027",
+          "source": "Barchart.com",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQRlhiYzczU1hVRjRQbUI3X0NPTFpiTkJwS3BpU2s3ZHYyaEdqMFpMQ2IzbEdQa0VyYVNtT3J3bTVVbC12TU9qUE94bnZFMk5kUGZlN29nNTl4UlZzOVEyc3VhaTc2cGZvRTdwQ255cmp1c2prZ1dwNmN5TDI3dWNBSHJyWlpiaVNQZFhxLUpacV93QQ?oc=5",
           "region": "North America"
         },
         {
-          "title": "Google, Meta publish their environmental footprint. OpenAI, Anthropic don't",
-          "source": "Hacker News",
-          "url": "https://openbutterfly.com/research/ai-environmental-disclosure",
-          "region": "Community"
-        },
-        {
-          "title": "Amazon Holds Talks With OpenAI and Meta on AI Shopping Agents",
-          "source": "ClashReport",
-          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOakhRSHRwS3FiamVYN1c5Y2ZwYTNDNlJIdnRNY09xcnRVZTRxeXdUcFg3MmlHS2lQU3htSjlaMVlUVnl5aE05dHhWM01NcU1WRlRXa0FvSjMxRkRSdWFJOFpodVVyT1AtNlZEdnEzd3J2Wm1ZRTJoX0NJT3FQcUtOcjV4d1cwWXZUMnR2UHN6dTIwaHhLY0NnUFdjdmtCNzZZSlpiUkFQaEc4ZE9oVTZYX3VZcWtva0dMRzVxWU1PM0w?oc=5",
+          "title": "I Own Alphabet Stock. Do I Really Need to Buy SpaceX and Anthropic in 2027?",
+          "source": "The Globe and Mail",
+          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPYVN4R09ua21ac3hsd01GNFpVbjZrMS1Nc0xJa1NFTWpyNU8yVmZnSnktVEN5WjVuY0RzdjVaWjRHR0dZTGJkUlh6WXVsMHB1MXlqVHBlbDlNemtZOG1mcHhtSHlQal91aHZXYW0xN2RUWjhLdWJ2WXh1Ymh4bnhvTEUyQ3ZyYUFhR0hVa2g2UFFKVGVlMzlJWHIwTXFmMXVpMEFlOF9vMG91dU9LQUhHT29Oc050aXFITkJUTTZmTHlhLVVsUnRiT2RSOTd6Y3VxaDdzc1A0YmQ2T3VlbUsxenhQdHllLVU?oc=5",
           "region": "North America"
         },
         {
-          "title": "Amazon Blinks on AI Shopping: Talks With OpenAI and Meta Could Reopen Its Store to Bots",
-          "source": "Latin Times",
-          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQMi01cGRsZXFrczJ3REpZWjM5Q2dJU0xyYUFIUm00bnVCSnBPbDZjalFXQ2FyVVRBel82UjVlRC1VX3FZenJVazh5ZWRpeEZjdGRKYlJnS29ZTkptVXF4M0RsbkpuRkZEYzA1Wm1DamF3WEJkSDNTU056SUZYa0g3ekh0eWRMeGc1UDdv?oc=5",
+          "title": "I Own Alphabet Stock. Do I Really Need to Buy SpaceX and Anthropic in 2027?",
+          "source": "The Motley Fool",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPYU9CQktvVExwUE9ja2dUVjFvNFAxYVpFQl9keFd4X1VyVFJzR0J6YnVXV29qV19uR09TWjdMTzBiNG85MU93LXZ5aW5TR0NVSmhXSHBMcWFIMTRQOHhVbTd0N1Nndy0xMXVYT1FHQmRuVDlBWEZPWUdSUlYzVTBqdW0tOF8wMGF2ZUJqbXEtZXBacjNfWUZZTlkyeDV0a2Vua20ydEk4TkgtWXlMaDlFS1l5SFdYc2c?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Is Anthropic Stock a Buy Before 2027?",
+          "source": "Nasdaq",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9GVkpJWEgyQ1NxWDg0akM2WXd2TDY1U2FCVGQ3Q0kxMUdxZC1qYzl2OC1TWV94WUdlZUhveVNTRHdoeDlIMnRtdXZabjh4SXF5NTZTYXRraDV2WWZXbl95QlE2YkF5OG8?oc=5",
+          "region": "North America"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "score": 0.4104,
+      "probability": 0.49,
+      "confidence": "Medium",
+      "entity": "Google",
+      "theme": "Agents & products",
+      "headline": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
+      "outlook": "Product adoption stories and comparisons around Google are likely to continue.",
+      "signals": {
+        "outlets": 7,
+        "regions": [
+          "North America",
+          "Global desks"
+        ],
+        "stories": 7,
+        "momentum": 5.25,
+        "recent6h": 6,
+        "authority": 2.5,
+        "hnPoints": 0,
+        "nextStepCues": 0,
+        "arcDays": 0,
+        "calendar": null
+      },
+      "factors": {
+        "reach": 0.61,
+        "breadth": 0.33,
+        "momentum": 1,
+        "authority": 0.49,
+        "community": 0,
+        "nextStep": 0,
+        "arc": 0
+      },
+      "sig": [
+        "gemini",
+        "google",
+        "safeguard",
+        "cryptanalysis",
+        "cryptography",
+        "dedicated",
+        "adds",
+        "deepmind"
+      ],
+      "evidence": [
+        {
+          "title": "Google restricts cryptography research on Gemini, joining Anthropic and OpenAI",
+          "source": "Business Insider",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNN05mUFdPSlM5ME1CNG1aLVAwdjhnWDNPY2l2RUFmTi1QQmp5ekRaeFJ3NkhOYzdrX2R3YXlpaFh3ZWVVWFlpNVNMWFZJUS1xQ1gzakJoU2lOWlpaOS1wSWRSVXN6a3hOeWtxMWRycHlYV2tBeER2bXNnTEJzT2FmaU9IS1FQQzlqQzlINTVsdVdiaEVOMDNtSHQ0QmJIbmwySFd0SXpPemxXeFBSZGJV?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+          "region": "Global desks"
+        },
+        {
+          "title": "Google DeepMind Starts Cryptanalysis Safeguards on Gemini Carbon and Neon: 16 outlets compared",
+          "source": "NewsCord",
+          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPdjFXY0pHa1RTbjAwYUZDQnhhT1p0SE1pcWw4MnhiWFEwZ203ZUNFSmxPOEU0Vy0wM0l3SFBGMXZzay16UFo1TzljWVpDN0FiYUZPZHdWdGRWcVhZdmpxbFVtMmR4XzUxbUtJVzZtdkRhNk1pZFhQbEg1ZVdONHFobnVJemthUDJITzZBNW02WERxQ1IxZlNoQVdDa1VfWklVQ1VyLVZYTDRGUVBieHRjSlJ4cWxsZGxmZG1WLVl2cGJ5aVN5a3B3VzNxUUxWZWozZW92WkRrVTJtQWJpSTgzMA?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Google Says It’s Adding Safeguards to Gemini Aimed at Preventing a Cryptography Apocalypse",
+          "source": "Gizmodo",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPNFB6NFhJZjR6YjRpVmQyNXpDQzZnUG5PaEppVUJ0S1JhWnlITnNnREtuRF9wanhqQlI3TmkxM2N2Mjk3RWJLdXRSMEgzTUxhbDByZFp1bDVTU29SQklqU240dTBJLXVYRG0wWk9yaXlaVEJEZ1JfSzI2Q20wS2JUVVJmSzBFTVk3bXVIMEpxNWEyZ2Z0NjRvdXFqaHluNUI2R3pKMG9scGwxV194QmRzMUlsNWFteWhpZHdEVw?oc=5",
           "region": "North America"
         }
       ]
     },
     {
       "rank": 3,
-      "score": 0.3942,
-      "probability": 0.46,
+      "score": 0.3955,
+      "probability": 0.47,
       "confidence": "Medium",
       "entity": "Nvidia",
       "theme": "Chips & compute",
-      "headline": "SpaceX to Purchase $250 Billion in Nvidia Chips in 2027",
+      "headline": "Nvidia plans to become a frontier model company, will rent out AI hardware and monitor chips for decades — Jensen Huang eyes massive recurring revenue while rivaling top customers",
       "outlook": "Supply, pricing and export angles on Nvidia should keep this in the headlines.",
       "signals": {
-        "outlets": 5,
+        "outlets": 3,
         "regions": [
           "North America"
         ],
-        "stories": 5,
-        "momentum": 2.4,
-        "recent6h": 3,
-        "authority": 1.3,
+        "stories": 3,
+        "momentum": 2.25,
+        "recent6h": 2,
+        "authority": 0.8,
         "hnPoints": 0,
-        "nextStepCues": 0,
+        "nextStepCues": 1,
         "arcDays": 3,
         "calendar": null
       },
       "factors": {
-        "reach": 0.52,
+        "reach": 0.4,
         "breadth": 0.17,
-        "momentum": 0.75,
-        "authority": 0.25,
+        "momentum": 0.72,
+        "authority": 0.15,
         "community": 0,
-        "nextStep": 0,
+        "nextStep": 0.33,
         "arc": 1
       },
       "sig": [
-        "chip",
         "nvidia",
-        "spacex",
-        "$250",
-        "reportedly",
-        "buying",
-        "worth",
-        "here"
+        "frontier",
+        "model",
+        "plan",
+        "become",
+        "hardware",
+        "decade",
+        "jensen"
       ],
       "evidence": [
         {
-          "title": "Kinahan cartel ‘has infiltrated Nvidia’s chip supply’",
-          "source": "The Times",
-          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNRFp5ZnR3OW01WWVIUkowdWpOdFIxUnptdU85WUhDWFAwZWx1ZDJaMkhGWGVGdVROczk1Y0lJZjc1Mkk4NnJIa2R5S2x3MVNGMEpwTVFKYW1adVh1X1JyUjJVZG9MMGJJTC11SlUyaEJXVlZYOW9xWDNwTzZ6TVpCbXQ0MjJQV3draUE?oc=5",
+          "title": "Nvidia plans frontier AI models and hardware rentals monitored for decades",
+          "source": "news.lavx.hu",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQR0FqUEhpWm5VNGVDek54X0VlQXJYWXpQYmp6OVBjTE5zaWlFZ1E3dTVwMDZQRjBvTUFGVE5DdHgxSXRONlJkcm1HU3RfQ0lPQVotOU50OTFZRW0yMjNpNGN5X3cyQVlGUE5LNWJDM0VsMDJ5SWhzQU5UaERvR0d6ZlZ1bkZGR2ZMeEdVRXNDaU53ZDdOT1pRUjFhY0h6SlVoaGhCTEVB?oc=5",
           "region": "North America"
         },
         {
-          "title": "SpaceX on Track to Buy About $250 Billion of Nvidia Chips in 2027, Times Reports",
-          "source": "immigration-analytics.com",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOanR3eURUUFc0NUxNN1kwTFcyTmNQZENtVUxJMnVaZ1J3RXE5bGwzR01HOEZveUxpNmlRckRqamhSeTVOYlRRcG4zV1MxTU5pTmt6NmItT0ZPWk1tcW5xanh1eW1oV0FJUWNLY0VJQmM0RVpHOEo5b3A5Z2pzMjdzVTU2SnlOR2thZW5HaktlN1dWMENLN253?oc=5",
+          "title": "Jensen Huang: Nvidia Is Going to Be a “Frontier AI Model Company.” Its Reported Biggest Customer, SpaceX, Becomes a Rival",
+          "source": "Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNM215ZW1VTGRGY0JFWEZQSGpwUGRXRFdoZWhQWVlfYk9vMFEyTVRtNlJERllIZ1BvRmZRTk9JQXZMbGV1cE9lX1RqVFd5R3dvSVUyOFN0MmNtVklpd1pnWldWYTdKVHo0dWFVNVNqYVJsUHY5Rk9jUGExUXVDdFZZTG12bGhXRDdDQWt1WTVRSjBMeHdtdXNfZmJvd1paVkE?oc=5",
           "region": "North America"
         },
         {
-          "title": "NVIDIA Wants to Build AI Models, Not Just the Chips That Run Them",
-          "source": "Yahoo Tech",
-          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNMU1ybVkySTFkRGZmWmtWYVFBLTh4ZjhFNk1wYnlzb2dibE1YY2RaeEZQZ0hNekJMa1o5cnJTNHFoWXNxQUE1bnBsb2tIb0ZwT2tHNTc2cFpNdy0xVEdUdF9WeGRtS2p4MWpLd2FvTmVNTGdSa2NXdG9RMXlxSkFFVTh4b3U?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "SpaceX to Purchase $250 Billion in Nvidia Chips in 2027",
-          "source": "Intellectia AI",
-          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOYzdjZHpHenhRNjkyYVhJVDFEVnpUT2dad3BMalhxLUlLMXA4X3N3b1BCV2R4THlCdjMyNmJ1TUUzdDcxcms0UldkY2pvS01ydkRiTFFCWGFBWGZIX1l0N3pfV0J3WC1FSlVtc0c0Mk0xYU1RbGRwZ2VPLWtvQlUtUjJ3bmZtam02SVNWYjNudFJKUQ?oc=5",
+          "title": "Nvidia plans to become a frontier model company, will rent out AI hardware and monitor chips for decades — Jensen Huang eyes massive recurring revenue while rivaling top customers",
+          "source": "Tom's Hardware",
+          "url": "https://news.google.com/rss/articles/CBMi4AJBVV95cUxNUGp2R0tST1BlOXg3YWQzVkc2b3JSY2JKQ3ZPaXY5ZEhXMDFEZjIyRllDWWVmVGtFTWtuVUpuQzB0c3l2cGJ6bHZBQkRoUnRRS29XT3lDLTJ5enc1MnJ1LUl4YlZMNVczbjI5Y0dRUml2MnBSNHZNalN3cEN6SGtBUmpydk1lWWR3N18tWHlYZmxlbEp6TkpCRHA1Nm83OVVsbklieHo5cm1GTDdEaF9fZG91eXVMdlNlcWdvTlVndGk5QVhESXdLeURaY3R2NFU3MUR4akMzazc0ak5LSUJYV0tPTEFfeHhaREdadTZaV04tUmlweDFsaWpDUHNfMEZ3N0F3U0xxenJsZDRsU1piSHh5RXR3MXRnRWtoR1lSMkpKUzZqYjdraG9mbXEwSTNqOU9MNmM5UElseTBTVHN1X2NnX2V4dE9idElpSktfU2xuRXFQdURpbjh0VTQ4T3g5?oc=5",
           "region": "North America"
         }
       ]
     }
   ],
   "scorecard": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "calls": [
       {
         "rank": 1,
-        "headline": "Trump to sign bill restricting China's access to AI chips; Beijing threatens retaliation",
-        "probability": 0.92,
+        "headline": "Trump says he will sign bill restricting China access to AI chips",
+        "probability": 0.83,
         "hit": true,
-        "matched": "Trump says he will sign bill restricting China access to AI chips"
+        "matched": "Trump to sign bill restricting China’s access to AI chips; Beijing threatens retaliation"
       },
       {
         "rank": 2,
-        "headline": "OpenAI's Altman warns AI has reached a turning point, urges stronger federal oversight",
-        "probability": 0.71,
-        "hit": true,
-        "matched": "Sam Altman's $30M doomsday prep compound as he prepares for the end times"
+        "headline": "Amazon in Talks With Meta, OpenAI on Agent Access, Report Says",
+        "probability": 0.52,
+        "hit": false,
+        "matched": null
       },
       {
         "rank": 3,
-        "headline": "Pope Leo issues Christmas 'wake-up' call over AI and global wars",
-        "probability": 0.69,
+        "headline": "SpaceX to Purchase $250 Billion in Nvidia Chips in 2027",
+        "probability": 0.46,
         "hit": true,
-        "matched": "Pope Leo urges world to 'wake up' in Christmas message"
+        "matched": "1 Artificial Intelligence (AI) Stock That Could Be Worth More Than Nvidia 5 Years From Now"
       }
     ],
-    "hits": 3
+    "hits": 2
   },
   "track": {
-    "days": 55,
-    "calls": 165,
-    "hits": 134,
+    "days": 56,
+    "calls": 168,
+    "hits": 136,
     "log": [
-      {
-        "date": "2026-11-26",
-        "hits": 2,
-        "calls": 3
-      },
       {
         "date": "2026-11-27",
         "hits": 2,
@@ -412,6 +402,11 @@
       {
         "date": "2026-12-27",
         "hits": 3,
+        "calls": 3
+      },
+      {
+        "date": "2026-12-28",
+        "hits": 2,
         "calls": 3
       }
     ],
