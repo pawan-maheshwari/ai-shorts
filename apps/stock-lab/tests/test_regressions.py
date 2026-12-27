@@ -1507,6 +1507,140 @@ def test_general_visitors_see_no_basket_names_or_conflict_stocks():
     assert "TCS" in cf.html_report(f, s) and "TCS" not in cf.html_report(f, s, names=False)
 
 
+# ------------------------------------------------------------------ order-flow engine (27 Dec 2026)
+def _of_snaps(n=120, sym="TEST", day="2026-12-28", start="09:15:00", every=5, seed=1, bid_push=0.0):
+    """Synthetic INDstocks snapshots: a random-walk mid with 5 levels a side; bid_push > 0 tilts the book to bids."""
+    rng = np.random.default_rng(seed)
+    t0 = pd.Timestamp(f"{day} {start}")
+    mid, vol, rows = 1000.0, 0.0, []
+    for k in range(n):
+        mid += rng.normal(0, 0.05)
+        bp1 = round(mid - 0.05, 2)
+        vol += float(rng.integers(100, 400))
+        r = dict(ts=(t0 + pd.Timedelta(seconds=every * k)).isoformat(), symbol=sym, ltp=round(mid, 2), vol=vol,
+                 tbq=5000 * (1 + bid_push), tsq=5000.0)
+        for j in range(1, 6):
+            r[f"bp{j}"], r[f"ap{j}"] = bp1 - 0.05 * (j - 1), bp1 + 0.1 + 0.05 * (j - 1)
+            r[f"bq{j}"], r[f"aq{j}"] = float(rng.integers(50, 150)) * (1 + bid_push), float(rng.integers(50, 150))
+        rows.append(r)
+    return pd.DataFrame(rows)
+
+
+def test_orderflow_parses_indstocks_depth_strings():
+    import orderflow as of
+    q = {"live_price": 788.8, "volume": 3546732,
+         "market_depth": {"NSE_3045": {"aggregate": {"total_buy": "5,82,909", "total_sell": "11,01,938"},
+                                       "depth": [{"buy": {"quantity": "6.00", "price": "788.95"},
+                                                  "sell": {"quantity": "21.00", "price": "789.00"}}] * 5}}}
+    r = of.parse_quote("NSE_3045", q)
+    assert r["tbq"] == 582909 and r["tsq"] == 1101938 and r["bp1"] == 788.95 and r["aq1"] == 21.0 and r["vol"] == 3546732
+    one_sided = {"live_price": 10, "market_depth": {"depth": [{"buy": {"quantity": "5", "price": "10"}, "sell": {}}]}}
+    assert of.parse_quote("X", one_sided) is None and of.parse_quote("X", None) is None
+
+
+def test_orderflow_ofi_signing_absorption_and_pulled_depth():
+    import orderflow as of
+    base = dict(ts="2026-12-28T09:30:00", symbol="T", ltp=100.0, vol=1000.0, tbq=1000.0, tsq=1000.0)
+    for j in range(1, 6):
+        base.update({f"bp{j}": 99.95 - 0.05 * (j - 1), f"ap{j}": 100.05 + 0.05 * (j - 1), f"bq{j}": 100.0, f"aq{j}": 100.0})
+    a = dict(base, ts="2026-12-28T09:30:05", bq1=180.0)                               # bid queue grows: buying pressure
+    b = dict(a, ts="2026-12-28T09:30:10", ltp=99.95, vol=1300.0, bq1=170.0)           # 300 sold into an unmoved bid that refilled
+    c = dict(b, ts="2026-12-28T09:30:15", aq1=10.0, aq2=10.0, aq3=10.0)               # asks pulled, nothing bought
+    F = of.snapshot_features(pd.DataFrame([base, a, b, c]))
+    assert F.ofi.iloc[1] > 0, "a growing bid queue must read as buying pressure"
+    assert F.sell_vol.iloc[2] == 300 and F.buy_vol.iloc[2] == 0, "a print below the previous mid is a sell"
+    assert F.absorb_bid.iloc[2] == 300, "selling into a bid that holds and refills is absorption"
+    assert F.pull_ask.iloc[3] == 270 and F.pull_bid.iloc[3] == 0, "depth gone with no trade against it is pulled"
+    assert F.micro_bps.iloc[3] > 0, "a thin ask side tilts the microprice up"
+
+
+def test_orderflow_bar_features_never_look_ahead():
+    import cheetah_engine as ce
+    import orderflow as of
+    data = ce.demo_intraday(days=3)
+    g = next(iter(data.values()))
+    g = g[g.index.date == sorted(set(g.index.date))[-1]]
+    F1 = of.bar_flow(g, 0.002, 1e6)
+    g2 = g.copy()
+    g2.iloc[40:, g2.columns.get_loc("Close")] *= 1.05
+    g2.iloc[40:, g2.columns.get_loc("Volume")] *= 9
+    F2 = of.bar_flow(g2, 0.002, 1e6)
+    cols = ["delta", "dnorm", "vpin", "lam", "vwap", "relv", "d6"]
+    assert np.allclose(F1[cols].iloc[:40].fillna(-9).to_numpy(), F2[cols].iloc[:40].fillna(-9).to_numpy()), \
+        "a feature at a bar changed when later bars changed"
+    for fam, side, i0, entry, stop in of.bar_signals(F1):
+        assert 0 < i0 < len(F1) and entry == F1.o.iloc[i0], "entries are at the next bar's open"
+        assert of.FIRST_ENTRY <= F1.tm.iloc[i0] <= of.LAST_ENTRY
+        assert abs(entry - stop) / entry * 100 >= of.MIN_STOP_PCT - 1e-9 and (entry - stop) * side > 0
+
+
+def test_orderflow_recorder_rows_to_5min_bars_and_depth_study():
+    import orderflow as of
+    snaps = pd.concat([_of_snaps(n=6 * 60 * 12 // 5 * 5, day=f"2026-12-{d}", seed=d, bid_push=0.5 if d % 2 else 0)
+                       for d in (21, 22, 23, 24, 28)])
+    M = of.minute_bars(snaps)
+    assert {"ofi", "oir5", "micro_bps", "absorb_bid", "pull_ask", "buy_vol"} <= set(M.columns)
+    B = of.to_5min(M[pd.to_datetime(M.minute).dt.date == pd.Timestamp("2026-12-28").date()])
+    assert B.index[0] == pd.Timestamp("2026-12-28 09:15") and (B.index.minute % 5 == 0).all()
+    depth5 = {}
+    for (sym, d), g in M.groupby(["symbol", pd.to_datetime(M.minute).dt.date]):
+        depth5[(str(d), sym)] = of.to_5min(g)
+    ref = of.depth_reference([depth5[k] for k in sorted(depth5)[:2]])
+    assert ref and set(ref) >= {"ofi", "oir5", "micro_bps", "spread_bps", "pull"}
+    for fam, side, i0, entry, stop in of.depth_signals(depth5[sorted(depth5)[-1]], ref):
+        assert fam in of.DEPTH_FAMILIES and side in (1, -1)
+    import cheetah_engine as ce
+    import agents as ag
+    import research as rs
+    data = ce.demo_intraday(days=30)
+    bars = pd.concat([d_.assign(symbol=s_).rename_axis("ts").reset_index() for s_, d_ in data.items()])
+    res = of.compare(bars, rs.raw_signals(data, ag.fetch_index(True, data), 0.1), depth5, warm=1)
+    T = res["table"]
+    assert set(T.kind) == {"existing", "flow", "existing+flow", "depth"}
+    assert res["n_tests"] == len(T), "every row is counted when the result is deflated"
+    assert (T[T.n.fillna(0) < 60].status != "live").all(), "nothing passes with fewer than 60 unseen trades"
+
+
+def test_orderflow_cards_and_picks_stay_personal_use():
+    import cards as cd
+    js = dict(n_tests=4, notes=dict(depth_days=2), rows=[
+        dict(kind="existing", code="orb", name="ORB", n=100, net=-0.07, gross=0.01, cost=0.08, dsr=0.0, status="paper", why="x"),
+        dict(kind="flow", code="absorb", name="Absorption reversal", n=80, net=-0.1, gross=0.0, cost=0.1, dsr=0.0,
+             status="paper", why="fails"),
+        dict(kind="depth", code="book", name="Book pressure", n=3, net=None, gross=None, cost=None, dsr=None,
+             status="research", why="3 trades")], curves={"flow:absorb": [-0.5, 0.3, -1.1]})
+    C = cd.orderflow(js)
+    assert [c["key"] for c in C] == ["f_absorb", "f_book"] and C[0]["disposition"] == "ARCHIVE"
+    assert C[1]["disposition"] == "INSUFFICIENT_EVIDENCE"
+    T = cd.orderflow_table(js)
+    assert len(T) == 3 and "Verdict" in T
+    P = cd.personal_picks(C, flow=[dict(symbol="TCS", fam="absorb", name="Absorption reversal", side=1, entry=100.0,
+                                        stop=99.0, target=102.0, time=pd.Timestamp("2026-12-28 10:05"),
+                                        book=dict(oir1=0.4, agrees=True))])
+    assert P[0]["book"] == "Order flow" and "agrees" in P[0]["detail"] and P[0]["status"].startswith("Archived")
+    assert cd.html_personal(P).count(cd.PERSONAL) == 1
+
+
+def test_indstocks_depth_falls_back_to_the_mkt_quote():
+    import indstocks as ind
+
+    class C(ind.Client):
+        def __init__(self):
+            self.calls = []
+
+        def get(self, path, params=None, raw=False):
+            self.calls.append(path)
+            if path.endswith("/full"):
+                return {"data": {"NSE_1": {"live_price": 10, "volume": 5, "market_depth": {"NSE_1": {"aggregate": {}, "depth": []}}}}}
+            return {"data": {"NSE_1": {"market_depth": {"NSE_1": {"aggregate": {"total_buy": "1,000"}, "depth": [
+                {"buy": {"quantity": "5", "price": "9.95"}, "sell": {"quantity": "7", "price": "10.05"}}]}}}}}
+    c = C()
+    q = c.depth(["NSE_1"])
+    import orderflow as of
+    r = of.parse_quote("NSE_1", q["NSE_1"])
+    assert c.calls == ["/market/quotes/full", "/market/quotes/mkt"] and r["vol"] == 5 and r["bq1"] == 5 and r["tbq"] == 1000
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):

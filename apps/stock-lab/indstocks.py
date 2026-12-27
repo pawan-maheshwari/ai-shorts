@@ -149,6 +149,25 @@ class Client:
             out.update({k: v for k, v in (js.get("data") or {}).items() if isinstance(v, dict)})
         return out
 
+    def depth(self, codes):
+        """{code: quote with 'market_depth'}: the full quote (last price, day volume) and, where it carries no depth
+        levels, the depth from /market/quotes/mkt merged in. Read only."""
+        out = self.quotes(codes)
+
+        def has_levels(q):
+            md = (q or {}).get("market_depth") or {}
+            if isinstance(md, dict) and len(md) == 1 and isinstance(next(iter(md.values())), dict):
+                md = next(iter(md.values()))
+            lv = md.get("depth") if isinstance(md, dict) else md
+            return isinstance(lv, list) and len(lv) > 0
+        need = [c for c in codes if not has_levels(out.get(c))]
+        for i in range(0, len(need), 50):
+            js = self.get("/market/quotes/mkt", {"scrip-codes": ",".join(need[i:i + 50])})
+            for k, v in (js.get("data") or {}).items():
+                if isinstance(v, dict) and v.get("market_depth"):
+                    out[k] = dict(out.get(k) or {}, market_depth=v["market_depth"])
+        return out
+
     def candles(self, codes, interval, start, end):
         """{code: DataFrame} for one window (start/end aware datetimes; end exclusive), at most 5 codes."""
         js = self.get(f"/market/historical/{interval}",

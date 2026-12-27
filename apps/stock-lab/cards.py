@@ -148,6 +148,52 @@ def basket(study, cur=None):
                  extra=extra)]
 
 
+def orderflow(js):
+    """One card per order-flow signal family (trade flow on 5-minute bars, and order-book signals from the recorder),
+    from the study published by stocklab-orderflow-study.yml. The existing setups' rows are already on the Intraday
+    cards; the side-by-side table is shown under the cards."""
+    import orderflow as of
+    out = []
+    if not js or not js.get("rows"):
+        return out
+    fams = dict(of.BAR_FAMILIES, **of.DEPTH_FAMILIES)
+    for r in js["rows"]:
+        if r.get("kind") not in ("flow", "depth"):
+            continue
+        n = int(r.get("n") or 0)
+        key = f'{r["kind"]}:{r["code"]}'
+        curve = (js.get("curves") or {}).get(key, [])
+        back = dict(n=n, mean=r.get("net"), gross=r.get("gross"), cost=r.get("cost"), dsr=r.get("dsr"),
+                    trials=js.get("n_tests"))
+        if curve:
+            back.update(win=float(np.mean(np.asarray(curve) > 0)), maxdd=vd.max_drawdown(curve),
+                        worst=float(min(curve)))
+        disp, dwhy = vd.disposition(n, 60, r.get("net") or 0, r.get("status") or "research", [])
+        src = ("INDstocks 5-minute bars, signed volume estimated from each bar's move (bulk volume classification)"
+               if r["kind"] == "flow" else
+               f'INDstocks 5-level order book recorded every 5 seconds, {js.get("notes", {}).get("depth_days", 0)} days so far')
+        first = (js.get("first_day") or {}).get(key)
+        out.append(card(f"f_{r['code']}", "Order flow", fams.get(r["code"], (r.get("name") or r["code"],))[0],
+                        fams.get(r["code"], ("", ""))[1], "R", r.get("status") or "research", r.get("why") or "", back,
+                        curve, [first] if first else None, disposition=disp, disp_why=dwhy,
+                        min_capital="Sized to risk a set % of capital a trade", source=src))
+    return out
+
+
+def orderflow_table(js):
+    """The study's side-by-side table as a plain DataFrame for display (every row, existing setups included)."""
+    if not js or not js.get("rows"):
+        return pd.DataFrame()
+    kind = {"existing": "Existing setup", "flow": "Trade flow (new)", "existing+flow": "Existing + flow filter",
+            "depth": "Order book (new)"}
+    T = pd.DataFrame(js["rows"])
+    st_ = {"research": "Not enough trades", "paper": "Fails the proof", "live": "Passes the proof"}
+    return pd.DataFrame({"Model": T.kind.map(kind).fillna(T.kind), "Name": T.name, "Unseen trades": T.n.fillna(0).astype(int),
+                         "R after costs": T.net.astype(float).round(3), "R before costs": T.gross.astype(float).round(3),
+                         "Costs (R)": T.cost.astype(float).round(3), "Likely real": T.dsr.astype(float).round(2),
+                         "Verdict": T.status.map(st_).fillna(T.status)})
+
+
 # ------------------------------------------------------------------------------------------------ html
 def _spark(curve, w=150, h=34):
     if not curve or len(curve) < 2:
@@ -286,7 +332,7 @@ def _status(cards, key=None, book=None):
     return c["disposition"], vd.DISPOSITIONS.get(c["disposition"], c["disposition"])
 
 
-def personal_picks(cards, olat=None, bcur=None, intraday=None, swing=None, max_swing=5):
+def personal_picks(cards, olat=None, bcur=None, intraday=None, swing=None, max_swing=5, flow=None, max_flow=6):
     """One row per pick: book, what, detail, disposition, status. Options: every structure whose card is not
     archived, closest first. Basket: the practice basket and the next rebalance. Intraday: today's top signals.
     Swing: the best-ranked picks without a veto."""
@@ -316,6 +362,16 @@ def personal_picks(cards, olat=None, bcur=None, intraday=None, swing=None, max_s
         out.append(dict(book="Intraday", what=f'{"Buy" if x["side"] == 1 else "Sell short"} {x["symbol"]}',
                         detail=f'Entry {x["entry"]:,.2f}, stop {x["stop"]:,.2f}, target {x["target"]:,.2f}'
                                + (f' · signal at {pd.Timestamp(x["time"]):%H:%M}' if x.get("time") is not None else "") + ".",
+                        disposition=d, status=s))
+    for x in (flow or [])[:max_flow]:
+        d, s = _status(cards, key=f'f_{x["fam"]}')
+        bk = x.get("book") or {}
+        live = ("" if bk.get("agrees") is None else
+                " Live order book " + ("agrees" if bk["agrees"] else "disagrees") +
+                f' (best bid vs ask queue {bk["oir1"]:+.2f}).')
+        out.append(dict(book="Order flow", what=f'{"Buy" if x["side"] == 1 else "Sell short"} {x["symbol"]} · {x["name"]}',
+                        detail=f'Entry {x["entry"]:,.2f}, stop {x["stop"]:,.2f}, target {x["target"]:,.2f}'
+                               f' · entry bar {pd.Timestamp(x["time"]):%H:%M}.' + live,
                         disposition=d, status=s))
     if swing is not None and len(swing):
         S = swing[swing.vetoes.map(lambda v: not v)] if "vetoes" in swing else swing

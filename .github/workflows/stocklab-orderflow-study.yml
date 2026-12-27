@@ -1,0 +1,42 @@
+name: Stock Lab order-flow study (research)
+
+# Puts the order-flow engine's signals through Stock Lab's proof gate beside the existing setups and publishes the
+# table to the stocklab-orderbook branch (study/orderflow.json, read by the 🧾 Proof cards tab). Inputs: the
+# stocklab-study export (a year of 5-minute bars + every existing signal) and the recorder's minute rows on the
+# stocklab-orderbook branch. Read-only towards the app and its database; needs no secrets. Research only.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 13 * * 1-5"     # 19:00 IST on trading days, after the afternoon recording is published
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stocklab-orderflow-study
+  cancel-in-progress: false
+
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: apps/stock-lab/requirements.txt
+      - run: pip install -r apps/stock-lab/requirements.txt
+      - name: Fetch the study export and the recordings
+        run: |
+          mkdir -p /tmp/study /tmp/ob
+          git fetch -q --depth 1 origin stocklab-study
+          for f in bars.csv.gz raw_signals.csv.gz; do git show FETCH_HEAD:$f > /tmp/study/$f; done
+          if git fetch -q --depth 1 origin stocklab-orderbook; then
+            git archive FETCH_HEAD minute 2>/dev/null | tar -x -C /tmp/ob || echo "No recordings yet"
+          fi
+      - name: Run the study
+        run: python tools/stocklab_orderflow_study.py /tmp/study /tmp/ob orderflow-study
+      - name: Publish the table
+        run: tools/stocklab_orderbook_publish.sh orderflow-study study "Order-flow study $(date -u +%FT%TZ)"
