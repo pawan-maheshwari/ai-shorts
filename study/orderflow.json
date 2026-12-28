@@ -1,11 +1,11 @@
 {
- "made": "2026-12-27T05:43:08+00:00",
+ "made": "2026-12-28T23:29:10+00:00",
  "n_tests": 34,
  "notes": {
   "sessions": 245,
   "signals": 18545,
   "flow_signals": 4992,
-  "depth_days": 0,
+  "depth_days": 1,
   "oos_from": "2026-03",
   "features": [
    "flow_with",

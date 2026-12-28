@@ -1,6 +1,6 @@
 # Order-flow engine — side by side with the existing setups
 
-245 sessions, 18,545 existing signals, 4,992 flow signals, 0 recorded depth days. Unseen months from 2026-03. Costs 0.1% a round trip, 2R target, stops ≥ 0.8%. 34 tests deflated together. Flow readings used as filters: flow_with, vpin_calm, absorb_with.
+245 sessions, 18,545 existing signals, 4,992 flow signals, 1 recorded depth days. Unseen months from 2026-03. Costs 0.1% a round trip, 2R target, stops ≥ 0.8%. 34 tests deflated together. Flow readings used as filters: flow_with, vpin_calm, absorb_with.
 
          kind                     name    n    net  gross  cost  dsr   status
      existing               1ST-CANDLE 1778 -0.078  0.020 0.098 0.00    paper
