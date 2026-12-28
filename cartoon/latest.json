@@ -1,18 +1,18 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "auto": true,
-  "writer": "theme:generic",
-  "scene": "office",
-  "speaker": "left",
-  "line": "Strip out the hype, and the hype about the hype, and it’s still a very busy Tuesday.",
-  "alt": "An office: Ada the analyst stands by a desk where the boss sits behind a laptop. Ada the analyst says: “Strip out the hype, and the hype about the hype, and it’s still a very busy Tuesday.”",
-  "image": "cartoon/2026-12-27.svg",
-  "raster": "cartoon/2026-12-27.webp",
+  "writer": "theme:health",
+  "scene": "lab",
+  "speaker": "right",
+  "line": "You’ll be fine. For a second opinion, please consult a doctor, who will ask me.",
+  "alt": "A lab: Ada the analyst talks to Bolt the robot, who sits on a stool by a workbench of flasks. Bolt the robot says: “You’ll be fine. For a second opinion, please consult a doctor, who will ask me.”",
+  "image": "cartoon/2026-12-28.svg",
+  "raster": "cartoon/2026-12-28.webp",
   "width": 720,
   "height": 660,
   "story": {
-    "headline": "Pope Leo sounds alarm on artificial intelligence during Christmas message",
-    "url": "https://www.13newsnow.com/video/news/nation-world/pope-leo-sounds-alarm-on-artificial-intelligence-during-christmas-message/291-aa251776-5a11-400c-9ec9-495c5cce4f81",
-    "source": "13newsnow.com"
+    "headline": "Teach the Pause, Not Only the Prompt: Sequencing Artificial Intelligence to Protect Clinical Reasoning in Medical Education",
+    "url": "https://www.cureus.com/articles/555554-teach-the-pause-not-only-the-prompt-sequencing-artificial-intelligence-to-protect-clinical-reasoning-in-medical-education",
+    "source": "Cureus"
   }
 }

@@ -1,0 +1,51 @@
+# AI news on 28 December 2026 — AIShorts daily edition
+
+> On 28 December 2026, AIShorts tracked 24 artificial-intelligence news stories from 24 publishers. The lead story was “Teach the Pause, Not Only the Prompt: Sequencing Artificial Intelligence to Protect Clinical Reasoning in Medical Education” (Cureus). The biggest topics were business (6), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-12-28.html  
+Updated: 2026-12-28T09:05:08.582Z
+
+## Business
+
+- [What Charlotte read about in 2026: Tradwives, friendship and artificial intelligence](https://www.bpr.org/2026-12-28/what-charlotte-read-about-in-2026-tradwives-friendship-and-artificial-intelligence) — Blue Ridge Public Radio: Stories about women challenging gender roles of the past were among the most popular with Charlotte readers in 2026. In nonfiction, readers gravitated toward books about artificial intelligence and personal finance.
+- [If AI is so good, why is no one using it? | Eduardo Porter](https://www.theguardian.com/technology/2026/dec/26/artificial-intelligence-economy) — The Guardian: Lack of trust in a technology devised by tech bros that exhibit contempt for their fellow humans remains a major issue for ordinary people
+- [FEATURE -EARLY BIRD TICKET DEADLINE closing soon for Savannah’s Artificial Intelligence Event](https://www.savannahbusinessjournal.com/news/business_events/feature--early-bird-ticket-deadline-closing-soon-for-savannah-s-artificial-intelligence-event/article_854f50d3-19fd-4a5a-885a-493762f57ce7.html) — Savannah Business Journal: December 28, 2026 - “The Southern AI Business Summit” presented by The Savannah Business Journal and Phelps, Cutler & Associates have announced a major business summit on Artificial Intelligence set
+- [Pope Leo sounds alarm on artificial intelligence during Christmas message](https://news.google.com/rss/articles/CBMi9wFBVV95cUxPUmJmZnpnTkg3b0ZxYWdXV2pOcnF4bUdvRGFyTFRQdWZLdDdsWEFaYk9WWl9Nd3BHaTNVQ1hCWDg5SnlrWEQtVGVCZ1hVOXc2ZDNldGZXYTNwRzVGVjlTZ2JLRnlCbS1ldGd6VjVUMzRIWHE1X3p5LTMzMzFMR19FWk5TSnhzWk1VSnAyR3U3Rk9KUG9GTGN3dkp5VnlDWTBCd2FPWU00cEtCQ0xLeDRHSkxDU1Z5aHNabHhCbnpZMlBDaVdXWGF5T29wd0czc1ZBY1ZBRGlXU1hBNVc3eS0xMXVheXNaV1p4cWtOYTdTV1NlWDg0UGRB?oc=5) — 13newsnow.com
+- [2026 Zhongguancun Artificial Intelligence OPC Entrepreneurs Conference Successfully Held in Beijing: Gathering Momentum for New Development](https://eu.36kr.com/en/p/4131584171927304) — eu.36kr.com: The 2026 Zhongguancun Artificial Intelligence OPC Entrepreneurs Conference, a landmark industry summit focused on cutting-edge AI innovation, open platform ecosystem development, and entrepreneurial empowerment for OPC (Open Platform Collaboration) practitioners, officially kicked off in Beijing. This high-profile event gathers leading AI tech…
+- [Prime Video’s 24-Part Dystopian Sci-Fi Thriller Delivers A Masterclass In Artificial Intelligence](https://screenrant.com/humans-prime-video-24-part-dystopian-thriller-artificial-intelligence/) — ScreenRant: Prime Video's dystopian thriller explores the dark future of AI.
+
+## Infrastructure
+
+- [1 Artificial Intelligence (AI) Stock That Could Be Worth More Than Nvidia 5 Years From Now](https://www.fool.com/investing/2026/12/27/1-artificial-intelligence-ai-stock-that-could-be-worth-more-than-nvidia-5-years-from-now/) — The Motley Fool: Space Exploration Technologies' rockets get the attention, but its AI computing business is where the growth is.
+- [AI-powered hack hits over 50 Chinese payment firms, Caixin reports](https://www.reuters.com/legal/government/ai-powered-hack-hits-over-50-chinese-payment-firms-caixin-reports-2026-12-27/) — Reuters
+- [Equinix Stock And Other AI Data Center Names Facing Higher Rate Pressure](https://finance.yahoo.com/markets/stocks/articles/equinix-stock-other-ai-data-050931163.html) — Yahoo Finance: AI data centers have become the new battleground for markets just as the Federal Reserve under Kevin Warsh signals a tougher 2027 rate path and investors question how long this rebound in the S&P 500 can last. That mix of expensive money,…
+
+## Models
+
+- [Teach the Pause, Not Only the Prompt: Sequencing Artificial Intelligence to Protect Clinical Reasoning in Medical Education](https://www.cureus.com/articles/555554-teach-the-pause-not-only-the-prompt-sequencing-artificial-intelligence-to-protect-clinical-reasoning-in-medical-education) — Cureus
+- [Gemini 4 Ships 4 Models in 36 Days, Delay Unproven](https://shattered.io/gemini-4-four-models-36-days-delay-claim-unproven-dec-27/) — shattered.io: Gemini 4 Argon, Carbon and Neon hit general availability Dec. 4, 2026, per Google. The months-of-delays claim is unconfirmed. Dates and what to do.
+- [Three Major AI Companies Release 40 Models Combined in 2026; U.S. Government Directive Halts Service, Safety Regulation Debate Reignites at Year-End](https://news.google.com/rss/articles/CBMidkFVX3lxTE96M1RDRGEtQl9hZk9obFlqVElDRXFYQXNBNTZiQ3hFcVhnX0FqZGhMRjU2LWdCZHJfWVljX1Jta05fTmxmTnRUZXpRUUVSUE51OE5jNEg0V25hcWRuU3Q0QW9hd2RXT2tIdTJFWTBLX2paRlNzOGc?oc=5) — BigGo Finance
+
+## Policy
+
+- [Florida Supreme Court cites artificial intelligence in need for new judges](https://www.chronicleonline.com/news/state/florida-supreme-court-cites-artificial-intelligence-in-need-for-new-judges/article_eac4cb8e-91c1-590b-b881-d1e5ab7abc16.html) — chronicleonline.com: TALLAHASSEE — Artificial intelligence may be making it easier for lawyers to research cases and file lengthy briefs, but it’s putting more strain on judges, according to the Florida Supreme
+- [China’s Legislature Reviews Draft AI Law](https://news.google.com/rss/articles/CBMihwFBVV95cUxPcERPMEQ4YmR6aFY4WXpIWlFXWDBIQmZ4U2tMVkZhV0htWlUwYUJPS3JiQmNnN3VKNzZyZU84bEN1LUV4bWJib3kzdk5aZkNTWHpLS0hHSlhPbHBjZ25SUlVSWTBZNmVzUnZRWUpQTWlRVTNGcHAzQVBsWDRUUWZQRGNxZjZsMjQ?oc=5) — The Information
+- [Sanders calls for immediate AI regulation, stresses ‘urgency of the moment’](https://news.google.com/rss/articles/CBMiiwFBVV95cUxPeUp5clpGR0R4dnJfSldfX29NQ0dRVmc3ckY2RDZpRUVReUNRWkJESEJwcHZnWF9mZTVROS1Ta0MzdTBVaGpNZVNMSnFadW4yZTJfcngxVmhJSmNaczQ2Ym4wbk9FaTdORVVfSjU5dVc0Vk0waTJXYzUwQWZ2ZUdxYjBLYVpLeEVsTjNz0gGQAUFVX3lxTFBSYWczaFdpR20ycnBHZVdCQmN1bnMxMFBSaXAzNlBxZVpNYzl1TVJqTld5ZHNEcmtoTEFIOU1YSFVQcE1YMlV3YTNqc0lnS2szeWFRaDZwWGdYSzhmVnEyN18xMk9uay04WTNCbmJuRERrZ3gybFZNRlNfR0FYXzFpTEhHQlVTRHJDdUxSbGFvSw?oc=5) — The Hill
+
+## Research
+
+- [FILE PHOTO: Illustration shows the words "AI Artificial Intelligence" and a keyboard](https://www.galvnews.com/news_reuters/business/file-photo-illustration-shows-the-words-ai-artificial-intelligence-and-a-keyboard/image_437bc28f-2fae-5c72-b105-b31a6e52122f.html) — The Daily News | Texas' Oldest Newspaper
+- [AI Research Agents Keep Delivering Work Users Canceled, New Benchmark Finds](https://www.techtimes.com/articles/333029/20261227/ai-research-agents-keep-delivering-work-users-canceled-new-benchmark-finds.htm) — Tech Times: AI research agents often keep delivering work that users canceled or paused, according to a new benchmark from a Zhejiang University and Ant Group lab. All five tested models scored under 71 out of 100 on scope rules, with China’s Kimi K3…
+- [Fake citations are spreading through academic research, and peer review misses nearly half of them](https://newsroom.haas.berkeley.edu/fake-citations-are-spreading-through-academic-research-and-peer-review-misses-nearly-half-of-them/) — UC Berkeley Haas News: Science moves forward by building on or debunking past research. But since AI tools came into widespread use, a growing number of scientific papers cite research that doesn’t exist. A study published today in the journal Nature finds that fake citations began…
+
+## Robotics
+
+- [In the humanoid robot arms race, China and the US hustle for a battlefield edge](https://news.google.com/rss/articles/CBMiugFBVV95cUxQYk5Rb19yaFB3b3VNc1J2N3dCS2VHWDBDeTZtU19lQzFXdFpUWDNPdDN2YWZDQURzYWE1Nnh4VGJoYlZjWm55WGdodGRKSTNEM0RQZkRzTDJhVFhGdG9ZVFB1XzYwY2NaMUpBLXA5ekZtVUdSN0RaQW1ITXNodzZleW1YbU5RYkxOQWpHSjZFUzlTd3c4TDFQOFc1UHYyNHBlUzllYzlWeklQWGIxa1NGWVVmZWEzSld3RlHSAboBQVVfeXFMUGJOUW9fcmhQd291TXNSdjd3QktlR1gwQ3k2bVNfZUMxV3RaVFgzT3QzdmFmQ0FEc2FhNTZ4eFRiaGJWY1pueVhnaHRkSkkzRDNEUGZEc0wyYVRYRnRvWVRQdV82MGNjWjFKQS1wOXpGbVVHUjdEWkFtSE1zaHc2ZXltWG1OUWJMTkFqR0o2RVM5U3d3OEwxUDhXNVB2MjRwZVM5ZWM5VnpJUFhiMWtTRllVZmVhM0pXd0ZR?oc=5) — South China Morning Post
+- [Ambi Robotics launches AI Skill Suite, powered by AmbiOS](https://www.therobotreport.com/ambi-robotics-laucnhes-ai-skill-suite-powered-by-ambios/) — The Robot Report
+- [NAU Robotics Unveils NPU-Powered Industrial Humanoid, Targets 2027 Commercialization](https://www.businesskorea.co.kr/news/articleView.html?idxno=284757) — Businesskorea: NAU Robotics is developing an industrial humanoid robot powered by a domestically developed artificial intelligence (AI) semiconductor that can understand work
+
+## Safety
+
+- [AI Traffic Signals & Cybersecurity: 2026 Survey Results](https://www.ccjdigital.com/technology/artificial-intelligence/article/16542352/ai-traffic-signals-cybersecurity-2026-survey-results) — Commercial Carrier Journal
+- [Disciplines for the Age of AI and Safety | Newswise](https://www.newswise.com/articles/disciplines-for-the-age-of-ai-and-safety) — Newswise
+- [Washington failed on AI safety all year. How Californians in Congress want to change that - The Spokesman-Review](https://www.spokesman.com/stories/2026/dec/27/washington-failed-on-ai-safety-all-year-how-califo/) — The Spokesman-Review: Washington failed on AI safety all year. How Californians in Congress want to change that The Spokesman-Review
