@@ -3,6 +3,31 @@
   "note": "Newest strip first is fine but not required. Put images in daily-wire/ and set \"image\" to e.g. \"daily-wire/2026-11-06.png\". Leave \"image\" empty to show the text edition.",
   "strips": [
     {
+      "date": "2026-12-28",
+      "title": "Top of Every Chart",
+      "headline": "AI progress must be judged by real-world impact, not model benchmarks",
+      "source": "ET Enterprise AI",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQaUlwTkNiV041eGpESk96V2VKTWhFT1A0TjE3Q053akplejJncVZKT25YZ2lWbWRpQ2NGdUoweFR3T2d5eko0cTJxbk05S1NlRGJVWFFLODVJUTVkTWgtRDVZcUduYzNXSElYY2M0QXVnTUhtZDhOQ0RUclNrc1FaMzVqdVBSNVZEZWhXTkxwV2VUdmM0U1g5YTQ0VDBxQzk2LVRucjhsaGs5MDZ0Q3VGTG42WGZrcmk0SVhOVms1anVpYUpfNy1KTHd2SmFUc0poendfVXJUU2VEQdIB3wFBVV95cUxPYlJ5SFhXQUNac3lMdXJEYTBBWXV4NTFXTlhPX09FeW95LW5yalMwc0pDUEVWZHZmZFlCRGZIZTFkZEtLMEk2T0JyZzJzRjRjdXYzdnFCd3JSQlBJOE5xT2dDd0NLN2R1UGx1cGJCSFE2VWp3UXJfTnRmZjBfRDlfTW41UDNxU0RJdC1hekkyVjhNVVVHNGw2QWl0bEkxY2FyTkR3UEtSWHRuVk9vMWYxMFJtVnNoV0tkMnBmeGw2SmUzYmNGOEp5eXNoS0hvT1ZXcXlBdGtGVFlzT1FSNkpB?oc=5",
+      "image": "",
+      "alt": "",
+      "theme": "benchmark",
+      "auto": true,
+      "panels": [
+        {
+          "speaker": "Pinocchio",
+          "line": "It topped every leaderboard this morning!"
+        },
+        {
+          "speaker": "Pinocchio",
+          "line": "Including the ones it wrote itself."
+        },
+        {
+          "speaker": "Gandalf",
+          "line": "You shall not pass that ranking without the test set."
+        }
+      ]
+    },
+    {
       "date": "2026-12-27",
       "title": "The Launch to End All Launches",
       "headline": "It Turns Out That Story About OpenAI's Agents Going Rogue and Creating a Daughter Was Kind of Bologna",
