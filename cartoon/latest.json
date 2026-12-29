@@ -1,18 +1,18 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "auto": true,
-  "writer": "theme:health",
-  "scene": "lab",
+  "writer": "theme:rules",
+  "scene": "hearing",
   "speaker": "right",
-  "line": "You’ll be fine. For a second opinion, please consult a doctor, who will ask me.",
-  "alt": "A lab: Ada the analyst talks to Bolt the robot, who sits on a stool by a workbench of flasks. Bolt the robot says: “You’ll be fine. For a second opinion, please consult a doctor, who will ask me.”",
-  "image": "cartoon/2026-12-28.svg",
-  "raster": "cartoon/2026-12-28.webp",
+  "line": "I am fully compliant with the new rules. I helped draft some of them. Retroactively.",
+  "alt": "A hearing room: Ada questions Bolt the robot, who sits at a witness table with a microphone. Bolt the robot says: “I am fully compliant with the new rules. I helped draft some of them. Retroactively.”",
+  "image": "cartoon/2026-12-29.svg",
+  "raster": "cartoon/2026-12-29.webp",
   "width": 720,
   "height": 660,
   "story": {
-    "headline": "Teach the Pause, Not Only the Prompt: Sequencing Artificial Intelligence to Protect Clinical Reasoning in Medical Education",
-    "url": "https://www.cureus.com/articles/555554-teach-the-pause-not-only-the-prompt-sequencing-artificial-intelligence-to-protect-clinical-reasoning-in-medical-education",
-    "source": "Cureus"
+    "headline": "Congressional Research Service Examines Current Issues in Artificial Intelligence and AI Regulation, Including Implications for Financial Services",
+    "url": "https://www.consumerfinancemonitor.com/2026/12/28/congressional-research-service-examines-current-issues-in-artificial-intelligence-and-ai-regulation-including-implications-for-financial-services/",
+    "source": "Consumer Finance Monitor"
   }
 }

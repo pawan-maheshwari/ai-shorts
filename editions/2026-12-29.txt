@@ -1,0 +1,54 @@
+# AI news on 29 December 2026 — AIShorts daily edition
+
+> On 29 December 2026, AIShorts tracked 27 artificial-intelligence news stories from 27 publishers. The lead story was “Congressional Research Service Examines Current Issues in Artificial Intelligence and AI Regulation, Including Implications for Financial Services” (Consumer Finance Monitor). The biggest topics were business (9), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2026-12-29.html  
+Updated: 2026-12-29T08:57:59.280Z
+
+## Business
+
+- [Meeting the Moment: Building a Future Where Artificial Intelligence Serves All of Us](https://www.eff.org/deeplinks/2026/12/meeting-moment-building-future-where-artificial-intelligence-serves-all-us) — Electronic Frontier Foundation: We’re at an inflection point for AI, and its future is still being decided. The real question isn’t whether AI is good or bad; it’s who gets to decide whether and how it shapes our lives, with what consequences. All of us,…
+- [When Artificial Intelligence Meets Cancer: What It Means for Survivors](https://www.curetoday.com/view/when-artificial-intelligence-meets-cancer-what-it-means-for-survivors) — Cure Today: A 12-year breast cancer survivor looks at how AI may help find cancer sooner and support follow-up care, and why the human side of care still matters.
+- [Got $5,000 to Invest? 1 Dirt Cheap Artificial Intelligence (AI) Memory Stock to Buy in 2027.](https://www.fool.com/investing/2026/12/29/got-usd5-000-to-invest-1-dirt-cheap-artificial-intelligence-ai-memory-stock-to-buy-in-2027/) — The Motley Fool: It's incredible how much of a bargain Sandisk stock has become considering the memory giant's multiyear revenue visibility.
+- [Beyond the Hype: What Artificial Intelligence Actually Delivered for Supply Chains in 2026](https://www.arcweb.com/blog/beyond-hype-what-artificial-intelligence-actually-delivered-supply-chains-2026) — ARC Advisory
+- [What artificial intelligence means for patients and doctors](https://www.floridaweekly.com/news/how-artificial-intelligence-is-changing-health-care/article_e47fc427-af1c-4e77-a942-5b97c1d6ad28.html) — Florida Weekly
+- [Learning Management Systems for Ayurveda Education Using Artificial Intelligence and Cloud Computing Technologies in India](https://www.cureus.com/articles/553348-learning-management-systems-for-ayurveda-education-using-artificial-intelligence-and-cloud-computing-technologies-in-india) — Cureus
+- [SCO Secretary General delivers an open lecture on Artificial Intelligence](https://eng.sectsco.org/20261229/2649238.html) — www .sectsco.org
+- [17 Artificial Intelligence Companies in Paris to Know](https://builtin.com/articles/top-ai-companies-paris-france) — Built In: Explore artificial intelligence companies in Paris building platforms for enterprise process mining, agentic marketing and AI-powered search.
+- [Artificial Intelligence Inspection](https://www.fi-magazine.com/articles/artificial-intelligence-inspection) — F&I and Showroom: The year proved to be one of experimentation and learning when it came to using the technology in auto retail. What will 2027 hold?
+
+## Infrastructure
+
+- [Cold as a Commodity: Proposed North Slope AI Data Center raises environmental and economic questions](https://www.uafsunstar.com/news/cold-as-a-commodity-proposed-north-slope-ai-data-center-raises-environmental-and-economic-questions) — www.uafsunstar.com: Located 26 miles south of Deadhorse on the North Slope of Alaska, a data center used for artificial intelligence is being proposed by STAK Energy, an Alaska-based startup company. If built, the development would occupy a 715-acre parcel of public land, with…
+- [New Alabama House committee to review AI, data center bills](https://www.wsfa.com/2026/12/29/new-alabama-house-committee-review-ai-data-center-bills/) — WSFA: Legislation about artificial intelligence and data centers will now go before a new Alabama House committee.
+- [AI Data Center Mania Blows Out Trade Deficit](https://wolfstreet.com/2026/12/28/ai-data-center-mania-blows-out-trade-deficit/) — Wolf Street
+
+## Models
+
+- [Former OpenAI, Anthropic researchers detail effort to lower safety standards, court documents show](https://www.reuters.com/legal/litigation/former-openai-anthropic-researchers-detail-effort-lower-safety-standards-court-2026-12-28/) — Reuters
+- [Court Filings Expose Internal Clashes Over AI Safety at OpenAI and Anthropic](https://www.pymnts.com/news/artificial-intelligence/2026/court-filings-expose-internal-clashes-over-ai-safety-at-openai-and-anthropic/) — PYMNTS.com: Seven artificial intelligence researchers who currently work or formerly worked at OpenAI or Anthropic told a court in sworn statements that the companies
+- [Anthropic Narrowed Security Rules About 8 Days Before Claude Opus 4 Launch](https://forbesmiddleeast.com/innovation/artificial-intelligence-machine-learning/anthropic-narrowed-security-rules-about-8-days-before-claude-opus-4-launch) — Forbes Middle East: Anthropic changed its insider threat rules about eight days before releasing Claude Opus 4 in May last year, a revision former researcher Mrinank Sharma said allowed the launch to proceed.
+
+## Policy
+
+- [Congressional Research Service Examines Current Issues in Artificial Intelligence and AI Regulation, Including Implications for Financial Services](https://www.consumerfinancemonitor.com/2026/12/28/congressional-research-service-examines-current-issues-in-artificial-intelligence-and-ai-regulation-including-implications-for-financial-services/) — Consumer Finance Monitor: The Congressional Research Service (CRS) has released a report on December 10 examining emerging policy and legal issues associated with artificial
+- [The Year in Review - the year in the AI Policy debate](https://diginomica.com/year-review-year-ai-policy-debate) — Diginomica: The AI policy debate raged across 2026, to little noticeable effect...
+- [EDITORIAL: A new AI law, a new headache for Colorado](https://gazette.com/2026/12/28/editorial-a-new-ai-law-a-new-headache-for-colorado/) — Colorado Springs Gazette: Colorado is about to find out how much better off we’d be if lawmakers had never meddled with AI in the first place. When the legislature initially passed AI “guardrails” in 2024, it seemingly couldn’t resist becoming the “first in the nation”…
+
+## Research
+
+- [New Elon Journal issue explores political communication and artificial intelligence](https://www.elon.edu/u/news/2026/12/28/new-elon-journal-issue-explores-political-communication-and-artificial-intelligence/) — Elon University: The fall 2026 edition of the Elon Journal of Undergraduate Research in Communications features five student research papers examining topics ranging from political messaging and advocacy to perceptions of AI in public relations and higher education.
+- [Artificial Intelligence: Rethinking Human-Centric Benchmarks and Cognition](https://www.orfonline.org/expert-speak/artificial-intelligence-rethinking-human-centric-benchmarks-and-cognition) — orfonline.org
+- [AI Is Catching Bad Science—Here's How to Spot the Good](https://www.psychologytoday.com/us/blog/misinformation-desk/202612/ai-is-catching-bad-science-heres-how-to-spot-the-good) — Psychology Today: AI is identifying potentially fraudulent research. Of course, most research is not fraudulent, and we can learn, on our own and using AI, to find the strongest studies.
+
+## Robotics
+
+- [Donut Robotics to show off a humanoid robot users control with their brain waves](https://siliconangle.com/2026/12/28/donut-robotics-to-show-off-a-humanoid-robot-users-control-with-their-brain-waves/) — SiliconANGLE
+- [10 most popular robotics stories of 2026](https://www.therobotreport.com/10-most-popular-robotics-stories-of-2026/) — The Robot Report
+- [Emotiv and Donut Robotics to Debut Brain-Controlled Humanoid Robot at CES 2027](https://finance.yahoo.com/technology/ai/articles/emotiv-donut-robotics-debut-brain-214500992.html) — Yahoo Finance: Humanoid robots are arriving in factories, construction sites and care homes. The harder question is how people will direct them. Today Emotiv and Japanese humanoid robotics company Donut Robotics announced a partnership with an answer: the human mind. The companies are pairing…
+
+## Safety
+
+- [New Year, New Laws: From A.I. Safety to Caps on Legislators’ Pay](https://www.nytimes.com/2026/12/29/nyregion/new-york-laws-2027-ai-health-insurance.html) — The New York Times
+- [JB Pritzker Signs 'Strongest' AI Safety Legislation in US, Targets Big Tech With Independent Audits — Here’s What OpenAI, Google and Anthropic Could Face](https://www.yahoo.com/news/politics/articles/jb-pritzker-signs-strongest-ai-013006029.html) — Yahoo: Quick Read Illinois Gov. JB Pritzker is positioning the state to adopt some of the country’s toughest AI safety rules, arguing that technology companies should face stronger accountability as artifici...
+- [Microsoft Tests Fool’s Gold Defense Against Open-Weight AI Safety Bypasses](https://windowsforum.com/news/microsoft-tests-fools-gold-defense-against-open-weight-ai-safety-bypasses.458936/) — Windows Forum: Microsoft reports that sparse weight edits can remove open-model refusals, while Fool’s Gold produced flawed answers in many tests; independent validation remains pending.
