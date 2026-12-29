@@ -1,276 +1,273 @@
 {
-  "generated": "2026-12-29T01:26:11.361Z",
-  "forDate": "2026-12-30",
+  "generated": "2026-12-29T22:59:45.849Z",
+  "forDate": "2026-12-31",
   "window": {
-    "from": "2026-12-28T01:26:11.361Z",
-    "to": "2026-12-29T01:26:11.361Z"
+    "from": "2026-12-28T22:59:45.849Z",
+    "to": "2026-12-29T22:59:45.849Z"
   },
   "scanned": {
-    "stories": 871,
-    "outlets": 431,
+    "stories": 958,
+    "outlets": 440,
     "regions": [
       "Global desks",
       "Community",
       "North America",
-      "South Asia",
-      "Asia-Pacific",
-      "Africa",
       "Europe",
-      "Middle East"
+      "Africa",
+      "South Asia",
+      "Asia-Pacific"
     ],
-    "storylines": 628
+    "storylines": 657
   },
   "definition": "Probability that the storyline is among the ten most-covered AI stories on the forecast date.",
   "predictions": [
     {
       "rank": 1,
-      "score": 0.6442,
-      "probability": 0.85,
+      "score": 0.7852,
+      "probability": 0.92,
       "confidence": "High",
-      "entity": "Anthropic",
-      "theme": "Agents & products",
-      "headline": "Anthropic Desktop App Collected User Data In Test To Prevent Claude Reselling",
-      "outlook": "Product adoption stories and comparisons around Anthropic are likely to continue.",
+      "entity": "Meta",
+      "theme": "Safety & risk",
+      "headline": "Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety",
+      "outlook": "Expect follow-ups and expert commentary on the Meta safety question.",
       "signals": {
-        "outlets": 15,
+        "outlets": 41,
         "regions": [
           "North America",
-          "Europe"
+          "Europe",
+          "Asia-Pacific"
         ],
-        "stories": 16,
-        "momentum": 2.45,
-        "recent6h": 8,
-        "authority": 5.3,
-        "hnPoints": 2903,
-        "nextStepCues": 0,
-        "arcDays": 2,
+        "stories": 43,
+        "momentum": 6.4,
+        "recent6h": 31,
+        "authority": 14.8,
+        "hnPoints": 11,
+        "nextStepCues": 32,
+        "arcDays": 0,
         "calendar": null
       },
       "factors": {
-        "reach": 0.81,
-        "breadth": 0.33,
-        "momentum": 0.77,
+        "reach": 1,
+        "breadth": 0.5,
+        "momentum": 1,
         "authority": 1,
-        "community": 1,
-        "nextStep": 0,
-        "arc": 0.67
+        "community": 0.36,
+        "nextStep": 1,
+        "arc": 0
       },
       "sig": [
-        "claude",
-        "anthropic",
-        "desktop",
-        "user",
-        "data",
-        "app",
-        "remove",
-        "spyware"
+        "musk",
+        "altman",
+        "zuckerberg",
+        "congress",
+        "testify",
+        "safety",
+        "hearing",
+        "amodei"
       ],
       "evidence": [
         {
-          "title": "Anthropic Desktop App Collected User Data In Test To Prevent Claude Reselling",
+          "title": "Musk, Altman among AI bosses to face US Congress as Democrats seek regulation",
+          "source": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPTEd1ZGJyaTBFdUxJMlFyZVBPWE9SNDAxWTAtbHlmdXF0X1FXVE5ZT0VDRllQS2FzXzRGMnFzYmpIdENnazlUSzFJdTg4NW1PQW0wRmNxWm5BaDZNa0tlYTNLQ3dUVVpWZ1JPbmpOMFpGQ0laNkVsc3RLbTRmN0FIbjhzY1lUZlZrOW9Dd3BKRWk0a3RUYnVTaDRjYjdNUDMtUzZYVXBkR3Y?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety",
+          "source": "The New York Times",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQRF9JZHV3Y3lSTk00dlU0ZllXUDRYT2czSnRjaVhKeHJacHFMVFlpLU4tUVdxVUxJV1dQdmIyTFBaYWVYM1RNMmlQOGtUcHlJOTNGZ01TMWZXdEJxYzZwMUdha0VRUEZDZkVYX204endNZHBzRnJ6YVoydnVYLW1wbVF0UkJaVVlLSXpPaGFVV3lFeFUtR3Nj?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Musk, Altman, Zuckerberg, Amodei to Testify at House AI Hearing",
+          "source": "Bloomberg.com",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNN01NTVlFQWp2WGdYV1MtZ0FFWGRMV2lRVTMxTjB5b1ctS0hjaFlLbnFoLVFsbVpxdjRDaWZDX3FMS0pUUTJRUGdMdDU2ZERocmY0NUVzVG10cXkxSzl6X3hVbzVHUDM3d0ZnRWQxaDhGN1h5V2hpc25HdzdxZ1pWZ09VM0k1TWtTeTJnWHFXRXZfWk5nOG56VGIzeTBoYVNvcHRwUm1ZbDFsX3VU?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Anthropic, OpenAI and Other AI CEOs to Appear at February Hearing",
           "source": "The Information",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQSzhxdUN0TlRndDlvemtES2RYYlZ3MjVhbF9HLTBDVXpuZEpvV0VONjRiajFub0YwdVlfNlQyWEhDc1RPV0NLeWhtdm5DbDhzcE1tcUJVUThJeGxRYXNpLXJETU5fdDRuY2RmTUNOUTdzRUdVSXIwRDB0RGxmRV9oSV9hVnhvQVBrOVFoTkphX2RPdW9iRGtwQng0V29pR19YZEQ0RUViWFJJMnN4N0FqZWp3?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNdnhqUVZDZzd6UzNFbmRMdjlsRUg5TnV6dXBpdUdFN1lsUmoxU3ZoUnpwUjkyVjV1R01ma0NKZHpua2lXZGRtcVZsVlhZeUJfQUN6UGctSzdQeVdXbk5UUm8wcDZfQnlwaXhWODRlVXhIWVVuWXc3QjhNSFprbENUeWQ5SHphbnU2c1hUYWxWbXNQc0E?oc=5",
           "region": "North America"
-        },
-        {
-          "title": "Anthropic under fire for hoovering up metadata on Claude users",
-          "source": "The Register",
-          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOR2w5ZFcxZENpekJYOTJtaC1NQkg1NG5MYzYtM3Zpb2NVVkJTaEZoMW9HcUFwdVhHdkVuNnJOblM2dWhmMmNXcjhxYk5WeEk3RnlTMTFsVnFxZ1ZKM01wenA0Vlk5TWpiSUE2NGk3Y2h5YWNvWWJkQ3h0UThZWjIweHlzZVE4SHZJa1B4bTRwc1NUc3FUZkNHLUE5WnVVWFN5QWJJcHQ2TTlvZTJDQmZjNzh1NjVQaHNPN1E?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Anthropic's push to catch Claude resellers sparks a privacy backlash",
-          "source": "Business Insider",
-          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNbHlSQ0taN2RfRkxQTDJaTXNPSS0zbkFsQXZUM2xKbGtDZXJnUGVodk5wdEx6a0FjeUIzREJNNVotSnp1UHRvWnlCTnktUFpjaU5XQkdGaDhYN2JkSmt3Ymxlc3hvVUYyTjNOMGthTlhWT3dMODFvNU15RC1zT0EyYmJjWVpBQ3g5V0dyajV2aUk2T1Ja?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Anthropic faces criticism over hidden data collection in Claude apps",
-          "source": "Hacker News",
-          "url": "https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps/",
-          "region": "Community"
         }
       ]
     },
     {
       "rank": 2,
-      "score": 0.6351,
-      "probability": 0.84,
+      "score": 0.6725,
+      "probability": 0.87,
       "confidence": "High",
       "entity": "US Government",
-      "theme": "Regulation & policy",
-      "headline": "Trump will not sign China AI chip bill but will let it become law",
-      "outlook": "Expect reactions from industry, lawmakers and civil society as the US Government policy story moves to its next step.",
+      "theme": "Safety & risk",
+      "headline": "Leaders of top AI companies are set to testify before Congress in February as security fears grow",
+      "outlook": "Expect follow-ups and expert commentary on the US Government safety question.",
       "signals": {
-        "outlets": 28,
+        "outlets": 14,
         "regions": [
-          "Global desks",
           "North America",
+          "Europe",
           "Asia-Pacific"
         ],
-        "stories": 28,
-        "momentum": 0.43,
-        "recent6h": 3,
-        "authority": 11.1,
-        "hnPoints": 6,
-        "nextStepCues": 1,
-        "arcDays": 3,
+        "stories": 14,
+        "momentum": 7.8,
+        "recent6h": 12,
+        "authority": 3.9,
+        "hnPoints": 0,
+        "nextStepCues": 14,
+        "arcDays": 0,
         "calendar": null
       },
       "factors": {
-        "reach": 0.98,
+        "reach": 0.79,
         "breadth": 0.5,
-        "momentum": 0,
-        "authority": 1,
-        "community": 0.28,
-        "nextStep": 0.33,
-        "arc": 1
+        "momentum": 1,
+        "authority": 0.77,
+        "community": 0,
+        "nextStep": 1,
+        "arc": 0
       },
       "sig": [
-        "chip",
-        "trump",
-        "bill",
-        "china",
-        "export",
-        "become",
-        "law",
-        "sign"
+        "testify",
+        "congress",
+        "february",
+        "leader",
+        "set",
+        "security",
+        "fear",
+        "grow"
       ],
       "evidence": [
         {
-          "title": "Trump to Let China Chip Curbs Become Law, Risking Trade Ties (2)",
-          "source": "Bloomberg Law News",
-          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOcW1HSTN0UzcwY3ZMX3FVSy10Y003WEtmWXhpUzQzcUJxYzJrRjQzanJLNDhiZ21iR0pPV3E2b2pCN053N2dTTEEtMWxMQUhnVWVRdjl4TWk4alQzT1czWUVER2NtYjNKQ3NGZjZVbVlYWEFmVDJGNmlvcHBEUDZtTWl4b2FKaGowQ0FiMDRQQ3ptbEZaeW0xWm0wYXU3cVZqNm9VMnI4NkVQMUd6SzNadC1pUDlzTmZX?oc=5",
+          "title": "Leaders of top AI companies are set to testify before Congress in February as security fears grow",
+          "source": "ABC News - Breaking News, Latest News and Videos",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQTTdZS1lUUllQbFk0aE52d21TbDlQNkoycG0ycThZRWFRZlA3Tnhzanp6Q1dmNktSRGY2STR4b1haTEQyckdBeTlyRWt0QmVmLUpiSk1rSDd3N2xwVWN2Wjl3c0lfTm93MUU3d2ttNG90d2l0aHk2bDFWTV9YbllRZl8xUUhjSU5MSkxicmVXYTduS2dGcDBSWTNvdjg1QVFuUmhkbzZURETSAa4BQVVfeXFMTW45NzhPMTBpVnpqRFJuQ3Zlalc5alc4eXZKSVZYbnFhanQ5d2ZnUUpFVEo3cmZ6RUhSQUxuamE3dzVlV2xudEszeDFlQjVXV3lwcWV3cktwNXkyd1I3X1RPTUU3djFxXzhPTzk0YWRrdFF5SjdTNFhLR00xOGRlN3hLa1NFY29XT0dwTlRwSzhNS21kWW9iZVE2OHkwbjBUVnBWZ0NNTkxfVUs0UzNn?oc=5",
+          "region": "Europe"
+        },
+        {
+          "title": "Top AI leaders are set to testify before Congress as security fears grow",
+          "source": "PBS",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxORm9HTnRKcVNXYnJmU05IcmhCSy1EaV9XQXdBc2cyaVI5YjBndEE5SUpkRUlPLUxEM2xuTGxGTThqRTRUbnhuRm45R1JKLVdNNS1yeHRpVW1IVDdWaVJ4MXZuZUJrbWhhb3ZVdjg0a1dQMlZqWFA5WEFLM29LaFZZVzJVQ3dkU3B1Y3A5d3BJUzhwNUZZUXJJSmpmUU52U3hXTjQ3NEFzMVliR0NF?oc=5",
           "region": "North America"
         },
         {
-          "title": "How China Can Hit Back at US Over New AI Chip Curbs",
-          "source": "Bloomberg",
-          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPTG9RWk10TldDcEhLU1hzeWVQbFdBNVhxMU9IT25zeEI5ZnB4TVNTbW1LZldWOER5NW9nMy1JT1pGSUdORlY1ZVdTWFNFQTdjR01NTGJCeXdaZnR6SVlYd0hpLXFNVDFKQ0JBYmY5WGM2V2cxYVFzUlB5ZmtQckhyMko3ZHpCLTczZk5UM3VIX2dFZE15QVJlTW40S1FJdG9VUjFLOA?oc=5",
+          "title": "The AI Execs are Getting Called to Congress to Testify on AI Safety",
+          "source": "Gizmodo",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNZnRmcHBIRVdHZEU4cW1JeDk1akNmNWZwWVhNemdNVXNSSmkya1Q4dURPM1JHVmZ2eXFaT1RMTlJJcm5NZmZVQ2xQaEpPbXAya254WHRCcUZ1ZzAzTmVmcHpzS0NpeGstRkJZcmIyWTZjSmFZTS1obmZaM3k0cFhnNDVkN3ZfMVdSM3RBcV9MeEJZNEhwek1ETkFJZTN3NU0?oc=5",
           "region": "North America"
         },
         {
-          "title": "Trump will not sign China AI chip bill but will let it become law",
-          "source": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNMlI1em1EMVhDMS1PYVhCSktsS0hUQUNaSHdIeUw5dTQyUTlHOF8tRlc3ZG1JRnFHNnBGallLSERvYnJNT1VHeWJNajBsUFhSaExGeXBYdGx0UnlIZE5fQVRRX0d1anBkbkVGdTZSbjhCejdIM2NUUjBlV3dhaDlPbGFydFRqUDd6cC1oWTl5RUQwSDd6eHNRZm9uVzNLM2VYOC1nTjlOV1lUaUpLMmh2RlJBa0tQUnZ2WXVEag?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
-          "source": "BBC",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBWUzdCd2ZGSlhhOUhpOFB2ZGNTWnlEWmwtalZUcEdVU0xlb0xoT2NFcVR1Uy1wUEZuUHBVX1lldDFvdUFtbl9LX01SRUtHWnItVXhmNEV3Qnhjd2s?oc=5",
+          "title": "Leaders of top AI companies are set to testify before Congress in February as security fears grow",
+          "source": "Los Angeles Times",
+          "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPeFE3OGhadU0zbGlaMFNwVG0ydFE5dEd2Q1lUSlJrVEZJVFpfZGtvMXFMQWEzT0tGSmFxak5IUFZPb2J6aUI0b2ZJR0NZeEtrWUQwMmtlY2YzazZGeDh4YkJTVVNyd0NqVXlsX1RzUnFzZ1FlQjNzek5jbjhjM3J4WVd4aEM5MGp6S1NfT194MkVCUnBvWnZ6LU9IXzhiOGx5dVQ5T2VodmtJcEZnOVh6cldoclBLejlfRVFDcGxpeDkxSG9zbHpoTnFfT2dvS2x1a3FFeHhVeXRQN091NHQtOGJzenRnUQ?oc=5",
           "region": "North America"
         }
       ]
     },
     {
       "rank": 3,
-      "score": 0.6037,
-      "probability": 0.81,
+      "score": 0.6638,
+      "probability": 0.87,
       "confidence": "High",
-      "entity": "Nvidia",
-      "theme": "Chips & compute",
-      "headline": "Singapore Charges Megaspeed Over Transfer of Servers With Nvidia AI Chips",
-      "outlook": "Supply, pricing and export angles on Nvidia should keep this in the headlines.",
+      "entity": "Google",
+      "theme": "Safety & risk",
+      "headline": "Google says hacker stole code of two Gemini AI models in data breach",
+      "outlook": "Expect follow-ups and expert commentary on the Google safety question.",
       "signals": {
-        "outlets": 60,
+        "outlets": 21,
         "regions": [
+          "South Asia",
           "North America",
-          "Asia-Pacific"
+          "Asia-Pacific",
+          "Africa"
         ],
-        "stories": 68,
-        "momentum": 0.38,
-        "recent6h": 7,
-        "authority": 19.1,
-        "hnPoints": 1,
-        "nextStepCues": 1,
-        "arcDays": 3,
+        "stories": 22,
+        "momentum": 6.75,
+        "recent6h": 17,
+        "authority": 8.3,
+        "hnPoints": 7,
+        "nextStepCues": 0,
+        "arcDays": 1,
         "calendar": null
       },
       "factors": {
-        "reach": 1,
-        "breadth": 0.33,
-        "momentum": 0,
+        "reach": 0.9,
+        "breadth": 0.67,
+        "momentum": 1,
         "authority": 1,
-        "community": 0.1,
-        "nextStep": 0.33,
-        "arc": 1
+        "community": 0.3,
+        "nextStep": 0,
+        "arc": 0.33
       },
       "sig": [
-        "nvidia",
-        "chip",
-        "singapore",
-        "megaspeed",
-        "charge",
-        "transfer",
-        "alleged",
-        "illegal"
+        "google",
+        "code",
+        "gemini",
+        "model",
+        "hacker",
+        "stole",
+        "cyberattack",
+        "data"
       ],
       "evidence": [
         {
-          "title": "Singapore prosecutors charge Megaspeed in case linked to Nvidia chips",
+          "title": "Google is the latest victim of a cyberattack",
+          "source": "The Washington Post",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxONm1IOVV4WnRNcS1obVJqdWpxcGphVEFKR3ZDRDBCbTBtMDNlejNQRUpDcFVUcV80Z0Y4MWQwdkVTRGtDR1J1RDg4aUFGbTJ2SjdNUmh0T1JZUGdJbndIRmR5VDNxNF9vVDB3akw2ZDZfVUI2N3RFblAxUEpTb2ZfUVNjakJ1N1B1VnA5NnB1MXU0NzQ?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Google System Breached by Hacker Who Stole Gemini AI Model Code",
+          "source": "Bloomberg.com",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQZE5maU0ySG1yaDJUTlM5YWpINlM2Nk5JYzlxaEQwWnQ0bUY0RGcyeEJxbGZGZkNhdXQtTEROei1XUVpnaWxxYXRHdmVRU3RoaXBVQy1DT21zVjVmMElrc3NhTWVPYlBRQVlEazVzN3huQUFyOGotTDFuVXIzMnlwOVpxcWtUbGEzQmFUQW9JU183SU5iQ1lKRXdYcGI0ODlyYURjcS1RQ3FMVGw1M0ZRWWhEeHE?oc=5",
+          "region": "South Asia"
+        },
+        {
+          "title": "Google says hacker stole code of two Gemini AI models in data breach",
           "source": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOUVczQmctcE44Z2d4OE1qdEJJX015Z1VnTGpWNklKV0R5MHJickpYRzU4YkdncERmc2dLcjNZWDFXZk04X0ttVEdvcEVMT0pKanN5QktuWlVaX0lxTEtRb2ppcmdVTGVnU0ktMXpwS296SUNldGNtVTl3d00ybkU0WEtFa0thalJzWnNqVVJDUno4OXU2MnpuSlN4RzVfRVc1Tkdwdndqdm9SQTQyQnNlUkIyMkl3MWw5VjlBWkRsdjBPTFN0MnREcnZB?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy?oc=5",
           "region": "North America"
         },
         {
-          "title": "Singapore Charges Megaspeed Over Transfer of Servers With Nvidia AI Chips",
-          "source": "WSJ",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPRkJWU1h2S21zSXVwMjdHakptSTU5Rnk2VEN6Vzhab0o2Z05pb21Ya0lpZkEzdy03dzk1NjFHQVlULUxzXzQ2WGVSYmxuTFA1S3VwNnN1bnFlYmc5aHRwSXlNUllxV21YaUlmRTh3eHprOXRuaEJaUVk3SG5DZkhSbW8yNXo4Mmo3TDlFckM1YWE4SHhXT0ktSjVXMGU2Z3NmM19WS1FnRzc0dUhIU01xYXlQTmk?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Singapore charges Megaspeed in case linked to Nvidia AI chip smuggling",
-          "source": "The Guardian",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQQ0lJMUZ2OFZWcEhxV09tNXpUamhmUl9MU21pT2dFa2R3cURqY0Q1U256bFRPV0V4cEdsOTBXTVpRd25HSXVuQ19telY1NnNaaUwxZjV5dkRjTlpGZXpYUWZ0a0tjYWg3VjQySC1sNHpvV1VOV1pnemJneXBFenFvSFdZQlU3TUxGZ0EyMnBxWm5DWGxKX3A4MzRCRDN4OTQ3WTZsSjF1ZFBzMEllQ2c?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
-          "source": "BBC",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFAxY3ZyNURDQkdTbE9ZYU1aRWVvdXZRYkg1UjJ6ejJkSGxDYklzX3JYTmxib0FnV3JCc1VvakpOY2ROWnZ1dTZZMk9iZktTNFBSaGtpY19Sbk02OGM?oc=5",
-          "region": "North America"
+          "title": "Google says hacker stole code of two Gemini AI models in data breach",
+          "source": "Nikkei Asia",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNTi1Dc2dPMTdtT2t3eEpMTF91MjUxajI4ZUR5ODJUc3lTN2dCQjBOSGtJUlRnT3RieGZoUHhjTFhKd1BkXzV4NzRGRTlHN0V1d2dsYUF0cmN0d1BuYXNCTU1LOXJIU2g1LUZhaXpNSGRRRUFMRlVGc1NiNlpJRHVDUS00dWNLTXFUYTlqRkhUQVctUmo4b3BUUTNJRXVZUjdUbnE5UFRKTGEyTkpUalFCZU84VnlCX2xWZk5ReHNmb0xXM2I0T3dRdld0cm8zREp6aHc?oc=5",
+          "region": "Asia-Pacific"
         }
       ]
     }
   ],
   "scorecard": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "calls": [
       {
         "rank": 1,
-        "headline": "1 Artificial Intelligence (AI) Stock That Could Be Worth More Than Nvidia 5 Years From Now",
-        "probability": 0.64,
-        "hit": false,
-        "matched": null
+        "headline": "Anthropic Desktop App Collected User Data In Test To Prevent Claude Reselling",
+        "probability": 0.85,
+        "hit": true,
+        "matched": "Anthropic ends Claude data collection test from desktops after privacy backlash"
       },
       {
         "rank": 2,
-        "headline": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
-        "probability": 0.49,
+        "headline": "Trump will not sign China AI chip bill but will let it become law",
+        "probability": 0.84,
         "hit": false,
         "matched": null
       },
       {
         "rank": 3,
-        "headline": "Nvidia plans to become a frontier model company, will rent out AI hardware and monitor chips for decades — Jensen Huang eyes massive recurring revenue while rivaling top customers",
-        "probability": 0.47,
+        "headline": "Singapore Charges Megaspeed Over Transfer of Servers With Nvidia AI Chips",
+        "probability": 0.81,
         "hit": true,
-        "matched": "Singapore Charges Megaspeed Over Transfer of Servers With Nvidia AI Chips"
+        "matched": "How Megaspeed Became a Conduit for Nvidia Chips to China"
       }
     ],
-    "hits": 1
+    "hits": 2
   },
   "track": {
-    "days": 57,
-    "calls": 171,
-    "hits": 137,
+    "days": 58,
+    "calls": 174,
+    "hits": 139,
     "log": [
-      {
-        "date": "2026-11-28",
-        "hits": 2,
-        "calls": 3
-      },
       {
         "date": "2026-11-29",
         "hits": 3,
@@ -414,6 +411,11 @@
       {
         "date": "2026-12-29",
         "hits": 1,
+        "calls": 3
+      },
+      {
+        "date": "2026-12-30",
+        "hits": 2,
         "calls": 3
       }
     ],
