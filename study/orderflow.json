@@ -1,11 +1,11 @@
 {
- "made": "2026-12-28T23:29:10+00:00",
+ "made": "2026-12-29T20:56:27+00:00",
  "n_tests": 34,
  "notes": {
   "sessions": 245,
   "signals": 18545,
   "flow_signals": 4992,
-  "depth_days": 1,
+  "depth_days": 2,
   "oos_from": "2026-03",
   "features": [
    "flow_with",
@@ -392,40 +392,60 @@
    "kind": "depth",
    "code": "book",
    "name": "Book pressure",
-   "n": 0,
+   "n": 7,
    "net": null,
    "gross": null,
    "cost": null,
    "dsr": null,
    "status": "research",
-   "why": "no trades"
+   "why": "7 trades on unseen days \u2014 needs 60 before it can be judged"
   },
   {
    "kind": "depth",
    "code": "iceberg",
    "name": "Hidden buyer / seller",
-   "n": 0,
+   "n": 2,
    "net": null,
    "gross": null,
    "cost": null,
    "dsr": null,
    "status": "research",
-   "why": "no trades"
+   "why": "2 trades on unseen days \u2014 needs 60 before it can be judged"
   },
   {
    "kind": "depth",
    "code": "vacuum",
    "name": "Liquidity vacuum",
-   "n": 0,
+   "n": 5,
    "net": null,
    "gross": null,
    "cost": null,
    "dsr": null,
    "status": "research",
-   "why": "no trades"
+   "why": "5 trades on unseen days \u2014 needs 60 before it can be judged"
   }
  ],
  "curves": {
+  "depth:book": [
+   -1.125,
+   -1.125,
+   -1.125,
+   -1.125,
+   -1.125,
+   -1.125,
+   -1.125
+  ],
+  "depth:iceberg": [
+   -1.125,
+   -1.125
+  ],
+  "depth:vacuum": [
+   -1.125,
+   -1.125,
+   -1.125,
+   -1.125,
+   -1.125
+  ],
   "existing:fcb": [
    1.2583,
    0.0797,
@@ -12810,6 +12830,9 @@
   ]
  },
  "first_day": {
+  "depth:book": "2026-12-29",
+  "depth:iceberg": "2026-12-29",
+  "depth:vacuum": "2026-12-29",
   "existing:fcb": "2026-03-02",
   "existing:gapfade": "2026-03-02",
   "existing:gapgo": "2026-03-02",
