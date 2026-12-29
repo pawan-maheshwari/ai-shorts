@@ -3,6 +3,31 @@
   "note": "Newest strip first is fine but not required. Put images in daily-wire/ and set \"image\" to e.g. \"daily-wire/2026-11-06.png\". Leave \"image\" empty to show the text edition.",
   "strips": [
     {
+      "date": "2026-12-29",
+      "title": "The Bug Slayer",
+      "headline": "AI-driven cyber threats make urgent encryption upgrades critical, warn Salesforce CEO Marc Benioff",
+      "source": "ET Enterprise AI",
+      "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxOUE03OXhyTGpNbUlRTTNxdnJkb3NiYkpSTWVKRDdPbTUyTU9sMjZZdXFRMHBCN25IUTd1eFZCeFJpNUdkSUFsMEZlZWFpV2ZMZEJSWEhHbl8tYjBiUmRxTEJabHFkVmpuS1JlRjVtWEhfak9yT1h1OXBtSGh0VUZVSjhydXBRaW1VMGdfOVdveGxETHdrN2ZBQ0RYVFF1NmRRY0kyZjI4TVJ3Wk9oVkJTRHFDcFFPUTZmdW96c2ctU2ZXUllKbmU2V1dpSjY4ZjJnY0JIUXp5UTFjc2plRmVqM29Lb3l0WmdSSGhZQTRCaHk4Y2x4ZFZ0ejVpSlpDbGVz0gGGAkFVX3lxTE1IVVhCRm1nRmE0Um50OXd2TDdoemtEZVJpdndsd2FxTjNvcERjYTRJSlZVbW15aVRuYVN1WUJyRWY0UDRlUUJZUnJKV2FYVE91UDVldVQya2pDZ28wVW04RHZfRV82MHFScmNDX3RUYjR5SFV3TVk4NElTbWpaZDFRSGtWeWgyNmVKUE92SnRPSWZyQ0dkQ2I4NnI1aXNUMDdxalFadGNLYkVBSFpnLWswM0VCdUJrRjVDRDJ5UUdyMmFWT0k2MGo5QkxjNVM3QmJELTJ5QVdoVGdHN1JuM2JVazlLeXptMm1GR2hMTWhmcXpXRUJpVmIxU2NOQlFXTGttMmQ4X3c?oc=5",
+      "image": "",
+      "alt": "",
+      "theme": "security",
+      "auto": true,
+      "panels": [
+        {
+          "speaker": "Pinocchio",
+          "line": "This AI agent found 948 bugs and fixed them all."
+        },
+        {
+          "speaker": "Pinocchio",
+          "line": "And then it wrote the entire Linux kernel from scratch."
+        },
+        {
+          "speaker": "Gandalf",
+          "line": "You shall not pass that claim."
+        }
+      ]
+    },
+    {
       "date": "2026-12-28",
       "title": "Top of Every Chart",
       "headline": "AI progress must be judged by real-world impact, not model benchmarks",
