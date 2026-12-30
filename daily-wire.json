@@ -3,6 +3,31 @@
   "note": "Newest strip first is fine but not required. Put images in daily-wire/ and set \"image\" to e.g. \"daily-wire/2026-11-06.png\". Leave \"image\" empty to show the text edition.",
   "strips": [
     {
+      "date": "2026-12-30",
+      "title": "The Launch to End All Launches",
+      "headline": "AI agents could be tasked with running disinformation drives, experts warn",
+      "source": "The Guardian",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPQVc4blhhcVFzM2FGLVVCLW15TFMxVmtPT1VyWXNIS2FINHZfSzV4aktVREJuYi1vN29OZUJiN1RlNk1QLXhIWmtjTFROZ040SkVOWHRERl93RzJGZFdhM3hfdzVWSGFuX2MwYlZHeHpvT2d2bzh2aXRuamh2b3pjd2x4NS1JRzh3cXNzLXpUMk9UajBDR0RLRm52d0hKR1MyQl8zbEMyMUVrMUdBNFE?oc=5",
+      "image": "",
+      "alt": "",
+      "theme": "launch",
+      "auto": true,
+      "panels": [
+        {
+          "speaker": "Pinocchio",
+          "line": "Every app now has AI inside!"
+        },
+        {
+          "speaker": "Pinocchio",
+          "line": "Even my toaster. It writes poems about bread."
+        },
+        {
+          "speaker": "Gandalf",
+          "line": "You shall not pass that feature without a use case."
+        }
+      ]
+    },
+    {
       "date": "2026-12-29",
       "title": "The Bug Slayer",
       "headline": "AI-driven cyber threats make urgent encryption upgrades critical, warn Salesforce CEO Marc Benioff",
