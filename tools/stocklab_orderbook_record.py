@@ -12,6 +12,8 @@ STOCKLAB_UNTIL, IST). Exits cleanly (code 0) outside market hours, on weekends a
 Output (OUT_DIR, default orderbook-out/):
   raw/YYYY-MM-DD-HHMM.csv.gz      every snapshot of this window (kept as an Actions artifact for 90 days)
   minute/YYYY-MM-DD-HHMM.csv.gz   the minute rows (committed to the stocklab-orderbook branch by the workflow)
+When INDstocks refuses the token mid-session (the daily token job made a new one, which ends the old one), the
+recorder picks up the newly saved token and carries on instead of stopping.
 Env: SUPABASE_URL / SUPABASE_KEY (token saved by the morning token job) or INDSTOCKS_TOKEN; STOCKLAB_UNTIL (HH:MM IST,
 default 15:35); OB_EVERY seconds between snapshots (default 5); OUT_DIR.
 """
@@ -38,18 +40,98 @@ def _env(k, d=None):
     return v.strip() if v and v.strip() else d
 
 
-def token():
-    store = None
-    if _env("SUPABASE_URL") and _env("SUPABASE_KEY"):
-        try:
-            from store import Store
-            store = Store(_env("SUPABASE_URL"), _env("SUPABASE_KEY"))
-        except Exception as e:
-            print(f"Store not reachable ({type(e).__name__})")
-    tok = ind.token_from(store, {"INDSTOCKS_TOKEN": _env("INDSTOCKS_TOKEN")})
+_STORE = []
+
+
+def _store():
+    if not _STORE:
+        st = None
+        if _env("SUPABASE_URL") and _env("SUPABASE_KEY"):
+            try:
+                from store import Store
+                st = Store(_env("SUPABASE_URL"), _env("SUPABASE_KEY"))
+            except Exception as e:
+                print(f"Store not reachable ({type(e).__name__})")
+        _STORE.append(st)
+    return _STORE[0]
+
+
+def _mask(tok):
     if tok and os.environ.get("GITHUB_ACTIONS"):
         print(f"::add-mask::{tok}")
     return tok
+
+
+def token():
+    return _mask(ind.token_from(_store(), {"INDSTOCKS_TOKEN": _env("INDSTOCKS_TOKEN")}))
+
+
+def newer_token(refused):
+    """A valid token other than the one INDstocks just refused: the one the token job saved most recently (the
+    store first, since a pasted INDSTOCKS_TOKEN secret does not change during the day), else the secret. None if
+    nothing new is there yet."""
+    cands = []
+    st = _store()
+    if st is not None:
+        try:
+            cands.append((st.kv_get(ind.KV_KEY, None) or {}).get("token"))
+        except Exception:
+            pass
+    cands.append(_env("INDSTOCKS_TOKEN"))
+    for t in cands:
+        if t and t != refused and ind.token_valid(t):
+            return _mask(t)
+    return None
+
+
+TOKEN_WAIT_S = 10       # when INDstocks refuses the token, look for the new one this often…
+TOKEN_TRIES = 18        # …for up to 3 minutes (the token job saves its new token within about a minute)
+
+
+def record(cl, codes, end, every, get_new_token=newer_token, make_client=ind.Client, now_fn=None, sleep_fn=time.sleep,
+           log=print):
+    """Snapshot rows from now until `end`. When INDstocks refuses the token (the daily token job made a new one,
+    which ends the old one), wait for the newly saved token, switch to it and carry on; stop only if none comes."""
+    now_fn = now_fn or (lambda: datetime.now(IST))
+    rows, fails, last_print = [], 0, 0.0
+    while True:
+        t0 = time.time()
+        now = now_fn()
+        if now >= end:
+            break
+        try:
+            rows += snap_rows(cl, codes, now)
+            fails = 0
+        except ind.IndError as e:
+            fails += 1
+            log(f"{now:%H:%M:%S} quote failed: {str(e)[:120]}")
+            if "refused the token" in str(e):
+                new = None
+                for _ in range(TOKEN_TRIES):
+                    new = get_new_token(cl.token)
+                    if new or now_fn() >= end:
+                        break
+                    sleep_fn(TOKEN_WAIT_S)
+                if not new:
+                    log("Stopping: INDstocks refused the token and no new token was saved.")
+                    break
+                cl = make_client(new)
+                fails = 0
+                log(f"{now_fn():%H:%M:%S} switched to the newly saved token; recording carries on.")
+                continue
+            if fails >= 30:
+                log("Stopping: quotes kept failing.")
+                break
+        except Exception as e:
+            fails += 1
+            log(f"{now:%H:%M:%S} quote failed ({type(e).__name__})")
+            if fails >= 30:
+                break
+        if time.time() - last_print > 900:
+            log(f"{now:%H:%M} IST · {len(rows):,} snapshots so far")
+            last_print = time.time()
+        sleep_fn(max(0.0, every - (time.time() - t0)))
+    return rows
 
 
 def until(now):
@@ -95,31 +177,8 @@ def main():
     while datetime.now(IST) < start:
         time.sleep(min(30, (start - datetime.now(IST)).total_seconds() + 1))
     tag = f"{datetime.now(IST):%Y-%m-%d-%H%M}"
-    rows, fails, last_print = [], 0, 0.0
     print(f"Recording {len(codes)} stocks every {every:g}s until {end:%H:%M} IST.", flush=True)
-    while True:
-        t0 = time.time()
-        now = datetime.now(IST)
-        if now >= end:
-            break
-        try:
-            rows += snap_rows(cl, codes, now)
-            fails = 0
-        except ind.IndError as e:
-            fails += 1
-            print(f"{now:%H:%M:%S} quote failed: {str(e)[:120]}", flush=True)
-            if "refused the token" in str(e) or fails >= 30:
-                print("Stopping: the token stopped working or quotes kept failing.")
-                break
-        except Exception as e:
-            fails += 1
-            print(f"{now:%H:%M:%S} quote failed ({type(e).__name__})", flush=True)
-            if fails >= 30:
-                break
-        if time.time() - last_print > 900:
-            print(f"{now:%H:%M} IST · {len(rows):,} snapshots so far", flush=True)
-            last_print = time.time()
-        time.sleep(max(0.0, every - (time.time() - t0)))
+    rows = record(cl, codes, end, every, log=lambda m: print(m, flush=True))
     if not rows:
         print("No snapshots taken.")
         return 0
