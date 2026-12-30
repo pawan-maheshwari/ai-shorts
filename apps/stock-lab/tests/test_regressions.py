@@ -1641,6 +1641,51 @@ def test_indstocks_depth_falls_back_to_the_mkt_quote():
     assert c.calls == ["/market/quotes/full", "/market/quotes/mkt"] and r["vol"] == 5 and r["bq1"] == 5 and r["tbq"] == 1000
 
 
+def test_orderbook_recorder_carries_on_with_a_new_token():
+    # 28 and 29 Dec 2026: the late daily token job made a new INDstocks token at about 14:20 IST, INDstocks refused
+    # the recorder's old one and the afternoon recording stopped, losing the last 70 minutes
+    import importlib
+    from datetime import datetime, timedelta
+    import indstocks as ind
+    rec = importlib.import_module("stocklab_orderbook_record")
+    q = {"live_price": 100.0, "volume": 10, "market_depth": {"NSE_1": {"aggregate": {}, "depth": [
+        {"buy": {"quantity": "5", "price": "99.95"}, "sell": {"quantity": "7", "price": "100.05"}}]}}}
+    clock = [datetime(2026, 12, 29, 14, 18, tzinfo=rec.IST)]
+    end = clock[0] + timedelta(minutes=2)
+
+    class Fake:
+        def __init__(self, tok):
+            self.token = tok
+
+        def depth(self, codes):
+            if self.token == "old" and clock[0] >= datetime(2026, 12, 29, 14, 19, tzinfo=rec.IST):
+                raise ind.IndError("INDstocks refused the token (HTTP 403) — it may have expired at 07:00 IST")
+            return {"NSE_1": q}
+
+    def sleep(s):
+        clock[0] += timedelta(seconds=max(s, 1))
+    saved = {"tok": None}
+
+    def newer(refused):
+        assert refused == "old"
+        return saved["tok"]
+    log = []
+
+    def slow_job(s):          # the token job saves its new token 20 seconds after the refusal
+        sleep(s)
+        if clock[0] >= datetime(2026, 12, 29, 14, 19, 20, tzinfo=rec.IST):
+            saved["tok"] = "new"
+    rows = rec.record(Fake("old"), {"T": "NSE_1"}, end, 5, get_new_token=newer, make_client=Fake,
+                      now_fn=lambda: clock[0], sleep_fn=slow_job, log=log.append)
+    assert any("switched to the newly saved token" in m for m in log), log
+    assert max(r["ts"] for r in rows) >= "2026-12-29T14:19:50", "recording stopped at the token change"
+    clock[0] = datetime(2026, 12, 29, 14, 18, tzinfo=rec.IST)
+    log.clear()
+    rows = rec.record(Fake("old"), {"T": "NSE_1"}, end, 5, get_new_token=lambda r: None, make_client=Fake,
+                      now_fn=lambda: clock[0], sleep_fn=sleep, log=log.append)
+    assert any("no new token was saved" in m for m in log), "without a new token it stops and says why"
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):
