@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T16:38:17.258Z",
+ "updated": "2026-12-30T07:15:40.862Z",
  "figuresChecked": "2026-11-14",
  "method": "Ranked courses publish both a learner rating and a learner count. Score = 70% rating (adjusted for the number of reviews, so a 4.9 from 39,000 reviews outranks a 4.9 from 300) + 30% reach (learner count on a log scale).",
  "courses": [
@@ -29,6 +29,7 @@
    "verified": "2026-11-14",
    "score": 90.7,
    "adjRating": 4.88,
+   "stale": true,
    "rank": 1
   },
   {
@@ -60,6 +61,7 @@
    "verified": "2026-11-14",
    "score": 80.1,
    "adjRating": 4.74,
+   "stale": true,
    "rank": 2
   },
   {
@@ -91,6 +93,7 @@
    "verified": "2026-11-14",
    "score": 63.6,
    "adjRating": 4.58,
+   "stale": true,
    "rank": 3
   },
   {
@@ -119,6 +122,7 @@
    "verified": "2026-11-14",
    "score": 62.9,
    "adjRating": 4.59,
+   "stale": true,
    "rank": 4
   },
   {
@@ -147,6 +151,7 @@
    "verified": "2026-11-14",
    "score": 56.2,
    "adjRating": 4.6,
+   "stale": true,
    "rank": 5
   },
   {
@@ -172,7 +177,8 @@
     }
    ],
    "url": "https://www.harvardonline.harvard.edu/course/cs50s-introduction-artificial-intelligence-python",
-   "verified": "2026-11-14"
+   "verified": "2026-11-14",
+   "stale": true
   },
   {
    "id": "helsinki-elements-of-ai",
@@ -193,7 +199,8 @@
    "feeSort": 0,
    "discounts": [],
    "url": "https://www.elementsofai.com/",
-   "verified": "2026-11-14"
+   "verified": "2026-11-14",
+   "stale": true
   },
   {
    "id": "mitx-ml-with-python",
@@ -215,7 +222,8 @@
    "feeSort": 0,
    "discounts": [],
    "url": "https://learn.mit.edu/courses/course-v1:MITxT+6.86x",
-   "verified": "2026-11-14"
+   "verified": "2026-11-14",
+   "stale": true
   },
   {
    "id": "mit-sloan-ai-business-strategy",
@@ -239,7 +247,8 @@
    "feeSort": 3850,
    "discounts": [],
    "url": "https://prolearn.mit.edu/artificial-intelligence-implications-business-strategy-0",
-   "verified": "2026-11-14"
+   "verified": "2026-11-14",
+   "stale": true
   },
   {
    "id": "oxford-ai-programme",
@@ -264,7 +273,8 @@
    "feeSort": 2900,
    "discounts": [],
    "url": "https://www.sbs.ox.ac.uk/programmes/executive-education/online-programmes/oxford-artificial-intelligence-programme",
-   "verified": "2026-11-14"
+   "verified": "2026-11-14",
+   "stale": true
   },
   {
    "id": "uct-ai-for-business",
@@ -288,7 +298,8 @@
    "feeSort": null,
    "discounts": [],
    "url": "https://uct-online.getsmarter.com/presentations/info/uct-ai-for-business-from-vision-to-value-online-short-course/",
-   "verified": "2026-11-14"
+   "verified": "2026-11-14",
+   "stale": true
   }
  ]
 }
