@@ -1,278 +1,276 @@
 {
-  "generated": "2026-12-29T22:59:45.849Z",
-  "forDate": "2026-12-31",
+  "generated": "2026-12-30T23:12:53.906Z",
+  "forDate": "2027-01-01",
   "window": {
-    "from": "2026-12-28T22:59:45.849Z",
-    "to": "2026-12-29T22:59:45.849Z"
+    "from": "2026-12-29T23:12:53.906Z",
+    "to": "2026-12-30T23:12:53.906Z"
   },
   "scanned": {
-    "stories": 958,
-    "outlets": 440,
+    "stories": 974,
+    "outlets": 430,
     "regions": [
       "Global desks",
-      "Community",
-      "North America",
       "Europe",
+      "North America",
+      "Community",
+      "Asia-Pacific",
       "Africa",
-      "South Asia",
-      "Asia-Pacific"
+      "South Asia"
     ],
-    "storylines": 657
+    "storylines": 631
   },
   "definition": "Probability that the storyline is among the ten most-covered AI stories on the forecast date.",
   "predictions": [
     {
       "rank": 1,
-      "score": 0.7852,
+      "score": 0.749,
       "probability": 0.92,
       "confidence": "High",
-      "entity": "Meta",
+      "entity": "Google",
       "theme": "Safety & risk",
-      "headline": "Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety",
-      "outlook": "Expect follow-ups and expert commentary on the Meta safety question.",
+      "headline": "Google’s Gemini AI code breach is being investigated by the FBI",
+      "outlook": "Expect follow-ups and expert commentary on the Google safety question.",
       "signals": {
-        "outlets": 41,
+        "outlets": 28,
         "regions": [
           "North America",
-          "Europe",
-          "Asia-Pacific"
+          "Africa",
+          "Global desks",
+          "Asia-Pacific",
+          "Europe"
         ],
-        "stories": 43,
-        "momentum": 6.4,
-        "recent6h": 31,
-        "authority": 14.8,
-        "hnPoints": 11,
-        "nextStepCues": 32,
-        "arcDays": 0,
+        "stories": 31,
+        "momentum": 5.08,
+        "recent6h": 21,
+        "authority": 7.8,
+        "hnPoints": 19,
+        "nextStepCues": 0,
+        "arcDays": 2,
         "calendar": null
       },
       "factors": {
-        "reach": 1,
-        "breadth": 0.5,
+        "reach": 0.98,
+        "breadth": 0.83,
         "momentum": 1,
         "authority": 1,
-        "community": 0.36,
-        "nextStep": 1,
-        "arc": 0
+        "community": 0.43,
+        "nextStep": 0,
+        "arc": 0.67
       },
       "sig": [
-        "musk",
-        "altman",
-        "zuckerberg",
-        "congress",
-        "testify",
-        "safety",
-        "hearing",
-        "amodei"
+        "google",
+        "code",
+        "hacker",
+        "gemini",
+        "christma",
+        "model",
+        "stole",
+        "intrusion"
       ],
       "evidence": [
         {
-          "title": "Musk, Altman among AI bosses to face US Congress as Democrats seek regulation",
-          "source": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPTEd1ZGJyaTBFdUxJMlFyZVBPWE9SNDAxWTAtbHlmdXF0X1FXVE5ZT0VDRllQS2FzXzRGMnFzYmpIdENnazlUSzFJdTg4NW1PQW0wRmNxWm5BaDZNa0tlYTNLQ3dUVVpWZ1JPbmpOMFpGQ0laNkVsc3RLbTRmN0FIbjhzY1lUZlZrOW9Dd3BKRWk0a3RUYnVTaDRjYjdNUDMtUzZYVXBkR3Y?oc=5",
+          "title": "Anthropic Said To Have Stopped Hackers Amid Gemini Code Theft",
+          "source": "Forbes Middle East",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxORkhLeVk5U3pXd3c1Mk5RRlpRWDZVaTJMdFBOdlJJVm9KSEtUS2oyb1lNeWRmd190Y2xaUGFzZUdlWTlvWTFsNFQweWFOZC0yTzJQVXZsbTlJeFNVSV9JM2tHc1hlZ292Y2JoOFNxNmdxNlM0NDQzaWxrek5JV0poNDczWERmQTZNWnJYVnlpakdaZ2IxRlVfWXNjVHc4aXpuWnlIWGdfSzUybHlPZS1CT2E0T090ZTJCZVV4RXYxandHTUkwVnVIaUxySUk?oc=5",
           "region": "North America"
         },
         {
-          "title": "Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety",
-          "source": "The New York Times",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQRF9JZHV3Y3lSTk00dlU0ZllXUDRYT2czSnRjaVhKeHJacHFMVFlpLU4tUVdxVUxJV1dQdmIyTFBaYWVYM1RNMmlQOGtUcHlJOTNGZ01TMWZXdEJxYzZwMUdha0VRUEZDZkVYX204endNZHBzRnJ6YVoydnVYLW1wbVF0UkJaVVlLSXpPaGFVV3lFeFUtR3Nj?oc=5",
-          "region": "North America"
+          "title": "Google’s Gemini AI code breach is being investigated by the FBI",
+          "source": "The Verge",
+          "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+          "region": "Global desks"
         },
         {
-          "title": "Musk, Altman, Zuckerberg, Amodei to Testify at House AI Hearing",
-          "source": "Bloomberg.com",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNN01NTVlFQWp2WGdYV1MtZ0FFWGRMV2lRVTMxTjB5b1ctS0hjaFlLbnFoLVFsbVpxdjRDaWZDX3FMS0pUUTJRUGdMdDU2ZERocmY0NUVzVG10cXkxSzl6X3hVbzVHUDM3d0ZnRWQxaDhGN1h5V2hpc25HdzdxZ1pWZ09VM0k1TWtTeTJnWHFXRXZfWk5nOG56VGIzeTBoYVNvcHRwUm1ZbDFsX3VU?oc=5",
-          "region": "North America"
+          "title": "Hacker stole Gemini 4 AI code in Christmas intrusion, Google says",
+          "source": "Hacker News",
+          "url": "https://apnews.com/article/google-ai-hack-cyber-a51f30e04f8287febea1b03cefcbf938",
+          "region": "Community"
         },
         {
-          "title": "Anthropic, OpenAI and Other AI CEOs to Appear at February Hearing",
-          "source": "The Information",
-          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNdnhqUVZDZzd6UzNFbmRMdjlsRUg5TnV6dXBpdUdFN1lsUmoxU3ZoUnpwUjkyVjV1R01ma0NKZHpua2lXZGRtcVZsVlhZeUJfQUN6UGctSzdQeVdXbk5UUm8wcDZfQnlwaXhWODRlVXhIWVVuWXc3QjhNSFprbENUeWQ5SHphbnU2c1hUYWxWbXNQc0E?oc=5",
+          "title": "Hackers tried Anthropic as Google saw attacks on ‘other AI companies’",
+          "source": "The Next Web",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOcFc5QkpYOF8wNzhZb1o1VFNCeWxoWTZNWWNhSFRxNC1IQ0d3OTZkYkl4VzRyQlp2ckVPWTdIS05VNnNXTHk1U2hRM2lxWTQ1YmhhZnpmTFVUN0x5bGtuOVJUTHBDSkRSbEZCcEtud1hIVDV4YWhjeTNSZ3F5MHBIMkZRZE9IRVpBSXc?oc=5",
           "region": "North America"
         }
       ]
     },
     {
       "rank": 2,
-      "score": 0.6725,
-      "probability": 0.87,
+      "score": 0.7481,
+      "probability": 0.92,
       "confidence": "High",
-      "entity": "US Government",
-      "theme": "Safety & risk",
-      "headline": "Leaders of top AI companies are set to testify before Congress in February as security fears grow",
-      "outlook": "Expect follow-ups and expert commentary on the US Government safety question.",
+      "entity": "Anthropic",
+      "theme": "Funding & markets",
+      "headline": "SpaceX Cut Off Employee Access to Anthropic Claude Following Distillation",
+      "outlook": "Market reaction, analyst notes and deal details around Anthropic are the likely next chapter.",
       "signals": {
-        "outlets": 14,
+        "outlets": 30,
         "regions": [
           "North America",
-          "Europe",
-          "Asia-Pacific"
+          "Europe"
         ],
-        "stories": 14,
-        "momentum": 7.8,
-        "recent6h": 12,
-        "authority": 3.9,
-        "hnPoints": 0,
-        "nextStepCues": 14,
-        "arcDays": 0,
+        "stories": 33,
+        "momentum": 7.09,
+        "recent6h": 25,
+        "authority": 10,
+        "hnPoints": 429,
+        "nextStepCues": 0,
+        "arcDays": 3,
         "calendar": null
       },
       "factors": {
-        "reach": 0.79,
-        "breadth": 0.5,
+        "reach": 1,
+        "breadth": 0.33,
         "momentum": 1,
-        "authority": 0.77,
-        "community": 0,
-        "nextStep": 1,
-        "arc": 0
+        "authority": 1,
+        "community": 0.88,
+        "nextStep": 0,
+        "arc": 1
       },
       "sig": [
-        "testify",
-        "congress",
-        "february",
-        "leader",
-        "set",
-        "security",
-        "fear",
-        "grow"
+        "spacex",
+        "grok",
+        "train",
+        "anthropics",
+        "anthropic",
+        "claude",
+        "model",
+        "covertly"
       ],
       "evidence": [
         {
-          "title": "Leaders of top AI companies are set to testify before Congress in February as security fears grow",
-          "source": "ABC News - Breaking News, Latest News and Videos",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQTTdZS1lUUllQbFk0aE52d21TbDlQNkoycG0ycThZRWFRZlA3Tnhzanp6Q1dmNktSRGY2STR4b1haTEQyckdBeTlyRWt0QmVmLUpiSk1rSDd3N2xwVWN2Wjl3c0lfTm93MUU3d2ttNG90d2l0aHk2bDFWTV9YbllRZl8xUUhjSU5MSkxicmVXYTduS2dGcDBSWTNvdjg1QVFuUmhkbzZURETSAa4BQVVfeXFMTW45NzhPMTBpVnpqRFJuQ3Zlalc5alc4eXZKSVZYbnFhanQ5d2ZnUUpFVEo3cmZ6RUhSQUxuamE3dzVlV2xudEszeDFlQjVXV3lwcWV3cktwNXkyd1I3X1RPTUU3djFxXzhPTzk0YWRrdFF5SjdTNFhLR00xOGRlN3hLa1NFY29XT0dwTlRwSzhNS21kWW9iZVE2OHkwbjBUVnBWZ0NNTkxfVUs0UzNn?oc=5",
-          "region": "Europe"
-        },
-        {
-          "title": "Top AI leaders are set to testify before Congress as security fears grow",
-          "source": "PBS",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxORm9HTnRKcVNXYnJmU05IcmhCSy1EaV9XQXdBc2cyaVI5YjBndEE5SUpkRUlPLUxEM2xuTGxGTThqRTRUbnhuRm45R1JKLVdNNS1yeHRpVW1IVDdWaVJ4MXZuZUJrbWhhb3ZVdjg0a1dQMlZqWFA5WEFLM29LaFZZVzJVQ3dkU3B1Y3A5d3BJUzhwNUZZUXJJSmpmUU52U3hXTjQ3NEFzMVliR0NF?oc=5",
+          "title": "SpaceX Cut Off Employee Access to Anthropic Claude Following Distillation",
+          "source": "The Information",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQZEl3aHY1RmVBYklDU2FBemdlTHgtbmN4ai1EQXhpQ19mYWlHdnZSdDlfV1RVX3NqMDE2bEhIZ2FMRGJvU0ZZMDF0RzhWZzdjZlF4UTJGaEM2NVI4ZUpodVcxaDRYbXFLU1NiMGxUbnNHLVlwYm1iWGY4VVNQc1lfbzJxa1RlRk43VVVrSHBjaTNYN01QcmtaWjFtMzRzNTkxbVNZOVIwY2JRdjA?oc=5",
           "region": "North America"
         },
         {
-          "title": "The AI Execs are Getting Called to Congress to Testify on AI Safety",
-          "source": "Gizmodo",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNZnRmcHBIRVdHZEU4cW1JeDk1akNmNWZwWVhNemdNVXNSSmkya1Q4dURPM1JHVmZ2eXFaT1RMTlJJcm5NZmZVQ2xQaEpPbXAya254WHRCcUZ1ZzAzTmVmcHpzS0NpeGstRkJZcmIyWTZjSmFZTS1obmZaM3k0cFhnNDVkN3ZfMVdSM3RBcV9MeEJZNEhwek1ETkFJZTN3NU0?oc=5",
+          "title": "SpaceX accused training AI model on Anthropic’s Claude",
+          "source": "Semafor",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPckRWNnplalF4Qzd4YjhnbDNMOUtzdVZZV3FoWUYtNkh6ZzFJcW5Td1phclRyTnZkaDhZNmNlbzgxbFVsOG1UdFZ5bWE5YXdkWUV6NGxJV0tDaWtROHRRNVdUUTJJRDA2ZlRKRG5GRGVOUjFNZjI0dVYwc0gxNi0zTE9taWZ3clhwaVdCM29xcVFHRko2YzVBZVhpZDk?oc=5",
           "region": "North America"
         },
         {
-          "title": "Leaders of top AI companies are set to testify before Congress in February as security fears grow",
-          "source": "Los Angeles Times",
-          "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPeFE3OGhadU0zbGlaMFNwVG0ydFE5dEd2Q1lUSlJrVEZJVFpfZGtvMXFMQWEzT0tGSmFxak5IUFZPb2J6aUI0b2ZJR0NZeEtrWUQwMmtlY2YzazZGeDh4YkJTVVNyd0NqVXlsX1RzUnFzZ1FlQjNzek5jbjhjM3J4WVd4aEM5MGp6S1NfT194MkVCUnBvWnZ6LU9IXzhiOGx5dVQ5T2VodmtJcEZnOVh6cldoclBLejlfRVFDcGxpeDkxSG9zbHpoTnFfT2dvS2x1a3FFeHhVeXRQN091NHQtOGJzenRnUQ?oc=5",
+          "title": "SpaceX engineers caught secretly training Grok on Anthropic’s Claude, report says",
+          "source": "Forbes Australia",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQWFNoZlNDVDZpWTl4SS1jM2xaWlVld2RZekNMRFhwbGltX0EzRUliWVVYdmJwZlFWdUhkWDQ1NmZ2TEVDaXFlclR4U0lZbWNBdUtEd21GenItOUJUZ3dTVW10QW9zSUdKYXBMTXNrRFFTWFRSczNxWkFkWmdUNjRKQ0dFLURGM1lBYUE?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "SpaceX Reportedly Used Anthropic's AI Models To Train Grok",
+          "source": "Engadget",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPY0ZmMHVYSzcxRU5Xc0NxSmw0RkF5elBDXzQ0NUNEWTF0UlBPX0FibzFiZXZ2SlhyVmtucy1KMmd6ZXFnTnZpbnRJRXMyMHRUMFYwQkxyNjNxZnAtLTBRWmM4dFQ1THlUZFlSeUpRME55YmtKT3ZsVUNyZjBSeXFWbVdxZmQ1b3dvZEhqanFRMWJnQnJ0Wmc?oc=5",
           "region": "North America"
         }
       ]
     },
     {
       "rank": 3,
-      "score": 0.6638,
-      "probability": 0.87,
+      "score": 0.658,
+      "probability": 0.86,
       "confidence": "High",
-      "entity": "Google",
+      "entity": "Meta",
       "theme": "Safety & risk",
-      "headline": "Google says hacker stole code of two Gemini AI models in data breach",
-      "outlook": "Expect follow-ups and expert commentary on the Google safety question.",
+      "headline": "Meta AI chief apologizes for saying AI is superior to ‘stupid’ humans, using slur",
+      "outlook": "Expect follow-ups and expert commentary on the Meta safety question.",
       "signals": {
-        "outlets": 21,
+        "outlets": 27,
         "regions": [
-          "South Asia",
-          "North America",
+          "Global desks",
           "Asia-Pacific",
-          "Africa"
+          "South Asia",
+          "Africa",
+          "North America",
+          "Europe"
         ],
-        "stories": 22,
-        "momentum": 6.75,
-        "recent6h": 17,
-        "authority": 8.3,
-        "hnPoints": 7,
+        "stories": 32,
+        "momentum": 1,
+        "recent6h": 8,
+        "authority": 10,
+        "hnPoints": 85,
         "nextStepCues": 0,
         "arcDays": 1,
         "calendar": null
       },
       "factors": {
-        "reach": 0.9,
-        "breadth": 0.67,
-        "momentum": 1,
+        "reach": 0.97,
+        "breadth": 1,
+        "momentum": 0.33,
         "authority": 1,
-        "community": 0.3,
+        "community": 0.64,
         "nextStep": 0,
         "arc": 0.33
       },
       "sig": [
-        "google",
-        "code",
-        "gemini",
-        "model",
-        "hacker",
-        "stole",
-        "cyberattack",
-        "data"
+        "meta",
+        "chief",
+        "human",
+        "apologise",
+        "slur",
+        "stupid",
+        "private",
+        "remark"
       ],
       "evidence": [
         {
-          "title": "Google is the latest victim of a cyberattack",
-          "source": "The Washington Post",
-          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxONm1IOVV4WnRNcS1obVJqdWpxcGphVEFKR3ZDRDBCbTBtMDNlejNQRUpDcFVUcV80Z0Y4MWQwdkVTRGtDR1J1RDg4aUFGbTJ2SjdNUmh0T1JZUGdJbndIRmR5VDNxNF9vVDB3akw2ZDZfVUI2N3RFblAxUEpTb2ZfUVNjakJ1N1B1VnA5NnB1MXU0NzQ?oc=5",
+          "title": "Meta AI chief apologizes for saying AI is superior to ‘stupid’ humans, using slur",
+          "source": "The Guardian",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNeFNSNlpoWjU3U0ZOcU84QkVjMURuaXBpQldLY0NmMEVic1ZPMHZFdHJOOEdsUDI2VU5hS21ESDVzcjYxbUhaVmJsQmx3YlhId01HTUxial9ERllxd3Z2b25VVGdQMXA1TG9UeDRPZGdrSXlhT1RRQkRXVks3RGlDUHpCNkFtRlNFOE43Yw?oc=5",
           "region": "North America"
         },
         {
-          "title": "Google System Breached by Hacker Who Stole Gemini AI Model Code",
-          "source": "Bloomberg.com",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQZE5maU0ySG1yaDJUTlM5YWpINlM2Nk5JYzlxaEQwWnQ0bUY0RGcyeEJxbGZGZkNhdXQtTEROei1XUVpnaWxxYXRHdmVRU3RoaXBVQy1DT21zVjVmMElrc3NhTWVPYlBRQVlEazVzN3huQUFyOGotTDFuVXIzMnlwOVpxcWtUbGEzQmFUQW9JU183SU5iQ1lKRXdYcGI0ODlyYURjcS1RQ3FMVGw1M0ZRWWhEeHE?oc=5",
-          "region": "South Asia"
-        },
-        {
-          "title": "Google says hacker stole code of two Gemini AI models in data breach",
-          "source": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy?oc=5",
+          "title": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
+          "source": "BBC",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE0zYUxrRDdOeEdSTWFyVWNNVk9YQzFLY3VtaVNlRlphNFNQVjhSRFZONWJSQ0NjWWRxV2JYR2V6eEdSdmlvYVFpaHFMSm5tRGdwYmIyQnhZbTI4c28?oc=5",
           "region": "North America"
         },
         {
-          "title": "Google says hacker stole code of two Gemini AI models in data breach",
-          "source": "Nikkei Asia",
-          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNTi1Dc2dPMTdtT2t3eEpMTF91MjUxajI4ZUR5ODJUc3lTN2dCQjBOSGtJUlRnT3RieGZoUHhjTFhKd1BkXzV4NzRGRTlHN0V1d2dsYUF0cmN0d1BuYXNCTU1LOXJIU2g1LUZhaXpNSGRRRUFMRlVGc1NiNlpJRHVDUS00dWNLTXFUYTlqRkhUQVctUmo4b3BUUTNJRXVZUjdUbnE5UFRKTGEyTkpUalFCZU84VnlCX2xWZk5ReHNmb0xXM2I0T3dRdld0cm8zREp6aHc?oc=5",
+          "title": "Billionaire Meta AI chief Alexandr Wang apologises for slur about humans at private retreat",
+          "source": "Forbes Australia",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQbGRnNGJnSDFLeWVLNFZYRlJrTVFvc29md0NUdTlzWXdWeGlXSENtcy1POW9rZTNjUHpaNnY3ZEY3N2pvRVAySUF4YTh3ZkRVR0F1aGNSTlJaaHI4ejZFUE9xWjZtdGgwSlhMVWpWdTk1alhLTUhadDJPSVRuNXZaYkdmRlhWWmtEUnZ3bUVkVWRHLTVtS1FQZ2tlRlBqUQ?oc=5",
+          "region": "Asia-Pacific"
+        },
+        {
+          "title": "Meta’s AI chief Alexandr Wang touts ‘empowering individuals.’ The leaked tape says otherwise",
+          "source": "Fortune",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNeVpwa21Vc2JNRVJkd2hJOTFkbUQzQXcwY3FTUnhmcDNuU1lQcW04ckdlNmprbWRsQW9GSElYXzVsTEdteHAycG8wTjc3QVVZc01heHkzZkVSbG1oZzRLcUNJTi1wNEszaHZLdnljaThELURyaGJSOWtDcFlZaDBvNFhPYUZKMUlz?oc=5",
           "region": "Asia-Pacific"
         }
       ]
     }
   ],
   "scorecard": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "calls": [
       {
         "rank": 1,
-        "headline": "Anthropic Desktop App Collected User Data In Test To Prevent Claude Reselling",
-        "probability": 0.85,
+        "headline": "Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety",
+        "probability": 0.92,
         "hit": true,
-        "matched": "Anthropic ends Claude data collection test from desktops after privacy backlash"
+        "matched": "Musk, Altman, Zuckerberg to face US Congress as AI regulation moves up the agenda"
       },
       {
         "rank": 2,
-        "headline": "Trump will not sign China AI chip bill but will let it become law",
-        "probability": 0.84,
-        "hit": false,
-        "matched": null
+        "headline": "Leaders of top AI companies are set to testify before Congress in February as security fears grow",
+        "probability": 0.87,
+        "hit": true,
+        "matched": "Musk, Altman, Zuckerberg to face US Congress as AI regulation moves up the agenda"
       },
       {
         "rank": 3,
-        "headline": "Singapore Charges Megaspeed Over Transfer of Servers With Nvidia AI Chips",
-        "probability": 0.81,
+        "headline": "Google says hacker stole code of two Gemini AI models in data breach",
+        "probability": 0.87,
         "hit": true,
-        "matched": "How Megaspeed Became a Conduit for Nvidia Chips to China"
+        "matched": "Google’s Gemini AI code breach is being investigated by the FBI"
       }
     ],
-    "hits": 2
+    "hits": 3
   },
   "track": {
-    "days": 58,
-    "calls": 174,
-    "hits": 139,
+    "days": 59,
+    "calls": 177,
+    "hits": 142,
     "log": [
-      {
-        "date": "2026-11-29",
-        "hits": 3,
-        "calls": 3
-      },
       {
         "date": "2026-11-30",
         "hits": 3,
@@ -416,6 +414,11 @@
       {
         "date": "2026-12-30",
         "hits": 2,
+        "calls": 3
+      },
+      {
+        "date": "2026-12-31",
+        "hits": 3,
         "calls": 3
       }
     ],
