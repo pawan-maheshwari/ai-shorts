@@ -1,63 +1,76 @@
 # AIShorts — full text for language models
 
-> Generated 2026-12-29T08:57:59.280Z from the same data as https://aishorts.biz/. AIShorts is a daily wire of artificial-intelligence news published by planetAI LLP. Every story links to its original publisher; cite that publisher for the story itself.
+> Generated 2026-12-30T08:50:55.739Z from the same data as https://aishorts.biz/. AIShorts is a daily wire of artificial-intelligence news published by planetAI LLP. Every story links to its original publisher; cite that publisher for the story itself.
 
-## AI news on 29 December 2026 — AIShorts daily edition
+## AI news on 30 December 2026 — AIShorts daily edition
 
-> On 29 December 2026, AIShorts tracked 27 artificial-intelligence news stories from 27 publishers. The lead story was “Congressional Research Service Examines Current Issues in Artificial Intelligence and AI Regulation, Including Implications for Financial Services” (Consumer Finance Monitor). The biggest topics were business (9), infrastructure (3), models (3). Every story links to its original publisher.
+> On 30 December 2026, AIShorts tracked 27 artificial-intelligence news stories from 24 publishers. The lead story was “At Private Retreat, Meta A.I. Chief Called Humans ‘Retards’ Whom A.I. Will Supplant” (The New York Times). The biggest topics were business (9), infrastructure (3), models (3). Every story links to its original publisher.
 
-Source page: https://aishorts.biz/editions/2026-12-29.html  
-Updated: 2026-12-29T08:57:59.280Z
+Source page: https://aishorts.biz/editions/2026-12-30.html  
+Updated: 2026-12-30T08:50:55.739Z
 
 ### Business
 
+- [At Private Retreat, Meta A.I. Chief Called Humans ‘Retards’ Whom A.I. Will Supplant](https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html) — The New York Times
+- [OPINIONS: Artificial intelligence misses the human connection in local reporting](https://www.thedahloneganugget.com/opinion-editorial-newsletter/opinions-artificial-intelligence-misses-human-connection-local) — The Dahlonega Nugget: There was a time when putting out a newspaper required a typewriter, a telephone, a camera, and somebody willing to work long hours for wages that probably wouldn’t make anybody rich. Granted I’m probably too young to speak for that first hand.…
+- [Turf War Among Democrats Regarding Joint Select Artificial Intelligence Committee](https://broadbandbreakfast.com/turf-war-among-democrats-regarding-joint-select-artificial-intelligence-committee/) — Broadband Breakfast: As if to prove that the Energy and Commerce Committee can act expeditiously, incoming chairman announced a Feb. 9 hearing
+- [Meta AI chief says artificial intelligence will outperform humans at building businesses](https://aa.com.tr/en/artificial-intelligence/meta-ai-chief-says-artificial-intelligence-will-outperform-humans-at-building-businesses/4175491) — Anadolu Ajansı: Alexandr Wang apologizes for language used at private gathering of entrepreneurs, says remarks taken out of context | Anadolu
+- ['AI Pastor' Justin Lester Explains Why Christians Should Embrace Artificial Intelligence, Not Fear It](https://www.crosswalk.com/video/ai-pastor-justin-lester-explains-why-christians-should-embrace-artificial-intelligence-not-fear-it.html) — Crosswalk.com
+- [Is artificial intelligence the new junk food?](https://www.baltimoresun.com/2026/12/29/is-artificial-intelligence-the-new-junk-food/) — Baltimore Sun: UCLA professor Terence Tao compared leaning on chatbots to mental junk food and predicted people will turn to puzzles as mental gyms.
+- [AI agents could be tasked with running disinformation drives, experts warn](https://www.theguardian.com/technology/2026/dec/30/ai-agents-artificial-intelligence-automated-disinformation) — The Guardian: Bots already used in influence operations and researcher says automated disinformation is becoming feasible
+- [This Year’s Biggest News Stories, From Artificial Intelligence to the Iran War to America’s 250th, as Told by WSJ](https://www.wsj.com/business/biggest-news-stories-2026-artificial-intelligence-iran-war-ee625352) — WSJ
 - [Meeting the Moment: Building a Future Where Artificial Intelligence Serves All of Us](https://www.eff.org/deeplinks/2026/12/meeting-moment-building-future-where-artificial-intelligence-serves-all-us) — Electronic Frontier Foundation: We’re at an inflection point for AI, and its future is still being decided. The real question isn’t whether AI is good or bad; it’s who gets to decide whether and how it shapes our lives, with what consequences. All of us,…
-- [When Artificial Intelligence Meets Cancer: What It Means for Survivors](https://www.curetoday.com/view/when-artificial-intelligence-meets-cancer-what-it-means-for-survivors) — Cure Today: A 12-year breast cancer survivor looks at how AI may help find cancer sooner and support follow-up care, and why the human side of care still matters.
-- [Got $5,000 to Invest? 1 Dirt Cheap Artificial Intelligence (AI) Memory Stock to Buy in 2027.](https://www.fool.com/investing/2026/12/29/got-usd5-000-to-invest-1-dirt-cheap-artificial-intelligence-ai-memory-stock-to-buy-in-2027/) — The Motley Fool: It's incredible how much of a bargain Sandisk stock has become considering the memory giant's multiyear revenue visibility.
-- [Beyond the Hype: What Artificial Intelligence Actually Delivered for Supply Chains in 2026](https://www.arcweb.com/blog/beyond-hype-what-artificial-intelligence-actually-delivered-supply-chains-2026) — ARC Advisory
-- [What artificial intelligence means for patients and doctors](https://www.floridaweekly.com/news/how-artificial-intelligence-is-changing-health-care/article_e47fc427-af1c-4e77-a942-5b97c1d6ad28.html) — Florida Weekly
-- [Learning Management Systems for Ayurveda Education Using Artificial Intelligence and Cloud Computing Technologies in India](https://www.cureus.com/articles/553348-learning-management-systems-for-ayurveda-education-using-artificial-intelligence-and-cloud-computing-technologies-in-india) — Cureus
-- [SCO Secretary General delivers an open lecture on Artificial Intelligence](https://eng.sectsco.org/20261229/2649238.html) — www .sectsco.org
-- [17 Artificial Intelligence Companies in Paris to Know](https://builtin.com/articles/top-ai-companies-paris-france) — Built In: Explore artificial intelligence companies in Paris building platforms for enterprise process mining, agentic marketing and AI-powered search.
-- [Artificial Intelligence Inspection](https://www.fi-magazine.com/articles/artificial-intelligence-inspection) — F&I and Showroom: The year proved to be one of experimentation and learning when it came to using the technology in auto retail. What will 2027 hold?
 
 ### Infrastructure
 
-- [Cold as a Commodity: Proposed North Slope AI Data Center raises environmental and economic questions](https://www.uafsunstar.com/news/cold-as-a-commodity-proposed-north-slope-ai-data-center-raises-environmental-and-economic-questions) — www.uafsunstar.com: Located 26 miles south of Deadhorse on the North Slope of Alaska, a data center used for artificial intelligence is being proposed by STAK Energy, an Alaska-based startup company. If built, the development would occupy a 715-acre parcel of public land, with…
-- [New Alabama House committee to review AI, data center bills](https://www.wsfa.com/2026/12/29/new-alabama-house-committee-review-ai-data-center-bills/) — WSFA: Legislation about artificial intelligence and data centers will now go before a new Alabama House committee.
-- [AI Data Center Mania Blows Out Trade Deficit](https://wolfstreet.com/2026/12/28/ai-data-center-mania-blows-out-trade-deficit/) — Wolf Street
+- [Data Center Moratoriums (2026) — Which States Are Restricting Data Centers?](https://www.electricchoice.com/datacenters/moratoriums/) — Electric Choice: 1329 active data center restrictions across 49 states. The Ratepayer Protection Act passed the U.S. House 417–3.
+- [Italy Drops Planned EU AI Data Center Bid Due to Demand Concerns](https://www.bloomberg.com/news/articles/2026-12-29/italy-drops-planned-eu-ai-data-center-bid-due-to-demand-concerns) — Bloomberg.com
+- [Housing construction is flashing a warning sign. The AI data center construction boom is drowning it out](https://www.resiclubanalytics.com/p/housing-construction-is-flashing-yellow-the-ai-data-center-construction-boom-is-drowning-it-out) — ResiClub: According to ResiClub’s analysis, the post-boom contraction in single-family and multifamily construction spending has been fully offset by the AI data center buildout. The Fed sees it too.
 
 ### Models
 
-- [Former OpenAI, Anthropic researchers detail effort to lower safety standards, court documents show](https://www.reuters.com/legal/litigation/former-openai-anthropic-researchers-detail-effort-lower-safety-standards-court-2026-12-28/) — Reuters
-- [Court Filings Expose Internal Clashes Over AI Safety at OpenAI and Anthropic](https://www.pymnts.com/news/artificial-intelligence/2026/court-filings-expose-internal-clashes-over-ai-safety-at-openai-and-anthropic/) — PYMNTS.com: Seven artificial intelligence researchers who currently work or formerly worked at OpenAI or Anthropic told a court in sworn statements that the companies
-- [Anthropic Narrowed Security Rules About 8 Days Before Claude Opus 4 Launch](https://forbesmiddleeast.com/innovation/artificial-intelligence-machine-learning/anthropic-narrowed-security-rules-about-8-days-before-claude-opus-4-launch) — Forbes Middle East: Anthropic changed its insider threat rules about eight days before releasing Claude Opus 4 in May last year, a revision former researcher Mrinank Sharma said allowed the launch to proceed.
+- [Claude 6 Release Date: When Will Claude Opus 6 and Fable 6 Come Out?](https://felloai.com/claude-6/) — Fello AI
+- [OpenAI, Anthropic and Google release over 70 AI models despite safety calls](https://biz.chosun.com/en/en-it/2026/12/30/5QYOMBA5QJEQZGLGJDU5JM6WAI/) — Chosunbiz
+- [Google Says Attacker Stole Code From Two Gemini AI Models In Christmas Cyberattack](https://www.investors.com/news/technology/google-stock-cyberattack-gemini-code-stolen/) — Investor's Business Daily: Google stock fell after parent company Alphabet disclosed a cyberattack that allowed attackers to steal code from two Gemini models.
 
 ### Policy
 
 - [Congressional Research Service Examines Current Issues in Artificial Intelligence and AI Regulation, Including Implications for Financial Services](https://www.consumerfinancemonitor.com/2026/12/28/congressional-research-service-examines-current-issues-in-artificial-intelligence-and-ai-regulation-including-implications-for-financial-services/) — Consumer Finance Monitor: The Congressional Research Service (CRS) has released a report on December 10 examining emerging policy and legal issues associated with artificial
-- [The Year in Review - the year in the AI Policy debate](https://diginomica.com/year-review-year-ai-policy-debate) — Diginomica: The AI policy debate raged across 2026, to little noticeable effect...
-- [EDITORIAL: A new AI law, a new headache for Colorado](https://gazette.com/2026/12/28/editorial-a-new-ai-law-a-new-headache-for-colorado/) — Colorado Springs Gazette: Colorado is about to find out how much better off we’d be if lawmakers had never meddled with AI in the first place. When the legislature initially passed AI “guardrails” in 2024, it seemingly couldn’t resist becoming the “first in the nation”…
+- [We’re Finally Seeing a Desire for National AI Regulation](https://www.wsj.com/tech/ai/big-tech-ai-regulation-congress-0904c927) — WSJ
+- [Congress calls on top tech CEOs to testify on AI regulation](https://siliconangle.com/2026/12/29/congress-calls-on-top-tech-ceos-to-testify-on-ai-regulation/) — SiliconANGLE
 
 ### Research
 
-- [New Elon Journal issue explores political communication and artificial intelligence](https://www.elon.edu/u/news/2026/12/28/new-elon-journal-issue-explores-political-communication-and-artificial-intelligence/) — Elon University: The fall 2026 edition of the Elon Journal of Undergraduate Research in Communications features five student research papers examining topics ranging from political messaging and advocacy to perceptions of AI in public relations and higher education.
-- [Artificial Intelligence: Rethinking Human-Centric Benchmarks and Cognition](https://www.orfonline.org/expert-speak/artificial-intelligence-rethinking-human-centric-benchmarks-and-cognition) — orfonline.org
-- [AI Is Catching Bad Science—Here's How to Spot the Good](https://www.psychologytoday.com/us/blog/misinformation-desk/202612/ai-is-catching-bad-science-heres-how-to-spot-the-good) — Psychology Today: AI is identifying potentially fraudulent research. Of course, most research is not fraudulent, and we can learn, on our own and using AI, to find the strongest studies.
+- [Ladeinde Authors New Book and Perspective on AI](https://www.stonybrook.edu/mechanical-engineering/news/ladeinde-authors-new-book-and-perspective-on-ai.html) — Stony Brook University: Professor Foluso Ladeinde of Stony Brook University explores the mathematical foundations of artificial intelligence in his new book, connecting AI, engineering, and nonlinear optimization.
+- [As health AI exploded in 2026, here’s how researchers met the moment with evidence](https://www.statnews.com/2026/12/29/most-important-health-ai-medicine-research-2026/) — STAT: STAT asked experts about the most important research in clinical AI published in 2026. Here are the papers they nominated, and why.
+- [AI flags MIT president's cancer paper as science audits grow](https://finance.yahoo.com/video/ai-flags-mit-presidents-cancer-120000941.html) — Yahoo Finance: AI checks are flagging problems in published science, from a 2016 cancer paper senior-authored by MIT
 
 ### Robotics
 
-- [Donut Robotics to show off a humanoid robot users control with their brain waves](https://siliconangle.com/2026/12/28/donut-robotics-to-show-off-a-humanoid-robot-users-control-with-their-brain-waves/) — SiliconANGLE
-- [10 most popular robotics stories of 2026](https://www.therobotreport.com/10-most-popular-robotics-stories-of-2026/) — The Robot Report
-- [Emotiv and Donut Robotics to Debut Brain-Controlled Humanoid Robot at CES 2027](https://finance.yahoo.com/technology/ai/articles/emotiv-donut-robotics-debut-brain-214500992.html) — Yahoo Finance: Humanoid robots are arriving in factories, construction sites and care homes. The harder question is how people will direct them. Today Emotiv and Japanese humanoid robotics company Donut Robotics announced a partnership with an answer: the human mind. The companies are pairing…
+- [XPENG CEO Sees Humanoid Robot Profits Passing Autos Within Four Years](https://www.unite.ai/xpeng-ceo-sees-humanoid-robot-profits-passing-autos-within-four-years/) — Unite.AI: XPENG founder and CEO He Xiaopeng expects humanoid robots to generate more profit than the company’s automotive business within three to four years, he said in an exclusive interview with TechCrunch published December 29...
+- [AGIBOT Unveils NORA, an Advanced AI-Powered Hyper-Humanoid Robot Built to Perform and Interact with Audiences](https://agibot.com/news/newsroom/agibot-unveils-nora-an-advanced-ai-powered-hyper-vb4epx) — AgiBot: Unveiled as the world’s first embodied AI idol, NORA combines lifelike facial expressions, full-body movement and AI-powered interaction, with a commercial…
+- [Robbyant raises $890M to build a general-purpose robot ‘brain’](https://siliconangle.com/2026/12/29/robbyant-raises-890m-to-build-a-general-purpose-robot-brain/) — SiliconANGLE
 
 ### Safety
 
-- [New Year, New Laws: From A.I. Safety to Caps on Legislators’ Pay](https://www.nytimes.com/2026/12/29/nyregion/new-york-laws-2027-ai-health-insurance.html) — The New York Times
-- [JB Pritzker Signs 'Strongest' AI Safety Legislation in US, Targets Big Tech With Independent Audits — Here’s What OpenAI, Google and Anthropic Could Face](https://www.yahoo.com/news/politics/articles/jb-pritzker-signs-strongest-ai-013006029.html) — Yahoo: Quick Read Illinois Gov. JB Pritzker is positioning the state to adopt some of the country’s toughest AI safety rules, arguing that technology companies should face stronger accountability as artifici...
-- [Microsoft Tests Fool’s Gold Defense Against Open-Weight AI Safety Bypasses](https://windowsforum.com/news/microsoft-tests-fools-gold-defense-against-open-weight-ai-safety-bypasses.458936/) — Windows Forum: Microsoft reports that sparse weight edits can remove open-model refusals, while Fool’s Gold produced flawed answers in many tests; independent validation remains pending.
+- [AI impersonation scams could be a major threat in 2027, tech expert warns](https://www.wgem.com/2026/12/30/ai-impersonation-scams-could-be-major-threat-2027-tech-expert-warns/) — WGEM: Tech experts warn artificial intelligence impersonation scams could see a major jump in 2027.
+- [Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety](https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html) — The New York Times
+- [Musk, Altman, Zuckerberg to Face Congress on AI Safety: Where They Stand](https://www.newsweek.com/ai-politics/musk-altman-zuckerberg-to-face-congress-on-ai-safety-where-they-stand-12892765) — Newsweek: Elon Musk, Sam Altman and Mark Zuckerberg are set to face congressional questioning over AI safety in February.
 
 ## Earlier this week
+
+### 29 December 2026 (https://aishorts.biz/editions/2026-12-29.html)
+
+- [Congressional Research Service Examines Current Issues in Artificial Intelligence and AI Regulation, Including Implications for Financial Services](https://www.consumerfinancemonitor.com/2026/12/28/congressional-research-service-examines-current-issues-in-artificial-intelligence-and-ai-regulation-including-implications-for-financial-services/) — Consumer Finance Monitor
+- [Meeting the Moment: Building a Future Where Artificial Intelligence Serves All of Us](https://www.eff.org/deeplinks/2026/12/meeting-moment-building-future-where-artificial-intelligence-serves-all-us) — Electronic Frontier Foundation
+- [When Artificial Intelligence Meets Cancer: What It Means for Survivors](https://www.curetoday.com/view/when-artificial-intelligence-meets-cancer-what-it-means-for-survivors) — Cure Today
+- [New Elon Journal issue explores political communication and artificial intelligence](https://www.elon.edu/u/news/2026/12/28/new-elon-journal-issue-explores-political-communication-and-artificial-intelligence/) — Elon University
+- [Got $5,000 to Invest? 1 Dirt Cheap Artificial Intelligence (AI) Memory Stock to Buy in 2027.](https://www.fool.com/investing/2026/12/29/got-usd5-000-to-invest-1-dirt-cheap-artificial-intelligence-ai-memory-stock-to-buy-in-2027/) — The Motley Fool
+- [Beyond the Hype: What Artificial Intelligence Actually Delivered for Supply Chains in 2026](https://www.arcweb.com/blog/beyond-hype-what-artificial-intelligence-actually-delivered-supply-chains-2026) — ARC Advisory
+- [Artificial Intelligence: Rethinking Human-Centric Benchmarks and Cognition](https://www.orfonline.org/expert-speak/artificial-intelligence-rethinking-human-centric-benchmarks-and-cognition) — orfonline.org
+- [What artificial intelligence means for patients and doctors](https://www.floridaweekly.com/news/how-artificial-intelligence-is-changing-health-care/article_e47fc427-af1c-4e77-a942-5b97c1d6ad28.html) — Florida Weekly
+- [Learning Management Systems for Ayurveda Education Using Artificial Intelligence and Cloud Computing Technologies in India](https://www.cureus.com/articles/553348-learning-management-systems-for-ayurveda-education-using-artificial-intelligence-and-cloud-computing-technologies-in-india) — Cureus
+- [SCO Secretary General delivers an open lecture on Artificial Intelligence](https://eng.sectsco.org/20261229/2649238.html) — www .sectsco.org
 
 ### 28 December 2026 (https://aishorts.biz/editions/2026-12-28.html)
 
@@ -124,19 +137,6 @@ Updated: 2026-12-29T08:57:59.280Z
 - [Pope Leo on War and Peace, and Artificial Intelligence](https://providencemag.com/2026/12/pope-leo-on-war-and-peace-and-artificial-intelligence/) — Providence Magazine
 - [Delta facing lawsuit alleging company used AI to set fares](https://www.detroitnews.com/videos/business/retail/2026/12/24/lawsuit-alleges-delta-set-fares-with-help-from-artificial-intelligence/93250479007/) — The Detroit News
 
-### 23 December 2026 (https://aishorts.biz/editions/2026-12-23.html)
-
-- [Artificial intelligence and the restructuring of news: JR in conversation with Gina Chua](https://journalistsresource.org/media/artificial-intelligence-and-the-restructuring-of-news-gina-chua/) — The Journalist's Resource
-- [Video How artificial intelligence shaped 2026 - ABC News](https://abcnews.com/video/139130389/) — ABC News - Breaking News, Latest News and Videos
-- [Artificial intelligence and immigration law – it’s going to be wild](https://www.arlnow.com/2026/12/22/artificial-intelligence-and-immigration-law-its-going-to-be-wild-mon1/) — ARLnow
-- [Dune is a warning about the dangers of artificial intelligence. We must pay attention | Movies](https://www.theguardian.com/film/2026/dec/22/dune-warning-artificial-intelligence-we-must-pay-attention) — The Guardian
-- [UAH Launches Quantum And Artificial Intelligence Hub To Advance Research And Innovation](https://huntsvillebusinessjournal.com/news/2026/12/22/uah-launches-quantum-and-artificial-intelligence-hub-to-advance-research-and-innovation/) — Huntsville Business Journal
-- [Stratimus: Making artificial intelligence accessible](https://www.wate.com/video/stratimus-making-artificial-intelligence-accessible/12487533/) — WATE 6 On Your Side
-- [A.I.: Artificial Intelligence 4K UHD - film-authority.com](https://film-authority.com/2026/12/22/a-i-artificial-intelligence-4k-uhd/) — film-authority.com
-- [Nvidia vs. Broadcom: Which Artificial Intelligence (AI) Chip Stock Is the Better Buy Into 2027?](https://www.nasdaq.com/articles/nvidia-vs-broadcom-which-artificial-intelligence-ai-chip-stock-better-buy-2027) — Nasdaq
-- [Super Intelligence](https://www.nasa.gov/super-intelligence/) — NASA (.gov)
-- [US and China Compete for Leadership in Artificial Intelligence (AI) (Technology Policy Brief #177)](https://www.usresistnews.org/2026/12/22/us-and-china-compete-for-leadership-in-artificial-intelligence-ai-technology-policy-brief-177/) — USRESIST NEWS
-
 ## AI Briefs — Week 52, 21–25 December 2026 (https://aishorts.biz/briefs/2026-W52.html)
 
 - Monday 2026-12-21 · Models: Introducing Claude Opus 5.6 and Claude Sonnet 5.6 — Anthropic
@@ -176,12 +176,12 @@ Updated: 2026-12-29T08:57:59.280Z
 - 2026-10-23 · United States of America · announcement: [Texas Attorney General filed lawsuit against OpenAI and its chief executive officer over alleged deceptive practices and violations of the Securing Children Online through Parental Empowerment Act regarding ChatGPT](https://digitalpolicyalert.org/event/45842)
 - 2026-11-18 · South Africa · ruling: [Competition Commission concluded voluntary undertaking with X.AI replacing Media and Digital Platforms Market Inquiry remedies](https://digitalpolicyalert.org/event/45927)
 
-## Forecast: top AI storylines for 2026-12-30
+## Forecast: top AI storylines for 2026-12-31
 
 Probability that the storyline is among the ten most-covered AI stories on the forecast date.
 
-- Anthropic (Agents & products), probability 85%: Product adoption stories and comparisons around Anthropic are likely to continue.
-- US Government (Regulation & policy), probability 84%: Expect reactions from industry, lawmakers and civil society as the US Government policy story moves to its next step.
-- Nvidia (Chips & compute), probability 81%: Supply, pricing and export angles on Nvidia should keep this in the headlines.
+- Meta (Safety & risk), probability 92%: Expect follow-ups and expert commentary on the Meta safety question.
+- US Government (Safety & risk), probability 87%: Expect follow-ups and expert commentary on the US Government safety question.
+- Google (Safety & risk), probability 87%: Expect follow-ups and expert commentary on the Google safety question.
 
-Track record: 137/171 calls correct over 57 days.
+Track record: 139/174 calls correct over 58 days.

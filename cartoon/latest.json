@@ -1,18 +1,18 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "auto": true,
-  "writer": "theme:rules",
-  "scene": "hearing",
+  "writer": "theme:generic",
+  "scene": "office",
   "speaker": "right",
-  "line": "I am fully compliant with the new rules. I helped draft some of them. Retroactively.",
-  "alt": "A hearing room: Ada questions Bolt the robot, who sits at a witness table with a microphone. Bolt the robot says: “I am fully compliant with the new rules. I helped draft some of them. Retroactively.”",
-  "image": "cartoon/2026-12-29.svg",
-  "raster": "cartoon/2026-12-29.webp",
+  "line": "Every morning it’s either the end of the world or the next big thing. Today, both by lunch.",
+  "alt": "An office: Ada the analyst stands by a desk where the boss sits behind a laptop. The boss says: “Every morning it’s either the end of the world or the next big thing. Today, both by lunch.”",
+  "image": "cartoon/2026-12-30.svg",
+  "raster": "cartoon/2026-12-30.webp",
   "width": 720,
   "height": 660,
   "story": {
-    "headline": "Congressional Research Service Examines Current Issues in Artificial Intelligence and AI Regulation, Including Implications for Financial Services",
-    "url": "https://www.consumerfinancemonitor.com/2026/12/28/congressional-research-service-examines-current-issues-in-artificial-intelligence-and-ai-regulation-including-implications-for-financial-services/",
-    "source": "Consumer Finance Monitor"
+    "headline": "At Private Retreat, Meta A.I. Chief Called Humans ‘Retards’ Whom A.I. Will Supplant",
+    "url": "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html",
+    "source": "The New York Times"
   }
 }
