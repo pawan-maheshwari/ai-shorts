@@ -5,7 +5,7 @@
   <id>tag:aishorts.biz,2026:feed</id>
   <link rel="self" type="application/atom+xml" href="https://aishorts.biz/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://aishorts.biz/"/>
-  <updated>2026-12-30T08:50:55.739Z</updated>
+  <updated>2026-12-31T08:49:54.310Z</updated>
   <icon>https://aishorts.biz/assets/icon-192.png</icon>
   <logo>https://aishorts.biz/assets/icon-512.png</logo>
   <author><name>AIShorts</name><uri>https://aishorts.biz/</uri></author>
@@ -13,7 +13,7 @@
   <generator uri="https://aishorts.biz/" version="1.0">AIShorts edition builder</generator>
   <entry>
     <title type="text">At Private Retreat, Meta A.I. Chief Called Humans ‘Retards’ Whom A.I. Will Supplant</title>
-    <id>tag:aishorts.biz,2026-12-30:story/281d943f32273758</id>
+    <id>tag:aishorts.biz,2026-12-31:story/281d943f32273758</id>
     <link rel="alternate" type="text/html" href="https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html"/>
     <updated>2026-12-29T20:42:51.000Z</updated>
     <published>2026-12-29T20:42:51.000Z</published>
@@ -23,140 +23,129 @@
     <rights type="text">Headline and summary belong to The New York Times. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">OPINIONS: Artificial intelligence misses the human connection in local reporting</title>
-    <id>tag:aishorts.biz,2026-12-30:story/12dc3d7ad7d758c4</id>
-    <link rel="alternate" type="text/html" href="https://www.thedahloneganugget.com/opinion-editorial-newsletter/opinions-artificial-intelligence-misses-human-connection-local"/>
-    <updated>2026-12-30T05:30:07.000Z</updated>
-    <published>2026-12-30T05:30:07.000Z</published>
-    <author><name>The Dahlonega Nugget</name></author>
+    <title type="text">Algorithmic Domination and the Crisis of Digital Sovereignty: Self-Improving Artificial Intelligence</title>
+    <id>tag:aishorts.biz,2026-12-31:story/3641462b202530c7</id>
+    <link rel="alternate" type="text/html" href="https://politicstoday.org/algorithmic-domination-and-the-crisis-of-digital-sovereignty-self-improving-artificial-intelligence"/>
+    <updated>2026-12-31T07:15:00.000Z</updated>
+    <published>2026-12-31T07:15:00.000Z</published>
+    <author><name>politicstoday.org</name></author>
     <category term="Business"/>
-    <summary type="text">There was a time when putting out a newspaper required a typewriter, a telephone, a camera, and somebody willing to work long hours for wages that probably wouldn’t make anybody rich. Granted I’m probably too young to speak for that first hand.…</summary>
-    <rights type="text">Headline and summary belong to The Dahlonega Nugget. Linked, not republished.</rights>
+    <summary type="text">AI is the first technology to render the software engineers who created it obsolete.</summary>
+    <rights type="text">Headline and summary belong to politicstoday.org. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">Turf War Among Democrats Regarding Joint Select Artificial Intelligence Committee</title>
-    <id>tag:aishorts.biz,2026-12-30:story/9b5823bf19a4a2e2</id>
-    <link rel="alternate" type="text/html" href="https://broadbandbreakfast.com/turf-war-among-democrats-regarding-joint-select-artificial-intelligence-committee/"/>
-    <updated>2026-12-29T22:25:07.000Z</updated>
-    <published>2026-12-29T22:25:07.000Z</published>
-    <author><name>Broadband Breakfast</name></author>
+    <title type="text">My Favorite Story of the Year: Catholics in the Age of Artificial Intelligence</title>
+    <id>tag:aishorts.biz,2026-12-31:story/2a0d6a76d9dc8045</id>
+    <link rel="alternate" type="text/html" href="https://www.ncregister.com/features/mckeown-2026-favorite-story-of-the-year"/>
+    <updated>2026-12-30T12:28:08.000Z</updated>
+    <published>2026-12-30T12:28:08.000Z</published>
+    <author><name>National Catholic Register</name></author>
     <category term="Business"/>
-    <summary type="text">As if to prove that the Energy and Commerce Committee can act expeditiously, incoming chairman announced a Feb. 9 hearing</summary>
-    <rights type="text">Headline and summary belong to Broadband Breakfast. Linked, not republished.</rights>
+    <summary type="text">Perhaps the most compelling AI-related piece I reported this year was about the emerging movement among Catholics to step back from AI entirely.</summary>
+    <rights type="text">Headline and summary belong to National Catholic Register. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">Meta AI chief says artificial intelligence will outperform humans at building businesses</title>
-    <id>tag:aishorts.biz,2026-12-30:story/4bf39fcc08bbdf6c</id>
-    <link rel="alternate" type="text/html" href="https://aa.com.tr/en/artificial-intelligence/meta-ai-chief-says-artificial-intelligence-will-outperform-humans-at-building-businesses/4175491"/>
-    <updated>2026-12-30T08:30:44.000Z</updated>
-    <published>2026-12-30T08:30:44.000Z</published>
-    <author><name>Anadolu Ajansı</name></author>
+    <title type="text">Public Arts Commission opens survey on artificial intelligence in public art</title>
+    <id>tag:aishorts.biz,2026-12-31:story/068334b8df40c68d</id>
+    <link rel="alternate" type="text/html" href="https://gopresstimes.com/stories/public-arts-commission-opens-survey-on-artificial-intelligence-in-public-art,369242"/>
+    <updated>2026-12-30T18:00:00.000Z</updated>
+    <published>2026-12-30T18:00:00.000Z</published>
+    <author><name>Green Bay Press Times</name></author>
     <category term="Business"/>
-    <summary type="text">Alexandr Wang apologizes for language used at private gathering of entrepreneurs, says remarks taken out of context | Anadolu</summary>
-    <rights type="text">Headline and summary belong to Anadolu Ajansı. Linked, not republished.</rights>
+    <summary type="text">Community input will help shape a new policy for city-funded art as the city of Green Bay’s Public Arts Commission has opened a survey about artificial intelligence in city-funded art. The survey …</summary>
+    <rights type="text">Headline and summary belong to Green Bay Press Times. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">&apos;AI Pastor&apos; Justin Lester Explains Why Christians Should Embrace Artificial Intelligence, Not Fear It</title>
-    <id>tag:aishorts.biz,2026-12-30:story/3d03262c3b6123f7</id>
-    <link rel="alternate" type="text/html" href="https://www.crosswalk.com/video/ai-pastor-justin-lester-explains-why-christians-should-embrace-artificial-intelligence-not-fear-it.html"/>
-    <updated>2026-12-29T19:46:00.000Z</updated>
-    <published>2026-12-29T19:46:00.000Z</published>
-    <author><name>Crosswalk.com</name></author>
-    <category term="Business"/>
-    <summary type="text">Open the full report at Crosswalk.com for the complete story.</summary>
-    <rights type="text">Headline and summary belong to Crosswalk.com. Linked, not republished.</rights>
+    <title type="text">2027: A Pivotal Year for Global Power Rivalries, Regional Conflicts, and Artificial Intelligence</title>
+    <id>tag:aishorts.biz,2026-12-31:story/85768d3f74cb5ce2</id>
+    <link rel="alternate" type="text/html" href="https://www.atalayar.com/en/politics/2027-pivotal-year-for-global-power-rivalries-regional-conflicts-and-artificial-intelligence/20261231083000231690.html"/>
+    <updated>2026-12-31T07:30:00.000Z</updated>
+    <published>2026-12-31T07:30:00.000Z</published>
+    <author><name>Atalayar</name></author>
+    <category term="Infrastructure"/>
+    <summary type="text">Open the full report at Atalayar for the complete story.</summary>
+    <rights type="text">Headline and summary belong to Atalayar. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">Is artificial intelligence the new junk food?</title>
-    <id>tag:aishorts.biz,2026-12-30:story/e0e10a4e1c9e2a8c</id>
-    <link rel="alternate" type="text/html" href="https://www.baltimoresun.com/2026/12/29/is-artificial-intelligence-the-new-junk-food/"/>
-    <updated>2026-12-30T07:16:38.000Z</updated>
-    <published>2026-12-30T07:16:38.000Z</published>
-    <author><name>Baltimore Sun</name></author>
-    <category term="Business"/>
-    <summary type="text">UCLA professor Terence Tao compared leaning on chatbots to mental junk food and predicted people will turn to puzzles as mental gyms.</summary>
-    <rights type="text">Headline and summary belong to Baltimore Sun. Linked, not republished.</rights>
-  </entry>
-  <entry>
-    <title type="text">Congressional Research Service Examines Current Issues in Artificial Intelligence and AI Regulation, Including Implications for Financial Services</title>
-    <id>tag:aishorts.biz,2026-12-30:story/5e66b0d930456ae3</id>
-    <link rel="alternate" type="text/html" href="https://www.consumerfinancemonitor.com/2026/12/28/congressional-research-service-examines-current-issues-in-artificial-intelligence-and-ai-regulation-including-implications-for-financial-services/"/>
-    <updated>2026-12-28T21:46:05.000Z</updated>
-    <published>2026-12-28T21:46:05.000Z</published>
-    <author><name>Consumer Finance Monitor</name></author>
-    <category term="Policy"/>
-    <summary type="text">The Congressional Research Service (CRS) has released a report on December 10 examining emerging policy and legal issues associated with artificial</summary>
-    <rights type="text">Headline and summary belong to Consumer Finance Monitor. Linked, not republished.</rights>
-  </entry>
-  <entry>
-    <title type="text">AI agents could be tasked with running disinformation drives, experts warn</title>
-    <id>tag:aishorts.biz,2026-12-30:story/8ed296d8d765d49d</id>
-    <link rel="alternate" type="text/html" href="https://www.theguardian.com/technology/2026/dec/30/ai-agents-artificial-intelligence-automated-disinformation"/>
-    <updated>2026-12-30T08:00:00.000Z</updated>
-    <published>2026-12-30T08:00:00.000Z</published>
-    <author><name>The Guardian</name></author>
-    <category term="Business"/>
-    <summary type="text">Bots already used in influence operations and researcher says automated disinformation is becoming feasible</summary>
-    <rights type="text">Headline and summary belong to The Guardian. Linked, not republished.</rights>
-  </entry>
-  <entry>
-    <title type="text">This Year’s Biggest News Stories, From Artificial Intelligence to the Iran War to America’s 250th, as Told by WSJ</title>
-    <id>tag:aishorts.biz,2026-12-30:story/982f315dc64894ed</id>
-    <link rel="alternate" type="text/html" href="https://www.wsj.com/business/biggest-news-stories-2026-artificial-intelligence-iran-war-ee625352"/>
-    <updated>2026-12-29T21:40:14.000Z</updated>
-    <published>2026-12-29T21:40:14.000Z</published>
-    <author><name>WSJ</name></author>
-    <category term="Business"/>
-    <summary type="text">Open the full report at WSJ for the complete story.</summary>
-    <rights type="text">Headline and summary belong to WSJ. Linked, not republished.</rights>
-  </entry>
-  <entry>
-    <title type="text">Meeting the Moment: Building a Future Where Artificial Intelligence Serves All of Us</title>
-    <id>tag:aishorts.biz,2026-12-30:story/6a16013164b16a3e</id>
-    <link rel="alternate" type="text/html" href="https://www.eff.org/deeplinks/2026/12/meeting-moment-building-future-where-artificial-intelligence-serves-all-us"/>
-    <updated>2026-12-28T17:31:10.000Z</updated>
-    <published>2026-12-28T17:31:10.000Z</published>
-    <author><name>Electronic Frontier Foundation</name></author>
-    <category term="Business"/>
-    <summary type="text">We’re at an inflection point for AI, and its future is still being decided. The real question isn’t whether AI is good or bad; it’s who gets to decide whether and how it shapes our lives, with what consequences. All of us,…</summary>
-    <rights type="text">Headline and summary belong to Electronic Frontier Foundation. Linked, not republished.</rights>
-  </entry>
-  <entry>
-    <title type="text">Ladeinde Authors New Book and Perspective on AI</title>
-    <id>tag:aishorts.biz,2026-12-30:story/5d8052f2c489f09c</id>
-    <link rel="alternate" type="text/html" href="https://www.stonybrook.edu/mechanical-engineering/news/ladeinde-authors-new-book-and-perspective-on-ai.html"/>
-    <updated>2026-12-30T00:21:52.000Z</updated>
-    <published>2026-12-30T00:21:52.000Z</published>
-    <author><name>Stony Brook University</name></author>
-    <category term="Research"/>
-    <summary type="text">Professor Foluso Ladeinde of Stony Brook University explores the mathematical foundations of artificial intelligence in his new book, connecting AI, engineering, and nonlinear optimization.</summary>
-    <rights type="text">Headline and summary belong to Stony Brook University. Linked, not republished.</rights>
-  </entry>
-  <entry>
-    <title type="text">AI impersonation scams could be a major threat in 2027, tech expert warns</title>
-    <id>tag:aishorts.biz,2026-12-30:story/d49ea78be6f96bc7</id>
-    <link rel="alternate" type="text/html" href="https://www.wgem.com/2026/12/30/ai-impersonation-scams-could-be-major-threat-2027-tech-expert-warns/"/>
-    <updated>2026-12-30T04:55:00.000Z</updated>
-    <published>2026-12-30T04:55:00.000Z</published>
-    <author><name>WGEM</name></author>
+    <title type="text">2027 Issue Preview: Artificial Intelligence in Public Safety</title>
+    <id>tag:aishorts.biz,2026-12-31:story/840e5c93ed5340d6</id>
+    <link rel="alternate" type="text/html" href="https://conduitstreet.mdcounties.org/2026/12/30/2027-issue-preview-artificial-intelligence-in-public-safety/"/>
+    <updated>2026-12-30T20:07:49.000Z</updated>
+    <published>2026-12-30T20:07:49.000Z</published>
+    <author><name>Conduit Street Blog</name></author>
     <category term="Safety"/>
-    <summary type="text">Tech experts warn artificial intelligence impersonation scams could see a major jump in 2027.</summary>
-    <rights type="text">Headline and summary belong to WGEM. Linked, not republished.</rights>
+    <summary type="text">Maryland proactively regulates public safety tools and technology, but the integration of artificial intelligence could prompt new scrutiny during the</summary>
+    <rights type="text">Headline and summary belong to Conduit Street Blog. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">Claude 6 Release Date: When Will Claude Opus 6 and Fable 6 Come Out?</title>
-    <id>tag:aishorts.biz,2026-12-30:story/5fa40e02876889be</id>
-    <link rel="alternate" type="text/html" href="https://felloai.com/claude-6/"/>
-    <updated>2026-12-30T07:25:46.000Z</updated>
-    <published>2026-12-30T07:25:46.000Z</published>
-    <author><name>Fello AI</name></author>
-    <category term="Models"/>
-    <summary type="text">Open the full report at Fello AI for the complete story.</summary>
-    <rights type="text">Headline and summary belong to Fello AI. Linked, not republished.</rights>
+    <title type="text">Nvidia vs. SpaceX: Here&apos;s The Better Artificial Intelligence (AI) Stock to Buy With $1,000 Right Now</title>
+    <id>tag:aishorts.biz,2026-12-31:story/58f0edc0b238065a</id>
+    <link rel="alternate" type="text/html" href="https://www.fool.com/investing/2026/12/30/nvidia-vs-spacex-heres-the-better-artificial-intelligence-ai-stock-to-buy-with-1000-right-now/"/>
+    <updated>2026-12-30T21:15:01.000Z</updated>
+    <published>2026-12-30T21:15:01.000Z</published>
+    <author><name>The Motley Fool</name></author>
+    <category term="Infrastructure"/>
+    <summary type="text">Nvidia stands to profit from a $250 billion chip order, but the bigger winner may be the customer placing it.</summary>
+    <rights type="text">Headline and summary belong to The Motley Fool. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">‘Artificial intelligence is not God and cannot be God’: What LDS Church is teaching about AI</title>
+    <id>tag:aishorts.biz,2026-12-31:story/d304b2a6d8650a71</id>
+    <link rel="alternate" type="text/html" href="https://www.eastidahonews.com/2026/12/artificial-intelligence-is-not-god-and-cannot-be-god-what-lds-church-is-teaching-about-ai/"/>
+    <updated>2026-12-31T00:30:00.000Z</updated>
+    <published>2026-12-31T00:30:00.000Z</published>
+    <author><name>East Idaho News</name></author>
+    <category term="Business"/>
+    <summary type="text">Open the full report at East Idaho News for the complete story.</summary>
+    <rights type="text">Headline and summary belong to East Idaho News. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">Critical Perspectives on Artificial Intelligence (AI)</title>
+    <id>tag:aishorts.biz,2026-12-31:story/a6e9c96efbbeef23</id>
+    <link rel="alternate" type="text/html" href="https://newpol.org/symposium/critical-perspectives-on-artificial-intelligence-ai/"/>
+    <updated>2026-12-31T04:05:25.000Z</updated>
+    <published>2026-12-31T04:05:25.000Z</published>
+    <author><name>New Politics</name></author>
+    <category term="Business"/>
+    <summary type="text">Open the full report at New Politics for the complete story.</summary>
+    <rights type="text">Headline and summary belong to New Politics. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">Artificial Intelligence and Our Uncertain Future</title>
+    <id>tag:aishorts.biz,2026-12-31:story/ea6f66eb2ab97caf</id>
+    <link rel="alternate" type="text/html" href="https://www.fayettecountyrecord.com/columns/artificial-intelligence-and-our-uncertain-future"/>
+    <updated>2026-12-30T20:24:54.000Z</updated>
+    <published>2026-12-30T20:24:54.000Z</published>
+    <author><name>The Fayette County Record</name></author>
+    <category term="Business"/>
+    <summary type="text">To the editor: Recently there have been profoundly disturbing warnings about artificial intelligence (AI) from some of the world’s most distinguished scientists, engineers and executives who are also competing to create intelligent machines that will eventually surpass human intelligence. Many artificial intelligent…</summary>
+    <rights type="text">Headline and summary belong to The Fayette County Record. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">Gov. Mikie Sherrill, Gov. Josh Shapiro among 5 governors calling for coordinated AI rules</title>
+    <id>tag:aishorts.biz,2026-12-31:story/451566a33843fb29</id>
+    <link rel="alternate" type="text/html" href="https://news.google.com/rss/articles/CBMirwFBVV95cUxPdkY4ZlVZMW1mU0hEM3k0QjY1ZFlQSkFCS2VINjUwcVBGbUl0V01memF6TThBV3h3anlLWGhycnlJTDFDVFZaMlZpYWloVVdRWHEyQnhIX0hHeHZtOVhodnFZUE9INW1VRHlRSGVibndKVmdHSURGaVdqQUxIYWh5a0lYalRQd1pHWnZSTXMyMDdCOGx3OTd5QXNzWmZsa016OGtYV3FvVHM1cXlxUUln0gG0AUFVX3lxTE1jWkVLNFJWQzh6S19xSUsyMWtiMExzYUoydTByMW95MmdHbzJPa2x2U3dKRDJxNjE0Nnk5eHNDcEx6ZkJCYnk4WUlQNzhnamtPUFpyTFdfMTZvUHZyNWlPSGlWam5zYTZwMzEtRE5pNkc3X3F1bXpsTXJweUY0TXVQSDB1RmZqaDEzbXdzeFo1aWplX2VwSHp4ZHh3a3ZUcXJyUmVRM3d5M09IVFp1NlVMYmpuTw?oc=5"/>
+    <updated>2026-12-30T21:37:28.000Z</updated>
+    <published>2026-12-30T21:37:28.000Z</published>
+    <author><name>6abc Philadelphia</name></author>
+    <category term="Business"/>
+    <summary type="text">Open the full report at 6abc Philadelphia for the complete story.</summary>
+    <rights type="text">Headline and summary belong to 6abc Philadelphia. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">Big Tech CEOs will testify before House in February on artificial intelligence - ABC News</title>
+    <id>tag:aishorts.biz,2026-12-31:story/874d077b9f69870c</id>
+    <link rel="alternate" type="text/html" href="https://news.google.com/rss/articles/CBMirAFBVV95cUxObExwNlY5LXdoOXI0dk9HVWRIUFFWVXh6VkxkRHBsbGlqNG5QeHdQODBXcWI5X0lGWFRzQm4tYnQ5MURGdFlkdUJ1TFdDczk3N2lLOWFRUFFIX216Y3V1eTJVcVBfRDN2SGpOTlpZUmhWWE9QTlA0OGVudm5TYTFxNk9DWjR5dl8wN2V0SzBWODBEN28yLU9kUXhQcDNlRDZLQmdIOE5zdndmbXBn0gGyAUFVX3lxTE1HdzBWbzl6STYzNmJJQTZnaFpuMi1DMkFsd3JjbXkySWxlbVlqemUtR2tWQ2Y2RzlxTDh0NEZuQU9Fc21QY1N0cXY4RFZnYjZHdV9KYVhJRlVsTWpObVphQmZBNUMyOVFRcTRIcFEwWV92OWF2dmJmcjZyM09Ta2xPVHhqM29QNGpveDNiYUh0em5WU0N2ZWJQZ3NUZHNHTzgzdzJTQUNGUE43aXhEVDh4NXc?oc=5"/>
+    <updated>2026-12-30T17:43:59.000Z</updated>
+    <published>2026-12-30T17:43:59.000Z</published>
+    <author><name>ABC News - Breaking News, Latest News and Videos</name></author>
+    <category term="Business"/>
+    <summary type="text">Big Tech CEOs will testify before House in February on artificial intelligence &amp;nbsp;&amp;nbsp; ABC News - Breaking News, Latest News and Videos</summary>
+    <rights type="text">Headline and summary belong to ABC News - Breaking News, Latest News and Videos. Linked, not republished.</rights>
   </entry>
   <entry>
     <title type="text">OpenAI, Anthropic and Google release over 70 AI models despite safety calls</title>
-    <id>tag:aishorts.biz,2026-12-30:story/4b2bf5d14bfd152b</id>
+    <id>tag:aishorts.biz,2026-12-31:story/4b2bf5d14bfd152b</id>
     <link rel="alternate" type="text/html" href="https://biz.chosun.com/en/en-it/2026/12/30/5QYOMBA5QJEQZGLGJDU5JM6WAI/"/>
     <updated>2026-12-29T21:00:00.000Z</updated>
     <published>2026-12-29T21:00:00.000Z</published>
@@ -166,8 +155,19 @@
     <rights type="text">Headline and summary belong to Chosunbiz. Linked, not republished.</rights>
   </entry>
   <entry>
+    <title type="text">Former OpenAI, Anthropic researchers detail effort to lower safety standards, court documents show</title>
+    <id>tag:aishorts.biz,2026-12-31:story/d3080329f296ac82</id>
+    <link rel="alternate" type="text/html" href="https://www.reuters.com/legal/litigation/former-openai-anthropic-researchers-detail-effort-lower-safety-standards-court-2026-12-28/"/>
+    <updated>2026-12-28T17:13:59.000Z</updated>
+    <published>2026-12-28T17:13:59.000Z</published>
+    <author><name>Reuters</name></author>
+    <category term="Models"/>
+    <summary type="text">Open the full report at Reuters for the complete story.</summary>
+    <rights type="text">Headline and summary belong to Reuters. Linked, not republished.</rights>
+  </entry>
+  <entry>
     <title type="text">Google Says Attacker Stole Code From Two Gemini AI Models In Christmas Cyberattack</title>
-    <id>tag:aishorts.biz,2026-12-30:story/dfab66ce18fc0854</id>
+    <id>tag:aishorts.biz,2026-12-31:story/dfab66ce18fc0854</id>
     <link rel="alternate" type="text/html" href="https://www.investors.com/news/technology/google-stock-cyberattack-gemini-code-stolen/"/>
     <updated>2026-12-29T16:37:00.000Z</updated>
     <published>2026-12-29T16:37:00.000Z</published>
@@ -177,30 +177,52 @@
     <rights type="text">Headline and summary belong to Investor&apos;s Business Daily. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">We’re Finally Seeing a Desire for National AI Regulation</title>
-    <id>tag:aishorts.biz,2026-12-30:story/394392c66488ffa2</id>
-    <link rel="alternate" type="text/html" href="https://www.wsj.com/tech/ai/big-tech-ai-regulation-congress-0904c927"/>
-    <updated>2026-12-29T18:25:45.000Z</updated>
-    <published>2026-12-29T18:25:45.000Z</published>
-    <author><name>WSJ</name></author>
+    <title type="text">Think 2026 Was Chaotic for AI? Just Wait</title>
+    <id>tag:aishorts.biz,2026-12-31:story/d14b699e20bacee6</id>
+    <link rel="alternate" type="text/html" href="https://time.com/article/2026/12/30/ai-predictions-2027/"/>
+    <updated>2026-12-30T15:39:04.000Z</updated>
+    <published>2026-12-30T15:39:04.000Z</published>
+    <author><name>Time Magazine</name></author>
     <category term="Policy"/>
-    <summary type="text">Open the full report at WSJ for the complete story.</summary>
-    <rights type="text">Headline and summary belong to WSJ. Linked, not republished.</rights>
+    <summary type="text">TIME&amp;#x27;s technology reporters share their predictions for the forces that could reshape AI in 2027.</summary>
+    <rights type="text">Headline and summary belong to Time Magazine. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">Congress calls on top tech CEOs to testify on AI regulation</title>
-    <id>tag:aishorts.biz,2026-12-30:story/e79898ef7711360a</id>
-    <link rel="alternate" type="text/html" href="https://siliconangle.com/2026/12/29/congress-calls-on-top-tech-ceos-to-testify-on-ai-regulation/"/>
-    <updated>2026-12-30T02:02:00.000Z</updated>
-    <published>2026-12-30T02:02:00.000Z</published>
-    <author><name>SiliconANGLE</name></author>
+    <title type="text">2026 Year in Review: 23 AI bills the Transparency Coalition helped become law</title>
+    <id>tag:aishorts.biz,2026-12-31:story/9487389d49f82e02</id>
+    <link rel="alternate" type="text/html" href="https://www.transparencycoalition.ai/news/2026-year-in-review-23-ai-bills-transparency-coalition-helped-become-law"/>
+    <updated>2026-12-30T18:56:01.000Z</updated>
+    <published>2026-12-30T18:56:01.000Z</published>
+    <author><name>Transparency Coalition</name></author>
     <category term="Policy"/>
-    <summary type="text">Open the full report at SiliconANGLE for the complete story.</summary>
-    <rights type="text">Headline and summary belong to SiliconANGLE. Linked, not republished.</rights>
+    <summary type="text">In a year of dramatic change in AI capability and AI policy, the Transparency Coalition worked with lawmakers in more than 30 states to help them understand the technology and craft strong and appropriate safety legislation.</summary>
+    <rights type="text">Headline and summary belong to Transparency Coalition. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">A new law will bar advanced AI chip sales to China starting Jan. 1. Here&apos;s what to know.</title>
+    <id>tag:aishorts.biz,2026-12-31:story/79c80d86e7dde456</id>
+    <link rel="alternate" type="text/html" href="https://www.cbsnews.com/news/export-controls-modernization-act-ai-chips-china/"/>
+    <updated>2026-12-30T21:40:00.000Z</updated>
+    <published>2026-12-30T21:40:00.000Z</published>
+    <author><name>CBS News</name></author>
+    <category term="Policy"/>
+    <summary type="text">The Export Controls Modernization Act, which is set to become law on Friday, aims to stop top-end chips from reaching China and other U.S. rivals.</summary>
+    <rights type="text">Headline and summary belong to CBS News. Linked, not republished.</rights>
+  </entry>
+  <entry>
+    <title type="text">AI is now helping spot fraud created by AI — including research from the lab of a Nobel Prize winner</title>
+    <id>tag:aishorts.biz,2026-12-31:story/31564595ca82156d</id>
+    <link rel="alternate" type="text/html" href="https://www.techradar.com/pro/ai-is-now-helping-spot-fraud-created-by-ai-including-research-from-the-lab-of-a-nobel-prize-winner"/>
+    <updated>2026-12-29T02:05:00.000Z</updated>
+    <published>2026-12-29T02:05:00.000Z</published>
+    <author><name>TechRadar</name></author>
+    <category term="Research"/>
+    <summary type="text">Open the full report at TechRadar for the complete story.</summary>
+    <rights type="text">Headline and summary belong to TechRadar. Linked, not republished.</rights>
   </entry>
   <entry>
     <title type="text">As health AI exploded in 2026, here’s how researchers met the moment with evidence</title>
-    <id>tag:aishorts.biz,2026-12-30:story/428a0e41460fb7b3</id>
+    <id>tag:aishorts.biz,2026-12-31:story/428a0e41460fb7b3</id>
     <link rel="alternate" type="text/html" href="https://www.statnews.com/2026/12/29/most-important-health-ai-medicine-research-2026/"/>
     <updated>2026-12-29T09:32:30.000Z</updated>
     <published>2026-12-29T09:32:30.000Z</published>
@@ -210,52 +232,52 @@
     <rights type="text">Headline and summary belong to STAT. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">AI flags MIT president&apos;s cancer paper as science audits grow</title>
-    <id>tag:aishorts.biz,2026-12-30:story/11c8357e5faf3dae</id>
-    <link rel="alternate" type="text/html" href="https://finance.yahoo.com/video/ai-flags-mit-presidents-cancer-120000941.html"/>
-    <updated>2026-12-29T12:00:00.000Z</updated>
-    <published>2026-12-29T12:00:00.000Z</published>
-    <author><name>Yahoo Finance</name></author>
+    <title type="text">AI Research Agents Keep Delivering Work Users Canceled, New Benchmark Finds</title>
+    <id>tag:aishorts.biz,2026-12-31:story/2a9c3386db2fa755</id>
+    <link rel="alternate" type="text/html" href="https://www.techtimes.com/articles/333029/20261227/ai-research-agents-keep-delivering-work-users-canceled-new-benchmark-finds.htm"/>
+    <updated>2026-12-28T01:20:05.000Z</updated>
+    <published>2026-12-28T01:20:05.000Z</published>
+    <author><name>Tech Times</name></author>
     <category term="Research"/>
-    <summary type="text">AI checks are flagging problems in published science, from a 2016 cancer paper senior-authored by MIT</summary>
-    <rights type="text">Headline and summary belong to Yahoo Finance. Linked, not republished.</rights>
+    <summary type="text">AI research agents often keep delivering work that users canceled or paused, according to a new benchmark from a Zhejiang University and Ant Group lab. All five tested models scored under 71 out of 100 on scope rules, with China&amp;rsquo;s Kimi K3…</summary>
+    <rights type="text">Headline and summary belong to Tech Times. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety</title>
-    <id>tag:aishorts.biz,2026-12-30:story/331e9460495cf0c4</id>
-    <link rel="alternate" type="text/html" href="https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html"/>
-    <updated>2026-12-29T21:31:26.000Z</updated>
-    <published>2026-12-29T21:31:26.000Z</published>
-    <author><name>The New York Times</name></author>
+    <title type="text">IL announces $500M Snapchat settlement, AI safety law to take effect</title>
+    <id>tag:aishorts.biz,2026-12-31:story/4d1854dd76daa52b</id>
+    <link rel="alternate" type="text/html" href="https://abc7chicago.com/videoClip/20210890/"/>
+    <updated>2026-12-31T04:55:09.000Z</updated>
+    <published>2026-12-31T04:55:09.000Z</published>
+    <author><name>ABC7 Chicago</name></author>
     <category term="Safety"/>
-    <summary type="text">Open the full report at The New York Times for the complete story.</summary>
-    <rights type="text">Headline and summary belong to The New York Times. Linked, not republished.</rights>
+    <summary type="text">The state of Illinois has announced a $500 million Snapchat settlement as a new AI safety law is set to take effect Jan. 1, 2027.</summary>
+    <rights type="text">Headline and summary belong to ABC7 Chicago. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">Musk, Altman, Zuckerberg to Face Congress on AI Safety: Where They Stand</title>
-    <id>tag:aishorts.biz,2026-12-30:story/dd7094fa93151bb4</id>
-    <link rel="alternate" type="text/html" href="https://www.newsweek.com/ai-politics/musk-altman-zuckerberg-to-face-congress-on-ai-safety-where-they-stand-12892765"/>
-    <updated>2026-12-30T02:47:00.000Z</updated>
-    <published>2026-12-30T02:47:00.000Z</published>
-    <author><name>Newsweek</name></author>
+    <title type="text">Sherrill AI Safety Framework Adopted by Governors</title>
+    <id>tag:aishorts.biz,2026-12-31:story/154e84269ffb2abf</id>
+    <link rel="alternate" type="text/html" href="https://www.onnj.com/sherrill-ai-safety-five-governors/"/>
+    <updated>2026-12-30T20:41:02.000Z</updated>
+    <published>2026-12-30T20:41:02.000Z</published>
+    <author><name>On New Jersey</name></author>
     <category term="Safety"/>
-    <summary type="text">Elon Musk, Sam Altman and Mark Zuckerberg are set to face congressional questioning over AI safety in February.</summary>
-    <rights type="text">Headline and summary belong to Newsweek. Linked, not republished.</rights>
+    <summary type="text">The Sherrill AI safety framework is the main basis for a five-governor plan calling for independent testing and liability rules for advanced AI.</summary>
+    <rights type="text">Headline and summary belong to On New Jersey. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">XPENG CEO Sees Humanoid Robot Profits Passing Autos Within Four Years</title>
-    <id>tag:aishorts.biz,2026-12-30:story/78c1baf41962144b</id>
-    <link rel="alternate" type="text/html" href="https://www.unite.ai/xpeng-ceo-sees-humanoid-robot-profits-passing-autos-within-four-years/"/>
-    <updated>2026-12-30T02:01:02.000Z</updated>
-    <published>2026-12-30T02:01:02.000Z</published>
+    <title type="text">Humanoid Robot Handles PIPAC Room Watch After Clinicians Exit</title>
+    <id>tag:aishorts.biz,2026-12-31:story/5357a8430b85ddae</id>
+    <link rel="alternate" type="text/html" href="https://www.unite.ai/humanoid-robot-handles-pipac-room-watch-after-clinicians-exit/"/>
+    <updated>2026-12-31T02:31:02.000Z</updated>
+    <published>2026-12-31T02:31:02.000Z</published>
     <author><name>Unite.AI</name></author>
     <category term="Robotics"/>
-    <summary type="text">XPENG founder and CEO He Xiaopeng expects humanoid robots to generate more profit than the company’s automotive business within three to four years, he said in an exclusive interview with TechCrunch published December 29...</summary>
+    <summary type="text">A humanoid robot has monitored a pressurized intraperitoneal aerosol chemotherapy (PIPAC) procedure at Chongqing University Cancer Hospital after the clinical team left the operating room. The treatment delivers chemothe...</summary>
     <rights type="text">Headline and summary belong to Unite.AI. Linked, not republished.</rights>
   </entry>
   <entry>
     <title type="text">AGIBOT Unveils NORA, an Advanced AI-Powered Hyper-Humanoid Robot Built to Perform and Interact with Audiences</title>
-    <id>tag:aishorts.biz,2026-12-30:story/e5a847de81a3f92a</id>
+    <id>tag:aishorts.biz,2026-12-31:story/e5a847de81a3f92a</id>
     <link rel="alternate" type="text/html" href="https://agibot.com/news/newsroom/agibot-unveils-nora-an-advanced-ai-powered-hyper-vb4epx"/>
     <updated>2026-12-29T12:00:11.000Z</updated>
     <published>2026-12-29T12:00:11.000Z</published>
@@ -265,47 +287,25 @@
     <rights type="text">Headline and summary belong to AgiBot. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">Robbyant raises $890M to build a general-purpose robot ‘brain’</title>
-    <id>tag:aishorts.biz,2026-12-30:story/539ae17623fab395</id>
-    <link rel="alternate" type="text/html" href="https://siliconangle.com/2026/12/29/robbyant-raises-890m-to-build-a-general-purpose-robot-brain/"/>
-    <updated>2026-12-29T17:15:00.000Z</updated>
-    <published>2026-12-29T17:15:00.000Z</published>
-    <author><name>SiliconANGLE</name></author>
+    <title type="text">Humanoid Robot Funding Year in Review 2026</title>
+    <id>tag:aishorts.biz,2026-12-31:story/4262952c5968c08b</id>
+    <link rel="alternate" type="text/html" href="https://theaiinsider.tech/2026/12/30/humanoid-robot-funding-year-in-review-2026/"/>
+    <updated>2026-12-30T23:42:17.000Z</updated>
+    <published>2026-12-30T23:42:17.000Z</published>
+    <author><name>AI Insider</name></author>
     <category term="Robotics"/>
-    <summary type="text">Open the full report at SiliconANGLE for the complete story.</summary>
-    <rights type="text">Headline and summary belong to SiliconANGLE. Linked, not republished.</rights>
+    <summary type="text">The 10 largest humanoid robot company funding rounds of 2026, from Neura Robotics&apos; $1.4B Series C to XPeng, Apptronik, Galbot, Robotera and AI² Robotics, as covered by AI Insider.</summary>
+    <rights type="text">Headline and summary belong to AI Insider. Linked, not republished.</rights>
   </entry>
   <entry>
-    <title type="text">Data Center Moratoriums (2026) — Which States Are Restricting Data Centers?</title>
-    <id>tag:aishorts.biz,2026-12-30:story/030964b21a760e0c</id>
-    <link rel="alternate" type="text/html" href="https://www.electricchoice.com/datacenters/moratoriums/"/>
-    <updated>2026-12-29T22:31:33.000Z</updated>
-    <published>2026-12-29T22:31:33.000Z</published>
-    <author><name>Electric Choice</name></author>
+    <title type="text">The Great Data Center Divergence: 8 Trends That Will Determine Which AI Infrastructure Projects Succeed in 2027</title>
+    <id>tag:aishorts.biz,2026-12-31:story/b0b4cddb4fc858a3</id>
+    <link rel="alternate" type="text/html" href="https://www.datacenterfrontier.com/machine-learning/article/55427678/the-great-data-center-divergence-8-trends-that-will-determine-which-ai-infrastructure-projects-succeed-in-2027"/>
+    <updated>2026-12-31T05:09:36.000Z</updated>
+    <published>2026-12-31T05:09:36.000Z</published>
+    <author><name>Data Center Frontier</name></author>
     <category term="Infrastructure"/>
-    <summary type="text">1329 active data center restrictions across 49 states. The Ratepayer Protection Act passed the U.S. House 417&amp;ndash;3.</summary>
-    <rights type="text">Headline and summary belong to Electric Choice. Linked, not republished.</rights>
-  </entry>
-  <entry>
-    <title type="text">Italy Drops Planned EU AI Data Center Bid Due to Demand Concerns</title>
-    <id>tag:aishorts.biz,2026-12-30:story/ebec18064d1ad810</id>
-    <link rel="alternate" type="text/html" href="https://www.bloomberg.com/news/articles/2026-12-29/italy-drops-planned-eu-ai-data-center-bid-due-to-demand-concerns"/>
-    <updated>2026-12-29T15:06:39.000Z</updated>
-    <published>2026-12-29T15:06:39.000Z</published>
-    <author><name>Bloomberg.com</name></author>
-    <category term="Infrastructure"/>
-    <summary type="text">Open the full report at Bloomberg.com for the complete story.</summary>
-    <rights type="text">Headline and summary belong to Bloomberg.com. Linked, not republished.</rights>
-  </entry>
-  <entry>
-    <title type="text">Housing construction is flashing a warning sign. The AI data center construction boom is drowning it out</title>
-    <id>tag:aishorts.biz,2026-12-30:story/22dba3257d56de7f</id>
-    <link rel="alternate" type="text/html" href="https://www.resiclubanalytics.com/p/housing-construction-is-flashing-yellow-the-ai-data-center-construction-boom-is-drowning-it-out"/>
-    <updated>2026-12-29T21:34:28.000Z</updated>
-    <published>2026-12-29T21:34:28.000Z</published>
-    <author><name>ResiClub</name></author>
-    <category term="Infrastructure"/>
-    <summary type="text">According to ResiClub’s analysis, the post-boom contraction in single-family and multifamily construction spending has been fully offset by the AI data center buildout. The Fed sees it too.</summary>
-    <rights type="text">Headline and summary belong to ResiClub. Linked, not republished.</rights>
+    <summary type="text">The extraordinary demand for AI computing capacity has given the data center industry a development pipeline unlike anything in its history. In her annual outlook, Data Center...</summary>
+    <rights type="text">Headline and summary belong to Data Center Frontier. Linked, not republished.</rights>
   </entry>
 </feed>
