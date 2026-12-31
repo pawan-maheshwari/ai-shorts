@@ -1,281 +1,267 @@
 {
-  "generated": "2026-12-30T23:12:53.906Z",
-  "forDate": "2027-01-01",
+  "generated": "2026-12-31T23:04:27.587Z",
+  "forDate": "2027-01-02",
   "window": {
-    "from": "2026-12-29T23:12:53.906Z",
-    "to": "2026-12-30T23:12:53.906Z"
+    "from": "2026-12-30T23:04:27.587Z",
+    "to": "2026-12-31T23:04:27.587Z"
   },
   "scanned": {
-    "stories": 974,
-    "outlets": 430,
+    "stories": 913,
+    "outlets": 435,
     "regions": [
-      "Global desks",
-      "Europe",
-      "North America",
       "Community",
-      "Asia-Pacific",
+      "North America",
+      "Europe",
+      "South Asia",
       "Africa",
-      "South Asia"
+      "Asia-Pacific",
+      "Global desks"
     ],
-    "storylines": 631
+    "storylines": 671
   },
   "definition": "Probability that the storyline is among the ten most-covered AI stories on the forecast date.",
   "predictions": [
     {
       "rank": 1,
-      "score": 0.749,
-      "probability": 0.92,
+      "score": 0.6056,
+      "probability": 0.81,
       "confidence": "High",
-      "entity": "Google",
-      "theme": "Safety & risk",
-      "headline": "Google’s Gemini AI code breach is being investigated by the FBI",
-      "outlook": "Expect follow-ups and expert commentary on the Google safety question.",
+      "entity": "Anthropic",
+      "theme": "Courts & copyright",
+      "headline": "Anthropic Claude Desktop Privacy Class Action",
+      "outlook": "Filings, responses or a ruling involving Anthropic could land and drive fresh coverage.",
       "signals": {
-        "outlets": 28,
+        "outlets": 14,
         "regions": [
-          "North America",
-          "Africa",
-          "Global desks",
-          "Asia-Pacific",
-          "Europe"
+          "North America"
         ],
-        "stories": 31,
-        "momentum": 5.08,
-        "recent6h": 21,
-        "authority": 7.8,
-        "hnPoints": 19,
+        "stories": 20,
+        "momentum": 3,
+        "recent6h": 11,
+        "authority": 3.5,
+        "hnPoints": 330,
         "nextStepCues": 0,
-        "arcDays": 2,
+        "arcDays": 3,
         "calendar": null
       },
       "factors": {
-        "reach": 0.98,
-        "breadth": 0.83,
-        "momentum": 1,
-        "authority": 1,
-        "community": 0.43,
+        "reach": 0.79,
+        "breadth": 0.17,
+        "momentum": 0.86,
+        "authority": 0.71,
+        "community": 0.84,
         "nextStep": 0,
-        "arc": 0.67
+        "arc": 1
       },
       "sig": [
-        "google",
-        "code",
-        "hacker",
-        "gemini",
-        "christma",
-        "model",
-        "stole",
-        "intrusion"
+        "anthropic",
+        "claude",
+        "desktop",
+        "class",
+        "action",
+        "privacy",
+        "user",
+        "hidden"
       ],
       "evidence": [
         {
-          "title": "Anthropic Said To Have Stopped Hackers Amid Gemini Code Theft",
-          "source": "Forbes Middle East",
-          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxORkhLeVk5U3pXd3c1Mk5RRlpRWDZVaTJMdFBOdlJJVm9KSEtUS2oyb1lNeWRmd190Y2xaUGFzZUdlWTlvWTFsNFQweWFOZC0yTzJQVXZsbTlJeFNVSV9JM2tHc1hlZ292Y2JoOFNxNmdxNlM0NDQzaWxrek5JV0poNDczWERmQTZNWnJYVnlpakdaZ2IxRlVfWXNjVHc4aXpuWnlIWGdfSzUybHlPZS1CT2E0T090ZTJCZVV4RXYxandHTUkwVnVIaUxySUk?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Google’s Gemini AI code breach is being investigated by the FBI",
-          "source": "The Verge",
-          "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
-          "region": "Global desks"
-        },
-        {
-          "title": "Hacker stole Gemini 4 AI code in Christmas intrusion, Google says",
+          "title": "Ask HN: Good Alternatives to Claude?",
           "source": "Hacker News",
-          "url": "https://apnews.com/article/google-ai-hack-cyber-a51f30e04f8287febea1b03cefcbf938",
+          "url": "https://news.ycombinator.com/item?id=51139409",
           "region": "Community"
         },
         {
-          "title": "Hackers tried Anthropic as Google saw attacks on ‘other AI companies’",
-          "source": "The Next Web",
-          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOcFc5QkpYOF8wNzhZb1o1VFNCeWxoWTZNWWNhSFRxNC1IQ0d3OTZkYkl4VzRyQlp2ckVPWTdIS05VNnNXTHk1U2hRM2lxWTQ1YmhhZnpmTFVUN0x5bGtuOVJUTHBDSkRSbEZCcEtud1hIVDV4YWhjeTNSZ3F5MHBIMkZRZE9IRVpBSXc?oc=5",
+          "title": "Anthropic Shares Shed $144 Billion as Claude Data-Sharing Claims Escalate",
+          "source": "BigGo Finance",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1tZWk4TVBGTmJRRlpfcDhFc29wTEd2b09BSk1TZWZuaFVWU1pUY1RJTTh5djY1OUE0WThtcnJxZ0NacVg2aGRYSm9GT1I3cGJYOWlSa25SNVVJamk1OU9GZW1HVDBRYlVZTjdWUXlXcElKN3h1eHc?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Anthropic faces two privacy class actions over Claude tracking software",
+          "source": "Daily Journal",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNdlRIREFEdW54N3NvVDVsQmdleWtHSF9fWGx3Y0YzSkRZM2pvS0hPY1Fmei1oa1JfMmdCVjRHTjY2TlFDYTdxbDNJZ2dJTnpCLWdaMFB4bl80azRvTVc2SnczN21nQUhDTGpsaTdKbC1PcEJCSS1vZW9Ga1dCWmtlUXVxTHN2M1Qxc1VRNlFUSUtlaFFBLURJMWIyd29oMktSSHVMcXgwLWZoRGVIY09YWEJCdmNXQQ?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Anthropic is now being sued for snooping around Claude users’ computers",
+          "source": "Digital Trends",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPM2pMQWM2VE9kYnc3RVBzdE9VdjRaQnlsWjRLdmtkOGE5c1ZWX25Ea0FISmNfRUxjWHV1ZjNFYzFzZXdjWWpscmdab0dWMFNrWTJGQTdsTHJkc3U0empLV3dDNHR4Z3YwdVE0d0NFSy1wSm9tTkJGaGVxQWo1cmVjM2VkaDhNNnR0Zmh6SV9zdw?oc=5",
           "region": "North America"
         }
       ]
     },
     {
       "rank": 2,
-      "score": 0.7481,
-      "probability": 0.92,
+      "score": 0.5234,
+      "probability": 0.7,
       "confidence": "High",
-      "entity": "Anthropic",
-      "theme": "Funding & markets",
-      "headline": "SpaceX Cut Off Employee Access to Anthropic Claude Following Distillation",
-      "outlook": "Market reaction, analyst notes and deal details around Anthropic are the likely next chapter.",
+      "entity": "Nvidia",
+      "theme": "Chips & compute",
+      "headline": "Nvidia employee 'paid off' to ignore evidence of Chip smuggling to China: Report",
+      "outlook": "Supply, pricing and export angles on Nvidia should keep this in the headlines.",
       "signals": {
-        "outlets": 30,
+        "outlets": 21,
         "regions": [
-          "North America",
-          "Europe"
+          "North America"
         ],
-        "stories": 33,
-        "momentum": 7.09,
-        "recent6h": 25,
-        "authority": 10,
-        "hnPoints": 429,
+        "stories": 22,
+        "momentum": 0.71,
+        "recent6h": 4,
+        "authority": 6,
+        "hnPoints": 0,
         "nextStepCues": 0,
         "arcDays": 3,
         "calendar": null
       },
       "factors": {
-        "reach": 1,
-        "breadth": 0.33,
-        "momentum": 1,
+        "reach": 0.9,
+        "breadth": 0.17,
+        "momentum": 0.17,
         "authority": 1,
-        "community": 0.88,
+        "community": 0,
         "nextStep": 0,
         "arc": 1
       },
       "sig": [
-        "spacex",
-        "grok",
-        "train",
-        "anthropics",
-        "anthropic",
-        "claude",
-        "model",
-        "covertly"
+        "nvidia",
+        "chip",
+        "china",
+        "smuggling",
+        "lawsuit",
+        "employee",
+        "allegedly",
+        "claim"
       ],
       "evidence": [
         {
-          "title": "SpaceX Cut Off Employee Access to Anthropic Claude Following Distillation",
-          "source": "The Information",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQZEl3aHY1RmVBYklDU2FBemdlTHgtbmN4ai1EQXhpQ19mYWlHdnZSdDlfV1RVX3NqMDE2bEhIZ2FMRGJvU0ZZMDF0RzhWZzdjZlF4UTJGaEM2NVI4ZUpodVcxaDRYbXFLU1NiMGxUbnNHLVlwYm1iWGY4VVNQc1lfbzJxa1RlRk43VVVrSHBjaTNYN01QcmtaWjFtMzRzNTkxbVNZOVIwY2JRdjA?oc=5",
+          "title": "Nvidia worker ‘paid off’ to allow chips worth $2.5 billion to be smuggled into China, lawsuit claims | Hindustan Times",
+          "source": "Hindustan Times",
+          "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQNHVGNy1lV3kzNlhSNVFPVlE3TVIwWlYxYjlEblp3MjRUNjZfZ1hxeVZZRDdXQmhrS2RXMGgybWRXM1F6RGg0LWxhZUNVQThvYzN0VHpNRmRwVmZIQklheENkbW5LQWJBdmVWZ3kxbl81ME9sV1BmdVl6S0ZLQzRYR1FtZ2I2MFVLbzVSckZBeGJuQ2Jzd0F2dXhMai1CQzBNVEtjLWc1U2kyLTJod29kNnlhM05RM1JrMHM2YkJvYlFjUEx1SS1RaXB3QWRER2pRN3FyQlpXb1ByMVlqYXlqNXJ4V0VBQlNQbEoxV3pmMVhBbnk5d3MzclVHMNIBgAJBVV95cUxOeDRSWnZQRzdyUy0zNjN5SU1TeVRMdVQzZTZxa3NsM0w2UklBT3pRQXVTODVjUmRpMTF4bWV6dFZRRWNRM09EeGtvWGFtbVNiQ0M1aDlkd2YzeU9oWmlJb1k1dTBuWnNnRWpaSjNwM2RJaWFmR1BPUzBsNjJ6SHY5U3hXeHlSblc3c1M0ZUhPa2NXbUhLUC1saU03ZFFJS0xCcEZPUWc4clRwUDJOcmp2dkkzWkw2bHhYeXpWYmh2SEV4X1hCWEN5UkNjZzByVDZrUEZvbmZGTTBEQmRqWlE4MmJtMllkUGQ3cndHLUEzSkhDNHlVUV9fX2EzVlZESjJ4?oc=5",
           "region": "North America"
         },
         {
-          "title": "SpaceX accused training AI model on Anthropic’s Claude",
-          "source": "Semafor",
-          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPckRWNnplalF4Qzd4YjhnbDNMOUtzdVZZV3FoWUYtNkh6ZzFJcW5Td1phclRyTnZkaDhZNmNlbzgxbFVsOG1UdFZ5bWE5YXdkWUV6NGxJV0tDaWtROHRRNVdUUTJJRDA2ZlRKRG5GRGVOUjFNZjI0dVYwc0gxNi0zTE9taWZ3clhwaVdCM29xcVFHRko2YzVBZVhpZDk?oc=5",
+          "title": "Nvidia employee 'paid off' to ignore evidence of Chip smuggling to China: Report",
+          "source": "The Economic Times",
+          "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQNDJQb3pCamh3cGVlc2gtX3E2X1RSRGRRajVydEdwTzU3MUhUNGZacHhLclJSazV5eFQwdVN3bTZoOHBDd1dmZUgwVlVGaG4wTVlmM2hVTEx2MWVwUi1KRF9rMldqdWpXT05TYzhKd3ROYWtvYjN3UmdiVFVialdfNFlNY0ZVMFJ2QVV1SW9ZVlhDZnVmNWxaQzFfeXlYOUNPVnI0OHRRZDUzbzdrZllmNFlLNEZKZG5BUmZwUW5rR1RLbGhmTldJOEI1SURWTkg3TllhQzBHRzB5OU1hcXN2VVNyR2JBX3RUMjByZE9lWVPSAfYBQVVfeXFMTUk0VWFWdFdlZi01b2tpYzZ1ZmdpRkNYclBRMEpMbEZOYk1RN3R4NHNCOWVTc0hMUlNRTl9Wd2szY1ItV2kzbUJYOVVwaUY5MXpuejRJdmtsTDA2SVhoUGpjS0gxeVlUNFlMdUhVS0dDTW8xYmZvV0pzNHVrM2hPU0xCbEFnYmt5TloxckdtbDU3MUdyUFphSWFPVDgxZnV6N0xlY0ZHd1kzbVJOdlY3SlBHaTVYTUNzVmVLNFNHaVBVOXl4NllJSlRldWFKV2R6T1FVQVVoWmFObFdLQXo3eFlxUW1RU2IyR09zTElqTWs3UFZrX0JR?oc=5",
           "region": "North America"
         },
         {
-          "title": "SpaceX engineers caught secretly training Grok on Anthropic’s Claude, report says",
-          "source": "Forbes Australia",
-          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQWFNoZlNDVDZpWTl4SS1jM2xaWlVld2RZekNMRFhwbGltX0EzRUliWVVYdmJwZlFWdUhkWDQ1NmZ2TEVDaXFlclR4U0lZbWNBdUtEd21GenItOUJUZ3dTVW10QW9zSUdKYXBMTXNrRFFTWFRSczNxWkFkWmdUNjRKQ0dFLURGM1lBYUE?oc=5",
+          "title": "China's 34-gigawatt AI data center boom is stalling",
+          "source": "TechRadar",
+          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQQ3hSeGdDbzYtMGppcVlIRDhQZDNhcjNaLUZOVWx0XzRMWUhMTDZBaXc4N2dGRUdOcjRzVUdVWndIWFZES2VmYW5vVjRRS2NZT1FrcXFKeHN4SEhTbUJtVzB3cU9LcVBSVVVUeDMyOG9VWXpkUU9LY0RjbS1oY0xSZTNjZUREajltN3VJb2cwaVNCb3YtaDk0Xy1EcFgyZ2VMQmVxUnZMb1VhazZtZndpenNQem1NUVNqZWVnQ2p6VTVIaVFySGJlb2JoYzdFc1lvaGxQdVdLWlhaQQ?oc=5",
           "region": "North America"
         },
         {
-          "title": "SpaceX Reportedly Used Anthropic's AI Models To Train Grok",
-          "source": "Engadget",
-          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPY0ZmMHVYSzcxRU5Xc0NxSmw0RkF5elBDXzQ0NUNEWTF0UlBPX0FibzFiZXZ2SlhyVmtucy1KMmd6ZXFnTnZpbnRJRXMyMHRUMFYwQkxyNjNxZnAtLTBRWmM4dFQ1THlUZFlSeUpRME55YmtKT3ZsVUNyZjBSeXFWbVdxZmQ1b3dvZEhqanFRMWJnQnJ0Wmc?oc=5",
+          "title": "The Case for Selling American AI Chips to China",
+          "source": "Reason Magazine",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQaUtTT2dUZVo3Qzh4bFFldGJXWXFfTDRMbEthdmt2RGVZaVlkOC0yMWkzRmJjMHZPdzZRc3lzSUZ5c2QwYjlMR2pMcGpnTEphd01meEhKdUl1VHRkZzhKOExDM1JtdWVxbl84LVJtNnotZDl5LWpCZFhyLTdfYWxGejJNcDQ?oc=5",
           "region": "North America"
         }
       ]
     },
     {
       "rank": 3,
-      "score": 0.658,
-      "probability": 0.86,
+      "score": 0.5022,
+      "probability": 0.66,
       "confidence": "High",
-      "entity": "Meta",
+      "entity": "Anthropic",
       "theme": "Safety & risk",
-      "headline": "Meta AI chief apologizes for saying AI is superior to ‘stupid’ humans, using slur",
-      "outlook": "Expect follow-ups and expert commentary on the Meta safety question.",
+      "headline": "Google Now Anthropic Code",
+      "outlook": "Expect follow-ups and expert commentary on the Anthropic safety question.",
       "signals": {
-        "outlets": 27,
+        "outlets": 12,
         "regions": [
-          "Global desks",
-          "Asia-Pacific",
-          "South Asia",
           "Africa",
-          "North America",
-          "Europe"
+          "North America"
         ],
-        "stories": 32,
-        "momentum": 1,
-        "recent6h": 8,
-        "authority": 10,
-        "hnPoints": 85,
+        "stories": 12,
+        "momentum": 1.36,
+        "recent6h": 4,
+        "authority": 3,
+        "hnPoints": 2,
         "nextStepCues": 0,
-        "arcDays": 1,
+        "arcDays": 3,
         "calendar": null
       },
       "factors": {
-        "reach": 0.97,
-        "breadth": 1,
-        "momentum": 0.33,
-        "authority": 1,
-        "community": 0.64,
+        "reach": 0.75,
+        "breadth": 0.33,
+        "momentum": 0.48,
+        "authority": 0.61,
+        "community": 0.16,
         "nextStep": 0,
-        "arc": 0.33
+        "arc": 1
       },
       "sig": [
-        "meta",
-        "chief",
-        "human",
-        "apologise",
-        "slur",
-        "stupid",
-        "private",
-        "remark"
+        "anthropic",
+        "google",
+        "code",
+        "cyberattack",
+        "block",
+        "hack",
+        "theft",
+        "ceo"
       ],
       "evidence": [
         {
-          "title": "Meta AI chief apologizes for saying AI is superior to ‘stupid’ humans, using slur",
-          "source": "The Guardian",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNeFNSNlpoWjU3U0ZOcU84QkVjMURuaXBpQldLY0NmMEVic1ZPMHZFdHJOOEdsUDI2VU5hS21ESDVzcjYxbUhaVmJsQmx3YlhId01HTUxial9ERllxd3Z2b25VVGdQMXA1TG9UeDRPZGdrSXlhT1RRQkRXVks3RGlDUHpCNkFtRlNFOE43Yw?oc=5",
+          "title": "Google Now Anthropic Code",
+          "source": "Hacker News",
+          "url": "https://discuss.google.dev/t/trusted-automation-with-google-antigravity-scaling-secure-finance-integrations-from-40-days-to-5/383313",
+          "region": "Community"
+        },
+        {
+          "title": "Anthropic Blocks Breaches Resembling Hack at Google",
+          "source": "PYMNTS.com",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOcWZIaFRBQm42aW1wOEdqdUNuY2pzSXFJV2pFSldoMXQzaXhwZVJaZG1YempmOGJCaGtfR2RwN0tmODRJUE5zVmJ1RjBtNG9hRHh3ZkhmdDYzejdCcGg4NnpDeTlfWjNhWWMxX19UQl9XNkVRYWtwV0NrSUZCaHJRU3dNbnV3dzFtRnMzOTl6VWYyMV9TUUpYZ0JWRXZRNmR4M0tLRUdkZEpGR3BodEE?oc=5",
           "region": "North America"
         },
         {
-          "title": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
-          "source": "BBC",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE0zYUxrRDdOeEdSTWFyVWNNVk9YQzFLY3VtaVNlRlphNFNQVjhSRFZONWJSQ0NjWWRxV2JYR2V6eEdSdmlvYVFpaHFMSm5tRGdwYmIyQnhZbTI4c28?oc=5",
+          "title": "Hackers targeted Anthropic in Christmas AI breach that exposed Google code",
+          "source": "Mashable",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1HU1dkb0FtSUdOZ2c0WEZpQWxOT21lSmJrR1llUzhROTVRdGllVWVQbExkMjAzZW9MTE1rNF9tYVVHeUcwUGx4Z29aQU8xQmEwMWo0Qmt4bFRpZG9QTWpVRkJ4alhUazQwXzZuWHZUcXhDcUo5MXR2RHpQM0o?oc=5",
           "region": "North America"
         },
         {
-          "title": "Billionaire Meta AI chief Alexandr Wang apologises for slur about humans at private retreat",
-          "source": "Forbes Australia",
-          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQbGRnNGJnSDFLeWVLNFZYRlJrTVFvc29md0NUdTlzWXdWeGlXSENtcy1POW9rZTNjUHpaNnY3ZEY3N2pvRVAySUF4YTh3ZkRVR0F1aGNSTlJaaHI4ejZFUE9xWjZtdGgwSlhMVWpWdTk1alhLTUhadDJPSVRuNXZaYkdmRlhWWmtEUnZ3bUVkVWRHLTVtS1FQZ2tlRlBqUQ?oc=5",
-          "region": "Asia-Pacific"
-        },
-        {
-          "title": "Meta’s AI chief Alexandr Wang touts ‘empowering individuals.’ The leaked tape says otherwise",
-          "source": "Fortune",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNeVpwa21Vc2JNRVJkd2hJOTFkbUQzQXcwY3FTUnhmcDNuU1lQcW04ckdlNmprbWRsQW9GSElYXzVsTEdteHAycG8wTjc3QVVZc01heHkzZkVSbG1oZzRLcUNJTi1wNEszaHZLdnljaThELURyaGJSOWtDcFlZaDBvNFhPYUZKMUlz?oc=5",
-          "region": "Asia-Pacific"
+          "title": "AI Giants Under Attack: Google Suffers Data Theft, Anthropic Stops Intrusion",
+          "source": "Security Affairs",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQelEyTGhRZVRjbTlncllSQzFiWHc1TTducUxtdkM0MzUzUTI2aW1LMUI3ZXNwOERUcU1MbnJrS2RDdkRsYWxmTmFkWjNFMHAyQ2w1STZpaTAwTlFyT0l5X1Fnb3BIam5TMDdfSDVTOEtBRnBRNVEyT1I0X1drYTN2UUU5bURpVnhVQUJQZ19CQ090R1NoUGNsendDZlpVMWx5ckRIYjcyU0ozOVdLSjJrMGJJaDFJNUlk0gG-AUFVX3lxTE43bGRWcU9xX2ktM2RXTUVCemZiandoYVVFaWNyNzRmcVpaMGtqWU8xU1kxNjhqT2Z5a0lwSjdZOVk4ZmNrb0R0UzRyTkdwYVlYRW04bXdUYkg4ZFY0d25IaERubmt4Ui1XTnYwS1l0SmpESFJRMTFCUEZOWEJ2NjVZYmNnRjVoOThicVlORHJMNUp3aUJlRThsVHVTVmpRSkZnV3g2OWtERDlLdkg0VW9TWDc2bHFOcTdadUZFcGc?oc=5",
+          "region": "North America"
         }
       ]
     }
   ],
   "scorecard": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "calls": [
       {
         "rank": 1,
-        "headline": "Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety",
+        "headline": "Google’s Gemini AI code breach is being investigated by the FBI",
         "probability": 0.92,
-        "hit": true,
-        "matched": "Musk, Altman, Zuckerberg to face US Congress as AI regulation moves up the agenda"
+        "hit": false,
+        "matched": null
       },
       {
         "rank": 2,
-        "headline": "Leaders of top AI companies are set to testify before Congress in February as security fears grow",
-        "probability": 0.87,
+        "headline": "SpaceX Cut Off Employee Access to Anthropic Claude Following Distillation",
+        "probability": 0.92,
         "hit": true,
-        "matched": "Musk, Altman, Zuckerberg to face US Congress as AI regulation moves up the agenda"
+        "matched": "Elon Musk’s SpaceX Accused of Using Anthropic’s AI to Train Grok"
       },
       {
         "rank": 3,
-        "headline": "Google says hacker stole code of two Gemini AI models in data breach",
-        "probability": 0.87,
+        "headline": "Meta AI chief apologizes for saying AI is superior to ‘stupid’ humans, using slur",
+        "probability": 0.86,
         "hit": true,
-        "matched": "Google’s Gemini AI code breach is being investigated by the FBI"
+        "matched": "Read Alexandr Wang's memo telling Meta employees he doesn't believe 'humans are stupid' or replaceable"
       }
     ],
-    "hits": 3
+    "hits": 2
   },
   "track": {
-    "days": 59,
-    "calls": 177,
-    "hits": 142,
+    "days": 60,
+    "calls": 180,
+    "hits": 144,
     "log": [
-      {
-        "date": "2026-11-30",
-        "hits": 3,
-        "calls": 3
-      },
       {
         "date": "2026-12-01",
         "hits": 2,
@@ -419,6 +405,11 @@
       {
         "date": "2026-12-31",
         "hits": 3,
+        "calls": 3
+      },
+      {
+        "date": "2027-01-01",
+        "hits": 2,
         "calls": 3
       }
     ],
