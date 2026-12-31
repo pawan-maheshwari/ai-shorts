@@ -1,6 +1,6 @@
 # Order-flow engine — side by side with the existing setups
 
-245 sessions, 18,545 existing signals, 4,992 flow signals, 3 recorded depth days. Unseen months from 2026-03. Costs 0.1% a round trip, 2R target, stops ≥ 0.8%. 34 tests deflated together. Flow readings used as filters: flow_with, vpin_calm, absorb_with.
+245 sessions, 18,545 existing signals, 4,992 flow signals, 4 recorded depth days. Unseen months from 2026-03. Costs 0.1% a round trip, 2R target, stops ≥ 0.8%. 34 tests deflated together. Flow readings used as filters: flow_with, vpin_calm, absorb_with.
 
          kind                     name    n    net  gross  cost  dsr   status
      existing               1ST-CANDLE 1778 -0.078  0.020 0.098 0.00    paper
@@ -34,9 +34,9 @@ existing+flow    REL-STR + absorb_with 1846 -0.065  0.004 0.069 0.00    paper
 existing+flow        TREND + flow_with  530 -0.067  0.032 0.099 0.00    paper
 existing+flow        TREND + vpin_calm  320 -0.159 -0.061 0.098 0.00    paper
 existing+flow      TREND + absorb_with  597 -0.064  0.035 0.099 0.00    paper
-        depth            Book pressure   31    NaN    NaN   NaN  NaN research
-        depth    Hidden buyer / seller   21    NaN    NaN   NaN  NaN research
-        depth         Liquidity vacuum   52    NaN    NaN   NaN  NaN research
+        depth            Book pressure   40    NaN    NaN   NaN  NaN research
+        depth    Hidden buyer / seller   33    NaN    NaN   NaN  NaN research
+        depth         Liquidity vacuum   87 -0.070  0.054 0.123 0.00    paper
 
 Passed the proof: 0 of 34.
 

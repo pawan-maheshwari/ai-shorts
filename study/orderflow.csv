@@ -30,6 +30,6 @@ existing+flow,rs|absorb_with,REL-STR + absorb_with,1846,-0.06496190965441018,0.0
 existing+flow,trend|flow_with,TREND + flow_with,530,-0.06708657837406115,0.03208610284296308,0.09917268121702423,0.00012316495239195202,paper,0% likely to be real after comparing 34 specialists (needs 90%); earns +0.03R before costs against 0.10R of costs (needs 2× its costs)
 existing+flow,trend|vpin_calm,TREND + vpin_calm,320,-0.1593011700142513,-0.060870582166764275,0.09843058784748701,2.33747955824537e-07,paper,0% likely to be real after comparing 34 specialists (needs 90%); earns -0.06R before costs against 0.10R of costs (needs 2× its costs)
 existing+flow,trend|absorb_with,TREND + absorb_with,597,-0.06433124078750038,0.034979444691754444,0.09931068547925483,0.00010709223654581379,paper,0% likely to be real after comparing 34 specialists (needs 90%); earns +0.03R before costs against 0.10R of costs (needs 2× its costs)
-depth,book,Book pressure,31,,,,,research,31 trades on unseen days — needs 60 before it can be judged
-depth,iceberg,Hidden buyer / seller,21,,,,,research,21 trades on unseen days — needs 60 before it can be judged
-depth,vacuum,Liquidity vacuum,52,,,,,research,52 trades on unseen days — needs 60 before it can be judged
+depth,book,Book pressure,40,,,,,research,40 trades on unseen days — needs 60 before it can be judged
+depth,iceberg,Hidden buyer / seller,33,,,,,research,33 trades on unseen days — needs 60 before it can be judged
+depth,vacuum,Liquidity vacuum,87,-0.06962684911847046,0.05363126584027772,0.12325811495874818,0.0030251005579548518,paper,0% likely to be real after comparing 34 specialists (needs 90%); earns +0.05R before costs against 0.12R of costs (needs 2× its costs)
