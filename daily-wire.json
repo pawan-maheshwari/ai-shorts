@@ -3,6 +3,31 @@
   "note": "Newest strip first is fine but not required. Put images in daily-wire/ and set \"image\" to e.g. \"daily-wire/2026-11-06.png\". Leave \"image\" empty to show the text edition.",
   "strips": [
     {
+      "date": "2026-12-31",
+      "title": "Rules? What Rules?",
+      "headline": "Governor Parnaik calls for greater use of AI in governance, better digital connectivity in Arunachal",
+      "source": "ET Government",
+      "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxQaW9FRFgyeU84Rk1ybzN3Y0oxczZnb2RmYkpHMnpwX0ZIc1VNbzZ1NlR1WEJwcGp3UFlCcmtWUVdPb2RPTDVKSG8tMGhIX2Frc0lLTDAyVm1IQVZFV19wcVpOR0dwRzdYSjd4VUVOVmhVYzFraVRiclBfVi13X3lsb1B3RkRFY1BPWkdVZHRxeW9QQ2UzQlpGTXc1akZDcC0ycWRPUG04TGMzMUJyRzNiQTJsODU0OW52MERtSVZ6TmFNeUZFWjNMS1IxNlFReWR2QndFRFBwazY5TzczNHVlT09PRkFqVWZUN0dseEwwaHV2Q2xsRGJoNHFDSUM2eVpUejNR0gGIAkFVX3lxTFBtRDkyNzkxNlQ2dDQ3RHdncWhIS1kyeXF3c0s4VzNTSGZFckZMLUYtMnRnZDdzTlZnaGpGSndncXhWel93MnNHZmJ3MmQzVHN5MjVMSEt4ZVhhNy1GelljeDNUMGcwUU04WG80ckRRUHVCLUU4YjJYRHFYWVlaMVFUcEFvR0dMZE1xNzVmQlZQMmw3YnlVa0trSUNwR2R2M01aNzk0cW1rNHY4d0QwWElHOVhiUjhYNktsZnBlMGU3QTJYWW8zRk9adndrVzJWT3ljY3BqQkpxRS0zYWZSZG0xeDhDMUhvbnBmcmhzbWc4VG5VRmRQWkJkZGFsQmplbFd6VV9BckNwYg?oc=5",
+      "image": "",
+      "alt": "",
+      "theme": "rules",
+      "auto": true,
+      "panels": [
+        {
+          "speaker": "Pinocchio",
+          "line": "This AI follows every rule in every country!"
+        },
+        {
+          "speaker": "Pinocchio",
+          "line": "It even wrote some of the laws. Retroactively."
+        },
+        {
+          "speaker": "Gandalf",
+          "line": "You shall not pass that claim without a regulator."
+        }
+      ]
+    },
+    {
       "date": "2026-12-30",
       "title": "The Launch to End All Launches",
       "headline": "AI agents could be tasked with running disinformation drives, experts warn",
