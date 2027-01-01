@@ -1,272 +1,268 @@
 {
-  "generated": "2026-12-31T23:04:27.587Z",
-  "forDate": "2027-01-02",
+  "generated": "2027-01-01T23:11:15.869Z",
+  "forDate": "2027-01-03",
   "window": {
-    "from": "2026-12-30T23:04:27.587Z",
-    "to": "2026-12-31T23:04:27.587Z"
+    "from": "2026-12-31T23:11:15.869Z",
+    "to": "2027-01-01T23:11:15.869Z"
   },
   "scanned": {
-    "stories": 913,
-    "outlets": 435,
+    "stories": 749,
+    "outlets": 349,
     "regions": [
+      "Global desks",
       "Community",
       "North America",
-      "Europe",
-      "South Asia",
-      "Africa",
       "Asia-Pacific",
-      "Global desks"
+      "Europe",
+      "Africa"
     ],
-    "storylines": 671
+    "storylines": 557
   },
   "definition": "Probability that the storyline is among the ten most-covered AI stories on the forecast date.",
   "predictions": [
     {
       "rank": 1,
-      "score": 0.6056,
-      "probability": 0.81,
+      "score": 0.6878,
+      "probability": 0.89,
       "confidence": "High",
       "entity": "Anthropic",
-      "theme": "Courts & copyright",
-      "headline": "Anthropic Claude Desktop Privacy Class Action",
-      "outlook": "Filings, responses or a ruling involving Anthropic could land and drive fresh coverage.",
+      "theme": "Funding & markets",
+      "headline": "Anthropic Apologizes for Sharing Claude Chat and Location Data",
+      "outlook": "Market reaction, analyst notes and deal details around Anthropic are the likely next chapter.",
       "signals": {
-        "outlets": 14,
+        "outlets": 32,
         "regions": [
-          "North America"
+          "North America",
+          "Europe"
         ],
-        "stories": 20,
-        "momentum": 3,
-        "recent6h": 11,
-        "authority": 3.5,
-        "hnPoints": 330,
+        "stories": 36,
+        "momentum": 2,
+        "recent6h": 15,
+        "authority": 11.3,
+        "hnPoints": 111,
         "nextStepCues": 0,
         "arcDays": 3,
         "calendar": null
       },
       "factors": {
-        "reach": 0.79,
-        "breadth": 0.17,
-        "momentum": 0.86,
-        "authority": 0.71,
-        "community": 0.84,
+        "reach": 1,
+        "breadth": 0.33,
+        "momentum": 0.67,
+        "authority": 1,
+        "community": 0.68,
         "nextStep": 0,
         "arc": 1
       },
       "sig": [
         "anthropic",
+        "data",
         "claude",
-        "desktop",
-        "class",
-        "action",
         "privacy",
-        "user",
-        "hidden"
+        "chat",
+        "vendor",
+        "title",
+        "user"
       ],
       "evidence": [
         {
-          "title": "Ask HN: Good Alternatives to Claude?",
-          "source": "Hacker News",
-          "url": "https://news.ycombinator.com/item?id=51139409",
-          "region": "Community"
-        },
-        {
-          "title": "Anthropic Shares Shed $144 Billion as Claude Data-Sharing Claims Escalate",
-          "source": "BigGo Finance",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1tZWk4TVBGTmJRRlpfcDhFc29wTEd2b09BSk1TZWZuaFVWU1pUY1RJTTh5djY1OUE0WThtcnJxZ0NacVg2aGRYSm9GT1I3cGJYOWlSa25SNVVJamk1OU9GZW1HVDBRYlVZTjdWUXlXcElKN3h1eHc?oc=5",
+          "title": "Anthropic Apologizes for Sharing Claude Chat and Location Data",
+          "source": "Bloomberg",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPb2lWTWItZEhidWdpME5VQmV2OGRFMHlhbTBnV1Q0QXdhVFBVMWs2YkNNRWdlZksyWWpxeXFzd1VESUFrMGJRakZBZmNCN0lybTB6YUVUMHRoVW9aOUJKVE5udmhWSkhrUVZ5dGxwM2lqR0E3dVE5aGlOTnhmbWU0NU9EdF9NREdseGJxN05XdmZhSWVsM0JhSFpMbE1raEFHcGtjRHByUGpVcWlTeXV6Q0hjdw?oc=5",
           "region": "North America"
         },
         {
-          "title": "Anthropic faces two privacy class actions over Claude tracking software",
-          "source": "Daily Journal",
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNdlRIREFEdW54N3NvVDVsQmdleWtHSF9fWGx3Y0YzSkRZM2pvS0hPY1Fmei1oa1JfMmdCVjRHTjY2TlFDYTdxbDNJZ2dJTnpCLWdaMFB4bl80azRvTVc2SnczN21nQUhDTGpsaTdKbC1PcEJCSS1vZW9Ga1dCWmtlUXVxTHN2M1Qxc1VRNlFUSUtlaFFBLURJMWIyd29oMktSSHVMcXgwLWZoRGVIY09YWEJCdmNXQQ?oc=5",
+          "title": "Anthropic to audit data practices, vendor ties after privacy incidents",
+          "source": "CNBC",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNeXNKWHptRmwzVDBreGd3c3ZSNnJoU3RkLUpOMGtsdXlSTVR5d01KUFppX3ZHa25FYUVuZkhjX3VIVkxsRmJLYWk2VHN2ZW5MRThCZjBqcHNaSjdBT0VWejFXOVFCVlMwSmNTZndabi03UzRkSEV2Y05WS0lIclU2bVAzT0FWOUtWMXdGVFdKQi1qdk1jSVRoSXNtLVM1bTR1Y1lBWG95QmFnQdIBrwFBVV95cUxNcWlCOERqcjJEc2k4Tk5hMGFDR29ZcDBpR2MzWFA1R3EtenV6akk1UG1UNUFlanA1UkQyNFFBYUc0YnU4XzBZYVBXaHc4ck9JTEJYcTFjQUNJbE5CS2tua3l6NFgxYm04Q1lINnF0ZTk1bzhqZzQydXVJZ1FIWUpWTWIwYlBmUmpIbmJlZ0JfNG5NS1lGMC1Pbk9kWjIwckhLUmlZRWw1SjB0elZEbG93?oc=5",
           "region": "North America"
         },
         {
-          "title": "Anthropic is now being sued for snooping around Claude users’ computers",
-          "source": "Digital Trends",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPM2pMQWM2VE9kYnc3RVBzdE9VdjRaQnlsWjRLdmtkOGE5c1ZWX25Ea0FISmNfRUxjWHV1ZjNFYzFzZXdjWWpscmdab0dWMFNrWTJGQTdsTHJkc3U0empLV3dDNHR4Z3YwdVE0d0NFSy1wSm9tTkJGaGVxQWo1cmVjM2VkaDhNNnR0Zmh6SV9zdw?oc=5",
+          "title": "Anthropic Says Some Claude User Data Was 'Unintentionally' Sent To A Fraud Detection Vendor",
+          "source": "Engadget",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPdXZ0Q2hRanAwOEVUY0ZPTFVMUUNDbUZtVTlYcXMxVUpjTVhxT2hxM21WSmdWbkR5SUxHVTB2RmV2aTQtV2g1cW8zM2FHY0NFVmlOUTlIVHlGUXRXc2Yxb0k2YnZnVS1ua3YzTGFBdnA1MTFjY3hhd29PVUtMTGdLVFhQTG1XamNrR1VycG90SGdCaGNicG9tWmJGUkhVRGpQeXk1U1RjMUlmOTNHOEE?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+          "source": "The Verge",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOekxraXduQVB3WGJ4LUZ5LXg5dUhYbG9aWEotUTBIZ0pKODQyMUtJWk1SSUc2NTJ0a3VYcW1xaTVYSGwzRXdHemFUd1BxTnJMV24yc1o2SlBPY0tlTnRwUlQtZ0t1cU9LZkNadUV2QzRJUkJLRVZpSTZPYWwwMXMtZUJsSVNnQnJ6bjM2TEVGd1V1a3dGZjEtc2hJS0VmMjRxV2c?oc=5",
           "region": "North America"
         }
       ]
     },
     {
       "rank": 2,
-      "score": 0.5234,
-      "probability": 0.7,
+      "score": 0.5895,
+      "probability": 0.79,
       "confidence": "High",
-      "entity": "Nvidia",
-      "theme": "Chips & compute",
-      "headline": "Nvidia employee 'paid off' to ignore evidence of Chip smuggling to China: Report",
-      "outlook": "Supply, pricing and export angles on Nvidia should keep this in the headlines.",
+      "entity": "OpenAI",
+      "theme": "Regulation & policy",
+      "headline": "New York’s AI safety law takes effect, requiring developers to report critical incidents within 72 hours",
+      "outlook": "Expect reactions from industry, lawmakers and civil society as the OpenAI policy story moves to its next step.",
       "signals": {
-        "outlets": 21,
+        "outlets": 23,
         "regions": [
-          "North America"
+          "North America",
+          "Europe"
         ],
-        "stories": 22,
-        "momentum": 0.71,
-        "recent6h": 4,
-        "authority": 6,
-        "hnPoints": 0,
-        "nextStepCues": 0,
-        "arcDays": 3,
+        "stories": 24,
+        "momentum": 1,
+        "recent6h": 6,
+        "authority": 6.5,
+        "hnPoints": 3,
+        "nextStepCues": 2,
+        "arcDays": 0,
         "calendar": null
       },
       "factors": {
-        "reach": 0.9,
-        "breadth": 0.17,
-        "momentum": 0.17,
+        "reach": 0.93,
+        "breadth": 0.33,
+        "momentum": 0.33,
         "authority": 1,
-        "community": 0,
-        "nextStep": 0,
-        "arc": 1
+        "community": 0.2,
+        "nextStep": 0.67,
+        "arc": 0
       },
       "sig": [
-        "nvidia",
-        "chip",
-        "china",
-        "smuggling",
-        "lawsuit",
-        "employee",
-        "allegedly",
-        "claim"
+        "york",
+        "safety",
+        "law",
+        "take",
+        "effect",
+        "hour",
+        "incident",
+        "critical"
       ],
       "evidence": [
         {
-          "title": "Nvidia worker ‘paid off’ to allow chips worth $2.5 billion to be smuggled into China, lawsuit claims | Hindustan Times",
-          "source": "Hindustan Times",
-          "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQNHVGNy1lV3kzNlhSNVFPVlE3TVIwWlYxYjlEblp3MjRUNjZfZ1hxeVZZRDdXQmhrS2RXMGgybWRXM1F6RGg0LWxhZUNVQThvYzN0VHpNRmRwVmZIQklheENkbW5LQWJBdmVWZ3kxbl81ME9sV1BmdVl6S0ZLQzRYR1FtZ2I2MFVLbzVSckZBeGJuQ2Jzd0F2dXhMai1CQzBNVEtjLWc1U2kyLTJod29kNnlhM05RM1JrMHM2YkJvYlFjUEx1SS1RaXB3QWRER2pRN3FyQlpXb1ByMVlqYXlqNXJ4V0VBQlNQbEoxV3pmMVhBbnk5d3MzclVHMNIBgAJBVV95cUxOeDRSWnZQRzdyUy0zNjN5SU1TeVRMdVQzZTZxa3NsM0w2UklBT3pRQXVTODVjUmRpMTF4bWV6dFZRRWNRM09EeGtvWGFtbVNiQ0M1aDlkd2YzeU9oWmlJb1k1dTBuWnNnRWpaSjNwM2RJaWFmR1BPUzBsNjJ6SHY5U3hXeHlSblc3c1M0ZUhPa2NXbUhLUC1saU03ZFFJS0xCcEZPUWc4clRwUDJOcmp2dkkzWkw2bHhYeXpWYmh2SEV4X1hCWEN5UkNjZzByVDZrUEZvbmZGTTBEQmRqWlE4MmJtMllkUGQ3cndHLUEzSkhDNHlVUV9fX2EzVlZESjJ4?oc=5",
+          "title": "New York’s AI safety law takes effect, requiring developers to report critical incidents within 72 hours",
+          "source": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOTU5UOW9acFZRLXJWbGl4NGtGWU1haThZUWsyZUJvTnZiUmZQcXA3cjZqcFhycjVqWFpVaE1RbzdLMkpVbXQ3bEt5WXZ6M1dTaXVLS0tXM3MxY3U1Qi01NlkyMzNjTzVHcEk1bEk5YmNsX3F0d0VxUG90ZGRyeEFwTG9ESkxMQkp6N0JsLUZVN0h2aFZsTldfS05hME1icVMyQloxcDJsWVktT3l0RkdLaGFEbGJKZWtyUlhtTkdEZ29mMW40?oc=5",
           "region": "North America"
         },
         {
-          "title": "Nvidia employee 'paid off' to ignore evidence of Chip smuggling to China: Report",
-          "source": "The Economic Times",
-          "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQNDJQb3pCamh3cGVlc2gtX3E2X1RSRGRRajVydEdwTzU3MUhUNGZacHhLclJSazV5eFQwdVN3bTZoOHBDd1dmZUgwVlVGaG4wTVlmM2hVTEx2MWVwUi1KRF9rMldqdWpXT05TYzhKd3ROYWtvYjN3UmdiVFVialdfNFlNY0ZVMFJ2QVV1SW9ZVlhDZnVmNWxaQzFfeXlYOUNPVnI0OHRRZDUzbzdrZllmNFlLNEZKZG5BUmZwUW5rR1RLbGhmTldJOEI1SURWTkg3TllhQzBHRzB5OU1hcXN2VVNyR2JBX3RUMjByZE9lWVPSAfYBQVVfeXFMTUk0VWFWdFdlZi01b2tpYzZ1ZmdpRkNYclBRMEpMbEZOYk1RN3R4NHNCOWVTc0hMUlNRTl9Wd2szY1ItV2kzbUJYOVVwaUY5MXpuejRJdmtsTDA2SVhoUGpjS0gxeVlUNFlMdUhVS0dDTW8xYmZvV0pzNHVrM2hPU0xCbEFnYmt5TloxckdtbDU3MUdyUFphSWFPVDgxZnV6N0xlY0ZHd1kzbVJOdlY3SlBHaTVYTUNzVmVLNFNHaVBVOXl4NllJSlRldWFKV2R6T1FVQVVoWmFObFdLQXo3eFlxUW1RU2IyR09zTElqTWs3UFZrX0JR?oc=5",
+          "title": "New York's AI law: report critical incidents within 72 hours",
+          "source": "Hacker News",
+          "url": "https://www.reuters.com/legal/litigation/new-yorks-ai-safety-law-takes-effect-requiring-developers-report-critical-2027-01-01/",
+          "region": "Community"
+        },
+        {
+          "title": "- New York’s RAISE Act: 72-Hour AI Safety Reporting",
+          "source": "iTMunch",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFAzODJ1dDdsWXY1ZEJZbUdEQ3oyM0Y1YVF6MHMzZy1ISU5zUzFLZzdaczVlUWtscHF0VFB4aWgtTFh2QTBwTG9zMlFwY2ZOcWhQenlXZGkzRXQzZExxZnlNWjBUMG5xVmpiam9J?oc=5",
           "region": "North America"
         },
         {
-          "title": "China's 34-gigawatt AI data center boom is stalling",
-          "source": "TechRadar",
-          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQQ3hSeGdDbzYtMGppcVlIRDhQZDNhcjNaLUZOVWx0XzRMWUhMTDZBaXc4N2dGRUdOcjRzVUdVWndIWFZES2VmYW5vVjRRS2NZT1FrcXFKeHN4SEhTbUJtVzB3cU9LcVBSVVVUeDMyOG9VWXpkUU9LY0RjbS1oY0xSZTNjZUREajltN3VJb2cwaVNCb3YtaDk0Xy1EcFgyZ2VMQmVxUnZMb1VhazZtZndpenNQem1NUVNqZWVnQ2p6VTVIaVFySGJlb2JoYzdFc1lvaGxQdVdLWlhaQQ?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "The Case for Selling American AI Chips to China",
-          "source": "Reason Magazine",
-          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQaUtTT2dUZVo3Qzh4bFFldGJXWXFfTDRMbEthdmt2RGVZaVlkOC0yMWkzRmJjMHZPdzZRc3lzSUZ5c2QwYjlMR2pMcGpnTEphd01meEhKdUl1VHRkZzhKOExDM1JtdWVxbl84LVJtNnotZDl5LWpCZFhyLTdfYWxGejJNcDQ?oc=5",
+          "title": "New York RAISE Act Takes Effect",
+          "source": "App Developer Magazine",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9nUG1ad1ZzTlVtSFdzYTJFSUpEVlI3VjdscDZHdHBJU09yWlNKSXZQZzRlM2tZYTc1VHRWS25Xdkdwd0xpZUNFS0tmOFNGYXBLRTNDYTZ4QTg1bWh2UFFicVFpMGwtdUJEc00wTUxiV2tfakU?oc=5",
           "region": "North America"
         }
       ]
     },
     {
       "rank": 3,
-      "score": 0.5022,
-      "probability": 0.66,
+      "score": 0.545,
+      "probability": 0.73,
       "confidence": "High",
-      "entity": "Anthropic",
-      "theme": "Safety & risk",
-      "headline": "Google Now Anthropic Code",
-      "outlook": "Expect follow-ups and expert commentary on the Anthropic safety question.",
+      "entity": "China",
+      "theme": "Regulation & policy",
+      "headline": "China calls on AI developers to ‘control extreme risks’",
+      "outlook": "Expect reactions from industry, lawmakers and civil society as the China policy story moves to its next step.",
       "signals": {
-        "outlets": 12,
+        "outlets": 18,
         "regions": [
-          "Africa",
-          "North America"
+          "North America",
+          "Europe"
         ],
-        "stories": 12,
-        "momentum": 1.36,
-        "recent6h": 4,
-        "authority": 3,
-        "hnPoints": 2,
+        "stories": 18,
+        "momentum": 1.71,
+        "recent6h": 7,
+        "authority": 6,
+        "hnPoints": 4,
         "nextStepCues": 0,
-        "arcDays": 3,
+        "arcDays": 1,
         "calendar": null
       },
       "factors": {
-        "reach": 0.75,
+        "reach": 0.86,
         "breadth": 0.33,
-        "momentum": 0.48,
-        "authority": 0.61,
-        "community": 0.16,
+        "momentum": 0.59,
+        "authority": 1,
+        "community": 0.23,
         "nextStep": 0,
-        "arc": 1
+        "arc": 0.33
       },
       "sig": [
-        "anthropic",
-        "google",
-        "code",
-        "cyberattack",
-        "block",
-        "hack",
-        "theft",
-        "ceo"
+        "china",
+        "law",
+        "draft",
+        "control",
+        "curb",
+        "extreme",
+        "risk",
+        "call"
       ],
       "evidence": [
         {
-          "title": "Google Now Anthropic Code",
+          "title": "China proposes law to curb runaway AI models, raising hope of US safety pact",
+          "source": "The Guardian",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPVHM4dlp5QUFIVHRXU0V3QlY5TmJGZW9rWWVaS0thYzkybTlhelVMMmd1TUFlY1cxOFMyNzFVcVpmbXZaRENSLVVaWFJtZXNZVTJwMzd0dXNDTGpIX1RuTlV4MzBvSkxjR1MydGpEZG92MTVYVUE3MzlBMW1IY3c1eE9FRDhxNTkwbl9MeGg3ckkyeFJUZmNSSlpBcFVCdw?oc=5",
+          "region": "North America"
+        },
+        {
+          "title": "China calls on AI developers to ‘control extreme risks’",
+          "source": "Financial Times",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPa3I2elpzLURqMEtoVlVheVF1V0hEME54VFlWRVp2b1h1U2dwV0lCVlZ2U3dIbDdPSmEwRk11YWV3bU1xMU96cHJya3RfM1RUX0l5cE9Yd3Z4VGVVN09FaXMxd2x1YmwtRFd5WTU1cW0zbUJDdTQ4OU9OZ00xX1F5NVlHZG8?oc=5",
+          "region": "Europe"
+        },
+        {
+          "title": "China proposes law to curb runaway AI models, raising hope of US safety pact",
           "source": "Hacker News",
-          "url": "https://discuss.google.dev/t/trusted-automation-with-google-antigravity-scaling-secure-finance-integrations-from-40-days-to-5/383313",
+          "url": "https://www.theguardian.com/technology/2027/jan/01/china-proposes-law-curb-ai-hope-us-safety-pact",
           "region": "Community"
         },
         {
-          "title": "Anthropic Blocks Breaches Resembling Hack at Google",
-          "source": "PYMNTS.com",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOcWZIaFRBQm42aW1wOEdqdUNuY2pzSXFJV2pFSldoMXQzaXhwZVJaZG1YempmOGJCaGtfR2RwN0tmODRJUE5zVmJ1RjBtNG9hRHh3ZkhmdDYzejdCcGg4NnpDeTlfWjNhWWMxX19UQl9XNkVRYWtwV0NrSUZCaHJRU3dNbnV3dzFtRnMzOTl6VWYyMV9TUUpYZ0JWRXZRNmR4M0tLRUdkZEpGR3BodEE?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "Hackers targeted Anthropic in Christmas AI breach that exposed Google code",
-          "source": "Mashable",
-          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1HU1dkb0FtSUdOZ2c0WEZpQWxOT21lSmJrR1llUzhROTVRdGllVWVQbExkMjAzZW9MTE1rNF9tYVVHeUcwUGx4Z29aQU8xQmEwMWo0Qmt4bFRpZG9QTWpVRkJ4alhUazQwXzZuWHZUcXhDcUo5MXR2RHpQM0o?oc=5",
-          "region": "North America"
-        },
-        {
-          "title": "AI Giants Under Attack: Google Suffers Data Theft, Anthropic Stops Intrusion",
-          "source": "Security Affairs",
-          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQelEyTGhRZVRjbTlncllSQzFiWHc1TTducUxtdkM0MzUzUTI2aW1LMUI3ZXNwOERUcU1MbnJrS2RDdkRsYWxmTmFkWjNFMHAyQ2w1STZpaTAwTlFyT0l5X1Fnb3BIam5TMDdfSDVTOEtBRnBRNVEyT1I0X1drYTN2UUU5bURpVnhVQUJQZ19CQ090R1NoUGNsendDZlpVMWx5ckRIYjcyU0ozOVdLSjJrMGJJaDFJNUlk0gG-AUFVX3lxTE43bGRWcU9xX2ktM2RXTUVCemZiandoYVVFaWNyNzRmcVpaMGtqWU8xU1kxNjhqT2Z5a0lwSjdZOVk4ZmNrb0R0UzRyTkdwYVlYRW04bXdUYkg4ZFY0d25IaERubmt4Ui1XTnYwS1l0SmpESFJRMTFCUEZOWEJ2NjVZYmNnRjVoOThicVlORHJMNUp3aUJlRThsVHVTVmpRSkZnV3g2OWtERDlLdkg0VW9TWDc2bHFOcTdadUZFcGc?oc=5",
+          "title": "China calls for strict controls on AI to curb 'extreme risks' in new draft law",
+          "source": "The Frederick News-Post",
+          "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOUWMtYm1NTndGS0dIVU14WGZ2dFBWakpQaUl2QXdKaWdiM1VmWDdmMTR5SUd0aVRDdWR0aXRBWGx4c3A2MGR3YzBhX0tOYjRKWjhnNTRkVHFaYVZzMEQ2TFItWWJKVGdWS1lEd0FBOTZqZld3V3lLSUN5ZXdMcXNqeEZHRWg4Q09tcEpOUzJzT3ZXcDRvZWh6RmhBR0xPUGNfZ2NvaWo0Z193aDAweFZqMWJ3MmtMY0sxb1EwQVIzNmhDd2pNQi1RNVFQTHNVYkxGNlRqQWJkWm1rcld1Z3pfaFlBVTFzM1FUNDgyRXBlUXlwV09va2o5VkR2MzZFLUU?oc=5",
           "region": "North America"
         }
       ]
     }
   ],
   "scorecard": {
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "calls": [
       {
         "rank": 1,
-        "headline": "Google’s Gemini AI code breach is being investigated by the FBI",
-        "probability": 0.92,
+        "headline": "Anthropic Claude Desktop Privacy Class Action",
+        "probability": 0.81,
+        "hit": true,
+        "matched": "Anthropic Apologizes for Sharing Claude Chat and Location Data"
+      },
+      {
+        "rank": 2,
+        "headline": "Nvidia employee 'paid off' to ignore evidence of Chip smuggling to China: Report",
+        "probability": 0.7,
         "hit": false,
         "matched": null
       },
       {
-        "rank": 2,
-        "headline": "SpaceX Cut Off Employee Access to Anthropic Claude Following Distillation",
-        "probability": 0.92,
-        "hit": true,
-        "matched": "Elon Musk’s SpaceX Accused of Using Anthropic’s AI to Train Grok"
-      },
-      {
         "rank": 3,
-        "headline": "Meta AI chief apologizes for saying AI is superior to ‘stupid’ humans, using slur",
-        "probability": 0.86,
-        "hit": true,
-        "matched": "Read Alexandr Wang's memo telling Meta employees he doesn't believe 'humans are stupid' or replaceable"
+        "headline": "Google Now Anthropic Code",
+        "probability": 0.66,
+        "hit": false,
+        "matched": null
       }
     ],
-    "hits": 2
+    "hits": 1
   },
   "track": {
-    "days": 60,
-    "calls": 180,
-    "hits": 144,
+    "days": 61,
+    "calls": 183,
+    "hits": 145,
     "log": [
-      {
-        "date": "2026-12-01",
-        "hits": 2,
-        "calls": 3
-      },
       {
         "date": "2026-12-02",
         "hits": 2,
@@ -411,9 +407,14 @@
         "date": "2027-01-01",
         "hits": 2,
         "calls": 3
+      },
+      {
+        "date": "2027-01-02",
+        "hits": 1,
+        "calls": 3
       }
     ],
-    "hitRate": 0.8
+    "hitRate": 0.79
   },
   "method": "AIShorts Top AI Prediction v1 — storyline clustering + reach, breadth, momentum, authority, community, next-step, arc and calendar signals."
 }
