@@ -3,6 +3,31 @@
   "note": "Newest strip first is fine but not required. Put images in daily-wire/ and set \"image\" to e.g. \"daily-wire/2026-11-06.png\". Leave \"image\" empty to show the text edition.",
   "strips": [
     {
+      "date": "2027-01-01",
+      "title": "100x Before Breakfast",
+      "headline": "AI spending to remain a key growth engine for global economy in 2027 despite moderation",
+      "source": "ET CIO",
+      "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQbDNxM3dUWmkxX0lFbTR6VkpsSVFzdFBRYmg4ZENzcV8yQWV5X1JSVEZINGo4bU9MaWhGMW5MRHhLXzRjUERiSVRhd1pjaUFxNThaXzNsbUM3OXd3cVlXUk1qVEJ0TWlxV1Z2VVI4cnJlQjV2NV95VWxIRUZoM0k5RnYtZWhtUUppcm5RbXNDYmlqd2lQZHAyMnk1MFpLTlZNVVpFV1ZiMUV1Sm43RE5IRWFIOVNINjhPbWg5OG1PeWxxQ0w4dGZxXzNOUjJyZFVxaVN2NTJ6NWxRLWxlZVZWblR5MEc5RndWR3ZxdXVvN01QQlp6azVYYnZoONIBgAJBVV95cUxQQWlCQ3VjdVN5SFlhUmNtcjVIOURINnRUbDZQckJRQkhyOXlBX0pvUEJjcklrVmpTTmxKQnJENlNadlViZG9sNml1ZFlBWVMxdWpmMXFtUW5sb2JRVW91WlVHUjlWeWs2RDFXQ1ZNbHRmZ3Y1Y0prR1FxeE9ORTYtZmlvSUt1UHkzcGRDbVhhS1N3MjNaTlpPb3FCNFBnUHdUcjBBa3FucVJUZHBoYVhmUlVQU1IyaWg4R1dBNU5SaFlzR2FiY2E0dHRKTlVSUTE0dkhlUlBVMGk0UFVTaXhJWC1sZUhxTlp3M0pHMFpOc21mcVhvTENMcG4zRXhqTjhf?oc=5",
+      "image": "",
+      "alt": "",
+      "theme": "speed",
+      "auto": true,
+      "panels": [
+        {
+          "speaker": "Pinocchio",
+          "line": "These new chips make AI free forever!"
+        },
+        {
+          "speaker": "Pinocchio",
+          "line": "The power bill just sends itself a thank-you note."
+        },
+        {
+          "speaker": "Gandalf",
+          "line": "You shall not pass that cost without an invoice."
+        }
+      ]
+    },
+    {
       "date": "2026-12-31",
       "title": "Rules? What Rules?",
       "headline": "Governor Parnaik calls for greater use of AI in governance, better digital connectivity in Arunachal",
