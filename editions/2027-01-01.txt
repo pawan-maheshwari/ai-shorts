@@ -1,0 +1,53 @@
+# AI news on 1 January 2027 — AIShorts daily edition
+
+> On 1 January 2027, AIShorts tracked 26 artificial-intelligence news stories from 25 publishers. The lead story was “What should democracy look like in the age of AI? Austin Sarat on keeping self-government in human hands.” (The Fulcrum). The biggest topics were business (8), infrastructure (3), models (3). Every story links to its original publisher.
+
+Source page: https://aishorts.biz/editions/2027-01-01.html  
+Updated: 2027-01-01T09:03:55.858Z
+
+## Business
+
+- [Data Science, Analytics, and Artificial Intelligence](https://jpt.spe.org/data-science-analytics-and-artificial-intelligence-2027) — JPT Homepage: The next phase of AI adoption needs to focus on connecting AI to the way engineering decisions are made, reviewed, and implemented. The papers in this feature offer several lessons.
+- [Artificial Intelligence trailblazer says AI must be stopped from earning money on its own - The Spokesman-Review](https://www.spokesman.com/stories/2026/dec/31/artificial-intelligence-trailblazer-says-ai-must-b/) — The Spokesman-Review: Artificial Intelligence trailblazer says AI must be stopped from earning money on its own The Spokesman-Review
+- [BigBear.ai vs. Innodata: Here's the Artificial Intelligence Stock to Buy for 2027](https://www.nasdaq.com/articles/bigbearai-vs-innodata-heres-artificial-intelligence-stock-buy-2027) — Nasdaq
+- [Caste in the age of Artificial Intelligence: Can technology escape social hierarchies?](https://thesouthfirst.com/opinion/caste-in-the-age-of-artificial-intelligence-can-technology-escape-social-hierarchies/) — The South First: The data available to these systems do not emerge from an equal society. They reflect existing inequalities, historical exclusions and differences in access to resources. This creates the possibility of algorithmic discrimination.
+- [Coogan's Bluff: Artificial Intelligence And The Writer](https://www.capenews.net/sandwich/columns/coogans-bluff-artificial-intelligence-and-the-writer/article_132f44cb-ac48-4f15-869f-1c8945331a26.html) — CapeNews.net: I did not write this column with a quill pen. No seagulls lost their feathers so that I could put ink on paper. My piece was also not written with
+- [How Artificial Intelligence Changes the Work of Software Engineers](https://www.infoq.com/news/2026/12/AI-work-software-engineer/) — infoq.com: Software engineers remain owners of the software that they produce and ship using artificial intelligence. Their focus shifts to building a software engineering system that reliably turns intents into outcomes. The best engineer in the room is a force multiplier. They change,…
+- [FAA finalizes deal for potential stake in AI startup Air Space Intelligence](https://www.reuters.com/business/aerospace-defense/faa-finalizes-deal-potential-10-stake-ai-startup-air-space-intelligence-wsj-2026-12-31/) — Reuters
+- [News | Hoteliers see industry-wide impact of artificial intelligence](https://www.costar.com/article/740795490/hoteliers-see-industry-wide-impact-of-artificial-intelligence) — CoStar
+
+## Infrastructure
+
+- [Artificial intelligence prominent in 2027 New Year Honours](https://www.computerweekly.com/news/366656125/Artificial-intelligence-prominent-in-2027-New-Year-Honours) — Computer Weekly
+- [The FCC just approved Starcloud’s plan to put 88,000 AI data center satellites into orbit](https://siliconangle.com/2026/12/31/the-fcc-just-approved-starclouds-plan-to-put-88000-ai-data-center-satellites-into-orbit/) — SiliconANGLE: FCC approves Starcloud's plan to put 88,000 AI data center satellites into orbit - SiliconANGLE
+- [Xcel Energy signs AI data-center power deal with hyperscaler, to invest $8 billion](https://www.reuters.com/markets/commodities/xcel-energy-signs-ai-data-center-power-deal-with-hyperscaler-invest-8-billion-2026-12-31/) — Reuters
+
+## Models
+
+- [ZeroTrain.ai Introduces a New Approach to Artificial Intelligence: Compile Models Instead of Training Them](https://www.tennessean.com/press-release/story/277343/zerotrain-ai-introduces-a-new-approach-to-artificial-intelligence-compile-models-instead-of-training-them/) — The Tennessean
+- [FAU launches AI+X undergraduate degrees, bringing artificial intelligence expertise to high-demand disciplines](https://refreshmiami.com/news/fau-launches-aix-undergraduate-degrees-bringing-artificial-intelligence-expertise-to-high-demand-disciplines/) — Refresh Miami
+- [GOOGL Stock Rises After Gemini 4 Argon Launch, But JPMorgan Says Google Must Reclaim AI Leadership](https://stocktwits.com/news-articles/markets/equity/googl-stock-gemini-4-argon-launch-reclaim-leadership/cZD05VWRBip) — Stocktwits: Alphabet (GOOG, GOOGL) shares rose Thursday after Google unveiled Gemini 4 Argon, its latest frontier AI model, with JPMorgan saying the launch could help the company re-establish itself at the front of the AI race.
+
+## Policy
+
+- [What should democracy look like in the age of AI? Austin Sarat on keeping self-government in human hands.](https://thefulcrum.us/governance-legislation/rethinking-democracy-artificial-intelligence) — The Fulcrum: Another day, another warning about the forthcoming AI apocalypse. On December 8, the New York Times columnist Thomas Friedman captured the spirit of the moment when he wrote, “Break Glass Now. The A.I. Emergency Is Here.” Things sure seem to be moving…
+- [China’s Draft AI Law and Intellectual Property: Training Data, AI Output, and Open Questions](https://news.google.com/rss/articles/CBMisAFBVV95cUxPVWRUcmtLazlqQ1BtSXpreVNmTnozRlBOc1dkQ2pBX1phejJrSHF2Z0V1algyMHl2QXV6d0JaSXhKd2hybDZWSnlETVVkV1RBUE9Yc2tfSWpWTFJtWUFRaXZ1UHBDNVRHZkRhN3lKRTh1bmJOZ2tNc3poUm1lNHVLa3dzaTJiSWlGSWlDUGRmZVljeGxNc0xhMjd0cjAyZl9mZGJqLVNjMTliM3ZST3hRN9IBtgFBVV95cUxNVlZrWTVaN1h6UF9Uakx6OFliV0s5UnBhT0NqdXRnckZ3Z24yb3hiNHVfY0otQXpiTlNSaFFTUVMwTGFXVXY3Z01yQjVla2g2Y0Jjb2QwaU15MUhjMi1lcG14U3JGSHlmck5RUS1RaEQxMnJWNjc5Ym5MeGdYNEk5QlFhczBMTWZLbTZOdWVJd0VKSU1MU3Fick01ZHRqQTVTZGcxcmlTc2w5UU16RUFvLUwtZGtIUQ?oc=5) — The National Law Review
+- [Pangaea Policy’s Terry Haines says Washington lacks consensus on AI regulation](https://www.cnbc.com/video/2026/12/31/pangaea-policys-terry-haines-says-washington-lacks-consensus-on-ai-regulation.html) — CNBC: Terry Haines, founder of Pangaea Policy, joins 'Squawk on the Street' to discuss oil prices following reports of Trump considering strikes on Iran, scrutiny around AI and lack of clear regulation, and more.
+
+## Research
+
+- [Tax Agent Bench Leaderboard and Methodology](https://www.vals.ai/benchmarks/tax_agent_bench) — Vals AI: Tax Agent Bench compares AI agents on US corporate tax research. Explore the leaderboard, citation scoring, category results and evaluation costs.
+- [Appier Research Unveils Agentic AI Breakthrough: A Risk-Aware Decision Framework](https://www.wboc.com/online_features/press_releases/appier-research-unveils-agentic-ai-breakthrough-a-risk-aware-decision-framework/article_6ae81bbd-3f8f-55c4-9ae3-5ac6cface5cc.html) — WBOC TV
+- [AI Deep Research: Codex vs Claude vs Grok vs Exa](https://aimultiple.com/ai-deep-research) — AIMultiple: Compare 5 AI deep research tools on 20 briefs and 100 graded reports. See Grok CLI and Exa Agent's DR-20 scores, fact recall, cost, speed and citations.
+
+## Robotics
+
+- [AGIBOT Unveils NORA, an Advanced AI-Powered Hyper-Humanoid Robot Built to Perform and Interact with Audiences](https://agibot.com/news/newsroom/agibot-unveils-nora-an-advanced-ai-powered-hyper-vb4epx) — AgiBot: Unveiled as the world’s first embodied AI idol, NORA combines lifelike facial expressions, full-body movement and AI-powered interaction, with a commercial…
+- [7 biggest CES 2027 trends to watch — from Samsung’s first humanoid robot and AI wearables to the electric BMW M3 and camera earbuds](https://www.tomsguide.com/tech-events/ces-2027-7-biggest-tech-trends-to-watch-including-samsungs-humanoid-robot-agentic-ai-tvs-camera-earbuds-and-the-electric-bmw-m3) — Tom's Guide: Expect fewer gimmick gadgets and more purpose-built AI, next-gen smart glasses, and the biggest humanoid robot leap yet.
+- [Humanoid Robot Handles PIPAC Room Watch After Clinicians Exit](https://www.unite.ai/humanoid-robot-handles-pipac-room-watch-after-clinicians-exit/) — Unite.AI: A humanoid robot has monitored a pressurized intraperitoneal aerosol chemotherapy (PIPAC) procedure at Chongqing University Cancer Hospital after the clinical team left the operating room. The treatment delivers chemothe...
+
+## Safety
+
+- [China proposes legal liability for AI safety failures in comprehensive draft law](https://superpowerdaily.com/posts/china-proposes-legal-liability-for-ai-safety-failures-in-comprehensive-draft-law) — Superpower Daily: The proposal combines support for AI development with safety obligations and legal liability. It is open for comment, not yet binding law.
+- [New York’s AI safety law takes effect on Jan. 1 – with $3M fines for repeat violators](https://www.zdnet.com/innovation/new-york-state-ai-regulation-raise-act-goes-into-effect/) — ZDNET: The RAISE Act is similar to California's SB 53 law, though it shortens incident report times and raises the fine ceiling considerably. It also comes with an AI testing center.
+- [AI safety for travelers – swap SEO for GEO, says Akamai](https://diginomica.com/ai-safety-travelers-swap-seo-geo-says-akamai) — Diginomica: Akamai's EMEA Director of Security Technology and Strategy Richard Meeus on AI and safety learnings from the recent US airline grounding,
