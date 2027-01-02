@@ -1,62 +1,76 @@
 # AIShorts — full text for language models
 
-> Generated 2027-01-01T09:03:55.858Z from the same data as https://aishorts.biz/. AIShorts is a daily wire of artificial-intelligence news published by planetAI LLP. Every story links to its original publisher; cite that publisher for the story itself.
+> Generated 2027-01-02T08:41:24.682Z from the same data as https://aishorts.biz/. AIShorts is a daily wire of artificial-intelligence news published by planetAI LLP. Every story links to its original publisher; cite that publisher for the story itself.
 
-## AI news on 1 January 2027 — AIShorts daily edition
+## AI news on 2 January 2027 — AIShorts daily edition
 
-> On 1 January 2027, AIShorts tracked 26 artificial-intelligence news stories from 25 publishers. The lead story was “What should democracy look like in the age of AI? Austin Sarat on keeping self-government in human hands.” (The Fulcrum). The biggest topics were business (8), infrastructure (3), models (3). Every story links to its original publisher.
+> On 2 January 2027, AIShorts tracked 27 artificial-intelligence news stories from 25 publishers. The lead story was “New artificial intelligence laws go into effect” (FOX21 News Colorado). The biggest topics were business (9), infrastructure (3), models (3). Every story links to its original publisher.
 
-Source page: https://aishorts.biz/editions/2027-01-01.html  
-Updated: 2027-01-01T09:03:55.858Z
+Source page: https://aishorts.biz/editions/2027-01-02.html  
+Updated: 2027-01-02T08:41:24.682Z
 
 ### Business
 
+- [New artificial intelligence laws go into effect](https://www.fox21news.com/news/new-artificial-intelligence-laws-go-into-effect/) — FOX21 News Colorado: (COLORADO) — Two first-of-their-kind laws regulating the use of artificial intelligence in major decisions have taken effect across Colorado. The new state statutes establish legal safeguards when …
+- [POINT: Fearless Predictions for 2027, From Artificial Intelligence to Actual Stupidity](https://nhjournal.com/point-fearless-predictions-for-2027-from-artificial-intelligence-to-actual-stupidity/) — NH Journal
+- [This year, artificial intelligence is coming for you](https://www.newstatesman.com/ideas/2027/01/this-year-artificial-intelligence-is-coming-for-you) — New Statesman: A new breed of "agentic" bots will be the bureaucrats of the future
+- [New Colorado laws on artificial intelligence, rideshare companies begin in 2027](https://coloradonewsline.com/2027/01/01/new-colorado-laws-2027/) — Colorado Newsline
+- [New 2027 laws in New York address artificial intelligence, social media, insurance and more](https://news.google.com/rss/articles/CBMibEFVX3lxTE5CTXdfOUgyMEQ4Z20xRGJmNVFtYWtmRWVfUWFfS1V0TUI3V2YxREtRckZlS1FycTBHZUN5WjUxR0tZU3NvdElXdlFyOGJaY3NNczcwV0k5ZEx0ckwxc0Q3Vmp5bDJyQmQwSWxLVg?oc=5) — CBS News
+- [RQI: Your Mother Is Competing With Artificial Intelligence For A Place To Live (RQI)](https://seekingalpha.com/article/4981471-rqi-your-mother-is-competing-with-artificial-intelligence-for-a-place-to-live) — Seeking Alpha: Cohen & Steers Quality Income Realty Fund (RQI) is a Buy at a 10% NAV discount, with approximately 9% annual return potential.
+- [The $6 trillion race: How artificial intelligence is reshaping the world's most valuable companies](https://www.digitaljournal.com/article/the-6-trillion-race-how-artificial-intelligence-is-reshaping-the-worlds-most-valuable-companies/) — Digital Journal: As demand for artificial intelligence drives unprecedented growth in the semiconductor industry, new research suggests Apple could become the world's first $6 trillion company in 2027.
+- [Physical AI in 2027: Bringing Artificial Intelligence into the Real World](https://www.rtinsights.com/artificial-intelligence/physical-ai-in-2027-bringing-artificial-intelligence-into-the-real-world/) — RT Insights
 - [Data Science, Analytics, and Artificial Intelligence](https://jpt.spe.org/data-science-analytics-and-artificial-intelligence-2027) — JPT Homepage: The next phase of AI adoption needs to focus on connecting AI to the way engineering decisions are made, reviewed, and implemented. The papers in this feature offer several lessons.
-- [Artificial Intelligence trailblazer says AI must be stopped from earning money on its own - The Spokesman-Review](https://www.spokesman.com/stories/2026/dec/31/artificial-intelligence-trailblazer-says-ai-must-b/) — The Spokesman-Review: Artificial Intelligence trailblazer says AI must be stopped from earning money on its own The Spokesman-Review
-- [BigBear.ai vs. Innodata: Here's the Artificial Intelligence Stock to Buy for 2027](https://www.nasdaq.com/articles/bigbearai-vs-innodata-heres-artificial-intelligence-stock-buy-2027) — Nasdaq
-- [Caste in the age of Artificial Intelligence: Can technology escape social hierarchies?](https://thesouthfirst.com/opinion/caste-in-the-age-of-artificial-intelligence-can-technology-escape-social-hierarchies/) — The South First: The data available to these systems do not emerge from an equal society. They reflect existing inequalities, historical exclusions and differences in access to resources. This creates the possibility of algorithmic discrimination.
-- [Coogan's Bluff: Artificial Intelligence And The Writer](https://www.capenews.net/sandwich/columns/coogans-bluff-artificial-intelligence-and-the-writer/article_132f44cb-ac48-4f15-869f-1c8945331a26.html) — CapeNews.net: I did not write this column with a quill pen. No seagulls lost their feathers so that I could put ink on paper. My piece was also not written with
-- [How Artificial Intelligence Changes the Work of Software Engineers](https://www.infoq.com/news/2026/12/AI-work-software-engineer/) — infoq.com: Software engineers remain owners of the software that they produce and ship using artificial intelligence. Their focus shifts to building a software engineering system that reliably turns intents into outcomes. The best engineer in the room is a force multiplier. They change,…
-- [FAA finalizes deal for potential stake in AI startup Air Space Intelligence](https://www.reuters.com/business/aerospace-defense/faa-finalizes-deal-potential-10-stake-ai-startup-air-space-intelligence-wsj-2026-12-31/) — Reuters
-- [News | Hoteliers see industry-wide impact of artificial intelligence](https://www.costar.com/article/740795490/hoteliers-see-industry-wide-impact-of-artificial-intelligence) — CoStar
 
 ### Infrastructure
 
-- [Artificial intelligence prominent in 2027 New Year Honours](https://www.computerweekly.com/news/366656125/Artificial-intelligence-prominent-in-2027-New-Year-Honours) — Computer Weekly
-- [The FCC just approved Starcloud’s plan to put 88,000 AI data center satellites into orbit](https://siliconangle.com/2026/12/31/the-fcc-just-approved-starclouds-plan-to-put-88000-ai-data-center-satellites-into-orbit/) — SiliconANGLE: FCC approves Starcloud's plan to put 88,000 AI data center satellites into orbit - SiliconANGLE
-- [Xcel Energy signs AI data-center power deal with hyperscaler, to invest $8 billion](https://www.reuters.com/markets/commodities/xcel-energy-signs-ai-data-center-power-deal-with-hyperscaler-invest-8-billion-2026-12-31/) — Reuters
+- [The FCC has approved two AI data center constellations, more are coming](https://spaceexplored.com/2027/01/01/the-fcc-has-approved-two-ai-data-center-constellations-more-are-coming/) — Space Explored: Yesterday, the FCC approved its second-ever orbital data center for NVIDIA-backed Starcloud’s 88,000-satellite constellation. This follows the FCC’s approval of...
+- [The hidden environmental cost of AI data centers](https://www.dw.com/en/the-hidden-environmental-cost-of-ai-data-centers/a-78789889) — DW.com: As data centers multiply to meet AI demand, they're straining power grids, draining water supplies and reshaping the land and air around them.
+- [3 U.S. Utility Stocks With AI Data Center Power Demand Exposure](https://news.google.com/rss/articles/CBMihAFBVV95cUxQR1MydW1EUFF1eUVCUEJxdm5GSFNKUXhjX0x5WmVRUUJsajdXVmdNQXF3aHVELWViMU1QYVgwekJzcTBDbU5wd3lQeFpLVzBQd3c1cDM2ZF9GNEVNeWNndkZQZ2xoNG5vSlhldTk1NHY4VWJrTGpwUFhZWEE4Q2RHVXlzU2M?oc=5) — Yahoo Finance
 
 ### Models
 
-- [ZeroTrain.ai Introduces a New Approach to Artificial Intelligence: Compile Models Instead of Training Them](https://www.tennessean.com/press-release/story/277343/zerotrain-ai-introduces-a-new-approach-to-artificial-intelligence-compile-models-instead-of-training-them/) — The Tennessean
-- [FAU launches AI+X undergraduate degrees, bringing artificial intelligence expertise to high-demand disciplines](https://refreshmiami.com/news/fau-launches-aix-undergraduate-degrees-bringing-artificial-intelligence-expertise-to-high-demand-disciplines/) — Refresh Miami
-- [GOOGL Stock Rises After Gemini 4 Argon Launch, But JPMorgan Says Google Must Reclaim AI Leadership](https://stocktwits.com/news-articles/markets/equity/googl-stock-gemini-4-argon-launch-reclaim-leadership/cZD05VWRBip) — Stocktwits: Alphabet (GOOG, GOOGL) shares rose Thursday after Google unveiled Gemini 4 Argon, its latest frontier AI model, with JPMorgan saying the launch could help the company re-establish itself at the front of the AI race.
+- [Claude 6 Release Date: When Will Claude Opus 6 and Fable 6 Come Out?](https://news.google.com/rss/articles/CBMiQ0FVX3lxTFBDOTIyU1lXSE9mNHVFNWJ6QnJFMWwwV3lxa1VlcUxaUHdVTF80MnBRcl84YmlDMnM5WTZKaE1XU0FYTTA?oc=5) — Fello AI
+- [OpenAI, Anthropic and Google release over 70 AI models despite safety calls](https://biz.chosun.com/en/en-it/2026/12/30/5QYOMBA5QJEQZGLGJDU5JM6WAI/) — Chosunbiz
+- [Former OpenAI, Anthropic researchers detail effort to lower safety standards, court documents show](https://www.reuters.com/legal/litigation/former-openai-anthropic-researchers-detail-effort-lower-safety-standards-court-2026-12-28/) — Reuters
 
 ### Policy
 
-- [What should democracy look like in the age of AI? Austin Sarat on keeping self-government in human hands.](https://thefulcrum.us/governance-legislation/rethinking-democracy-artificial-intelligence) — The Fulcrum: Another day, another warning about the forthcoming AI apocalypse. On December 8, the New York Times columnist Thomas Friedman captured the spirit of the moment when he wrote, “Break Glass Now. The A.I. Emergency Is Here.” Things sure seem to be moving…
-- [China’s Draft AI Law and Intellectual Property: Training Data, AI Output, and Open Questions](https://news.google.com/rss/articles/CBMisAFBVV95cUxPVWRUcmtLazlqQ1BtSXpreVNmTnozRlBOc1dkQ2pBX1phejJrSHF2Z0V1algyMHl2QXV6d0JaSXhKd2hybDZWSnlETVVkV1RBUE9Yc2tfSWpWTFJtWUFRaXZ1UHBDNVRHZkRhN3lKRTh1bmJOZ2tNc3poUm1lNHVLa3dzaTJiSWlGSWlDUGRmZVljeGxNc0xhMjd0cjAyZl9mZGJqLVNjMTliM3ZST3hRN9IBtgFBVV95cUxNVlZrWTVaN1h6UF9Uakx6OFliV0s5UnBhT0NqdXRnckZ3Z24yb3hiNHVfY0otQXpiTlNSaFFTUVMwTGFXVXY3Z01yQjVla2g2Y0Jjb2QwaU15MUhjMi1lcG14U3JGSHlmck5RUS1RaEQxMnJWNjc5Ym5MeGdYNEk5QlFhczBMTWZLbTZOdWVJd0VKSU1MU3Fick01ZHRqQTVTZGcxcmlTc2w5UU16RUFvLUwtZGtIUQ?oc=5) — The National Law Review
-- [Pangaea Policy’s Terry Haines says Washington lacks consensus on AI regulation](https://www.cnbc.com/video/2026/12/31/pangaea-policys-terry-haines-says-washington-lacks-consensus-on-ai-regulation.html) — CNBC: Terry Haines, founder of Pangaea Policy, joins 'Squawk on the Street' to discuss oil prices following reports of Trump considering strikes on Iran, scrutiny around AI and lack of clear regulation, and more.
+- [Law Firms Feared an AI Bust. Instead They Got a Boom.](https://www.wsj.com/tech/ai/law-firms-feared-an-ai-bust-instead-they-got-a-boom-1e6cd1cb) — WSJ
+- [China proposes law to curb runaway AI models, raising hope of US safety pact](https://www.theguardian.com/technology/2027/jan/01/china-proposes-law-curb-ai-hope-us-safety-pact) — The Guardian: Draft legislation would give Beijing powers to shut down AI systems, but stops short of mandatory independent safety testing
+- [China calls for strict controls on AI to curb ‘extreme risks’ in new draft law](https://apnews.com/article/china-proposal-ai-regulations-law-security-e34d158cbfe2de7c2b17d6243a0eba77) — AP News
 
 ### Research
 
-- [Tax Agent Bench Leaderboard and Methodology](https://www.vals.ai/benchmarks/tax_agent_bench) — Vals AI: Tax Agent Bench compares AI agents on US corporate tax research. Explore the leaderboard, citation scoring, category results and evaluation costs.
-- [Appier Research Unveils Agentic AI Breakthrough: A Risk-Aware Decision Framework](https://www.wboc.com/online_features/press_releases/appier-research-unveils-agentic-ai-breakthrough-a-risk-aware-decision-framework/article_6ae81bbd-3f8f-55c4-9ae3-5ac6cface5cc.html) — WBOC TV
-- [AI Deep Research: Codex vs Claude vs Grok vs Exa](https://aimultiple.com/ai-deep-research) — AIMultiple: Compare 5 AI deep research tools on 20 briefs and 100 graded reports. See Grok CLI and Exa Agent's DR-20 scores, fact recall, cost, speed and citations.
+- [Artificial intelligence based on light – will German scientists be able to bring about a technological revolution](https://news.google.com/rss/articles/CBMizwFBVV95cUxQemVFNk9WRmhfaGp3YW1IRGJySDdpckJDeWxFSnlCOUtzQnhQQmV5X01xOUxLU0d4S1AxYlJGajNyU3pxQ2ZYeGMtUWdZOTRjbmVfOWlQV3RSTER2SUh2VlFSdnhyd1o4ZzhnWFpuUko3bUFRYkVtWXZTSHB1OUJtRURPcVBqNVVhR0x0d3lYOFk5cTZVMHFFWlJPX3dLVV9vYUVHZUdoTFlvZkQzOHZLWDIzUUNZSUtXdzRWLVhDRUhSc2VoT1htR05EaTN4V0HSAc4BQVVfeXFMUHN4Nm5Kdi1iWXJuaDdqc2FWNml3V0RxeWEycnBqajBQZG5Pd3MydUl5ZHMxcTBkc1lfOU5kRHlIa01hMEg3Mk1jZHVucUVBSmpuU1dHOHY0eDYyajBRR1cyZHpubDh6WmltWlRGQ2o3RzJ6Yzd3UGNZZHdRVnFscTNpRFpfay1iN20yY3RabTVkOFdoYk4zcjJ3MXRTVGwxX09aa1lPU0lVSnd0N2poS3VWbHZIeHdqS2tqWnMtRUpmZDZlR0oyTnVNOTd5Wnc?oc=5) — Українські Національні Новини (УНН)
+- [AI Paper Verification Projects Flood Scientific Community With Suspected Errors](https://news.google.com/rss/articles/CBMiVEFVX3lxTE9UQ3lQLTNKMks3RGxDYjQ3UjFiWE9VLXhSZkJFTzNET095YkJNTWxDdnliSlUxd3NkVkdaVnpIN09DMkhaZ2pERkdNeHhEY2k2Nl9IWQ?oc=5) — DongA Science
+- [Even "God Wei" Was Forced to Rush by AI: His Urgent Submission of the 422-Page 8-Year Painstaking Thesis After AI Helped a Competitor Take the Lead](https://eu.36kr.com/en/p/4138331240392196) — 36Kr: The continuous advancement of artificial intelligence in mathematical capabilities is triggering growing anxiety among professional mathematicians, sparking widespread industry discussions on the evolving dynamics between AI-powered mathematical reasoning tools and traditional human-driven mathematical research, as well as the potential transformative impacts on…
 
 ### Robotics
 
-- [AGIBOT Unveils NORA, an Advanced AI-Powered Hyper-Humanoid Robot Built to Perform and Interact with Audiences](https://agibot.com/news/newsroom/agibot-unveils-nora-an-advanced-ai-powered-hyper-vb4epx) — AgiBot: Unveiled as the world’s first embodied AI idol, NORA combines lifelike facial expressions, full-body movement and AI-powered interaction, with a commercial…
-- [7 biggest CES 2027 trends to watch — from Samsung’s first humanoid robot and AI wearables to the electric BMW M3 and camera earbuds](https://www.tomsguide.com/tech-events/ces-2027-7-biggest-tech-trends-to-watch-including-samsungs-humanoid-robot-agentic-ai-tvs-camera-earbuds-and-the-electric-bmw-m3) — Tom's Guide: Expect fewer gimmick gadgets and more purpose-built AI, next-gen smart glasses, and the biggest humanoid robot leap yet.
-- [Humanoid Robot Handles PIPAC Room Watch After Clinicians Exit](https://www.unite.ai/humanoid-robot-handles-pipac-room-watch-after-clinicians-exit/) — Unite.AI: A humanoid robot has monitored a pressurized intraperitoneal aerosol chemotherapy (PIPAC) procedure at Chongqing University Cancer Hospital after the clinical team left the operating room. The treatment delivers chemothe...
+- [AI Q&A Part 3 | Artificial intelligence, science, robots and the economy - The Tribune-Democrat](https://news.google.com/rss/articles/CBMi4AFBVV95cUxQVFFIRFBKVVg2TnF2VEQ0bWRVdS1YSUtka2tHd21JTy01RGUzTjZqZkt4RDhMNzBNVnNGOU1ZRU02ak01WjM0d2x0ZlFzcUNvMDJzV1NlaDBSRnIwdm9sSk1WQkg2cjc3RkFBODU5QUdGZWswbEk5enlzOEdyaUI5b0hRY19VRnNaUUhZSnRzVHI4QmhIS21iUHlLbFdEN3Q2NGctVVVTcktBT1V1SUZtWVZwSHZ3UlBQRlNTNElDYloyeHhUYkxDcGNNcG1TWlJjZ3l2enFwdU1aMVNKdnRMZw?oc=5) — The Tribune-Democrat: AI Q&A Part 3 | Artificial intelligence, science, robots and the economy The Tribune-Democrat
+- [MIT's 12 AI Predictions 2027: Mob Boss, Robot Kill](https://shattered.io/mit-12-ai-predictions-2027-agent-mob-boss-first-robot-kill-jan-2/) — shattered.io: MIT Media Lab's 12 AI predictions 2027 include an agent mob boss and a first robot kill. Both are forecasts, not confirmed events. What we know.
+- [Microsoft AI Chief Predicts 100,000 Humanoid Robot Shipments](https://finance.yahoo.com/technology/ai/articles/microsoft-ai-chief-predicts-100-115428595.html) — Yahoo Finance: Mustafa Suleyman expects rapid advances in AI and robotics in 2027 but warns of growing safety risks.
 
 ### Safety
 
-- [China proposes legal liability for AI safety failures in comprehensive draft law](https://superpowerdaily.com/posts/china-proposes-legal-liability-for-ai-safety-failures-in-comprehensive-draft-law) — Superpower Daily: The proposal combines support for AI development with safety obligations and legal liability. It is open for comment, not yet binding law.
-- [New York’s AI safety law takes effect on Jan. 1 – with $3M fines for repeat violators](https://www.zdnet.com/innovation/new-york-state-ai-regulation-raise-act-goes-into-effect/) — ZDNET: The RAISE Act is similar to California's SB 53 law, though it shortens incident report times and raises the fine ceiling considerably. It also comes with an AI testing center.
-- [AI safety for travelers – swap SEO for GEO, says Akamai](https://diginomica.com/ai-safety-travelers-swap-seo-geo-says-akamai) — Diginomica: Akamai's EMEA Director of Security Technology and Strategy Richard Meeus on AI and safety learnings from the recent US airline grounding,
+- [STUDY: Using artificial intelligence, liver scans help researchers gauge heart disease risk](https://www.gpb.org/news/2027/01/01/study-using-artificial-intelligence-liver-scans-help-researchers-gauge-heart) — Georgia Public Broadcasting: Emory researchers are using artificial intelligence to assess heart disease risks by analyzing changes in the liver.
+- [New York’s AI safety law takes effect, requiring developers to report critical incidents within 72 hours](https://news.google.com/rss/articles/CBMixAFBVV95cUxOTU5UOW9acFZRLXJWbGl4NGtGWU1haThZUWsyZUJvTnZiUmZQcXA3cjZqcFhycjVqWFpVaE1RbzdLMkpVbXQ3bEt5WXZ6M1dTaXVLS0tXM3MxY3U1Qi01NlkyMzNjTzVHcEk1bEk5YmNsX3F0d0VxUG90ZGRyeEFwTG9ESkxMQkp6N0JsLUZVN0h2aFZsTldfS05hME1icVMyQloxcDJsWVktT3l0RkdLaGFEbGJKZWtyUlhtTkdEZ29mMW40?oc=5) — Reuters
+- [OpenAI, Anthropic, Google, Meta and other AI companies will be regulated under New York's RAISE Act, which goes into effect Jan. 1](https://www.cnbc.com/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html) — CNBC: The RAISE Act, an AI safety law passed in 2025, went into effect on Friday. Six major AI labs will have stricter safety incident reporting requirements.
 
 ## Earlier this week
+
+### 1 January 2027 (https://aishorts.biz/editions/2027-01-01.html)
+
+- [What should democracy look like in the age of AI? Austin Sarat on keeping self-government in human hands.](https://thefulcrum.us/governance-legislation/rethinking-democracy-artificial-intelligence) — The Fulcrum
+- [Data Science, Analytics, and Artificial Intelligence](https://jpt.spe.org/data-science-analytics-and-artificial-intelligence-2027) — JPT Homepage
+- [Artificial Intelligence trailblazer says AI must be stopped from earning money on its own - The Spokesman-Review](https://www.spokesman.com/stories/2026/dec/31/artificial-intelligence-trailblazer-says-ai-must-b/) — The Spokesman-Review
+- [ZeroTrain.ai Introduces a New Approach to Artificial Intelligence: Compile Models Instead of Training Them](https://www.tennessean.com/press-release/story/277343/zerotrain-ai-introduces-a-new-approach-to-artificial-intelligence-compile-models-instead-of-training-them/) — The Tennessean
+- [BigBear.ai vs. Innodata: Here's the Artificial Intelligence Stock to Buy for 2027](https://www.nasdaq.com/articles/bigbearai-vs-innodata-heres-artificial-intelligence-stock-buy-2027) — Nasdaq
+- [FAU launches AI+X undergraduate degrees, bringing artificial intelligence expertise to high-demand disciplines](https://refreshmiami.com/news/fau-launches-aix-undergraduate-degrees-bringing-artificial-intelligence-expertise-to-high-demand-disciplines/) — Refresh Miami
+- [Caste in the age of Artificial Intelligence: Can technology escape social hierarchies?](https://thesouthfirst.com/opinion/caste-in-the-age-of-artificial-intelligence-can-technology-escape-social-hierarchies/) — The South First
+- [Coogan's Bluff: Artificial Intelligence And The Writer](https://www.capenews.net/sandwich/columns/coogans-bluff-artificial-intelligence-and-the-writer/article_132f44cb-ac48-4f15-869f-1c8945331a26.html) — CapeNews.net
+- [Artificial intelligence prominent in 2027 New Year Honours](https://www.computerweekly.com/news/366656125/Artificial-intelligence-prominent-in-2027-New-Year-Honours) — Computer Weekly
+- [How Artificial Intelligence Changes the Work of Software Engineers](https://www.infoq.com/news/2026/12/AI-work-software-engineer/) — infoq.com
 
 ### 31 December 2026 (https://aishorts.biz/editions/2026-12-31.html)
 
@@ -123,19 +137,6 @@ Updated: 2027-01-01T09:03:55.858Z
 - [Artificial Intelligence and Its Uses Dominated the Headlines in 2026](https://www.ncregister.com/news/2026-church-ai-stories) — National Catholic Register
 - [Artificial intelligence is catching hidden lung cancers in South Florida](https://www.tampabay.com/news/health/2026/12/26/lung-cancer-ai-florida-memorial-healthcare-ct-scans/) — Tampa Bay Times
 
-### 26 December 2026 (https://aishorts.biz/editions/2026-12-26.html)
-
-- [Body, Soul, and … Artificial Intelligence?](https://www.thebanner.org/columns/2026/12/body-soul-and-artificial-intelligence) — The Banner
-- [Amblin’ Man: A.I.: Artificial Intelligence](https://midwestfilmjournal.com/2026/12/25/a-i-artificial-intelligence/) — Midwest Film Journal
-- [Artificial Intelligence and Its Uses Dominated the Headlines in 2026](https://www.ncregister.com/news/2026-church-ai-stories) — National Catholic Register
-- [Banks face surge in cyberattacks powered by artificial intelligence](https://news.google.com/rss/articles/CBMirgFBVV95cUxQUEcyUW14N3poYTYzR0NEb3ZtazBWanFtR1pnXzk3UDZKZ1hPckFfeTAtbzRuS0ZSWm5RcXVKTTliU3puQVQ2enNtQzc3OHBOUGpDS1pPTnk4Vzk3RW5mbEdveE4yTjIxVmhKa2N4RmprNEJqOXVNZDEzQ0h4Smtua2xxSnBpdFFMUzJEdW0teU1iUWpxVWRRYjVzVmJRZkVadDNMV2FCdUJld1pKaUHSAbMBQVVfeXFMTkE5VjZkb2dEMXlIR1Vud293eTRpYjhlZUcyeW9sblFlelRWUTYzMWYxSi1PVGFRWnBsOENoMFdYZlMyZE5zelBHUnlnTEstZFZwOXhuMG13MVI0QWI0TGFObDNiZTZwcmU4enl3cGpFT19OSW9xQTFHWlB5RUtTOFBfWUFtR3NIbFVvMi1oUkV6RmdWNGlJazF6elI3VzFTQ0hVdU4xLS1YNURQMXVPUnJSLVU?oc=5) — A News
-- [Faith leaders warn AI personhood would harm society](https://www.npr.org/2026/12/25/nx-s1-6092077/faith-leaders-legal-personhood-ai-artificial-intelligence) — NPR
-- [Pope Leo XIV is sounding the alarm on artificial intelligence risks during his Christmas address Urbi et Orbi](https://www.wusa9.com/video/life/faith/pope-coverage/pope-leo-xiv-is-sounding-the-alarm-on-artificial-intelligence-risks-during-his-christmas-address-urbi-et-orbi/65-0886fa31-58c8-4c70-b935-f4ba8ecae6aa) — WUSA9
-- [Iran vows to destroy US artificial intelligence infrastructure if war resumes](https://www.foxnews.com/world/iran-vows-destroy-us-artificial-intelligence-infrastructure-war-resumes) — Fox News
-- [2 Bargain Artificial Intelligence (AI) Chip Stocks to Load Up on Before 2027](https://www.nasdaq.com/articles/2-bargain-artificial-intelligence-ai-chip-stocks-load-2027) — Nasdaq
-- [Elon Musk challenges rivals over their artificial intelligence capabilities](https://www.azernews.az/region/269930.html) — AzerNews
-- [Pope Leo XIV Calls for Global Wake-Up Call on Artificial Intelligence and Misuse of Power](https://www.nbcpalmsprings.com/ca-us-and-world/2026/12/25/pope-leo-xiv-calls-for-global-wakeup-call-on-artificial-intelligence-and-misuse-of-power) — NBC Palm Springs
-
 ## AI Briefs — Week 52, 21–25 December 2026 (https://aishorts.biz/briefs/2026-W52.html)
 
 - Monday 2026-12-21 · Models: Introducing Claude Opus 5.6 and Claude Sonnet 5.6 — Anthropic
@@ -175,12 +176,12 @@ Updated: 2027-01-01T09:03:55.858Z
 - 2026-10-23 · United States of America · announcement: [Texas Attorney General filed lawsuit against OpenAI and its chief executive officer over alleged deceptive practices and violations of the Securing Children Online through Parental Empowerment Act regarding ChatGPT](https://digitalpolicyalert.org/event/45842)
 - 2026-11-18 · South Africa · ruling: [Competition Commission concluded voluntary undertaking with X.AI replacing Media and Digital Platforms Market Inquiry remedies](https://digitalpolicyalert.org/event/45927)
 
-## Forecast: top AI storylines for 2027-01-02
+## Forecast: top AI storylines for 2027-01-03
 
 Probability that the storyline is among the ten most-covered AI stories on the forecast date.
 
-- Anthropic (Courts & copyright), probability 81%: Filings, responses or a ruling involving Anthropic could land and drive fresh coverage.
-- Nvidia (Chips & compute), probability 70%: Supply, pricing and export angles on Nvidia should keep this in the headlines.
-- Anthropic (Safety & risk), probability 66%: Expect follow-ups and expert commentary on the Anthropic safety question.
+- Anthropic (Funding & markets), probability 89%: Market reaction, analyst notes and deal details around Anthropic are the likely next chapter.
+- OpenAI (Regulation & policy), probability 79%: Expect reactions from industry, lawmakers and civil society as the OpenAI policy story moves to its next step.
+- China (Regulation & policy), probability 73%: Expect reactions from industry, lawmakers and civil society as the China policy story moves to its next step.
 
-Track record: 144/180 calls correct over 60 days.
+Track record: 145/183 calls correct over 61 days.

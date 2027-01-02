@@ -1,18 +1,18 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "auto": true,
   "writer": "theme:rules",
   "scene": "hearing",
   "speaker": "left",
   "line": "So you’ll follow every rule we write, as soon as you’ve finished reading them all in a second?",
   "alt": "A hearing room: Ada questions Bolt the robot, who sits at a witness table with a microphone. Ada, at the lectern, says: “So you’ll follow every rule we write, as soon as you’ve finished reading them all in a second?”",
-  "image": "cartoon/2027-01-01.svg",
-  "raster": "cartoon/2027-01-01.webp",
+  "image": "cartoon/2027-01-02.svg",
+  "raster": "cartoon/2027-01-02.webp",
   "width": 720,
   "height": 660,
   "story": {
-    "headline": "What should democracy look like in the age of AI? Austin Sarat on keeping self-government in human hands.",
-    "url": "https://thefulcrum.us/governance-legislation/rethinking-democracy-artificial-intelligence",
-    "source": "The Fulcrum"
+    "headline": "New artificial intelligence laws go into effect",
+    "url": "https://www.fox21news.com/news/new-artificial-intelligence-laws-go-into-effect/",
+    "source": "FOX21 News Colorado"
   }
 }
