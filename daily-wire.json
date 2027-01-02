@@ -3,6 +3,31 @@
   "note": "Newest strip first is fine but not required. Put images in daily-wire/ and set \"image\" to e.g. \"daily-wire/2026-11-06.png\". Leave \"image\" empty to show the text edition.",
   "strips": [
     {
+      "date": "2027-01-02",
+      "title": "Rules? What Rules?",
+      "headline": "New artificial intelligence laws go into effect",
+      "source": "FOX21 News Colorado",
+      "url": "https://www.fox21news.com/news/new-artificial-intelligence-laws-go-into-effect/",
+      "image": "",
+      "alt": "",
+      "theme": "rules",
+      "auto": true,
+      "panels": [
+        {
+          "speaker": "Pinocchio",
+          "line": "This AI follows every rule in every country!"
+        },
+        {
+          "speaker": "Pinocchio",
+          "line": "It even wrote some of the laws. Retroactively."
+        },
+        {
+          "speaker": "Gandalf",
+          "line": "You shall not pass that claim without a regulator."
+        }
+      ]
+    },
+    {
       "date": "2027-01-01",
       "title": "100x Before Breakfast",
       "headline": "AI spending to remain a key growth engine for global economy in 2027 despite moderation",
