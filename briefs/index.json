@@ -1,6 +1,57 @@
 {
- "updated": "2026-12-26T13:18:35.383Z",
+ "updated": "2027-01-02T13:50:53.329Z",
  "issues": [
+  {
+   "week": "2026-W53",
+   "number": 53,
+   "title": "AI Briefs — Week 53, 28 December 2026 – 1 January 2027",
+   "range": "28 December 2026 – 1 January 2027",
+   "start": "2026-12-28",
+   "end": "2027-01-01",
+   "pages": 6,
+   "bytes": 366374,
+   "pdf": "briefs/2026-W53.pdf",
+   "html": "briefs/2026-W53.html",
+   "cover": "briefs/2026-W53.png",
+   "mirror": "https://cfesklvtzwcmknjrmdzl.supabase.co/storage/v1/object/public/weekly-briefs/2026-W53.pdf",
+   "stories": [
+    {
+     "day": "Monday",
+     "date": "2026-12-28",
+     "category": "Models",
+     "headline": "Former OpenAI, Anthropic researchers detail effort to lower safety standards, court documents show",
+     "source": "Reuters"
+    },
+    {
+     "day": "Tuesday",
+     "date": "2026-12-29",
+     "category": "Business",
+     "headline": "At Private Retreat, Meta A.I. Chief Called Humans ‘Retards’ Whom A.I. Will Supplant",
+     "source": "The New York Times"
+    },
+    {
+     "day": "Wednesday",
+     "date": "2026-12-30",
+     "category": "Policy",
+     "headline": "A new law will bar advanced AI chip sales to China starting Jan. 1. Here's what to know.",
+     "source": "CBS News"
+    },
+    {
+     "day": "Thursday",
+     "date": "2026-12-31",
+     "category": "Infrastructure",
+     "headline": "Xcel Energy signs AI data-center power deal with hyperscaler, to invest $8 billion",
+     "source": "Reuters"
+    },
+    {
+     "day": "Friday",
+     "date": "2027-01-01",
+     "category": "Safety",
+     "headline": "OpenAI, Anthropic, Google, Meta and other AI companies will be regulated under New York's RAISE Act, which goes into effect Jan. 1",
+     "source": "CNBC"
+    }
+   ]
+  },
   {
    "week": "2026-W52",
    "number": 52,

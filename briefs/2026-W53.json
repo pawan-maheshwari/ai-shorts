@@ -1,0 +1,312 @@
+{
+ "week": "2026-W53",
+ "number": 53,
+ "year": 2026,
+ "title": "AI Briefs — Week 53, 28 December 2026 – 1 January 2027",
+ "range": "28 December 2026 – 1 January 2027",
+ "start": "2026-12-28",
+ "end": "2027-01-01",
+ "generated": "2027-01-02T13:50:53.329Z",
+ "pages": 6,
+ "stories": [
+  {
+   "dayName": "Monday",
+   "date": "2026-12-28",
+   "dateLabel": "28 December 2026",
+   "moved": false,
+   "category": "Models",
+   "headline": "Former OpenAI, Anthropic researchers detail effort to lower safety standards, court documents show",
+   "summary": "",
+   "why": "",
+   "watch": "",
+   "briefBy": "publisher",
+   "source": "Reuters",
+   "url": "https://www.reuters.com/legal/litigation/former-openai-anthropic-researchers-detail-effort-lower-safety-standards-court-2026-12-28/",
+   "stats": {
+    "count": 31,
+    "sources": 28,
+    "cats": [
+     [
+      "Business",
+      10
+     ],
+     [
+      "Robotics",
+      5
+     ],
+     [
+      "Models",
+      4
+     ],
+     [
+      "Research",
+      4
+     ]
+    ]
+   },
+   "also": [
+    {
+     "headline": "China’s Legislature Reviews Draft AI Law",
+     "source": "The Information",
+     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPcERPMEQ4YmR6aFY4WXpIWlFXWDBIQmZ4U2tMVkZhV0htWlUwYUJPS3JiQmNnN3VKNzZyZU84bEN1LUV4bWJib3kzdk5aZkNTWHpLS0hHSlhPbHBjZ25SUlVSWTBZNmVzUnZRWUpQTWlRVTNGcHAzQVBsWDRUUWZQRGNxZjZsMjQ?oc=5"
+    },
+    {
+     "headline": "Anthropic Narrowed Security Rules About 8 Days Before Claude Opus 4 Launch",
+     "source": "Forbes Middle East",
+     "url": "https://forbesmiddleeast.com/innovation/artificial-intelligence-machine-learning/anthropic-narrowed-security-rules-about-8-days-before-claude-opus-4-launch"
+    },
+    {
+     "headline": "Congressional Research Service Examines Current Issues in Artificial Intelligence and AI Regulation, Including Implications for Financial Services",
+     "source": "Consumer Finance Monitor",
+     "url": "https://www.consumerfinancemonitor.com/2026/12/28/congressional-research-service-examines-current-issues-in-artificial-intelligence-and-ai-regulation-including-implications-for-financial-services/"
+    },
+    {
+     "headline": "In the humanoid robot arms race, China and the US hustle for a battlefield edge",
+     "source": "South China Morning Post",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQYk5Rb19yaFB3b3VNc1J2N3dCS2VHWDBDeTZtU19lQzFXdFpUWDNPdDN2YWZDQURzYWE1Nnh4VGJoYlZjWm55WGdodGRKSTNEM0RQZkRzTDJhVFhGdG9ZVFB1XzYwY2NaMUpBLXA5ekZtVUdSN0RaQW1ITXNodzZleW1YbU5RYkxOQWpHSjZFUzlTd3c4TDFQOFc1UHYyNHBlUzllYzlWeklQWGIxa1NGWVVmZWEzSld3RlHSAboBQVVfeXFMUGJOUW9fcmhQd291TXNSdjd3QktlR1gwQ3k2bVNfZUMxV3RaVFgzT3QzdmFmQ0FEc2FhNTZ4eFRiaGJWY1pueVhnaHRkSkkzRDNEUGZEc0wyYVRYRnRvWVRQdV82MGNjWjFKQS1wOXpGbVVHUjdEWkFtSE1zaHc2ZXltWG1OUWJMTkFqR0o2RVM5U3d3OEwxUDhXNVB2MjRwZVM5ZWM5VnpJUFhiMWtTRllVZmVhM0pXd0ZR?oc=5"
+    }
+   ]
+  },
+  {
+   "dayName": "Tuesday",
+   "date": "2026-12-29",
+   "dateLabel": "29 December 2026",
+   "moved": false,
+   "category": "Business",
+   "headline": "At Private Retreat, Meta A.I. Chief Called Humans ‘Retards’ Whom A.I. Will Supplant",
+   "summary": "",
+   "why": "",
+   "watch": "",
+   "briefBy": "publisher",
+   "source": "The New York Times",
+   "url": "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html",
+   "stats": {
+    "count": 28,
+    "sources": 25,
+    "cats": [
+     [
+      "Business",
+      7
+     ],
+     [
+      "Infrastructure",
+      6
+     ],
+     [
+      "Research",
+      5
+     ],
+     [
+      "Safety",
+      4
+     ]
+    ]
+   },
+   "also": [
+    {
+     "headline": "We’re Finally Seeing a Desire for National AI Regulation",
+     "source": "WSJ",
+     "url": "https://www.wsj.com/tech/ai/big-tech-ai-regulation-congress-0904c927"
+    },
+    {
+     "headline": "Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety",
+     "source": "The New York Times",
+     "url": "https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html"
+    },
+    {
+     "headline": "JB Pritzker Signs 'Strongest' AI Safety Legislation in US, Targets Big Tech With Independent Audits — Here’s What OpenAI, Google and Anthropic Could Face",
+     "source": "Yahoo",
+     "url": "https://www.yahoo.com/news/politics/articles/jb-pritzker-signs-strongest-ai-013006029.html"
+    },
+    {
+     "headline": "AGIBOT Unveils NORA, an Advanced AI-Powered Hyper-Humanoid Robot Built to Perform and Interact with Audiences",
+     "source": "AgiBot",
+     "url": "https://agibot.com/news/newsroom/agibot-unveils-nora-an-advanced-ai-powered-hyper-vb4epx"
+    }
+   ]
+  },
+  {
+   "dayName": "Wednesday",
+   "date": "2026-12-30",
+   "dateLabel": "30 December 2026",
+   "moved": false,
+   "category": "Policy",
+   "headline": "A new law will bar advanced AI chip sales to China starting Jan. 1. Here's what to know.",
+   "summary": "The Export Controls Modernization Act, which is set to become law on Friday, aims to stop top-end chips from reaching China and other U.S. rivals.",
+   "why": "",
+   "watch": "",
+   "briefBy": "publisher",
+   "source": "CBS News",
+   "url": "https://www.cbsnews.com/news/export-controls-modernization-act-ai-chips-china/",
+   "stats": {
+    "count": 23,
+    "sources": 23,
+    "cats": [
+     [
+      "Business",
+      9
+     ],
+     [
+      "Safety",
+      4
+     ],
+     [
+      "Policy",
+      4
+     ],
+     [
+      "Robotics",
+      3
+     ]
+    ]
+   },
+   "also": [
+    {
+     "headline": "Congress calls on top tech CEOs to testify on AI regulation",
+     "source": "SiliconANGLE",
+     "url": "https://siliconangle.com/2026/12/29/congress-calls-on-top-tech-ceos-to-testify-on-ai-regulation/"
+    },
+    {
+     "headline": "AI agents could be tasked with running disinformation drives, experts warn",
+     "source": "The Guardian",
+     "url": "https://www.theguardian.com/technology/2026/dec/30/ai-agents-artificial-intelligence-automated-disinformation"
+    },
+    {
+     "headline": "2026 Year in Review: 23 AI bills the Transparency Coalition helped become law",
+     "source": "Transparency Coalition",
+     "url": "https://www.transparencycoalition.ai/news/2026-year-in-review-23-ai-bills-transparency-coalition-helped-become-law"
+    },
+    {
+     "headline": "Humanoid Robot Funding Year in Review 2026",
+     "source": "AI Insider",
+     "url": "https://theaiinsider.tech/2026/12/30/humanoid-robot-funding-year-in-review-2026/"
+    }
+   ]
+  },
+  {
+   "dayName": "Thursday",
+   "date": "2026-12-31",
+   "dateLabel": "31 December 2026",
+   "moved": false,
+   "category": "Infrastructure",
+   "headline": "Xcel Energy signs AI data-center power deal with hyperscaler, to invest $8 billion",
+   "summary": "",
+   "why": "",
+   "watch": "",
+   "briefBy": "publisher",
+   "source": "Reuters",
+   "url": "https://www.reuters.com/markets/commodities/xcel-energy-signs-ai-data-center-power-deal-with-hyperscaler-invest-8-billion-2026-12-31/",
+   "stats": {
+    "count": 19,
+    "sources": 18,
+    "cats": [
+     [
+      "Business",
+      8
+     ],
+     [
+      "Infrastructure",
+      4
+     ],
+     [
+      "Safety",
+      2
+     ],
+     [
+      "Policy",
+      2
+     ]
+    ]
+   },
+   "also": [
+    {
+     "headline": "Pangaea Policy’s Terry Haines says Washington lacks consensus on AI regulation",
+     "source": "CNBC",
+     "url": "https://www.cnbc.com/video/2026/12/31/pangaea-policys-terry-haines-says-washington-lacks-consensus-on-ai-regulation.html"
+    },
+    {
+     "headline": "New York’s AI safety law takes effect on Jan. 1 – with $3M fines for repeat violators",
+     "source": "ZDNET",
+     "url": "https://www.zdnet.com/innovation/new-york-state-ai-regulation-raise-act-goes-into-effect/"
+    },
+    {
+     "headline": "FAA finalizes deal for potential stake in AI startup Air Space Intelligence",
+     "source": "Reuters",
+     "url": "https://www.reuters.com/business/aerospace-defense/faa-finalizes-deal-potential-10-stake-ai-startup-air-space-intelligence-wsj-2026-12-31/"
+    },
+    {
+     "headline": "IL announces $500M Snapchat settlement, AI safety law to take effect",
+     "source": "ABC7 Chicago",
+     "url": "https://abc7chicago.com/videoClip/20210890/"
+    }
+   ]
+  },
+  {
+   "dayName": "Friday",
+   "date": "2027-01-01",
+   "dateLabel": "1 January 2027",
+   "moved": false,
+   "category": "Safety",
+   "headline": "OpenAI, Anthropic, Google, Meta and other AI companies will be regulated under New York's RAISE Act, which goes into effect Jan. 1",
+   "summary": "The RAISE Act, an AI safety law passed in 2025, went into effect on Friday. Six major AI labs will have stricter safety incident reporting requirements.",
+   "why": "",
+   "watch": "",
+   "briefBy": "publisher",
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html",
+   "stats": {
+    "count": 25,
+    "sources": 25,
+    "cats": [
+     [
+      "Business",
+      8
+     ],
+     [
+      "Safety",
+      5
+     ],
+     [
+      "Policy",
+      4
+     ],
+     [
+      "Research",
+      3
+     ]
+    ]
+   },
+   "also": [
+    {
+     "headline": "China proposes law to curb runaway AI models, raising hope of US safety pact",
+     "source": "The Guardian",
+     "url": "https://www.theguardian.com/technology/2027/jan/01/china-proposes-law-curb-ai-hope-us-safety-pact"
+    },
+    {
+     "headline": "New York’s AI safety law takes effect, requiring developers to report critical incidents within 72 hours",
+     "source": "Reuters",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOTU5UOW9acFZRLXJWbGl4NGtGWU1haThZUWsyZUJvTnZiUmZQcXA3cjZqcFhycjVqWFpVaE1RbzdLMkpVbXQ3bEt5WXZ6M1dTaXVLS0tXM3MxY3U1Qi01NlkyMzNjTzVHcEk1bEk5YmNsX3F0d0VxUG90ZGRyeEFwTG9ESkxMQkp6N0JsLUZVN0h2aFZsTldfS05hME1icVMyQloxcDJsWVktT3l0RkdLaGFEbGJKZWtyUlhtTkdEZ29mMW40?oc=5"
+    },
+    {
+     "headline": "China calls for strict controls on AI to curb ‘extreme risks’ in new draft law",
+     "source": "AP News",
+     "url": "https://apnews.com/article/china-proposal-ai-regulations-law-security-e34d158cbfe2de7c2b17d6243a0eba77"
+    },
+    {
+     "headline": "Law Firms Feared an AI Bust. Instead They Got a Boom.",
+     "source": "WSJ",
+     "url": "https://www.wsj.com/tech/ai/law-firms-feared-an-ai-bust-instead-they-got-a-boom-1e6cd1cb"
+    }
+   ]
+  }
+ ],
+ "method": "One lead per weekday, chosen from the AIShorts daily editions by publisher standing, the kind of event and how prominently the story ran. Each story links to the publisher's own report.",
+ "bytes": 366374,
+ "pdf": "briefs/2026-W53.pdf",
+ "html": "briefs/2026-W53.html",
+ "cover": "briefs/2026-W53.png",
+ "mirror": {
+  "pdf": "https://cfesklvtzwcmknjrmdzl.supabase.co/storage/v1/object/public/weekly-briefs/2026-W53.pdf",
+  "cover": "https://cfesklvtzwcmknjrmdzl.supabase.co/storage/v1/object/public/weekly-briefs/2026-W53.png"
+ }
+}
